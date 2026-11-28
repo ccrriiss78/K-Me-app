@@ -18,10 +18,16 @@ import {
   buscarEmocion, buscarReaccion, buscarIconoMensaje, buscarTipoMensaje,
 } from '../catalogos/connect.js';
 
-// Tamaño del diseño en la photocard del muro (76 × 100 px; el CSS lo ajusta en el móvil).
-// Del avatar se ve la cara: el cuerpo entero quedaría diminuto.
-const ALTO_CARA_MURO = 70;
+// Tamaño del diseño en la photocard del muro. Desde D097 (E0113, la dirección A+C), el avatar de
+// cuerpo entero, para distinguir su ropa y sus accesorios (antes, solo la cara a 70 px). El CSS
+// ajusta el tamaño (connect-ac.css).
+const ALTO_CUERPO_MURO = 150;
 const ANCHO_SELLO_MURO = 66;
+// El mini diseño del iniciador («¿Qué quieres compartir hoy?»): la cara del avatar o el sello.
+const ALTO_CARA_INICIADOR = 44;
+const ANCHO_SELLO_INICIADOR = 31;
+// Publicaciones por página del muro; las demás, con «Ver más» (D097).
+export const POR_PAGINA = 30;
 // Valor del desplegable «Diseño»: vacío (la imagen de perfil), «avatar:id» o «sello:id».
 const VALOR_DISENO = /^(avatar|sello):([1-9]\d{0,17})$/;
 
@@ -73,11 +79,12 @@ export async function estadoReacciones({ idUsuario, idPublicacion }) {
   return construirReacciones(totales, mias);
 }
 
-// Lo que se dibuja en la photocard de una publicación: la cara del avatar o el sello entero
-// (con el alias de quien publica), o null para enseñar la inicial.
+// Lo que se dibuja en la photocard de una publicación: el avatar de cuerpo entero o el sello entero
+// (con el alias de quien publica), o null para enseñar la inicial. Siempre desde la COPIA guardada en
+// la publicación, nunca desde el perfil actual de quien publica.
 function dibujoDelDiseno(diseno, alias) {
   if (diseno?.tipo === 'avatar') {
-    return { tipo: 'avatar', svg: dibujarAvatar(diseno.copia, { encuadre: 'rostro', alto: ALTO_CARA_MURO }) };
+    return { tipo: 'avatar', svg: dibujarAvatar(diseno.copia, { encuadre: 'cuerpo', alto: ALTO_CUERPO_MURO }) };
   }
   if (diseno?.tipo === 'sello') {
     return { tipo: 'sello', dibujo: dibujarSello(diseno.copia, alias), ancho: ANCHO_SELLO_MURO };
@@ -85,9 +92,36 @@ function dibujoDelDiseno(diseno, alias) {
   return null;
 }
 
+// El mini diseño del iniciador del muro (D097): la cara del avatar del perfil o, si no hay, su sello;
+// sin ninguno, null (la vista pone la inicial). Es un dibujo nuevo, con sus propios ids: el de la
+// cabecera no se puede repetir en la página.
+export async function miniDiseno({ idUsuario, alias }) {
+  const { avatar, sello } = await Perfil.leer(idUsuario);
+  if (avatar) return { tipo: 'avatar', svg: dibujarAvatar(avatar.composicion, { encuadre: 'rostro', alto: ALTO_CARA_INICIADOR }) };
+  if (sello) return { tipo: 'sello', dibujo: dibujarSello(sello.composicion, alias), ancho: ANCHO_SELLO_INICIADOR };
+  return null;
+}
+
+// Una página del muro (D097), sin cambiar la base de datos: como mucho POR_PAGINA publicaciones,
+// filtradas por tipo de mensaje si se pide, y las que van después de «antes» («Ver más»). Un tipo o un
+// «antes» que no valen se ignoran (el muro entero, desde el principio). «siguiente»: el id desde el que
+// sigue «Ver más», o null si no hay más.
+export async function verPaginaMuro({ idUsuario, tipo, antes, ahora = new Date() }) {
+  const filtroTipo = typeof tipo === 'string' && buscarTipoMensaje(tipo) ? tipo : null;
+  const desde = leerId(antes);
+  const todas = await verMuro({ idUsuario, ahora, tipo: filtroTipo, antes: desde, limite: POR_PAGINA + 1 });
+  const publicaciones = todas.slice(0, POR_PAGINA);
+  return {
+    publicaciones,
+    tipo: filtroTipo,
+    antes: desde,
+    siguiente: todas.length > POR_PAGINA ? publicaciones.at(-1).id : null,
+  };
+}
+
 // El muro tal como lo ve quien tiene la sesión abierta, listo para la vista.
-export async function verMuro({ idUsuario, ahora = new Date() }) {
-  const filas = await Publicacion.listarMuro({ idUsuario });
+export async function verMuro({ idUsuario, ahora = new Date(), tipo = null, antes = null, limite = 50 }) {
+  const filas = await Publicacion.listarMuro({ idUsuario, tipo, antes, limite });
   return filas.map((p) => {
     const { reacciones, totalMias } = construirReacciones(p.totales, p.mias);
     return {

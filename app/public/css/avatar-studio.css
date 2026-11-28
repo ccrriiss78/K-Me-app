@@ -40,7 +40,7 @@
 .guardar-avatar__conflicto { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 10px; }
 
 .panel-limite { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--ui-line); }
-.panel-limite h2 { font-size: 1.05rem; margin: 0 0 8px; letter-spacing: 0; }
+.panel-limite h2 { font-size: var(--kme-t-seccion); margin: 0 0 8px; letter-spacing: 0; }
 .panel-limite ul {
   list-style: none; padding: 0; margin: 0 0 12px;
   display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 6px 14px;

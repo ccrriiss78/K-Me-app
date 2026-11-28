@@ -19,11 +19,27 @@ const ERRORES_VISIBLES = {
   TIPO_MENSAJE_NO_VALIDO: 'Elige qué es tu mensaje de la lista.',
 };
 
-async function pintarMuro(req, res, estado, extra = {}) {
+// El filtro del muro por tipo de mensaje (D097): «Todo» y los tipos del catálogo, en plural.
+const PLURAL = { mensaje: 'Mensajes', reto: 'Retos', pregunta: 'Preguntas', animo: 'Ánimo', recomendacion: 'Recomendaciones' };
+const FILTROS = [{ id: '', texto: 'Todo' }, ...TIPOS_MENSAJE.map((t) => ({ id: t.id, texto: PLURAL[t.id] ?? t.texto }))];
+
+// pagina: { tipo, antes } de la dirección (solo al ver el muro; tras un error, el muro desde el principio).
+async function pintarMuro(req, res, estado, extra = {}, pagina = {}) {
   const idUsuario = req.session.usuarioId;
-  const [publicaciones, disenos] = await Promise.all([connect.verMuro({ idUsuario }), connect.disenosParaPublicar(idUsuario)]);
+  const [muro, disenos, mini] = await Promise.all([
+    connect.verPaginaMuro({ idUsuario, tipo: pagina.tipo, antes: pagina.antes }),
+    connect.disenosParaPublicar(idUsuario),
+    connect.miniDiseno({ idUsuario, alias: req.session.alias }),
+  ]);
   res.status(estado).render('connect', {
     titulo: 'Connect',
+    // La dirección visual A+C (D097): su hoja, solo en Connect.
+    estilosExtra: ['/css/connect-ac.css'],
+    filtros: FILTROS,
+    filtroTipo: muro.tipo ?? '',
+    antes: muro.antes,
+    siguiente: muro.siguiente,
+    miniDiseno: mini,
     emociones: EMOCIONES,
     maxReacciones: MAX_REACCIONES_POR_TIPO,
     disenos,
@@ -32,7 +48,7 @@ async function pintarMuro(req, res, estado, extra = {}) {
     maxIconos: MAX_ICONOS_MENSAJE,
     tiposMensaje: TIPOS_MENSAJE,
     tipoMensajePorDefecto: TIPO_MENSAJE_POR_DEFECTO,
-    publicaciones,
+    publicaciones: muro.publicaciones,
     error: null,
     publicada: false,
     eliminada: false,
@@ -68,7 +84,7 @@ async function responderReacciones(req, res) {
 
 export async function mostrarMuro(req, res, next) {
   try {
-    await pintarMuro(req, res, 200, { publicada: req.query.publicada === '1', eliminada: req.query.eliminada === '1' });
+    await pintarMuro(req, res, 200, { publicada: req.query.publicada === '1', eliminada: req.query.eliminada === '1' }, { tipo: req.query.tipo, antes: req.query.antes });
   } catch (err) {
     next(err);
   }

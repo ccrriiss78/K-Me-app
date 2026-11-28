@@ -62,13 +62,24 @@ function estado(reto, progreso) {
   };
 }
 
-// «Mi escenario»: los retos con el progreso de la cuenta.
+// «Mi escenario» como un setlist (D099): los retos, en orden, con su número («01») y el progreso de la
+// cuenta. La clase EN CURSO es la que tiene preguntas a medias; si hay varias, la última que se tocó; si
+// no hay ninguna a medias, ninguna (la autora, E0114). Las demás siguen disponibles igual.
 export async function verEscenario(idUsuario) {
-  return Promise.all(RETOS.map(async (reto) => ({
-    reto,
-    recompensa: recompensaVisible(reto),
-    estado: estado(reto, await Reto.leerProgreso({ idUsuario, idReto: reto.id })),
-  })));
+  const tarjetas = await Promise.all(RETOS.map(async (reto, i) => {
+    const progreso = await Reto.leerProgreso({ idUsuario, idReto: reto.id });
+    return {
+      reto,
+      numero: String(i + 1).padStart(2, '0'),
+      recompensa: recompensaVisible(reto),
+      estado: estado(reto, progreso),
+      tocadaEn: progreso.actualizado_en ? new Date(progreso.actualizado_en).getTime() : 0,
+      enCurso: false,
+    };
+  }));
+  const aMedias = tarjetas.filter((t) => t.estado.aciertos > 0);
+  if (aMedias.length) aMedias.reduce((ultima, t) => (t.tocadaEn > ultima.tocadaEn ? t : ultima)).enCurso = true;
+  return tarjetas.map(({ tocadaEn, ...t }) => t);
 }
 
 // La miniclase: las expresiones y el progreso.

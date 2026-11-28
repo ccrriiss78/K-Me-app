@@ -67,6 +67,11 @@ export const GRUPOS_ICONOS = [
   { id: 'emociones', texto: 'Emociones' },
   { id: 'reacciones', texto: 'Reacciones' },
   { id: 'kpop', texto: 'Universo K-pop' },
+  // Desde D088 (E0103): más variedad, como los emojis, pensada a partir de frases reales de fans.
+  { id: 'gestos', texto: 'Gestos' },
+  { id: 'celebrar', texto: 'Celebrar' },
+  { id: 'planes', texto: 'Planes' },
+  { id: 'simbolos', texto: 'Símbolos' },
 ];
 
 const ICONOS_KPOP = [
@@ -81,10 +86,43 @@ const ICONOS_KPOP = [
   ['nota', 'Nota musical', '/img/sello/motivos/nota.svg'],
 ];
 
+// Iconos nuevos (D088, E0103), dibujados por el asistente en una tinta, como los del universo K-pop.
+// Salen de frases reales que querría escribir un fan, por ejemplo:
+// - «¡Mañana es el cumple de mi bias!»: calendario + cumpleaños + corazón con los dedos;
+// - «¡Ánimo con los exámenes!»: estudiar + ¡ánimo! + corazón;
+// - «¿Cuándo es el comeback?» (Pregunta): calendario + esperando el comeback;
+// - «Aprende la coreografía» (Reto): nota musical + baile + cronómetro;
+// - «Buenas noches, fans»: buenas noches + a dormir + mini corazón.
+// [grupo, id, nombre, archivo en public/img/connect/mensaje/]
+const ICONOS_NUEVOS = [
+  ['gestos', 'gesto-hola', '¡Hola!', 'hola'],
+  ['gestos', 'gesto-pulgar', '¡Genial! (pulgar arriba)', 'pulgar'],
+  ['gestos', 'gesto-animo', '¡Ánimo! (puño en alto)', 'animo'],
+  ['gestos', 'gesto-amigos', 'Amigos del fandom', 'amigos'],
+  ['celebrar', 'celebrar-cumple', 'Cumpleaños', 'tarta'],
+  ['celebrar', 'celebrar-trofeo', '¡Primer puesto! (trofeo)', 'trofeo'],
+  ['celebrar', 'celebrar-suerte', 'Suerte (trébol)', 'trebol'],
+  ['celebrar', 'celebrar-arcoiris', 'Todo irá bien (arcoíris)', 'arcoiris'],
+  ['planes', 'plan-calendario', 'Calendario', 'calendario'],
+  ['planes', 'plan-cronometro', 'Cronómetro', 'cronometro'],
+  ['planes', 'plan-auriculares', 'Escuchando música', 'auriculares'],
+  ['planes', 'plan-baile', 'Baile (zapatillas)', 'baile'],
+  ['planes', 'plan-estudiar', 'Estudiar (libro)', 'libro'],
+  ['planes', 'plan-escribir', 'Escribir (lápiz)', 'lapiz'],
+  ['planes', 'plan-pantalla', 'Ver un programa (tele)', 'pantalla'],
+  ['planes', 'plan-directo', 'Directo (móvil)', 'movil'],
+  ['planes', 'plan-bubble-tea', 'Bubble tea', 'bubble-tea'],
+  ['simbolos', 'simbolo-pregunta', 'Interrogación', 'pregunta'],
+  ['simbolos', 'simbolo-bucle', 'En bucle', 'bucle'],
+  ['simbolos', 'simbolo-noche', 'Buenas noches (luna)', 'luna'],
+  ['simbolos', 'simbolo-dormir', 'A dormir (Zzz)', 'zzz'],
+];
+
 export const ICONOS_MENSAJE = [
   ...EMOCIONES.map((e) => ({ id: `cara-${e.id}`, grupo: 'emociones', texto: e.texto, icono: e.icono })),
   ...REACCIONES.map((r) => ({ id: `reaccion-${r.id}`, grupo: 'reacciones', texto: r.texto, icono: r.icono })),
   ...ICONOS_KPOP.map(([id, texto, icono]) => ({ id: `kpop-${id}`, grupo: 'kpop', texto, icono })),
+  ...ICONOS_NUEVOS.map(([grupo, id, texto, archivo]) => ({ id, grupo, texto, icono: `/img/connect/mensaje/${archivo}.svg` })),
 ];
 
 export const buscarIconoMensaje = (id) => ICONOS_MENSAJE.find((i) => i.id === id) ?? null;

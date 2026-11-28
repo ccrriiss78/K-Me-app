@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Mi K-ME: dos photocards (D096, E0110). Icono del asistente, de una tinta; se usa como máscara. -->
+  <rect x="3.5" y="6" width="10" height="14" rx="2" transform="rotate(-9 8.5 13)"/>
+  <rect x="10.5" y="3.5" width="10" height="14" rx="2" transform="rotate(8 15.5 10.5)"/>
+</svg>

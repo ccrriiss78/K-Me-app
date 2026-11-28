@@ -4,14 +4,14 @@
 
 import { consulta, obtenerPool } from '../config/db.js';
 
-// El progreso de la cuenta en un reto: las preguntas acertadas en la ronda actual y la primera vez
-// que lo completó (o null).
+// El progreso de la cuenta en un reto: las preguntas acertadas en la ronda actual, la primera vez
+// que lo completó (o null) y la última vez que lo tocó (para el setlist de «Mi escenario», D099).
 export async function leerProgreso({ idUsuario, idReto }) {
   const { rows } = await consulta(
-    'SELECT aciertos, completado_en FROM retos_progreso WHERE id_usuario = $1 AND id_reto = $2',
+    'SELECT aciertos, completado_en, actualizado_en FROM retos_progreso WHERE id_usuario = $1 AND id_reto = $2',
     [idUsuario, idReto],
   );
-  return rows[0] ?? { aciertos: [], completado_en: null };
+  return rows[0] ?? { aciertos: [], completado_en: null, actualizado_en: null };
 }
 
 // Apunta una pregunta acertada en la ronda actual (si ya estaba, no cuenta doble). Si con ella la

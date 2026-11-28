@@ -1,35 +1,37 @@
 <%- include('_cabecera') %>
-<%# «Mi escenario» (D040, D062): los retos de la cuenta, en orden: HANGUL LIVE 001 y, desde D086, 002 y
-    003. No se enseñan eventos que todavía no funcionan. Estilos en /css/escenario.css. %>
+<%# «Mi escenario» (D040, D062) como «Setlist del fan» (propuesta B, D099): las clases son los temas de un
+    setlist, en orden (HANGUL LIVE 001 y, desde D086, 002 y 003). La clase EN CURSO (la que tiene
+    preguntas a medias; si hay varias, la última que tocaste) destaca con el borde fucsia, la etiqueta
+    «En curso», el progreso en texto y «Seguir», grande. Las demás siguen disponibles, sin candados ni
+    atenuación. No se enseñan eventos que todavía no funcionan. Estilos en /css/escenario.css. %>
 <section class="tarjeta escenario" aria-labelledby="titulo-escenario">
   <h1 id="titulo-escenario">Mi escenario</h1>
   <p class="escenario__entrada">Retos para aprender y ganar tesoros. Tu progreso se guarda en tu cuenta.</p>
-  <ul class="retos">
-    <% for (const { reto, recompensa, estado } of tarjetas) { %>
-      <li class="reto-tarjeta" data-reto="<%= reto.id %>">
+  <ol class="setlist">
+    <% for (const { reto, numero, recompensa, estado, enCurso } of tarjetas) { %>
+      <li class="reto-tarjeta setlist__tema<%= enCurso ? ' setlist__tema--en-curso' : '' %>" data-reto="<%= reto.id %>"<% if (enCurso) { %> aria-current="step"<% } %>>
         <div class="reto-tarjeta__cartel">
-          <p class="reto-tarjeta__titulo"><%= reto.titulo %></p>
+          <span class="setlist__numero" aria-hidden="true"><%= numero %></span>
+          <h2 class="reto-tarjeta__titulo"><%= reto.titulo %></h2>
           <p class="reto-tarjeta__lema"><%= reto.lema %></p>
         </div>
         <div class="reto-tarjeta__cuerpo">
           <p class="reto-tarjeta__estado">
-            <% if (estado.completadoEl) { %>
-              <span class="etiqueta etiqueta--hecho">Completado el <%= estado.completadoEl %></span>
-            <% } %>
-            <% if (estado.aciertos > 0) { %>
-              <span class="etiqueta">En curso: <%= estado.aciertos %> de <%= estado.total %></span>
-            <% } else if (!estado.completadoEl) { %>
-              <span class="etiqueta">Sin empezar</span>
-            <% } %>
+            <% if (enCurso) { %><span class="etiqueta etiqueta--en-curso">En curso</span><% } %>
+            <% if (estado.completadoEl) { %><span class="etiqueta etiqueta--hecho">Completado el <%= estado.completadoEl %></span><% } %>
+            <% if (estado.aciertos === 0 && !estado.completadoEl) { %><span class="etiqueta">Sin empezar</span><% } %>
           </p>
+          <% if (estado.aciertos > 0) { %>
+            <p class="setlist__progreso"><%= estado.aciertos %> de <%= estado.total %> preguntas acertadas</p>
+          <% } %>
           <div class="recompensa">
             <% if (recompensa.tesoro) { %><img class="recompensa__tesoro" src="<%= recompensa.tesoro.imagen %>" alt="" width="48" height="66"><% } %>
             <p>Recompensa: <strong><img class="icono-kpopi" src="<%= recompensa.iconoKpopi %>" alt="" width="18" height="18"><%= recompensa.kpopis %></strong><% if (recompensa.tesoro) { %> y <strong><%= recompensa.tesoro.nombre %></strong><% } %><% if (estado.completadoEl) { %>, ya ganada. Al repasarla, <%= recompensa.repaso %>, una vez al día<% } %>.</p>
           </div>
-          <a class="boton boton--enlace" href="/escenario/<%= reto.id %>"><%= estado.completadoEl && estado.aciertos === 0 ? 'Repetir' : (estado.aciertos > 0 ? 'Seguir' : 'Empezar') %></a>
+          <a class="boton boton--enlace<%= enCurso ? ' setlist__seguir' : '' %>" href="/escenario/<%= reto.id %>"><%= estado.completadoEl && estado.aciertos === 0 ? 'Repetir' : (estado.aciertos > 0 ? 'Seguir' : 'Empezar') %></a>
         </div>
       </li>
     <% } %>
-  </ul>
+  </ol>
 </section>
 <%- include('_pie') %>

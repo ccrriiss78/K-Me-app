@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Todo irá bien: el arcoíris de tres bandas, apoyado en dos nubes. Una tinta. -->
+  <path d="M3.4 17.2a8.6 8.6 0 0 1 17.2 0M6.6 17.2a5.4 5.4 0 0 1 10.8 0M9.8 17.2a2.2 2.2 0 0 1 4.4 0" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+  <path d="M1.4 21a2.4 2.4 0 0 1 2.4-2.4c.3-1.1 1.2-1.8 2.3-1.8 1.4 0 2.4 1.1 2.4 2.5V21z"/>
+  <path d="M22.6 21a2.4 2.4 0 0 0-2.4-2.4c-.3-1.1-1.2-1.8-2.3-1.8-1.4 0-2.4 1.1-2.4 2.5V21z"/>
+</svg>

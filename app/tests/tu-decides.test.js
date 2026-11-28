@@ -123,12 +123,15 @@ test('K-ME · TÚ DECIDES', { skip: !hayConfiguracion() && 'falta app/.env.local
     assert.equal(elegida(r.html), null);
     assert.doesNotMatch(b, /data-porcentaje/, 'sin resultados antes de votar');
     // En «Mi K-ME» como «Mi espacio» (D085, E0100; antes, la portada de P031): primero lo propio (la
-    // imagen de perfil, con el alias y la fecha de alta; Mis tesoros; Mis Kpopis) y después la votación.
+    // imagen de perfil, Mis tesoros, Mis Kpopis) y después la votación. Desde D090 (E0106), el alias y la
+    // fecha de alta van bajo el título, y la votación, al final. Desde D091 (E0107), sin los cuatro accesos:
+    // la votación va justo después de «Mi espacio».
     const espacio = /<div class="mi-kme__espacio"[^>]*>([\s\S]*?)<!-- fin mi espacio -->/.exec(r.html)?.[1] ?? '';
     assert.ok(espacio.includes('id="titulo-perfil"') && espacio.includes('id="mis-tesoros"'), 'la identidad y lo propio, juntos en «Mi espacio»');
     assert.ok(!espacio.includes('id="tu-decides"'), 'la votación, fuera de lo propio');
-    assert.match(/<section class="perfil"[\s\S]*?<\/section>/.exec(espacio)?.[0] ?? '', /<dt>Alias<\/dt>[\s\S]*<dt>Cuenta creada<\/dt>/, 'el alias y la fecha de alta, en la tarjeta de identidad');
+    assert.match(r.html, /<h1 id="titulo-mi-kme">Mi K-ME<\/h1>\s*<p class="mi-kme__alias">[\s\S]*?<\/p>\s*<p class="mi-kme__alta">Cuenta creada el /, 'el alias y la fecha de alta, bajo el título');
     assert.ok(r.html.indexOf('<!-- fin mi espacio -->') < r.html.indexOf('id="tu-decides"'), 'después, la votación');
+    assert.match(r.html, /<!-- fin mi espacio -->\s*<section class="tu-decides" id="tu-decides"/, 'la votación, justo después de lo propio, sin los cuatro accesos');
     // Cada tarjeta, con su icono decorativo (alt vacío: el nombre ya lo dice el título), y el servidor lo sirve.
     for (const p of PROPUESTAS) {
       assert.match(b, new RegExp(`<img class="tu-decides__icono" src="/img/tu-decides/tu-decides-${p.id}\\.svg" alt=""`), `${p.id}: icono`);

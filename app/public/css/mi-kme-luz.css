@@ -1,0 +1,216 @@
+/* «Mi K-ME» · propuesta D «Tu luz, tu historia» (E0104): una prueba en la app local, solo en esta
+   página, antes de llevar la estética a las demás. La carga solo «Mi K-ME» (miKmeController, en
+   estilosExtra), y para quitarla basta con no cargarla.
+   Cinco capas, separadas:
+   1. El fondo de concierto: las fotos de la entrega de ChatGPT (E0105), fijas y sin animación.
+   2. Los adornos (.luz-adornos): el collage de los márgenes, la entrada de recuerdo y un destello.
+      Ocultos a los lectores de pantalla y sin recibir pulsaciones; en el móvil, ninguno.
+   3. El contenido, en tarjetas opacas y blancas, con el texto de siempre.
+   4. La luz fija detrás del avatar.
+   5. Los controles reales, los de siempre («Quitar», votar, los enlaces), con su material.
+   Recursos: el grano de papel de siempre (public/img/collage/) y, desde E0105, las fotos y los
+   materiales de entrega-chatgpt-tu-luz-v1/recursos/ (T056), copiados tal cual a /img/mi-kme-luz/.
+   Son locales y decorativos (fondos de CSS, nunca <img>). La cabecera no se toca: el logo original y
+   la imagen de perfil siguen con sus tamaños aprobados (D085). */
+
+/* 1. El fondo: arriba, la foto del concierto (luces, haces y bruma lila), que se desvanece antes de
+   llegar a su público; abajo del todo, la franja del público, que se desvanece hacia arriba. Así el
+   público sale una sola vez, al pie, por alta que sea la página (con «cover», una página alta recortaba
+   las luces y agrandaba las cabezas). Entre las dos, el lila de la bruma (#ddcdf4, medido en la foto)
+   con unas luces suaves en los lados.
+   Las fotos van en ::before y ::after, con la misma proporción que la imagen, para que el degradado de
+   cada máscara caiga siempre en el mismo sitio de la foto. overflow: clip, para que ni los adornos ni
+   la foto provoquen desplazamiento. */
+.contenido:has(> .mi-kme--luz) {
+  --luz-ambiente: url('/img/mi-kme-luz/fondo-concierto.webp');
+  --luz-ambiente-movil: url('/img/mi-kme-luz/fondo-concierto-movil.webp');
+  --luz-foto-publico: url('/img/mi-kme-luz/collage-publico-bn.webp');
+  --luz-papel-rasgado: url('/img/mi-kme-luz/papel-rasgado.webp');
+  --luz-fibras: url('/img/mi-kme-luz/papel-fibras.webp');
+  --luz-tela: url('/img/mi-kme-luz/tela-algodon.webp');
+  --luz-irisado: url('/img/mi-kme-luz/lamina-irisada.webp');
+  position: relative; isolation: isolate; overflow: clip;
+  background:
+    radial-gradient(circle at 4% 56%, rgb(255 214 240 / .55) 0 1.6rem, transparent 3.4rem),
+    radial-gradient(circle at 96% 48%, rgb(255 255 255 / .45) 0 2rem, transparent 3.8rem),
+    radial-gradient(circle at 93% 72%, rgb(255 214 240 / .5) 0 1.8rem, transparent 3.4rem),
+    radial-gradient(circle at 7% 80%, rgb(255 255 255 / .4) 0 1.4rem, transparent 3rem),
+    #ddcdf4;
+}
+.contenido:has(> .mi-kme--luz)::before,
+.contenido:has(> .mi-kme--luz)::after {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; pointer-events: none;
+}
+.contenido:has(> .mi-kme--luz)::before {
+  top: 0; aspect-ratio: 5 / 3;
+  background: var(--luz-ambiente) center top / 100% 100% no-repeat;
+  mask-image: linear-gradient(180deg, #000 0 58%, transparent 74%);
+}
+.contenido:has(> .mi-kme--luz)::after {
+  bottom: 0; aspect-ratio: 5 / 1; min-height: 120px;
+  background: url('/img/mi-kme-luz/fondo-publico.webp') center bottom / cover no-repeat;
+  mask-image: linear-gradient(180deg, transparent 0, #000 40%);
+}
+
+/* 2. Los adornos, que no reciben pulsaciones. La foto y el papel van por detrás de todo (capa -1:
+   nunca tapan una tarjeta ni un texto); la cinta, la entrada y el destello, por delante (capa 2), solo
+   en esquinas sin texto. */
+.mi-kme--luz .mi-kme__espacio { position: relative; }
+.mi-kme--luz .mi-kme__espacio > :not(.luz-adornos) { position: relative; z-index: 1; }
+.luz-adornos { position: absolute; inset: 0; pointer-events: none; }
+.luz-adornos > * { position: absolute; z-index: 0; display: none; }
+/* La foto en blanco y negro del público, con su borde rasgado (viene en el WebP, con transparencia):
+   en el margen izquierdo, metida por debajo de la primera tarjeta de la imagen de perfil y pegada a su
+   esquina con cinta. Más ancha cuanto más margen hay, de 100 a 128 px, siempre con 36 px por debajo. */
+.luz-adornos__tira {
+  --tira: clamp(100px, calc((100vw - 1120px) / 2 + 6px), 128px);
+  z-index: -1; left: calc(36px - var(--tira)); top: 0; width: var(--tira); aspect-ratio: 2 / 7;
+  transform: rotate(-3deg);
+  background: var(--luz-foto-publico) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 3px 3px rgb(48 35 56 / .18));
+}
+/* La cinta: papel de fibras con veladura fucsia, por delante, solo sobre la esquina. */
+.luz-adornos > .luz-adornos__cinta {
+  z-index: 2; left: -52px; top: -13px; width: 82px; height: 25px; transform: rotate(-13deg); opacity: .9;
+  background: linear-gradient(rgb(232 52 117 / .6), rgb(232 52 117 / .6)), var(--luz-fibras) center / cover;
+  clip-path: polygon(3% 0, 98% 2%, 96% 20%, 100% 35%, 97% 55%, 100% 75%, 97% 100%, 1% 97%, 3% 80%, 0 63%, 3% 45%, 0 25%);
+}
+/* El papel rasgado arriba a la derecha (también con su borde y su transparencia), que asoma por detrás
+   de la última tarjeta de la imagen de perfil (D090; antes, de «Mis tesoros»), pegado a su esquina con
+   otra cinta. */
+.luz-adornos__papel {
+  z-index: -1; right: -54px; top: -50px; width: 230px; height: 148px; transform: rotate(3deg);
+  background: var(--luz-papel-rasgado) right top / contain no-repeat;
+}
+.luz-adornos > .luz-adornos__cinta--derecha { left: auto; right: -24px; top: -20px; width: 65px; transform: rotate(13deg); }
+/* La entrada de recuerdo «K-ME LIVE · RECUERDO», abajo a la derecha (desde E0108, en la esquina de
+   «Mis tesoros», que pasa a la derecha; el sitio no cambia): negro mate con fibras, una
+   muesca a cada lado y, tras la línea de puntos, el canto irisado para cortar. El cuerpo y el canto
+   van en ::before y ::after, recortados con su forma, para que la sombra siga las muescas. Los textos
+   son los de siempre, en HTML. */
+.luz-adornos > .luz-adornos__entrada {
+  z-index: 2; right: -52px; bottom: 6px; width: 170px; padding: .8rem 1.9rem .8rem .9rem;
+  transform: rotate(-11deg); color: #fff; text-align: center; line-height: 1.1;
+  filter: drop-shadow(0 6px 6px rgb(40 20 60 / .3));
+}
+.luz-adornos__entrada::before,
+.luz-adornos__entrada::after { content: ""; position: absolute; top: 0; bottom: 0; }
+.luz-adornos__entrada::before {
+  z-index: -1; left: 0; right: 0; border-radius: 6px;
+  background: linear-gradient(rgb(26 26 26 / .94), rgb(26 26 26 / .94)), var(--luz-fibras) center / cover;
+  clip-path: polygon(0 0, 100% 0, 100% 34%, 98.6% 37%, 97.4% 41%, 97% 45%, 97.4% 49%, 98.6% 53%, 100% 56%, 100% 100%, 0 100%, 0 56%, 1.4% 53%, 2.6% 49%, 3% 45%, 2.6% 41%, 1.4% 37%, 0 34%);
+}
+.luz-adornos__entrada::after {
+  right: 0; width: 20px; border-left: 1px dashed rgb(255 255 255 / .8); border-radius: 0 6px 6px 0;
+  background: var(--luz-irisado) center / cover;
+  clip-path: polygon(0 0, 100% 0, 100% 34%, 88% 37%, 78% 41%, 75% 45%, 78% 49%, 88% 53%, 100% 56%, 100% 100%, 0 100%);
+}
+.luz-adornos__entrada-titulo { display: block; font-size: 1.05rem; font-weight: 900; letter-spacing: .04em; }
+.luz-adornos__entrada-texto {
+  display: block; margin-top: .3rem; padding-top: .3rem; border-top: 2px solid var(--kme-acento);
+  font-size: .66rem; font-weight: 800; letter-spacing: .2em;
+}
+/* Un destello fijo sobre la esquina de la tarjeta del avatar (D090: la mitad del ancho, menos la mitad
+   del hueco entre las dos tarjetas). */
+.luz-adornos > .luz-adornos__destello {
+  z-index: 2; left: calc(50% - .75rem - 1.9rem); top: -.8rem; color: var(--kme-acento); font-size: 1.7rem; line-height: 1;
+  text-shadow: 0 0 6px #fff, 0 0 14px rgb(255 160 210 / .9);
+}
+/* Cada adorno sale solo si hay sitio en el margen (la tarjeta llega a 1120 px). */
+@media (min-width: 880px) { .luz-adornos__destello { display: block; } }
+@media (min-width: 1220px) { .luz-adornos__entrada { display: block; } }
+@media (min-width: 1260px) { .luz-adornos > :is(.luz-adornos__tira, .luz-adornos__cinta, .luz-adornos__papel) { display: block; } }
+
+/* 3. El contenido, en tarjetas opacas: blancas, redondeadas, con una sombra suave y una barra fucsia
+   delante del título. El texto, el de siempre. La imagen de perfil (D090): cada imagen, en su tarjeta;
+   la sección que las agrupa solo es tarjeta cuando lleva la invitación. */
+.mi-kme--luz :is(.perfil[data-perfil-tarjetas="0"], .perfil__tarjeta, .tesoros, .kpopis, .tu-decides) {
+  background: #fff; border: 1px solid rgb(26 26 26 / .18); border-radius: 18px;
+  box-shadow: 0 10px 26px rgb(88 56 140 / .16);
+}
+.mi-kme--luz :is(.perfil, .tesoros, .kpopis) > h2::before,
+.mi-kme--luz .perfil__tarjeta > h3::before {
+  content: ""; display: inline-block; width: 4px; height: 1.05em; margin-right: .5rem;
+  border-radius: 2px; background: var(--kme-acento); vertical-align: -.14em;
+}
+
+/* 4. La luz detrás del avatar: fija, blanca en el centro y rosa lila hacia fuera, sobre el papel lila
+   (el acabado de la entrega de ChatGPT). El dibujo no cambia. */
+.mi-kme--luz .perfil__imagen[data-perfil="avatar"] > span {
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 50% 42%, #fff 0 15%, #fff2fa 32%, #f2dbf3 52%, #ddd0f1 82%);
+}
+/* Detrás del sello, el mismo resplandor (desde D090, también cuando va al lado del avatar). */
+.mi-kme--luz .perfil .perfil__imagen[data-perfil="sello"] {
+  padding-top: 1rem; border-radius: 16px;
+  background: radial-gradient(ellipse 60% 42% at 50% 36%, rgb(255 214 236 / .85), rgb(255 255 255 / 0) 72%);
+}
+
+/* 5. Los controles de siempre, con material (la muestra de botones de ChatGPT): son los mismos
+   enlaces y botones, con sus textos, destinos y formularios. Solo cambia su aspecto:
+   - «¡Esta es mi favorita!», la acción principal: negro con el filo fucsia;
+   - «Quitar…», secundario, pequeño y con poca presencia (E0104);
+   - los cuatro destinos de abajo, cada uno con el material de su sitio: Mi escenario, entrada negra con
+     el canto irisado; Avatar Studio, tela con costura; Sello Studio, papel y tinta; Connect, nota.
+   Con el ratón se elevan un poco; al pulsar, se hunden; con «prefers-reduced-motion», quietos. El
+   contorno del foco es el de toda la app (identidad.css): aquí no se toca. Sin animaciones.
+   La lista común va en :where(), que no suma peso: así cada material de abajo (una clase) la sustituye. */
+.mi-kme--luz :where(.kme-material, .perfil__imagen .boton, .tu-decides__formulario > .boton) {
+  --material: #fff;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 44px; padding: .65rem 1rem; border: 1px solid #333; border-radius: 9px;
+  background: var(--material); color: #111; text-decoration: none;
+  box-shadow: 0 3px 0 rgb(44 32 54 / .15), 0 5px 9px rgb(44 32 54 / .1);
+}
+/* identidad.css cambia el fondo de .boton con el ratón y el foco; aquí el material se queda. */
+.mi-kme--luz :where(.kme-material, .perfil__imagen .boton, .tu-decides__formulario > .boton):is(:hover, :focus-visible, :active) { background: var(--material); }
+.mi-kme--luz .tu-decides__formulario > .boton {
+  --material: #191919; color: #fff; border-color: #191919; border-bottom: 3px solid var(--kme-acento);
+}
+.mi-kme--luz .perfil__imagen form { width: auto; justify-self: center; }
+.mi-kme--luz .perfil__imagen .boton {
+  width: auto; min-height: 34px; padding: .25rem .85rem; border-color: rgb(26 26 26 / .4);
+  box-shadow: 0 2px 0 rgb(0 0 0 / .13); color: #3d3740; font-size: var(--kme-t-etiqueta); font-weight: 700;
+}
+.mi-kme--luz .kme-material--escenario { --material: #181818; color: #fff; border-color: #181818; padding-right: 2rem; }
+.mi-kme--luz .kme-material--escenario::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 15px; border-radius: 0 8px 8px 0;
+  border-left: 1px dashed rgb(255 255 255 / .65); background: var(--luz-irisado) center / cover;
+}
+.mi-kme--luz .kme-material--tela { --material: var(--luz-tela) center / cover, #fff9ed; padding: .75rem 1.15rem; }
+.mi-kme--luz .kme-material--papel { --material: var(--luz-fibras) center / cover, #fffaf7; border-radius: 3px; }
+.mi-kme--luz :is(.kme-material--tela, .kme-material--papel)::before {
+  content: ""; position: absolute; inset: 4px; pointer-events: none;
+  border: 1.5px dashed var(--kme-acento); border-radius: 6px;
+}
+.mi-kme--luz .kme-material--papel::before { border: 2px solid rgb(26 26 26 / .7); border-radius: 2px; }
+.mi-kme--luz .kme-material--nota {
+  --material: var(--luz-fibras) center / cover, #fff; border-radius: 2px 2px 10px 2px; border-left: 5px solid var(--kme-acento);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .mi-kme--luz :where(.kme-material, .perfil__imagen .boton, .tu-decides__formulario > .boton):not(:disabled):hover {
+    transform: translateY(-1px) scale(1.025);
+    box-shadow: 0 0 0 2px rgb(232 52 117 / .2), 0 4px 12px rgb(232 52 117 / .15);
+  }
+}
+.mi-kme--luz :where(.kme-material, .perfil__imagen .boton, .tu-decides__formulario > .boton):not(:disabled):active { box-shadow: 0 1px 1px rgb(0 0 0 / .13); }
+@media (prefers-reduced-motion: no-preference) {
+  .mi-kme--luz :where(.kme-material, .perfil__imagen .boton, .tu-decides__formulario > .boton):not(:disabled):active { transform: translateY(1px); }
+}
+/* Mientras se envía el voto, el botón queda deshabilitado: atenuado y quieto. */
+.mi-kme--luz .tu-decides__formulario > .boton:disabled { opacity: .55; cursor: default; transform: none; box-shadow: none; }
+
+/* En la tableta, la votación sigue con su recuadro: sobre el fondo de luces no se lee bien sin él. */
+@media (max-width: 760px) {
+  .mi-kme--luz .tu-decides { padding: .9rem .85rem 1rem; border: 1px solid rgb(26 26 26 / .18); background: #fff; box-shadow: 0 8px 20px rgb(88 56 140 / .14); }
+}
+
+/* En el móvil, la variante ligera del ambiente (760 × 456), con un velo claro, y sin adornos: el
+   espacio, para el contenido. */
+@media (max-width: 759px) {
+  .contenido:has(> .mi-kme--luz)::before {
+    background: linear-gradient(rgb(241 234 250 / .33), rgb(241 234 250 / .33)), var(--luz-ambiente-movil) center top / 100% 100% no-repeat;
+    mask-image: linear-gradient(180deg, #000 0 58%, transparent 74%);
+  }
+  .luz-adornos { display: none; }
+}

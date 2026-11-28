@@ -79,13 +79,18 @@ Una sola lista, en el orden de la demo, con todo lo que falta revisar en tu nave
 - [ ] ★ «Imprimir», «Photocard 55 × 85 mm (PDF)» y «Descargar PNG».
 - [ ] Imprime la photocard en papel al **100 %** y mídela: tiene que dar 55 × 85 mm.
 
-## 7. Connect (T041)
+## 7. Connect (T041; desde E0113, la dirección A+C, T061)
 
-- [ ] ★ Publica sin elegir diseño → sale la cara de tu avatar de perfil (con sus accesorios).
+- [ ] ★ **El muro A+C (D097):** «Connect» con «Aquí el fan tiene voz», tu mini imagen, «¿Qué quieres compartir hoy?» y «Crear publicación». El muro, en una columna; cada publicación, con el avatar de cuerpo entero (o el sello, o la inicial), el tipo como un trazo rosa, los iconos grandes y la emoción a la derecha.
+- [ ] ★ **El compositor:** pulsa «Crear publicación» → se abre encima. Elige qué es, añade iconos con las pestañas (Emociones, Reacciones, Universo K-pop…), quita uno con «× Quitar» («n de 5»), elige cómo te sientes (sigue siendo obligatorio) y publica. Prueba también: Escape o «Cerrar» (lo preparado se queda), recargar la página (se recupera) y «Cancelar» (pregunta antes de borrarlo). Con el teclado: Tab y Enter.
+- [ ] ★ Publica sin elegir diseño → sale tu avatar de perfil de cuerpo entero (con sus accesorios). Pulsa «Ver detalles» debajo: la lupa, como en «Mi K-ME».
 - [ ] Publica con un avatar concreto y con un sello concreto.
 - [ ] Edita o borra ese avatar → la publicación no cambia (es una copia).
 - [ ] Mensaje con iconos: elige, quita, y comprueba que no deja más de 5.
-- [ ] ★ **Tipo de mensaje (D084):** al abrir «Añadir un mensaje con iconos», elige «¿Qué es?» (por ejemplo, Reto) y publica. En el muro, delante de los iconos, sale la etiqueta «RETO». Sin elegir, «MENSAJE». Sin iconos, no sale nada.
+- [ ] ★ **Los 21 iconos nuevos (D088):** en las pestañas Gestos, Celebrar, Planes y Símbolos. Escribe alguna frase de verdad, por ejemplo «¡Mañana es el cumple de mi bias!» con calendario, tarta y corazón con los dedos. **Decide:** ¿se entienden todos? ¿Cambiarías alguno?
+- [ ] ★ **Tipo de mensaje (D084):** en el compositor, «¿Qué es?» (por ejemplo, Reto). En el muro, delante de los iconos, sale «RETO». Sin elegir, «MENSAJE». Sin iconos, no sale nada.
+- [ ] ★ **El filtro y «Ver más»:** pulsa «Retos»: solo los retos. Con más de 30 publicaciones, «Ver más publicaciones» al final y «Volver a lo último».
+- [ ] **Capturas:** `privado/capturas-connect-e0113/` (fuera de Git).
 - [ ] Reacciona, quita «la última» y «todas las mías»; borra una publicación tuya.
 - [ ] **Decide:** ¿te gustan los 7 iconos nuevos y el tamaño de la photocard?
 
@@ -99,9 +104,38 @@ Una sola lista, en el orden de la demo, con todo lo que falta revisar en tu nave
 
 ## 8b. K-ME · TÚ DECIDES (T053)
 
-- [ ] ★ Al entrar, «Mi K-ME» como «Mi espacio» (D085). En el ordenador, a la izquierda, tu imagen de perfil grande, con el alias y la fecha; a la derecha, Mis tesoros, Mis Kpopis y tu sello si también tienes avatar; debajo, «¿Qué viene después?». En el móvil, uno debajo de otro, con la imagen grande y centrada, y la votación al final.
-- [ ] Los cuatro casos: sin imagen de perfil (con la cuenta nueva), solo avatar, avatar y sello, y solo sello (el sello ocupa la imagen grande). Prueba también con el zoom del navegador al 200 %.
+- [ ] ★ Al entrar, «Mi K-ME» con la variante A (D090, E0106) y sin los cuatro accesos (D091, E0107). De arriba abajo: el título, tu alias debajo (sin tarjeta) y, pequeña, «Cuenta creada el …»; «Mi avatar de perfil» y «Mi sello de perfil», uno al lado del otro; Mis Kpopis y Mis tesoros, también juntos (D092: primero Kpopis; la entrada «K-ME LIVE · RECUERDO», en la esquina de Mis tesoros); y al final «¿Qué viene después?». El alias sale una sola vez en la página (y en la cabecera, «Hola, …»). Los cuatro sitios siguen en la navegación de arriba.
+- [ ] Haz la ventana más estrecha: en el móvil, todo uno debajo de otro.
+- [ ] ★ **La lupa del avatar (D091, T057).** Necesitas un avatar en tu perfil.
+  - **En reposo:** arriba a la derecha del avatar, «Ver detalles» con su lupa, y debajo del avatar, «Activa la lupa para explorar tu avatar». Pasar el ratón por el avatar no hace nada.
+  - **Con el ratón:** pulsa «Ver detalles». Al lado del avatar sale «Lupa activa · 2,5×»; mueve el ratón por el avatar: el visor enseña esa zona ampliada y un marco fucsia la señala. El panel no tapa el avatar.
+  - **Con el teclado:** Tab hasta «Ver detalles» y Enter. Las flechas mueven la zona; Inicio vuelve a la cara; Escape la cierra y el foco vuelve a «Ver detalles».
+  - **En el móvil:** toca «Ver detalles». El panel sale debajo del avatar; arrastra la imagen del visor con un dedo. Fuera del visor, la página se desplaza como siempre. «Salir de lupa» la cierra.
+  - **Con un avatar cargado** (gorro, chaqueta o lightstick de las colecciones): las texturas se ven, algo más suaves en el gorro de punto y el top de lentejuelas, que no tienen más detalle.
+  - **Capturas para comparar:** `privado/capturas-lupa-e0107/` (fuera de Git).
+- [ ] ★ **«Canjear Kpopis» (D093, T058):** en Mis Kpopis, el botón dorado con la moneda y, debajo, «Ropa y accesorios de Colección «K».». Pasa el ratón (se ilumina y sube un poco) y llega con Tab (contorno negro). Al pulsarlo, el catálogo de Colección «K».
+- [ ] ★ **La lupa en Colección «K» (D094, T058):** «Ver detalles» bajo cada vista previa. Abre uno y después otro: solo queda abierto el último. Ratón, dedo, flechas y Escape, como en «Mi K-ME». Canjear sigue igual.
+- [ ] ★ **Pestañas y franja de fans (D095, D096):**
+  - arriba, las pestañas con su icono y su material, en todas las páginas; la página en la que estás lleva la esquina fucsia (también Mi escenario, la negra). Pasa el ratón (suben un poco) y usa Tab (contorno negro). Estrecha la ventana: por debajo de 1240 px el menú baja a su propia fila; en el móvil, dos filas;
+  - en el ordenador, «Hola, alias» y después tu imagen de perfil; en el móvil, como antes;
+  - en «Mi K-ME», la franja de público entre tu alias y las tarjetas, que la pisan un poco: en el ordenador, la foto de muchos fans con lightsticks (T059); en el móvil, el recorte del público (A2).
+  - **Capturas:** `privado/capturas-e0110/` (fuera de Git).
+- [ ] Los cuatro casos: sin imagen de perfil (con la cuenta nueva: la invitación), solo avatar, avatar y sello, y solo sello (la tarjeta que hay, a lo ancho, nunca una vacía). Prueba también con el zoom del navegador al 200 %.
 - [ ] ★ La cabecera: el logo más grande, y tu cara o tu sello a su misma altura, junto a «Hola, …». En el móvil, todo en una fila.
+- [ ] ★ **Prueba de la propuesta D «Tu luz, tu historia» (D089):**
+  - **Qué mirar (con las fotos y materiales de ChatGPT, E0105):**
+    - arriba, la foto del concierto con sus focos; abajo del todo, el público (una sola vez);
+    - con la ventana ancha (1280 px o más), la foto del público en blanco y negro a la izquierda, con cinta fucsia, y el papel rasgado arriba a la derecha;
+    - la entrada «K-ME LIVE · RECUERDO», negra, con muescas y el canto irisado;
+    - el resplandor detrás de tu avatar;
+    - las tarjetas blancas;
+    - «Quitar» pequeño;
+    - los botones con material: «¡Esta es mi favorita!», negro con filo fucsia (los cuatro accesos con material se quitaron en D091).
+  - **Pasa el ratón** por los botones: suben un poco. **Usa Tab:** cada uno lleva el contorno negro de siempre.
+  - **En el móvil,** sin collage, con la foto más ligera y el público al pie.
+  - **Comprueba que todo se pulsa igual,** también donde hay adornos, y que votar no mueve la página.
+  - **Capturas para comparar:** `privado/capturas-tu-luz-e0105/` (fuera de Git), con la maqueta, el antes y el ahora; con la variante A (D090), `privado/capturas-mi-kme-e0106/`.
+  - **Decide:** ¿te gusta así? ¿La llevamos a las demás pantallas? ¿Los botones con material, también fuera de «Mi K-ME»?
 - [ ] ★ Elige una tarjeta y pulsa «¡Esta es mi favorita!»: «¡Voto guardado!», tu tarjeta en fucsia con ✓ y los porcentajes. La página **no se recarga ni se mueve** (arreglado hoy, E0099); prueba también con la ventana a unos 900 px y en el móvil (390 px).
 - [ ] Elige otra y vuelve a pulsar: cambia tu voto (no se suma). Sal y vuelve a entrar: sigue la tuya.
 - [ ] Vota con otra cuenta (la de prueba) y mira cómo cambian los porcentajes.
@@ -109,6 +143,18 @@ Una sola lista, en el orden de la demo, con todo lo que falta revisar en tu nave
 - [ ] En el móvil (F12, 390 px): las tarjetas, una debajo de otra, y el botón a lo ancho.
 - [ ] Los iconos de ChatGPT, a la izquierda de «Propuesta futura» en cada tarjeta: se distinguen bien, también en la tarjeta elegida (rosa).
 - [ ] **Decide:** si te gustan los iconos y la portada nueva (si no, se vuelve a la anterior).
+
+## 8c. Setlist de «Mi escenario» y tipografía común (T062, desde E0114)
+
+- [ ] **Setlist:** con una cuenta nueva, en «Mi escenario» las tres clases van numeradas (01, 02, 03), todas con «Sin empezar» y «Empezar», y ninguna destacada.
+- [ ] Acierta una pregunta de la 001 y vuelve: la 001 tiene el borde fucsia, «EN CURSO», «1 de 3 preguntas acertadas» y «Seguir →» grande.
+- [ ] Acierta una de la 002 y vuelve: ahora la destacada es la 002 (la última que tocaste); la 001 sigue diciendo su progreso y «Seguir», sin borde.
+- [ ] Ninguna clase parece bloqueada: nada gris, sin candados; todas se abren.
+- [ ] **Tipografía:** recorre Entrar, Mi K-ME, Mi escenario, Colección «K», Avatar Studio, Sello Studio y Connect: el título de cada página tiene el mismo tamaño; las ayudas y las etiquetas, también.
+- [ ] En Avatar Studio, la letra es la misma que en el resto de la app; solo «muy tú.» y «Aquí se viene a crear.» son manuscritas. «Empieza por aquí» va con la letra normal.
+- [ ] Los sellos guardados y su hangul se ven igual que antes.
+- [ ] **Letra grande:** en el ordenador, Ctrl y + hasta el 200 %; en el móvil, la letra del sistema al máximo. Ningún texto se corta ni se pisa; si algo no cabe, baja de línea.
+- [x] **Decidido con las capturas** (E0114): te gustan los títulos con el mismo tamaño, también los de los Studios, más pequeños. Confírmalo al verlo en el navegador.
 
 ## 9. Teclado y contraste (T030)
 

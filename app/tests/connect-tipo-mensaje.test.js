@@ -87,9 +87,11 @@ test('Tipo de mensaje en Connect', { skip: !hayConfiguracion() && 'falta app/.en
   // El tipo y la lista de iconos que nombra, tal como salen en el muro.
   const mensajeDe = (html) => /<div class="mensaje-publicado">\s*<span class="mensaje-publicado__tipo" id="([\w-]+)">([^<]+)<\/span>\s*<ul class="mensaje-iconos" aria-labelledby="([\w-]+)">/.exec(html);
 
-  await t.test('1. en «Añadir un mensaje con iconos», se elige qué es: los cinco tipos, con «Mensaje» marcado', async () => {
+  // Desde D097 (E0113, con el permiso de la autora): los tipos van en el compositor «Crear publicación»,
+  // con los mismos ids, textos y «Mensaje» marcado (antes, dentro de «Añadir un mensaje con iconos»).
+  await t.test('1. en el compositor «Crear publicación», se elige qué es: los cinco tipos, con «Mensaje» marcado', async () => {
     const html = (await pedir('/connect')).html;
-    const detalles = /<details class="mensaje">[\s\S]*?<\/details>/.exec(html)?.[0] ?? '';
+    const detalles = /<dialog[^>]*id="compositor"[\s\S]*?<\/dialog>/.exec(html)?.[0] ?? '';
     assert.match(detalles, /<legend[^>]*>¿Qué es\?<\/legend>/);
     const opciones = [...detalles.matchAll(/<input type="radio" name="tipo_mensaje" value="([\w-]+)"( checked)?>\s*<span>([^<]+)<\/span>/g)];
     assert.deepEqual(opciones.map((m) => [m[1], m[3]]), TIPOS_MENSAJE.map((x) => [x.id, x.texto]));

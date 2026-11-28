@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Escuchando música: los auriculares de diadema, con una nota pequeña. Una tinta. -->
+  <path d="M4.2 14.2V12a7.8 7.8 0 0 1 15.6 0v2.2" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+  <rect x="2.6" y="13" width="5" height="8.2" rx="2"/>
+  <rect x="16.4" y="13" width="5" height="8.2" rx="2"/>
+  <path d="M13.2 8.2v4.1a1.5 1.5 0 1 1-1-1.4V7.4l2.6-.7v1.2z"/>
+</svg>

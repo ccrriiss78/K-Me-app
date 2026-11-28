@@ -3,7 +3,7 @@
 //   defecto), uno de SUS avatares o uno de SUS sellos;
 // - la publicación guarda una COPIA: si después edita o borra ese avatar o sello, no cambia;
 // - sin elegir: el avatar del perfil; si no hay, el sello del perfil; si no hay ninguno, la inicial;
-// - en el muro, del avatar se ve la cara (la photocard es pequeña) y el sello, entero;
+// - en el muro, el avatar de cuerpo entero (desde D097, E0113; antes, la cara) y el sello, entero;
 // - otra cuenta no puede usar tu avatar ni tu sello (404, no se publica nada);
 // - mensaje opcional con iconos: de 1 a 5 de una lista cerrada (emociones, reacciones y universo
 //   K-pop), en el orden elegido; sin texto libre.
@@ -94,7 +94,7 @@ const cuantasPublicaciones = async (idUsuario) => (await consulta(
 const articulo = (html, id) => new RegExp(`<article id="publicacion-${id}"[\\s\\S]*?</article>`).exec(html)?.[0] ?? '';
 const photocard = (html) => /<div class="photocard[\s\S]*?<\/div>/.exec(html)?.[0] ?? '';
 const sinIds = (html) => html.replace(/avatar-svg-\d+/g, 'avatar-svg');
-// Las piernas solo se dibujan con el cuerpo entero: en el muro va solo la cara.
+// Las piernas solo se dibujan con el cuerpo entero (en el muro, desde D097).
 const PIERNAS = /data-capa="piernas"/;
 // El desplegable «Diseño» del formulario de publicar.
 const desplegableDiseno = (html) => /<select[^>]*name="diseno"[\s\S]*?<\/select>/.exec(html)?.[0] ?? '';
@@ -130,7 +130,8 @@ after(async () => {
 
 test('Mensaje con iconos: la lista cerrada tiene emociones, reacciones y universo K-pop, con ids únicos y su dibujo', () => {
   assert.equal(MAX_ICONOS_MENSAJE, 5);
-  assert.deepEqual(GRUPOS_ICONOS.map((g) => g.id), ['emociones', 'reacciones', 'kpop']);
+  // Desde D088 (E0103), detrás van Gestos, Celebrar, Planes y Símbolos (tests/connect-iconos-nuevos.test.js).
+  assert.deepEqual(GRUPOS_ICONOS.map((g) => g.id), ['emociones', 'reacciones', 'kpop', 'gestos', 'celebrar', 'planes', 'simbolos']);
   const ids = ICONOS_MENSAJE.map((i) => i.id);
   assert.equal(new Set(ids).size, ids.length, 'sin ids repetidos');
   for (const e of EMOCIONES) assert.ok(ids.includes(`cara-${e.id}`), `emoción ${e.id}`);
@@ -187,7 +188,9 @@ test('Connect con diseño: cada publicación lleva una copia del diseño elegido
     assert.doesNotMatch(deB, /Avatar de Connect|Sello de Connect/);
   });
 
-  await t.test('3. sin elegir y con avatar en el perfil, la publicación copia ese avatar y el muro enseña su cara', async () => {
+  // Desde D097 (E0113, con el permiso de la autora): el muro enseña el avatar de cuerpo entero (antes,
+  // solo la cara), dibujado desde la copia guardada en la publicación.
+  await t.test('3. sin elegir y con avatar en el perfil, la publicación copia ese avatar y el muro lo enseña de cuerpo entero', async () => {
     await navA.enviar('/perfil/avatar', { avatar: idAvatar });
     await navA.enviar('/perfil/sello', { sello: idSello });
     const r = await navA.enviar('/connect/publicaciones', { emocion: 'feliz', diseno: '' });
@@ -198,7 +201,7 @@ test('Connect con diseño: cada publicación lleva una copia del diseño elegido
     const tarjeta = photocard(articulo((await navA.pedir('/connect')).html, p.id));
     assert.match(tarjeta, /data-diseno="avatar"/);
     assert.match(tarjeta, /<svg/);
-    assert.doesNotMatch(tarjeta, PIERNAS, 'solo la cara');
+    assert.match(tarjeta, PIERNAS, 'el cuerpo entero');
     assert.match(tarjeta, new RegExp(`aria-label="Avatar de ${A.alias}"`));
   });
 

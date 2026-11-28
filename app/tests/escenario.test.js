@@ -265,7 +265,11 @@ test('Mi escenario: HANGUL LIVE 001, Kpopis y Mis tesoros', { skip: !hayConfigur
     // La miniclase y Mi escenario enseñan el progreso.
     const miniclase = await navA.pedir(RUTA);
     assert.match(miniclase.html, new RegExp(`<a[^>]*href="${pregunta(2)}"[^>]*>Seguir con las preguntas</a>`));
-    assert.ok(texto((await navA.pedir('/escenario')).html).includes('En curso: 1 de 3'));
+    // Desde el setlist (D099, con permiso de la autora en E0114): la etiqueta «En curso» y el progreso,
+    // aparte, en la tarjeta de esa clase.
+    const tarjeta001 = /<li[^>]*data-reto="hangul-live-001"[\s\S]*?<\/li>/.exec((await navA.pedir('/escenario')).html)[0];
+    assert.match(tarjeta001, />En curso</);
+    assert.ok(texto(tarjeta001).includes('1 de 3 preguntas acertadas'));
   });
 
   await t.test('acertar dos veces la misma pregunta no cuenta doble; saltarse una no completa la miniclase', async () => {

@@ -243,9 +243,11 @@ test('Connect mínimo: muro, publicaciones y reacciones', { skip: !hayConfigurac
     assert.equal(r.estado, 404);
   });
 
-  await t.test('17. «Mi K-ME» enlaza al muro de Connect', async () => {
+  // Desde D091 (E0107), «Mi K-ME» ya no repite el acceso a Connect: lleva a él la navegación de arriba
+  // (la autora: «elimina los cuatro accesos duplicados, conservando la navegación superior»).
+  await t.test('17. «Mi K-ME» lleva al muro de Connect desde la navegación de arriba', async () => {
     const { html } = await navA.pedir('/mi-kme');
-    assert.match(html, /<main[\s\S]*href="\/connect"/);
+    assert.match(html, /<nav class="menu" aria-label="Principal">[\s\S]*?<a href="\/connect">Connect<\/a>[\s\S]*?<\/nav>/);
   });
 
   // ----- Reaccionar sin recargar el muro (el script de Connect pide JSON; sin script, todo igual) -----

@@ -17,7 +17,27 @@ export async function crearPublicacion({ idUsuario, emocion, diseno = null, icon
 // Las últimas publicaciones del muro, de todos los fans. Para cada una: el alias de quien publica
 // (nunca su usuario, D020), si es de quien mira, el total de cada tipo de reacción y las que ha
 // dado quien mira.
-export async function listarMuro({ idUsuario, limite = 50 }) {
+// Desde D097 (E0113), sin cambiar la base de datos:
+// - tipo (opcional, ya validado con el catálogo): solo los mensajes de ese tipo (columna tipo_mensaje,
+//   migración 012). «mensaje» incluye los de antes con iconos y sin tipo guardado, que se ven así;
+// - antes (opcional, el id de una publicación): las que van después de ella en el muro («Ver más»),
+//   con el mismo orden de siempre (fecha y, a igual fecha, id).
+// Las condiciones se escriben con texto fijo; los valores van siempre como parámetros.
+export async function listarMuro({ idUsuario, limite = 50, tipo = null, antes = null }) {
+  const parametros = [idUsuario, limite];
+  const condiciones = [];
+  if (tipo) {
+    parametros.push(tipo);
+    const n = parametros.length;
+    condiciones.push(tipo === 'mensaje'
+      ? `(p.tipo_mensaje = $${n} OR (p.tipo_mensaje IS NULL AND cardinality(p.iconos) > 0))`
+      : `p.tipo_mensaje = $${n}`);
+  }
+  if (antes) {
+    parametros.push(antes);
+    condiciones.push(`(p.creado_en, p.id) < (SELECT r.creado_en, r.id FROM publicaciones r WHERE r.id = $${parametros.length})`);
+  }
+  const donde = condiciones.length ? `WHERE ${condiciones.join(' AND ')}` : '';
   const { rows } = await consulta(
     `SELECT p.id, p.emocion, p.diseno, p.iconos, p.tipo_mensaje, p.creado_en, u.alias,
             (p.id_usuario = $1) AS es_mia,
@@ -29,9 +49,10 @@ export async function listarMuro({ idUsuario, limite = 50 }) {
                                WHERE r.id_publicacion = p.id AND r.id_usuario = $1 GROUP BY tipo) t), '{}'::json) AS mias
        FROM publicaciones p
        JOIN usuarios u ON u.id = p.id_usuario
+      ${donde}
       ORDER BY p.creado_en DESC, p.id DESC
       LIMIT $2`,
-    [idUsuario, limite],
+    parametros,
   );
   return rows;
 }

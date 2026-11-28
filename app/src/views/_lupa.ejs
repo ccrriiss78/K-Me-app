@@ -1,0 +1,23 @@
+<%# La lupa (D091 en «Mi K-ME»; D094 en Colección «K»): el botón «Ver detalles», la ayuda (si se
+    pasa) y el panel con «Salir de lupa» y el visor. Va justo después de la imagen que se amplía (un
+    elemento role="img" con el SVG y, dentro, el marco .lupa__marco); el script public/js/lupa-avatar.js
+    los encuentra por el botón (su padre y su aria-controls). Todo empieza oculto (hidden): sin
+    JavaScript no hay un botón que no funcione. El visor está vacío: el script mete al abrir una copia
+    del mismo dibujo y la quita al cerrar.
+    Recibe: sufijo (para los ids; vacío si solo hay una lupa en la página), objeto («tu avatar», «la
+    vista previa») y, opcional, ayuda (el texto; si hay varias lupas, la ayuda va una vez, fuera). %>
+<% const s = locals.sufijo ? '-' + locals.sufijo : ''; %>
+<button type="button" class="lupa__abrir" aria-expanded="false" aria-controls="lupa-panel<%= s %>" aria-describedby="lupa-ayuda" hidden>
+  <svg class="lupa__icono" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 15l5.5 5.5M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  Ver detalles
+</button>
+<% if (locals.ayuda) { %><p class="lupa__ayuda" id="lupa-ayuda" hidden><%= locals.ayuda %></p><% } %>
+<div class="lupa__panel" id="lupa-panel<%= s %>" role="group" aria-labelledby="lupa-titulo<%= s %>" hidden>
+  <div class="lupa__barra">
+    <p class="lupa__titulo" id="lupa-titulo<%= s %>">Lupa activa · 2,5×</p>
+    <button type="button" class="lupa__salir">Salir de lupa <span aria-hidden="true">×</span></button>
+  </div>
+  <div class="lupa__visor" tabindex="0" role="img" aria-label="Detalle ampliado de <%= locals.objeto %>" aria-describedby="lupa-instrucciones<%= s %>"></div>
+  <p class="lupa__instrucciones" id="lupa-instrucciones<%= s %>">Mueve el ratón por <%= locals.objeto %>, arrastra la imagen con un dedo o usa las flechas. Para salir, pulsa Escape.</p>
+</div>
+<!-- fin lupa -->

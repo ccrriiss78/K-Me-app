@@ -9,10 +9,14 @@
   <p class="coleccion-k__saldo"><img src="<%= iconoKpopi %>" alt="" width="24" height="24"> Tienes <%= saldo %></p>
   <% if (mensaje) { %><p class="aviso aviso--ok" role="status"><%= mensaje %></p><% } %>
   <% if (error) { %><p class="aviso aviso--error" role="alert"><%= error %></p><% } %>
+  <%# La lupa (D094, como la de «Mi K-ME»): una ayuda para toda la lista y, en cada artículo, «Ver
+      detalles» y su panel (_lupa.ejs, con la familia en los ids). Solo para mirar: no canjea nada. %>
+  <p class="lupa__ayuda" id="lupa-ayuda" hidden>Pulsa «Ver detalles» para explorar cada prenda o accesorio con la lupa.</p>
   <ul class="coleccion-k__lista">
     <% for (const p of piezas) { %>
       <li class="pieza-k" data-pieza="<%= p.familia %>">
-        <div class="pieza-k__vista" role="img" aria-label="Vista previa: <%= p.nombre %>"><%- p.svg %></div>
+        <div class="pieza-k__vista" role="img" aria-label="Vista previa: <%= p.nombre %>"><%- p.svg %><span class="lupa__marco" aria-hidden="true" hidden></span></div>
+        <%- include('_lupa', { sufijo: p.familia, objeto: 'la vista previa' }) %>
         <p class="pieza-k__nombre"><%= p.nombre %></p>
         <p class="pieza-k__precio"><img src="<%= iconoKpopi %>" alt="" width="18" height="18"> <%= p.precioTexto %></p>
         <% if (p.tuya) { %>
@@ -29,4 +33,6 @@
   </ul>
   <p class="nota">Lo que canjeas aparece en la pestaña Colección «K» de K-ME Studio, para todos tus avatares.</p>
 </section>
+<%# La lupa (D094): un módulo aparte (CSP), el mismo que en «Mi K-ME». %>
+<script type="module" src="/js/lupa-avatar.js"></script>
 <%- include('_pie') %>

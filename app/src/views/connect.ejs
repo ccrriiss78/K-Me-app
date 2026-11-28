@@ -3,73 +3,67 @@
   Connect (D038): el muro de los fans. Sin JavaScript: cada acción es un formulario que vuelve al muro.
   Las emociones y reacciones salen del catálogo (src/catalogos/connect.js) y los dibujos, de
   public/img/connect/; colores y tamaños, de las variables «--connect-…» de estilos.css.
+  Desde D097 (E0113), la dirección visual A+C «Tu voz, tu identidad» (estilos en connect-ac.css), sin
+  cambiar la base de datos:
+  - la cabecera con el lema y un iniciador («¿Qué quieres compartir hoy?» y «Crear publicación») que abre
+    el compositor. El compositor es un <dialog>: con JavaScript (connect-compositor.js) se abre encima
+    del muro; sin JavaScript se ve en la página, abierto, y el enlace lleva hasta él;
+  - el muro, en una columna, con un filtro por tipo de mensaje, 30 publicaciones por página y «Ver más»;
+  - en cada publicación, el diseño de ESA publicación (su copia): el avatar de cuerpo entero, con la
+    lupa (_lupa.ejs), el sello entero o la inicial.
 %>
-<div class="connect">
+<% const miniDiseno = locals.miniDiseno ?? null;
+   const filtros = locals.filtros ?? [];
+   const filtroTipo = locals.filtroTipo ?? '';
+   const antes = locals.antes ?? null;
+   const siguiente = locals.siguiente ?? null; %>
+<div class="connect connect--ac">
+  <%# Adornos de concierto en el margen (solo en pantallas anchas): decorativos, sin pulsaciones. %>
+  <div class="connect__adornos" aria-hidden="true"><span class="connect__recorte"></span><span class="connect__cinta"></span></div>
   <header class="connect__cabeza">
     <h1 class="connect__titulo">Connect</h1>
-    <p class="connect__subtitulo">El muro de los fans: cuenta cómo te sientes y reacciona a los demás.</p>
+    <p class="connect__subtitulo">Aquí el fan tiene voz</p>
   </header>
 
   <% if (publicada) { %><p class="aviso aviso--ok" role="status">¡Publicado en el muro!</p><% } %>
   <% if (eliminada) { %><p class="aviso aviso--ok" role="status">Publicación borrada.</p><% } %>
   <% if (error) { %><p class="aviso aviso--error" role="alert"><%= error %></p><% } %>
 
-  <%# En el ordenador, dos columnas: el muro a la izquierda y «Publicar» en un panel lateral que se
-      queda fijo al bajar. En el móvil, «Publicar» va arriba, con las emociones en una fila que se
-      desliza. En el código va primero «Publicar», que es el orden de lectura con teclado. %>
-  <div class="connect__columnas">
-  <aside class="connect__lateral" aria-label="Publicar en el muro">
-  <form method="post" action="/connect/publicaciones" class="publicar">
+  <%# El iniciador: tu mini diseño (decorativo: tu alias ya está en la cabecera), la pregunta y el botón
+      que abre el compositor. No es un campo para escribir. %>
+  <section class="iniciador" aria-labelledby="iniciador-pregunta">
+    <span class="iniciador__diseno" aria-hidden="true"><% if (miniDiseno && miniDiseno.tipo === 'avatar') { %><%- miniDiseno.svg %><% } else if (miniDiseno && miniDiseno.tipo === 'sello') { %><%- include('_sello', { dibujo: miniDiseno.dibujo, ancho: miniDiseno.ancho, clase: 'sello--iniciador' }) %><% } else { %><span class="iniciador__inicial"><%= aliasSesion.charAt(0).toUpperCase() %></span><% } %></span>
+    <p class="iniciador__pregunta" id="iniciador-pregunta">¿Qué quieres compartir hoy?</p>
+    <a class="boton iniciador__boton" href="#compositor" data-abrir-compositor>Crear publicación</a>
+  </section>
+
+  <%# El compositor (D097): qué es, el mensaje con iconos, cómo te sientes (obligatorio: camino A, sin
+      cambiar la base de datos), el diseño y la ayuda. Cerrar y Cancelar solo funcionan con JavaScript
+      (empiezan ocultos); Publicar, siempre. El borrador se guarda en el navegador (connect-compositor.js). %>
+  <dialog class="compositor" id="compositor" aria-labelledby="titulo-compositor" open>
+  <form method="post" action="/connect/publicaciones" class="publicar compositor__formulario" data-borrador="<%= aliasSesion %>">
     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-    <fieldset class="publicar__grupo">
-      <legend class="publicar__pregunta">¿Cómo te sientes hoy?</legend>
-      <div class="emociones">
-        <% emociones.forEach((e) => { %>
-          <input class="emocion__radio" type="radio" name="emocion" id="emocion-<%= e.id %>" value="<%= e.id %>" required>
-          <label class="emocion" for="emocion-<%= e.id %>">
-            <img src="<%= e.icono %>" alt="" width="40" height="40">
-            <span><%= e.texto %></span>
-          </label>
-        <% }) %>
-      </div>
-    </fieldset>
-
-    <%# El diseño que acompaña a la emoción (Q7, Q11): la publicación guarda una copia. %>
-    <% const disenos = locals.disenos ?? { avatares: [], sellos: [] }; %>
-    <div class="publicar__grupo publicar__diseno">
-      <label for="diseno" class="publicar__pregunta">¿Con qué diseño?</label>
-      <select id="diseno" name="diseno" class="publicar__desplegable" aria-describedby="ayuda-diseno">
-        <option value="" selected>Mi imagen de perfil</option>
-        <% if (disenos.avatares.length) { %><optgroup label="Mis avatares">
-          <% disenos.avatares.forEach((a) => { %><option value="avatar:<%= a.id %>"><%= a.nombre %></option>
-        <% }) %></optgroup><% } %>
-        <% if (disenos.sellos.length) { %><optgroup label="Mis sellos">
-          <% disenos.sellos.forEach((s) => { %><option value="sello:<%= s.id %>"><%= s.nombre %></option>
-        <% }) %></optgroup><% } %>
-      </select>
-      <p id="ayuda-diseno" class="nota">Si no eliges, va tu imagen de perfil, o tu inicial si no tienes. Se guarda una copia: aunque después cambies o borres el diseño, la publicación no cambia.</p>
-      <% if (!disenos.avatares.length && !disenos.sellos.length) { %>
-        <p class="nota">Todavía no tienes avatares ni sellos. <a href="/studio/avatares/nuevo">Crea uno en Avatar Studio</a>.</p>
-      <% } %>
+    <div class="compositor__cabeza">
+      <h2 class="compositor__titulo" id="titulo-compositor">Crear publicación</h2>
+      <button type="button" class="compositor__cerrar" data-cerrar-compositor hidden>Cerrar <span aria-hidden="true">×</span></button>
     </div>
-
-    <%# Mensaje con iconos (opcional): sin JavaScript, 5 desplegables; con JavaScript, el script
-        public/js/connect-publicar.js los esconde y pone una paleta con los dibujos, que rellena
-        esos mismos desplegables (son los que se envían). %>
-    <% if (locals.iconosMensaje) { %>
-    <details class="mensaje">
-      <summary>Añadir un mensaje con iconos <span class="mensaje__opcional">(opcional)</span></summary>
+    <div class="compositor__cuerpo">
       <%# Qué es el mensaje (D084): sale delante de los iconos en el muro. Sin elegir, «Mensaje». %>
-      <fieldset class="publicar__grupo mensaje__tipos">
-        <legend class="mensaje__tipos-titulo">¿Qué es?</legend>
+      <fieldset class="publicar__grupo compositor__tipos">
+        <legend class="compositor__subtitulo">¿Qué es?</legend>
         <div class="mensaje__tipos-opciones">
           <% (locals.tiposMensaje ?? []).forEach((t) => { %>
             <label class="mensaje__tipo"><input type="radio" name="tipo_mensaje" value="<%= t.id %>"<%= t.id === tipoMensajePorDefecto ? ' checked' : '' %>> <span><%= t.texto %></span></label>
           <% }) %>
         </div>
       </fieldset>
+
+      <%# Mensaje con iconos (opcional): sin JavaScript, 5 desplegables; con JavaScript, el script
+          public/js/connect-publicar.js los esconde y pone la paleta por grupos, que rellena esos mismos
+          desplegables (son los que se envían). %>
+      <% if (locals.iconosMensaje) { %>
       <fieldset class="publicar__grupo mensaje__grupo-campos" data-mensaje>
-        <legend class="solo-lectores">Mensaje con iconos</legend>
+        <legend class="compositor__subtitulo">Tu mensaje con iconos <span class="compositor__opcional">(opcional)</span></legend>
         <p class="nota">Hasta <%= maxIconos %> iconos, en el orden que quieras.</p>
         <div class="mensaje__desplegables" data-mensaje-desplegables>
           <% for (let n = 1; n <= maxIconos; n++) { %>
@@ -86,43 +80,85 @@
           <% } %>
         </div>
       </fieldset>
-    </details>
-    <% } %>
+      <% } %>
 
-    <div class="publicar__pie">
-      <button type="submit" class="boton publicar__boton">Publicar en el muro</button>
+      <fieldset class="publicar__grupo compositor__emocion">
+        <legend class="compositor__subtitulo">¿Cómo te sientes?</legend>
+        <div class="emociones">
+          <% emociones.forEach((e) => { %>
+            <input class="emocion__radio" type="radio" name="emocion" id="emocion-<%= e.id %>" value="<%= e.id %>" required>
+            <label class="emocion" for="emocion-<%= e.id %>">
+              <img src="<%= e.icono %>" alt="" width="40" height="40">
+              <span><%= e.texto %></span>
+            </label>
+          <% }) %>
+        </div>
+      </fieldset>
+
+      <%# El diseño que acompaña a la publicación (Q7, Q11): la publicación guarda una copia. %>
+      <% const disenos = locals.disenos ?? { avatares: [], sellos: [] }; %>
+      <div class="publicar__grupo publicar__diseno">
+        <label for="diseno" class="compositor__subtitulo">¿Con qué diseño?</label>
+        <select id="diseno" name="diseno" class="publicar__desplegable" aria-describedby="ayuda-diseno">
+          <option value="" selected>Mi imagen de perfil</option>
+          <% if (disenos.avatares.length) { %><optgroup label="Mis avatares">
+            <% disenos.avatares.forEach((a) => { %><option value="avatar:<%= a.id %>"><%= a.nombre %></option>
+          <% }) %></optgroup><% } %>
+          <% if (disenos.sellos.length) { %><optgroup label="Mis sellos">
+            <% disenos.sellos.forEach((s) => { %><option value="sello:<%= s.id %>"><%= s.nombre %></option>
+          <% }) %></optgroup><% } %>
+        </select>
+        <p id="ayuda-diseno" class="nota">Si no eliges, va tu imagen de perfil, o tu inicial si no tienes. Se guarda una copia: aunque después cambies o borres el diseño, la publicación no cambia.</p>
+        <% if (!disenos.avatares.length && !disenos.sellos.length) { %>
+          <p class="nota">Todavía no tienes avatares ni sellos. <a href="/studio/avatares/nuevo">Crea uno en Avatar Studio</a>.</p>
+        <% } %>
+      </div>
+      <p class="compositor__ayuda">Elige cómo te sientes y, si quieres, añade un mensaje con iconos.</p>
+    </div>
+    <div class="compositor__pie">
+      <button type="button" class="boton boton--secundario compositor__cancelar" data-cancelar-compositor hidden>Cancelar</button>
+      <button type="submit" class="boton publicar__boton">Publicar</button>
     </div>
   </form>
-  </aside>
+  </dialog>
 
   <section class="muro" aria-labelledby="titulo-muro">
     <h2 id="titulo-muro" class="muro__titulo">Lo último de los fans</h2>
+    <%# Filtro por tipo de mensaje (D097): enlaces normales; la página en la que estás, marcada. %>
+    <nav class="muro__filtros" aria-label="Filtrar el muro por tipo de mensaje">
+      <% filtros.forEach((f) => { %><a href="/connect<%= f.id ? '?tipo=' + f.id : '' %>"<% if (f.id === filtroTipo) { %> aria-current="page"<% } %>><%= f.texto %></a>
+      <% }) %>
+    </nav>
+    <% if (antes) { %><p class="muro__vuelta"><a class="enlace muro__volver" href="/connect<%= filtroTipo ? '?tipo=' + filtroTipo : '' %>">Volver a lo último</a></p><% } %>
+    <%# La lupa del muro (D097): una ayuda para todas; cada avatar lleva su «Ver detalles». %>
+    <p class="lupa__ayuda" id="lupa-ayuda" hidden>Pulsa «Ver detalles» en un avatar para verlo de cerca con la lupa.</p>
     <% if (!publicaciones.length) { %>
-      <p class="muro__vacio">Todavía no hay publicaciones. ¡Estrena el muro!</p>
+      <p class="muro__vacio"><%= filtroTipo ? 'Todavía no hay publicaciones de este tipo.' : 'Todavía no hay publicaciones. ¡Estrena el muro!' %></p>
     <% } else { %>
       <ol class="muro__lista">
         <% publicaciones.forEach((p) => { %>
           <li>
             <article id="publicacion-<%= p.id %>" class="publicacion" data-publicacion="<%= p.id %>" aria-labelledby="autor-<%= p.id %>">
-              <%# La photocard lleva la copia del diseño (la cara del avatar o el sello entero) o, si
-                  no hay, la inicial. Los SVG los genera el servidor (nunca el navegador). %>
+              <%# El diseño de ESTA publicación (su copia): el avatar de cuerpo entero, con la lupa; el
+                  sello entero; o, si no hay, la inicial. Los SVG los genera el servidor. %>
+              <div class="publicacion__diseno">
               <% if (p.dibujo && p.dibujo.tipo === 'avatar') { %>
-                <div class="photocard photocard--avatar" data-diseno="avatar" role="img" aria-label="Avatar de <%= p.alias %>"><%- p.dibujo.svg %></div>
+                <div class="photocard photocard--avatar" data-diseno="avatar" role="img" aria-label="Avatar de <%= p.alias %>"><%- p.dibujo.svg %><span class="lupa__marco" aria-hidden="true" hidden></span></div>
+                <%- include('_lupa', { sufijo: 'pub-' + p.id, objeto: 'el avatar' }) %>
               <% } else if (p.dibujo && p.dibujo.tipo === 'sello') { %>
                 <div class="photocard photocard--sello" data-diseno="sello" role="img" aria-label="Sello de <%= p.alias %>"><%- include('_sello', { dibujo: p.dibujo.dibujo, ancho: p.dibujo.ancho, clase: 'sello--muro' }) %></div>
               <% } else { %>
                 <div class="photocard" aria-hidden="true"><span class="photocard__inicial"><%= p.inicial %></span></div>
               <% } %>
+              </div>
               <div class="publicacion__cuerpo">
                 <p class="publicacion__cabeza">
                   <strong id="autor-<%= p.id %>" class="publicacion__alias"><%= p.alias %></strong>
                   <time datetime="<%= p.creadoEn.toISOString() %>"><%= p.hace %></time>
                 </p>
-                <p class="publicacion__emocion">
-                  <img src="<%= p.emocion.icono %>" alt="" width="48" height="48">
-                  <span><%= p.emocion.texto %></span>
-                </p>
-                <%# El mensaje con iconos, con su tipo delante (D084), que también da nombre a la lista. %>
+                <%# Primero el mensaje con iconos, con su tipo delante (D084), que da nombre a la lista;
+                    después, la emoción, como dato secundario (D097). %>
+                <div class="publicacion__contenido">
                 <% if (p.mensaje && p.mensaje.length) { %>
                   <div class="mensaje-publicado">
                     <span class="mensaje-publicado__tipo" id="tipo-mensaje-<%= p.id %>"><%= p.tipoMensaje.texto %></span>
@@ -131,6 +167,11 @@
                     </ul>
                   </div>
                 <% } %>
+                <p class="publicacion__emocion">
+                  <img src="<%= p.emocion.icono %>" alt="" width="48" height="48">
+                  <span><%= p.emocion.texto %></span>
+                </p>
+                </div>
 
                 <%- include('_reacciones', { p }) %>
 
@@ -163,9 +204,11 @@
           </li>
         <% }) %>
       </ol>
+      <% if (siguiente) { %>
+        <p class="muro__pie"><a class="boton boton--secundario muro__mas" href="/connect?<%= filtroTipo ? 'tipo=' + filtroTipo + '&' : '' %>antes=<%= siguiente %>">Ver más publicaciones</a></p>
+      <% } %>
     <% } %>
   </section>
-  </div>
 </div>
 
 <%# Para el script de Connect: el aviso que leen los lectores de pantalla al reaccionar sin recargar,
@@ -183,4 +226,6 @@
 </template>
 <script src="/js/connect.js" defer></script>
 <script src="/js/connect-publicar.js" defer></script>
+<script src="/js/connect-compositor.js" defer></script>
+<script type="module" src="/js/lupa-avatar.js"></script>
 <%- include('_pie') %>

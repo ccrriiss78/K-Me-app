@@ -11,8 +11,8 @@
 /* El logo, más visible (la autora, D085): 80 px de alto (64 en el móvil). Su dibujo ocupa toda la
    imagen, sin margen, así que es también el tamaño que se ve. */
 .marca img { height: 80px; }
-.menu a { border-radius: 0; border-bottom: 3px solid transparent; font-weight: 800; }
-.menu a[aria-current="page"] { background: transparent; color: var(--kme-tinta); border-bottom-color: var(--kme-acento); }
+/* Las pestañas del menú: desde D096 (E0110), con material e icono, en el bloque «Pestañas con material»
+   al final de esta hoja. */
 .nav { min-width: 0; }
 .nav__alias { max-width: 18ch; overflow-wrap: anywhere; font-size: .85rem; }
 .contenido { min-width: 0; padding: clamp(1rem, 3vw, 2.5rem) 1rem; }
@@ -27,7 +27,7 @@
 .formulario input { border-color: var(--kme-contorno); border-radius: var(--kme-radio-control); }
 .boton {
   min-height: 44px; background: var(--kme-tinta); color: #fff;
-  border: 1.5px solid var(--kme-tinta); border-radius: var(--kme-radio-control); font-weight: 800;
+  border: 1.5px solid var(--kme-tinta); border-radius: var(--kme-radio-control); font-size: var(--kme-t-boton); font-weight: 800;
 }
 .boton:hover, .boton:focus-visible { background: #333; }
 .boton--secundario { background: #fff; color: var(--kme-tinta); }
@@ -50,8 +50,9 @@
   content: ''; position: absolute; bottom: 0; left: 0; width: 140px; height: 9px; background: var(--kme-acento);
   clip-path: polygon(4% 27%, 84% 0, 100% 30%, 91% 53%, 96% 70%, 10% 100%, 0 77%);
 }
-.studio-cabecera h1 { font-size: clamp(2.4rem, 5.6vw, 4.7rem); font-weight: 950; letter-spacing: -.065em; line-height: 1; }
-.studio-antetitulo { font-size: .69rem; letter-spacing: .1em; }
+/* El título de página, del tamaño común (D100: antes, hasta 4,7 rem); conserva su peso y su tracking. */
+.studio-cabecera h1 { font-size: var(--kme-t-pagina); font-weight: 950; letter-spacing: -.055em; line-height: 1.05; }
+.studio-antetitulo { font-size: var(--kme-t-etiqueta); letter-spacing: .1em; }
 .studio-intro { font-size: 1rem; font-weight: 650; }
 .studio-etiqueta { background: #fff; border: 0; border-bottom: 3px solid var(--kme-acento); transform: none; padding: .3rem 0; font-size: .85rem; }
 .sello-studio .boton, .sellos-studio .boton { border-radius: var(--kme-radio-control); }
@@ -84,7 +85,7 @@
 .sello-seccion > summary { display: flex; align-items: center; gap: .5rem; min-height: 50px; padding: .6rem 0; cursor: pointer; font-weight: 850; }
 .sello-seccion > summary::after { content: '+'; margin-left: auto; font-size: 1.25rem; }
 .sello-seccion[open] > summary::after { content: '−'; }
-.sello-seccion__nota { font-size: .75rem; font-weight: 500; color: var(--color-texto-suave); }
+.sello-seccion__nota { font-size: var(--kme-t-ayuda); font-weight: 500; color: var(--color-texto-suave); }
 .sello-avatar-pendiente { border-left-color: var(--kme-acento); }
 .muestras > summary { font-size: .83rem; }
 .muestras__lista { grid-template-columns: repeat(auto-fit, minmax(40px, 1fr)); padding: .2rem 0 .7rem; gap: 4px; }
@@ -103,7 +104,7 @@
 .sellos-lista__elemento { border-color: var(--kme-tinta); border-radius: 6px; }
 .sello-card__papel { background: #fff; border-radius: 0; padding: 1.5rem 1rem; }
 .sello-card__papel::before { content: none; }
-.sello-card__numero { top: .2rem; left: .2rem; background: var(--kme-tinta); color: #fff; padding: .1rem .45rem; font-size: .75rem; box-shadow: 3px 3px 0 var(--kme-acento); }
+.sello-card__numero { top: .2rem; left: .2rem; background: var(--kme-tinta); color: #fff; padding: .1rem .45rem; font-size: var(--kme-t-etiqueta); box-shadow: 3px 3px 0 var(--kme-acento); }
 .sello-card__editar { color: var(--kme-tinta); font-weight: 650; }
 .sello-card__acciones { border-top: 1px solid var(--color-borde); padding-top: .8rem; }
 .sellos-vacio { border-style: solid; border-radius: 0; }
@@ -137,7 +138,7 @@
 .reacciones-mas[open] > summary { background: var(--color-rosa-suave); border-color: var(--kme-tinta); }
 .reacciones-mas__signo { display: inline-block; line-height: 1; font-size: 1.2rem; }
 .reacciones-mas[open] .reacciones-mas__signo { transform: rotate(45deg); }
-.reacciones-mas__total { min-width: 1.4em; padding: .05rem .3rem; border-radius: 999px; background: var(--kme-tinta); color: #fff; font-size: .75rem; text-align: center; }
+.reacciones-mas__total { min-width: 1.4em; padding: .05rem .3rem; border-radius: 999px; background: var(--kme-tinta); color: #fff; font-size: var(--kme-t-etiqueta); text-align: center; }
 .reacciones-mas [hidden] { display: none !important; }
 .reacciones-mas__panel { margin-top: .6rem; padding: .8rem; background: #fff; border: 1px solid var(--kme-tinta); border-radius: 8px; box-shadow: 3px 3px 0 var(--color-rosa-suave); }
 .reacciones-mas__titulo { margin: 0 0 .7rem; font-weight: 850; font-size: .9rem; }
@@ -175,7 +176,7 @@
   box-shadow: 5px 5px 0 var(--color-rosa-suave);
 }
 .perfil > h2, .perfil > p { grid-column: 1 / -1; margin: 0; }
-.perfil > h2 { font-size: 1.15rem; font-weight: 900; letter-spacing: -.02em; }
+.perfil > h2 { font-size: var(--kme-t-seccion); font-weight: 900; letter-spacing: -.02em; }
 .perfil__imagen {
   display: grid; justify-items: center; align-content: start; gap: .6rem; margin: 0; padding: 1rem;
   background: var(--color-fondo); border: 1px solid var(--color-borde); border-radius: 6px;
@@ -184,7 +185,7 @@
 .perfil__imagen .boton { margin: 0; }
 .perfil-marca {
   display: inline-block; margin: .4rem 0; padding: .2rem .55rem; background: var(--kme-tinta); color: #fff;
-  font-size: .75rem; font-weight: 800; letter-spacing: .04em; box-shadow: 2px 2px 0 var(--kme-acento);
+  font-size: var(--kme-t-etiqueta); font-weight: 800; letter-spacing: .04em; box-shadow: 2px 2px 0 var(--kme-acento);
 }
 
 /* Borrar varios o todos (D058): casillas en las listas y página de confirmación. */
@@ -205,7 +206,7 @@
   .sello-editor__opciones { border-left: 0; border-top: 1px solid var(--kme-tinta); padding: 1rem 0 0; }
   .sello-editor__escenario { min-height: 0; padding: 8px 24px 16px; }
   .sello-editor__papel .sello { max-width: 220px; max-height: 320px; }
-  .studio-cabecera h1 { font-size: clamp(2.1rem, 9vw, 3.2rem); }
+  .studio-cabecera h1 { font-size: var(--kme-t-pagina); }
   .studio-cabecera { gap: .8rem; }
   .sello-categorias a { font-size: .85rem; }
   .sello-editor__acciones .boton { flex-basis: 100%; }
@@ -224,7 +225,7 @@
   margin: 1.5rem 0; padding: 1.25rem; background: #fff; border: 1px solid var(--kme-tinta);
   box-shadow: 5px 5px 0 var(--color-rosa-suave);
 }
-.tesoros > h2, .kpopis > h2 { margin: 0 0 .8rem; font-size: 1.15rem; font-weight: 900; letter-spacing: -.02em; }
+.tesoros > h2, .kpopis > h2 { margin: 0 0 .8rem; font-size: var(--kme-t-seccion); font-weight: 900; letter-spacing: -.02em; }
 .tesoros > p, .kpopis > p { margin: 0 0 .6rem; }
 /* Una cuadrícula que admite más tesoros: columnas de 360 px o más (dos en el ordenador); en el móvil,
    cada tarjeta a lo ancho. Cada tarjeta, en horizontal: el soporte con el objeto a la izquierda y los
@@ -335,8 +336,8 @@
   transform: rotate(-48deg);
 }
 .tesoro__info { display: grid; align-content: center; gap: .2rem; padding: .9rem 1rem; background: #fff; }
-.tesoro__clase { font-size: .72rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
-.tesoro__nombre { font-size: 1.15rem; font-weight: 900; line-height: 1.2; }
+.tesoro__clase { font-size: var(--kme-t-etiqueta); font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+.tesoro__nombre { font-size: var(--kme-t-tarjeta); font-weight: 900; line-height: 1.2; }
 .tesoro__origen { font-size: .82rem; color: var(--color-texto-suave); }
 .tesoro__origen strong { color: var(--kme-tinta); }
 /* «Conseguido el 26/11/2026»: la etiqueta y, a su lado, la fecha en que se ganó; si no caben en una
@@ -346,7 +347,7 @@
 .tesoro__estado {
   display: inline-flex; align-items: center; gap: .35rem;
   padding: .1rem .6rem .1rem .2rem; border: 1px solid var(--kme-tinta); border-radius: 999px;
-  background: #fff; font-size: .75rem; font-weight: 800;
+  background: #fff; font-size: var(--kme-t-etiqueta); font-weight: 800;
 }
 .tesoro__estado::before {
   content: "✓"; content: "✓" / ""; display: grid; place-items: center; width: 1.15rem; height: 1.15rem;
@@ -362,6 +363,26 @@
 .kpopis__saldo img { flex: none; }
 .kpopis__subtitulo { margin: 1rem 0 .4rem; font-size: 1rem; font-weight: 800; }
 .kpopis__movimientos { margin: 0; padding-left: 1.2rem; font-size: .9rem; }
+/* «Canjear Kpopis» (D093, E0109): el acceso a Colección «K» desde «Mis Kpopis». Dorado, con los dos
+   amarillos de la moneda Kpopi (public/img/kpopi.svg) y su canto negro, y texto negro (contraste alto).
+   Respuesta suave: con el ratón, se ilumina y sube 1 px; al pulsar, baja. Con «prefers-reduced-motion»,
+   solo cambia la luz, sin moverse. El foco es el contorno de toda la app (no se toca aquí). */
+.kpopis__canje { margin: .2rem 0 .4rem; }
+.kpopis__canjear {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .45rem 1.15rem .45rem .55rem;
+  border: 1.5px solid var(--kme-tinta); border-radius: 999px; color: var(--kme-tinta);
+  background: linear-gradient(180deg, #ffe46b 0%, #ffd000 48%, #f6ad19 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .7), 0 2px 0 rgb(26 26 26 / .2);
+  font-weight: 900; text-decoration: none;
+}
+.kpopis__canjear img { flex: none; }
+.kpopis__canjear:hover { background: linear-gradient(180deg, #fff09e 0%, #ffda2e 48%, #f8b93a 100%); box-shadow: inset 0 1px 0 rgb(255 255 255 / .8), 0 2px 0 rgb(26 26 26 / .2), 0 0 0 3px rgb(255 208 0 / .35); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .kpopis__canjear:hover { transform: translateY(-1px); }
+  .kpopis__canjear:active { transform: translateY(1px); }
+}
+.kpopis__ayuda { margin: .35rem 0 0; font-size: .85rem; color: #3d3740; }
+/* fin canjear */
 
 @media (max-width: 600px) {
   .cabecera { gap: .5rem; }
@@ -371,7 +392,7 @@
   /* Con el logo y la imagen de perfil más grandes (D085), todo va en la fila del logo: si el alias es
      largo, se parte en varias líneas en vez de bajar la fila entera. */
   .nav { flex: 1 1 0; justify-content: flex-end; gap: .5rem; }
-  .nav__alias { min-width: 0; max-width: none; font-size: .75rem; }
+  .nav__alias { min-width: 0; max-width: none; font-size: var(--kme-t-etiqueta); }
   .perfil-cabecera[data-perfil-cabecera="avatar"], .perfil-cabecera--vacia { width: 45px; height: 64px; border-radius: 7px; font-size: 1.35rem; }
   .perfil-cabecera[data-perfil-cabecera="sello"] svg { width: 45px; height: 64px; }
   /* Con «Mi escenario», el menú tiene 5 apartados: pasa a dos filas en lugar de cortarse. */
@@ -384,6 +405,15 @@
   }
   .nav .boton { margin: 0; padding: .4rem .7rem; }
 }
+/* Con la letra muy grande para el ancho de la pantalla (E0114: el móvil con la letra al 200 %), el alias
+   va en su propia fila, a lo ancho, en vez de partirse letra a letra. La consulta va en em, que sigue el
+   tamaño de letra elegido en el navegador: con la letra normal, solo por debajo de 352 px. */
+@media (max-width: 22em) {
+  .nav { flex-wrap: wrap; row-gap: .4rem; }
+  .nav__alias { flex: 1 0 100%; order: -1; text-align: right; }
+  /* Las pestañas de Sello Studio, una debajo de otra (no caben tres en una fila). */
+  .sello-categorias { flex-direction: column; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
@@ -392,9 +422,9 @@
    demás tarjetas de «Mi K-ME» (tinta y sombra rosa); el fucsia, solo para la tarjeta elegida (P031).
    Es un contenedor: sus tarjetas se ponen en fila según el ancho del bloque, no el de la ventana. */
 .tu-decides { margin: 0; padding: 1.25rem; border: 1px solid var(--kme-tinta); background: #fff; box-shadow: 5px 5px 0 var(--color-rosa-suave); container-type: inline-size; }
-.tu-decides__marca { margin: 0; font-size: .72rem; font-weight: 900; letter-spacing: .12em; color: var(--kme-tinta); }
+.tu-decides__marca { margin: 0; font-size: var(--kme-t-etiqueta); font-weight: 900; letter-spacing: .12em; color: var(--kme-tinta); }
 .tu-decides__marca::after { content: ""; display: inline-block; width: 1.6rem; height: 3px; margin-left: .5rem; vertical-align: middle; border-radius: 2px; background: var(--kme-acento); }
-.tu-decides h2 { margin: .25rem 0 .3rem; font-size: 1.35rem; }
+.tu-decides h2 { margin: .25rem 0 .3rem; font-size: var(--kme-t-seccion); }
 .tu-decides__texto { margin: 0 0 .8rem; font-size: .95rem; }
 .tu-decides__aviso { margin: 0 0 .8rem; padding: .55rem .8rem; border-left: 4px solid var(--kme-acento); border-radius: 6px; background: var(--color-rosa-suave); font-weight: 800; color: var(--kme-tinta); }
 .tu-decides fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
@@ -412,8 +442,8 @@
 .tu-decides__cabecera { display: flex; align-items: center; gap: .6rem; padding-right: 1.5rem; }
 .tu-decides__icono { flex: none; width: 48px; height: 48px; }
 .tu-decides__nombre { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
-.tu-decides__etiqueta { align-self: flex-start; padding: .1rem .45rem; border: 1px solid var(--kme-tinta); border-radius: 999px; font-size: .68rem; font-weight: 800; letter-spacing: .04em; }
-.tu-decides__titulo { font-size: 1rem; letter-spacing: .03em; }
+.tu-decides__etiqueta { align-self: flex-start; padding: .1rem .45rem; border: 1px solid var(--kme-tinta); border-radius: 999px; font-size: var(--kme-t-etiqueta); font-weight: 800; letter-spacing: .04em; }
+.tu-decides__titulo { font-size: var(--kme-t-tarjeta); letter-spacing: .03em; }
 .tu-decides__descripcion { font-size: .88rem; line-height: 1.4; }
 .tu-decides__resultado { display: flex; align-items: center; gap: .5rem; margin-top: auto; padding-top: .45rem; }
 .tu-decides__barra { flex: 1; height: .55rem; border: 1px solid var(--kme-tinta); border-radius: 999px; background: #fff; overflow: hidden; }
@@ -429,42 +459,210 @@
   .tu-decides .boton { width: 100%; }
 }
 
-/* «Mi K-ME» como «Mi espacio» (opción C de ChatGPT, elegida por la autora: D085, E0100; antes, la
-   portada de P031, D081). La página no lleva recuadro propio (cada apartado ya es una tarjeta) y llega
-   a 1120 px. Primero lo propio y después «TÚ DECIDES».
-   - Desde 880 px: la imagen de perfil a la izquierda (2/5 del ancho) y, a la derecha, Mis tesoros,
-     Mis Kpopis y el sello, si va aparte. Cada columna, con su propia altura: no hay huecos reservados.
-   - Por debajo: uno debajo de otro, con la imagen grande y centrada.
-   - En el móvil, la votación sin recuadro, para no meter tarjetas dentro de tarjetas. */
+/* «Mi K-ME» como «Mi espacio» (opción C de ChatGPT, elegida por la autora: D085, E0100), con la
+   distribución de la variante A (D090, E0106) y, desde D091 (E0107), sin los cuatro accesos (están en
+   la navegación de arriba). La página no lleva recuadro propio (cada apartado ya es una tarjeta) y llega
+   a 1120 px. De arriba abajo, con la misma separación entre los grupos (1,75rem):
+   - la identidad: el título y, debajo, el alias y la fecha de alta, sobre el fondo, sin tarjeta;
+   - la imagen de perfil: el avatar (con su lupa) y el sello, cada uno en su tarjeta, uno al lado del
+     otro desde 600 px (con una sola imagen, su tarjeta a lo ancho: nunca una tarjeta vacía);
+   - Mis Kpopis y Mis tesoros (en ese orden desde D092), uno al lado del otro desde 880 px, con la
+     misma altura;
+   - «TÚ DECIDES». En el móvil, la votación sin recuadro, para no meter tarjetas dentro de tarjetas. */
 .tarjeta.mi-kme { max-width: 1120px; padding: 0; background: transparent; border: 0; }
-.mi-kme__espacio { display: grid; gap: 1.5rem; align-items: start; margin: 1.25rem 0 1.5rem; }
-.mi-kme__mio { display: grid; gap: 1.5rem; min-width: 0; }
-.mi-kme__espacio :is(.perfil, .tesoros, .kpopis, .sello-perfil) { margin: 0; min-width: 0; }
-.perfil__datos { grid-column: 1 / -1; margin: 0; font-size: .85rem; }
+/* La identidad: el alias, bajo el título y destacado; la fecha, pequeña y secundaria, con un gris
+   oscuro que se lee bien sobre el fondo (AA). */
+.mi-kme__alias { margin: .85rem 0 0; font-size: 1.3rem; font-weight: 800; line-height: 1.2; color: var(--kme-tinta); overflow-wrap: anywhere; }
+.mi-kme__alta { margin: .2rem 0 0; font-size: .82rem; font-weight: 600; color: #2b2530; }
+.mi-kme__espacio { display: grid; gap: 1.75rem; margin: 1.75rem 0 0; }
+.mi-kme__espacio :is(.perfil, .tesoros, .kpopis) { margin: 0; min-width: 0; }
+.mi-kme__mio { display: grid; gap: 1.75rem; min-width: 0; }
 @media (min-width: 880px) {
-  .mi-kme__espacio { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .mi-kme__mio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-/* La imagen de perfil, grande: el avatar entero y sin deformar (el alto sale de su proporción) sobre
-   un papel lila suave, como los recuerdos; el sello, con su propio marco. Debajo, su nombre, «Quitar»,
-   el alias y la fecha de alta. */
-.mi-kme .perfil { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-.mi-kme .perfil__imagen { gap: .7rem; padding: 0; background: transparent; border: 0; }
+/* La imagen de perfil: la sección solo agrupa las tarjetas (sin imagen, es la tarjeta de la invitación).
+   Cada tarjeta, en columna: arriba, la imagen, centrada en el sitio que sobra; abajo, su nombre y
+   «Quitar», a la misma altura en las dos. El avatar, entero y sin deformar (el alto sale de su
+   proporción), sobre un papel lila suave, como los recuerdos; el sello, con su propio marco. */
+.mi-kme .perfil { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 0; background: transparent; border: 0; box-shadow: none; }
+.mi-kme .perfil[data-perfil-tarjetas="0"] { gap: .8rem; padding: 1.25rem; background: #fff; border: 1px solid var(--kme-tinta); box-shadow: 5px 5px 0 var(--color-rosa-suave); }
+@media (min-width: 600px) {
+  .mi-kme .perfil[data-perfil-tarjetas="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.perfil__tarjeta {
+  display: flex; flex-direction: column; min-width: 0; padding: 1.25rem;
+  background: #fff; border: 1px solid var(--kme-tinta); box-shadow: 5px 5px 0 var(--color-rosa-suave);
+}
+.perfil__tarjeta > h3 { margin: 0 0 .8rem; font-size: var(--kme-t-tarjeta); font-weight: 900; letter-spacing: -.02em; }
+.mi-kme .perfil__imagen { flex: 1; grid-template-rows: 1fr auto auto; gap: .7rem; padding: 0; background: transparent; border: 0; }
 .mi-kme .perfil__imagen[data-perfil="avatar"] > span { display: grid; place-items: center; width: 100%; padding: 1.25rem 1rem; border-radius: 10px; background: color-mix(in srgb, #ddd0f1 55%, #fff); }
-.mi-kme .perfil__imagen[data-perfil="avatar"] svg { width: min(100%, 320px); height: auto; }
-.mi-kme .perfil .sello--perfil { width: min(100%, 240px); height: auto; }
-.mi-kme .sello-perfil .sello--perfil { width: min(100%, 190px); height: auto; }
+/* Solo el dibujo del avatar (> span > svg): ni el icono ni la copia de la lupa (D091). */
+.mi-kme .perfil__imagen[data-perfil="avatar"] > span > svg { width: min(100%, 320px); height: auto; }
+.mi-kme .perfil .sello--perfil { align-self: center; width: min(100%, 240px); height: auto; }
 .mi-kme .perfil__imagen figcaption { font-size: 1rem; }
 .mi-kme .perfil__imagen form, .mi-kme .perfil__imagen .boton { width: 100%; }
-.mi-kme .perfil__datos { padding-top: .75rem; border-top: 1px solid var(--color-borde); }
-.mi-kme .perfil__datos dd { min-width: 0; overflow-wrap: anywhere; }
-/* El sello, en su apartado cuando también hay avatar: la misma tarjeta que tesoros y Kpopis. */
-.sello-perfil { padding: 1.25rem; background: #fff; border: 1px solid var(--kme-tinta); box-shadow: 5px 5px 0 var(--color-rosa-suave); }
-.sello-perfil > h2 { margin: 0 0 .8rem; font-size: 1.15rem; font-weight: 900; letter-spacing: -.02em; }
-.mi-kme .tu-decides { margin: 0 0 1.5rem; }
 @media (max-width: 879px) {
-  .mi-kme .perfil__imagen[data-perfil="avatar"] svg { width: min(100%, 260px); }
+  .mi-kme .perfil__imagen[data-perfil="avatar"] > span > svg { width: min(100%, 260px); }
   .mi-kme .perfil .sello--perfil { width: min(100%, 220px); }
 }
+/* «TÚ DECIDES», justo después de lo propio, con la misma separación que hay entre los grupos. */
+.mi-kme .tu-decides { margin: 1.75rem 0 1.5rem; }
 @media (max-width: 760px) {
   .mi-kme .tu-decides { padding: 0; border: 0; background: transparent; box-shadow: none; }
 }
+
+/* Lupa del avatar (D091, E0107; la muestra de ChatGPT): «Ver detalles» con su icono, la ayuda y el
+   panel con «Salir de lupa». Todo empieza oculto (hidden) y lo enseña public/js/lupa-avatar.js, que
+   marca la figura con data-lupa («lista» o «activa»): sin JavaScript, la tarjeta es la de siempre.
+   - «Ver detalles», arriba a la derecha del papel lila, en su propia franja (el papel gana arriba el
+     alto del botón): así nunca tapa el dibujo.
+   - El panel: en el ordenador, flotando al lado del avatar (el script lo coloca a la derecha o a la
+     izquierda, dentro de la pantalla, y con el visor tan alto como el avatar como mucho); en el móvil,
+     debajo del avatar, a lo ancho (data-lado="debajo").
+   - El visor: la copia del avatar ampliada. touch-action: none SOLO aquí: el dedo arrastra la imagen
+     dentro del visor; en el resto de la página, se desplaza como siempre.
+   - El marco fucsia, dentro del avatar, señala la zona ampliada. No recibe pulsaciones.
+   Sin transiciones ni animaciones: la zona solo se mueve cuando la mueve el fan. */
+:is(.perfil__imagen, .coleccion-k, .connect) :is(.lupa__abrir, .lupa__ayuda, .lupa__panel, .lupa__marco)[hidden] { display: none !important; }
+.mi-kme .perfil__imagen[data-lupa] { position: relative; }
+.mi-kme .perfil__imagen[data-lupa] > span { position: relative; padding-top: 3.6rem; }
+.mi-kme .perfil__imagen[data-lupa="activa"] > span { cursor: crosshair; }
+.mi-kme .perfil__imagen .lupa__abrir { position: absolute; top: .55rem; right: .55rem; z-index: 1; }
+/* En Colección «K» (D094): «Ver detalles» bajo cada vista previa, en su sitio (la tarjeta es estrecha y
+   arriba taparía el dibujo); la ayuda, una vez encima de la lista. */
+.pieza-k[data-lupa] { position: relative; }
+.pieza-k[data-lupa] .pieza-k__vista { position: relative; }
+.pieza-k[data-lupa="activa"] .pieza-k__vista { cursor: crosshair; }
+.coleccion-k > .lupa__ayuda { text-align: left; }
+.lupa__abrir {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .4rem .95rem .4rem .7rem;
+  border: 2px solid var(--kme-acento); border-radius: 999px; background: #fff; color: var(--kme-tinta);
+  font: inherit; font-size: .95rem; font-weight: 800; cursor: pointer;
+  box-shadow: 0 2px 0 rgb(232 52 117 / .25);
+}
+.lupa__abrir:hover { background: var(--color-rosa-suave); }
+/* Abierta: el botón se queda marcado (y aria-expanded="true" lo dice a los lectores de pantalla). */
+.lupa__abrir[aria-expanded="true"] { background: var(--kme-tinta); border-color: var(--kme-tinta); color: #fff; }
+.lupa__icono { flex: none; }
+.lupa__ayuda { margin: 0; font-size: var(--kme-t-ayuda); font-style: italic; font-weight: 600; text-align: center; color: #3d3740; }
+.lupa__panel {
+  --lupa-visor: 300px;
+  z-index: 3; display: grid; gap: .55rem; width: calc(var(--lupa-visor) + 1.5rem); padding: .75rem; text-align: left;
+  background: #fff; border: 1px solid rgb(26 26 26 / .28); border-radius: 14px;
+  box-shadow: 0 12px 30px rgb(60 30 90 / .25);
+}
+.lupa__panel:is([data-lado="derecha"], [data-lado="izquierda"]) { position: absolute; }
+.lupa__panel[data-lado="debajo"] { position: static; justify-self: stretch; width: auto; }
+.lupa__barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.lupa__titulo { margin: 0; font-size: .95rem; font-weight: 900; }
+.lupa__titulo::before {
+  content: ""; display: inline-block; width: 4px; height: 1.05em; margin-right: .45rem;
+  border-radius: 2px; background: var(--kme-acento); vertical-align: -.14em;
+}
+.lupa__salir {
+  min-height: 36px; padding: .25rem .8rem; border: 1px solid rgb(26 26 26 / .45); border-radius: 999px;
+  background: #fff; color: var(--kme-tinta); font: inherit; font-size: .85rem; font-weight: 800; cursor: pointer;
+}
+.lupa__salir:hover { background: var(--color-rosa-suave); }
+.lupa__visor {
+  position: relative; overflow: hidden; width: var(--lupa-visor); aspect-ratio: 1; border-radius: 10px;
+  background: radial-gradient(ellipse at 50% 42%, #fff 0 15%, #fff2fa 32%, #f2dbf3 52%, #ddd0f1 82%);
+  touch-action: none; cursor: grab;
+}
+.lupa__panel[data-lado="debajo"] .lupa__visor { width: 100%; }
+.lupa__visor svg { display: block; width: 100%; height: 100%; pointer-events: none; }
+.lupa__instrucciones { margin: 0; font-size: .8rem; font-style: italic; color: #3d3740; }
+.lupa__marco {
+  position: absolute; z-index: 1; pointer-events: none;
+  border: 2px solid var(--kme-acento); border-radius: 4px; box-shadow: 0 0 0 1px #fff, inset 0 0 0 1px #fff;
+}
+/* fin lupa */
+
+/* Pestañas con material (D096, E0110; la cabecera de la muestra de la lupa): el mismo menú, en todas las
+   páginas, con un icono y el material de cada sitio (los que se guardaron en D091):
+   - Mi K-ME, blanco; Avatar Studio, tela con costura fucsia; Sello Studio, papel; Connect, pastilla
+     blanca; Mi escenario, negro con el canto irisado de la entrada;
+   - la página en la que estás (aria-current), con la esquina doblada en fucsia;
+   - el icono es una máscara (public/img/menu/), así toma el color del texto.
+   El marcado no cambia: cada pestaña se reconoce por su href. Con el ratón suben un poco; con
+   «prefers-reduced-motion», quietas. El foco, el de toda la app. Va al final de la hoja para que
+   sustituya a las reglas del menú de antes (también las del móvil). */
+.menu { flex-wrap: wrap; align-items: center; gap: .45rem; }
+/* Con el material, las pestañas son más anchas: hasta 1240 px (antes, 1150) el menú baja a su propia
+   fila, a lo ancho, en vez de partirse dentro de la fila del logo. */
+@media (max-width: 1240px) {
+  .cabecera { flex-wrap: wrap; row-gap: .5rem; }
+  .menu { order: 3; width: 100%; margin-right: 0; }
+}
+.menu a {
+  --material: #fff;
+  position: relative; display: inline-flex; align-items: center; gap: .42rem; padding: .45rem .75rem;
+  border: 1.5px solid #2a2a2a; border-radius: 9px; background: var(--material); color: var(--kme-tinta);
+  font-weight: 800; white-space: nowrap; box-shadow: 0 2px 0 rgb(0 0 0 / .14), 0 4px 9px rgb(0 0 0 / .07);
+}
+.menu a::before {
+  content: ""; flex: none; width: 18px; height: 18px; background: currentColor;
+  -webkit-mask: var(--icono) center / contain no-repeat; mask: var(--icono) center / contain no-repeat;
+}
+.menu a:hover { background: var(--material); }
+.menu a[href="/mi-kme"] { --icono: url('/img/menu/mi-kme.svg'); }
+.menu a[href="/studio/avatares"] { --icono: url('/img/menu/avatar-studio.svg'); --material: url('/img/mi-kme-luz/tela-algodon.webp') center / cover, #fff9ed; }
+.menu a[href="/studio/avatares"]::after { content: ""; position: absolute; inset: 3px; border: 1.5px dashed var(--kme-acento); border-radius: 6px; pointer-events: none; }
+.menu a[href="/studio/sellos"] { --icono: url('/img/menu/sello-studio.svg'); --material: url('/img/mi-kme-luz/papel-fibras.webp') center / cover, #f4e9d6; border-radius: 3px; }
+.menu a[href="/connect"] { --icono: url('/img/menu/connect.svg'); border-radius: 999px; }
+.menu a[href="/escenario"] { --icono: url('/img/menu/mi-escenario.svg'); --material: #181818; color: #fff; border-color: #181818; padding-right: 1.55rem; }
+.menu a[href="/escenario"]::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 12px; border-radius: 0 7px 7px 0;
+  border-left: 1px dashed rgb(255 255 255 / .65); background: url('/img/mi-kme-luz/lamina-irisada.webp') center / cover;
+}
+/* La página en la que estás: la esquina doblada en fucsia (una capa más sobre el material). */
+.menu a[aria-current="page"] { background: linear-gradient(135deg, transparent calc(100% - 14px), var(--kme-acento) calc(100% - 14px)), var(--material); color: var(--kme-tinta); padding-right: 1.15rem; }
+.menu a[href="/escenario"][aria-current="page"] { color: #fff; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .menu a:hover { transform: translateY(-1px); box-shadow: 0 3px 0 rgb(0 0 0 / .16), 0 6px 12px rgb(232 52 117 / .16); }
+}
+@media (max-width: 600px) {
+  .menu { justify-content: center; gap: .4rem; }
+  .menu a { padding: .38rem .6rem; font-size: .8rem; gap: .3rem; }
+  .menu a::before { width: 15px; height: 15px; }
+  .menu a[href="/escenario"] { padding-right: 1.3rem; }
+  .menu a[aria-current="page"] { padding-right: .95rem; }
+}
+/* En el ordenador (y la tableta), primero el alias y después la imagen de perfil (D096). En el móvil,
+   como estaba. Solo cambia el orden en pantalla: el alias no se enfoca, así que el orden del teclado
+   (imagen de perfil, saldo y «Salir») sigue de izquierda a derecha. */
+@media (min-width: 601px) {
+  .nav__alias { order: -1; }
+}
+/* fin pestañas */
+
+/* La franja de fans en «Mi K-ME» (D095, E0110): público de concierto entre la identidad y las tarjetas
+   de la imagen de perfil, que la pisan un poco por abajo, como en la muestra. Da protagonismo a los
+   fans. Decorativa: oculta a los lectores de pantalla y sin pulsaciones. Con el borde rasgado arriba y
+   abajo (los lados ya lo traen en la foto) y una cinta fucsia. Sustituye a la tira pequeña del margen.
+   La foto es un recorte de la foto en blanco y negro de T056 (public/img/fans/franja-publico.webp);
+   para «muchos fans» en el ordenador se cambiará por una foto apaisada (T059). */
+.mi-kme--luz .luz-adornos > :is(.luz-adornos__tira, .luz-adornos__cinta:not(.luz-adornos__cinta--derecha)) { display: none; }
+.mi-kme__fans { position: relative; margin-bottom: -4.5rem; pointer-events: none; transform: rotate(-.5deg); filter: drop-shadow(0 6px 8px rgb(40 20 60 / .28)); }
+.mi-kme__fans > span {
+  display: block; height: clamp(220px, 24vw, 300px);
+  background: url('/img/fans/franja-publico.webp') center 53% / 100% auto no-repeat, #2b2b2b;
+  clip-path: polygon(0 3%, 6% 0, 13% 4%, 22% 1%, 31% 3.5%, 42% .5%, 53% 3%, 64% 0, 75% 3.5%, 86% 1%, 94% 4%, 100% 1%, 100% 96%, 93% 100%, 84% 96.5%, 73% 99.5%, 61% 96%, 50% 99%, 38% 96.5%, 27% 100%, 16% 96%, 7% 99%, 0 96.5%);
+}
+.mi-kme__fans::after {
+  content: ""; position: absolute; left: -18px; top: -12px; width: 96px; height: 26px; transform: rotate(-12deg); opacity: .92;
+  background: linear-gradient(rgb(232 52 117 / .6), rgb(232 52 117 / .6)), url('/img/mi-kme-luz/papel-fibras.webp') center / cover;
+}
+@media (max-width: 600px) {
+  .mi-kme__fans { margin-bottom: -3.5rem; }
+  .mi-kme__fans > span { height: 190px; background-position: center 40%; }
+  .mi-kme__fans::after { left: -10px; width: 76px; height: 22px; }
+}
+/* Desde 601 px, la foto de muchos fans (T059, E0112; entrega-chatgpt-franja-fans/): 2240 × 600, la
+   misma proporción que la franja a 1120 × 300. «cover» la llena sin estirarla; si la franja es más
+   estrecha, recorta un poco por los lados, nunca las manos ni los lightsticks de arriba. Los 80 px de
+   abajo de la foto (cabezas y hombros) son los que pisan las tarjetas. En el móvil sigue el recorte A2. */
+@media (min-width: 601px) {
+  .mi-kme__fans > span { background-image: url('/img/fans/franja-fans.webp'); background-position: center top; background-size: cover; }
+}
+/* fin franja */

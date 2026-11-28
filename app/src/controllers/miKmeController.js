@@ -4,7 +4,7 @@
 
 import { buscarPorId } from '../models/usuarioModel.js';
 import { imagenesMiKme } from '../services/perfilService.js';
-import { misRecompensas } from '../services/recompensaService.js';
+import { misRecompensas, fechaCorta } from '../services/recompensaService.js';
 import { verTuDecides } from '../services/tuDecidesService.js';
 
 export async function mostrarMiKme(req, res, next) {
@@ -20,7 +20,10 @@ export async function mostrarMiKme(req, res, next) {
     // «K-ME · TÚ DECIDES» (D080): el voto de la cuenta y, si ya votó, los resultados. «?voto=guardado»
     // llega de la redirección tras votar y enseña la confirmación.
     const tuDecides = { ...(await verTuDecides(req.session.usuarioId)), guardado: req.query.voto === 'guardado' };
-    res.render('mi-kme', { titulo: 'Mi K-ME', cuenta, perfil, recompensas, tuDecides });
+    // La fecha de alta, bajo el título (D090): solo el día, en la hora de Madrid, como las demás fechas.
+    const alta = { fecha: fechaCorta(cuenta.creado_en), fechaIso: cuenta.creado_en.toISOString() };
+    // La propuesta D «Tu luz, tu historia» (E0104, prueba): su hoja, solo en «Mi K-ME».
+    res.render('mi-kme', { titulo: 'Mi K-ME', estilosExtra: ['/css/mi-kme-luz.css'], cuenta, alta, perfil, recompensas, tuDecides });
   } catch (err) {
     next(err);
   }

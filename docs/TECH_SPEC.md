@@ -1,6 +1,6 @@
 # TECH_SPEC · K-ME
 
-**Estado:** versión 1.47 · 27/11/2026 · Responde al pendiente T012 de `BITACORA_KME.md`. Revisada con la autora: acepta las propuestas de Q1 a Q6 y decide Q7 a Q10 con cambios (ver §6). El 18/11 decide Q11, el alcance del MVP (§5.1) y los nombres de los logos (§4.0). El 19/11 sustituye el círculo cromático por la paleta de la app (§2.5). El 21/11 separa el usuario privado del alias público y añade el registro por formulario (§1). Ese mismo día se incorporan las decisiones del editor de avatar trabajadas con ChatGPT en otra carpeta (§2.2, §2.6, §3.3), y se decide que «Mi ambiente» también usa solo la paleta (§2.6, Q14). El 22/11 decide qué lleva el sello (§4.1, D041), protege el alias frente a palabras ofensivas (§1, D042), aprueba el catálogo de hangul comprobado (§4.2, D043), y decide que la imagen de perfil pueda ser un avatar, un sello o los dos (D044) y que el sello se pueda imprimir y descargar (D045). El 22 y 23/11 amplía la paleta del sello con colores vivos (D046). El 23/11 elige de momento la composición A+C para sellos y exige coherencia del tratamiento visual entre pantallas (§2.7, D047). El 24/11 decide guardar la imagen de perfil como referencia, con dos claves foráneas (§4.3, D055), borrar varios o todos (§3.6, D058) y cómo va Avatar Studio dentro de la app (§3.6, D059). Ese mismo día aprueba los textos, los dibujos, la regla y el sitio de HANGUL LIVE 001, los Kpopis y «Mis tesoros» (§5.2, D066).
+**Estado:** versión 1.59 · 28/11/2026 · Responde al pendiente T012 de `BITACORA_KME.md`. Revisada con la autora: acepta las propuestas de Q1 a Q6 y decide Q7 a Q10 con cambios (ver §6). El 18/11 decide Q11, el alcance del MVP (§5.1) y los nombres de los logos (§4.0). El 19/11 sustituye el círculo cromático por la paleta de la app (§2.5). El 21/11 separa el usuario privado del alias público y añade el registro por formulario (§1). Ese mismo día se incorporan las decisiones del editor de avatar trabajadas con ChatGPT en otra carpeta (§2.2, §2.6, §3.3), y se decide que «Mi ambiente» también usa solo la paleta (§2.6, Q14). El 22/11 decide qué lleva el sello (§4.1, D041), protege el alias frente a palabras ofensivas (§1, D042), aprueba el catálogo de hangul comprobado (§4.2, D043), y decide que la imagen de perfil pueda ser un avatar, un sello o los dos (D044) y que el sello se pueda imprimir y descargar (D045). El 22 y 23/11 amplía la paleta del sello con colores vivos (D046). El 23/11 elige de momento la composición A+C para sellos y exige coherencia del tratamiento visual entre pantallas (§2.7, D047). El 24/11 decide guardar la imagen de perfil como referencia, con dos claves foráneas (§4.3, D055), borrar varios o todos (§3.6, D058) y cómo va Avatar Studio dentro de la app (§3.6, D059). Ese mismo día aprueba los textos, los dibujos, la regla y el sitio de HANGUL LIVE 001, los Kpopis y «Mis tesoros» (§5.2, D066).
 
 Este documento dice **qué se construye y cómo**. La bitácora dice qué ha pasado y por qué; `CLAUDE.md` dice cómo trabaja el agente.
 
@@ -197,6 +197,15 @@ Cada punto lleva una etiqueta:
     - **La tarjeta:** en horizontal (soporte a la izquierda, datos a la derecha), con esquina fucsia, esquina de lámina irisada rasgada y purpurina abajo.
     - **Los datos:** la clase en mayúsculas, el nombre, «Conseguido el» con la fecha en que se ganó (a petición de la autora) y «Origen:».
   - **[PENDIENTE de la autora, T054]** Dos texturas opcionales de ChatGPT, para un acabado más real de la purpurina y de la lámina irisada.
+
+### 2.8 Tipografía común (D100)
+
+- **[DECIDIDO 28/11, D100; hecho en E0114] Una sola familia** para navegación, textos, formularios, ayudas, estados y controles en toda K-ME, también en el editor de avatar: la de siempre de la app (la letra del sistema) con los respaldos del hangul (`--kme-fuente`). Sin fuentes nuevas ni servicios externos. Los controles heredan la letra de la página.
+- **[DECIDIDO, D100] Una escala compartida**, del móvil al ordenador: título de página (de 2 a 3 rem, el mismo en todas las pantallas, también en los Studios), de sección, de tarjeta, texto, ayudas (0,85 rem), etiquetas (0,8 rem, el mínimo para texto de la interfaz) y botones (`--kme-t-…`). La app (`estilos.css`) y el editor (`kme-muestras.css`, que se abre también sin la app) repiten los mismos valores; un test lo comprueba.
+- **[DECIDIDO, D100] Botones especiales:** pueden variar el peso, la inclinación, las mayúsculas o un acento controlado, nunca la familia.
+- **[DECIDIDO, D100] La letra manuscrita**, solo en los adornos del editor («muy tú.» y «Aquí se viene a crear.»): Segoe Print, Bradley Hand o, si no hay ninguna, la común; nunca Comic Sans ni `cursive`. «Empieza por aquí», que es una instrucción, va con la letra común.
+- **[DECIDIDO, D100] Las creaciones no cambian:** el hangul y el alias de los sellos, el PDF de la photocard, el logo y los dibujos conservan su letra.
+- **Letra grande:** con la letra al 200 % en el móvil (o en pantallas de menos de 352 px), consultas en `em` reordenan lo que no cabe (el alias de la cabecera, las publicaciones de Connect, el compositor, las pestañas de los Studios), para que ningún texto se corte ni se pise.
 
 ---
 
@@ -574,6 +583,7 @@ Cada paso es un encargo de `/nueva-funcionalidad`, con plan, tests en rojo, revi
   - **[DECIDIDO 24/11, D061; hecho en E0072] Mensaje con iconos**, opcional y sin texto libre:
     - de 1 a 5 iconos de una lista cerrada, en el orden elegido, que se pueden repetir; se guarda en la columna `iconos` (migración 008, con un tope de 5 también en la base de datos);
     - la lista (`ICONOS_MENSAJE` en `src/catalogos/connect.js`) tiene 14 caritas de emociones, 15 reacciones y 9 iconos del universo K-pop: 7 dibujados nuevos en `public/img/connect/mensaje/`, más la estrella y la nota del sello;
+    - **[DECIDIDO 27/11, D088; hecho en E0103]** y, desde E0103, 21 iconos más en cuatro grupos (Gestos, Celebrar, Planes y Símbolos), pensados a partir de frases reales de fans, de una tinta y 24 × 24 (`tests/connect-iconos-nuevos.test.js`): 59 en total;
     - un icono inventado o más de 5 dan 400 «Elige hasta 5 iconos de la lista.»;
     - sin JavaScript se compone con 5 desplegables; con JavaScript, con una paleta (`public/js/connect-publicar.js`) que rellena esos mismos desplegables.
     - **[DECIDIDO 27/11, D084; hecho en E0099] Tipo de mensaje:**
@@ -581,6 +591,15 @@ Cada paso es un encargo de `/nueva-funcionalidad`, con plan, tests en rojo, revi
       - **Dónde se guarda:** columna `tipo_mensaje` (migración 012). Sin iconos es `NULL`.
       - **En el muro:** sale delante de los iconos, en una etiqueta, y da nombre a la lista para los lectores de pantalla. Las publicaciones de antes se ven como «Mensaje».
       - **Error:** un tipo inventado da 400 «Elige qué es tu mensaje de la lista.».
+      - **«Reto» es solo una etiqueta** del mensaje: no crea participantes, plazos ni premios (revisado en E0107). No es lo mismo que los retos de «Mi escenario».
+  - **[PROPUESTA 28/11, P033; sin implementar] Publicar sin emoción obligatoria y un compositor más cómodo** (la autora, con la revisión de ChatGPT `entrega-chatgpt-lupa-connect-v1/REVISION_CONNECT_SOLO_LECTURA.md`). Hoy la emoción es obligatoria en tres sitios: `required` en cada radio, la primera comprobación de `publicar` (`EMOCION_NO_VALIDA`) y la columna `emocion` `NOT NULL` (migración 004). Lo que se propone, y lo que cambiaría, está en la bitácora (P033). Espera la decisión de la autora.
+  - **[DECIDIDO 28/11, D097; sin implementar] Dirección visual A+C de Connect** («Tu voz, tu identidad», `entrega-chatgpt-connect-AC-v1/`): muro en una columna con el avatar completo de cada publicación, iniciador «Crear publicación» que abre el compositor (no una columna fija), emoción opcional y reacciones compactas. Plan en tres fases (bitácora E0111): visual; avatar de cuerpo entero; emoción opcional con la migración 013.
+  - **[DECIDIDO 28/11, D098; hecho en E0113, sin commit] Connect A+C sin tocar la base de datos:**
+    - **Cabecera e iniciador:** «Connect», el lema «Aquí el fan tiene voz» y el iniciador (el mini diseño del perfil, «¿Qué quieres compartir hoy?» y «Crear publicación»). Sin columna lateral fija.
+    - **Compositor:** un `<dialog>`; sin JavaScript, abierto en la página; con JavaScript (`connect-compositor.js`), se abre encima, con el foco dentro y el muro inactivo; Escape y «Cerrar» guardan lo preparado y devuelven el foco; «Cancelar» pregunta antes de descartar; el borrador se guarda en el navegador (`localStorage`, por cuenta) y se borra al publicar; un error del formulario aparece dentro, y el compositor se abre solo. Por dentro: qué es; el mensaje con iconos, con la paleta en pestañas por grupo, «n de 5» y «× Quitar»; **cómo te sientes, obligatorio** (camino A); el diseño; la ayuda; «Cancelar» y «Publicar» al pie; el cuerpo es la única zona que se desplaza.
+    - **Muro:** una columna, con un filtro por tipo de mensaje (`?tipo=`; «Todo» y los cinco tipos en plural), 30 publicaciones por página y «Ver más» (`?antes=<id>`); en cada tarjeta, el avatar de **cuerpo entero** de la copia guardada (150 px), con la lupa, o el sello entero, o la inicial; primero el mensaje y después la emoción, como etiqueta secundaria.
+    - **Estilos y tests:** `connect-ac.css`; tests en `tests/connect-ac.test.js`.
+  - **[PROPUESTA, P036]** La emoción opcional de verdad, con la migración 013, después del 1/12.
   - Los retos: el primero, HANGUL LIVE 001, ya tiene reglas (D062, §5.2). Los demás se especifican con la autora.
 
 ### 5.2 Ideas de la autora para después del MVP (22/11/2026)
@@ -605,6 +624,11 @@ Cada paso es un encargo de `/nueva-funcionalidad`, con plan, tests en rojo, revi
     - repetir una clase ya completada da 5 Kpopis (`REPASO`), como mucho una vez al día por clase (día de Madrid);
     - clave `repaso:<clase>:<día>` en `kpopis_movimientos`, sin migración;
     - la recompensa de la clase sigue siendo solo para la primera vez.
+- **[DECIDIDO 28/11, D099; hecho en E0114] «Mi escenario» como «Setlist del fan»** (la propuesta B que eligió la autora):
+  - **Las clases, como los temas de un setlist:** una lista ordenada, con el número (01, 02, 03) en el cartel negro, junto al título y el lema.
+  - **La clase EN CURSO** destaca con el borde fucsia, la etiqueta «EN CURSO» (en el texto, «En curso»; las mayúsculas son de estilo), el progreso en texto («2 de 3 preguntas acertadas») y «Seguir», más grande.
+  - **Cuál es** (la autora, E0114): la que tiene preguntas a medias; si hay varias, la última que se tocó (`actualizado_en`, que ya existía); si no hay ninguna a medias, no se destaca ninguna. Sin migración.
+  - **Las demás** siguen disponibles, sin candados ni atenuación: las otras a medias dicen su progreso y «Seguir»; las nuevas, «Sin empezar» y «Empezar»; las completadas, «Completado el…» y «Repetir».
 - **[DECIDIDO, D063] Kpopis:**
   - nombre «Kpopi» y «Kpopis», de momento, con un icono propio de moneda;
   - saldo y movimientos por cuenta, calculados solo en el servidor; cada recompensa única tiene una clave que la base de datos no deja repetir;
@@ -653,14 +677,50 @@ Cada paso es un encargo de `/nueva-funcionalidad`, con plan, tests en rojo, revi
     - **Iconos:** los de ChatGPT, integrados en E0094 (T052): `public/img/tu-decides/`, decorativos, con tests de seguridad.
     - **[DECIDIDO 26/11, D081; hecho en E0095; sustituido por D085]** Portada de «Mi K-ME» de la propuesta P031 de ChatGPT (`docs/propuestas/tu-decides-01/`): identidad y votación en dos columnas en el ordenador (desde 1152 px); identidad compacta encima en el móvil.
     - **[DECIDIDO 27/11, D085; hecho en E0100] «Mi K-ME» como «Mi espacio»** (opción C de ChatGPT, `entrega-chatgpt-mi-kme-opciones/`):
-      - **Orden:** primero lo propio (la imagen de perfil grande, con el alias y la fecha de alta; Mis tesoros; Mis Kpopis; y «Tu sello de perfil» si hay avatar y sello) y después «TÚ DECIDES».
-      - **En el ordenador** (desde 880 px), la imagen a la izquierda (2/5) y lo demás a la derecha (3/5). **En el móvil**, uno debajo de otro.
-      - **Sin recuadros vacíos:** con solo sello, el sello ocupa la imagen de perfil.
+      - **Orden:** primero lo propio (la imagen de perfil grande, con el alias y la fecha de alta; Mis tesoros; Mis Kpopis; y «Tu sello de perfil» si hay avatar y sello) y después «TÚ DECIDES». *Distribución sustituida por D090 (abajo).*
+      - **En el ordenador** (desde 880 px), la imagen a la izquierda (2/5) y lo demás a la derecha (3/5). **En el móvil**, uno debajo de otro. *Sustituido por D090.*
+      - **Sin recuadros vacíos:** con solo sello, el sello ocupa la imagen de perfil. *Sigue con D090: nunca una tarjeta vacía.*
+      - **[DECIDIDO 27/11, D090; hecho en E0106, sin commit] Distribución: variante A «Accesos en fila»** (la autora la elige frente a la B, «demasiado apretada»). De arriba abajo, también en el código:
+        - **la identidad:** el título «Mi K-ME»; debajo, el alias, una sola vez, sobre el fondo, sin tarjeta ni cápsula; y la fecha de alta, pequeña y discreta («Cuenta creada el 27/11/2026», solo el día, hora de Madrid). Sin la franja de datos ni el saludo que repetía el alias;
+        - **la imagen de perfil:** «Mi avatar de perfil» y «Mi sello de perfil», cada uno en su tarjeta, juntos (uno al lado del otro desde 600 px), con el nombre y «Quitar» a la misma altura. Con una sola imagen, su tarjeta a lo ancho; sin imagen, la invitación. El título «Tu imagen de perfil» sigue siendo el destino del enlace de la cabecera (solo para lectores de pantalla cuando hay imagen);
+        - **Mis tesoros y Mis Kpopis,** uno al lado del otro desde 880 px, con la misma altura; *desde D092 (28/11, E0108), primero Mis Kpopis y después Mis tesoros, también en el móvil; la entrada «K-ME LIVE · RECUERDO» no se mueve y queda en la esquina de Mis tesoros;*
+        - **los cuatro accesos** (Mi escenario, Avatar Studio, Sello Studio, Connect), en una fila centrada desde 960 px, en dos columnas desde 480 px y en una en el móvil; columnas con ancho máximo, separación generosa, todos con la misma altura y los textos en líneas parejas; *quitados en D091 (abajo): sus destinos ya están en la navegación de arriba;*
+        - **«TÚ DECIDES»,** al final.
+        - **Tests:** `tests/mi-kme-espacio.test.js` (los cuatro casos y las columnas).
+      - **[DECIDIDO 28/11, D091; hecho en E0107, sin commit] Sin los cuatro accesos y con la lupa del avatar.** La autora: «Sigue la muestra de la lupa para el botón «Ver detalles», la ayuda y la salida visible «Salir de lupa»»; «elimina los cuatro accesos duplicados, conservando la navegación superior». Referencias: `entrega-chatgpt-lupa-connect-v1/` (fuera de Git; sus imágenes tienen detalles antiguos y mandan las correcciones de su LEEME).
+        - **Distribución:** la identidad, la imagen de perfil, Mis tesoros y Mis Kpopis y, justo después, «TÚ DECIDES», con la misma separación entre los grupos (1,75rem). Los estilos de material de los cuatro enlaces (`kme-material--escenario`, `--tela`, `--papel` y `--nota`) se guardan sin usar en `mi-kme-luz.css`, por decisión de la autora.
+        - **La lupa: opcional y solo para mirar.** No cambia la receta, el guardado, la impresión, el perfil ni el muro; no envía nada al servidor. Solo en el avatar de «Mi K-ME»: ni el sello ni otras pantallas.
+        - **Reposo:** en la tarjeta del avatar, arriba a la derecha del papel lila y sin tapar el dibujo, el botón «Ver detalles» (icono de lupa y texto) y, debajo del avatar, la ayuda «Activa la lupa para explorar tu avatar». Pasar el ratón sin activarla no hace nada.
+        - **Abierta:** el panel «Lupa activa · 2,5×», con «Salir de lupa» y el visor. En el ordenador va al lado del avatar (a la derecha si cabe, si no a la izquierda), dentro de la pantalla y sin taparlo; en el móvil, debajo, a lo ancho. Un marco fucsia señala en el avatar la zona ampliada.
+        - **Manejo:** ratón por el avatar; arrastre de un dedo (o del ratón) dentro del visor, el único sitio que se queda los gestos (`touch-action: none`); un toque en el avatar lleva la lupa a ese punto; con el teclado, en el visor, las flechas e Inicio (vuelve a la cara). Se cierra con «Salir de lupa», Escape o «Ver detalles» otra vez, y el foco vuelve a «Ver detalles». Sin animaciones.
+        - **Cómo está hecha:** el visor enseña una copia del mismo SVG del avatar (con sus texturas originales), con otro `viewBox`. La copia renombra sus ids y todas sus referencias (`-lupa`) para no repetir los del original; se crea al abrir y se quita al cerrar. Las coordenadas del puntero pasan al dibujo con los márgenes reales («meet») y la zona nunca sale del dibujo. Sin JavaScript (o sin avatar), no hay lupa: todo empieza oculto.
+        - **Archivos:** `public/js/lupa-calculos.js` (cálculos, probados en Node), `public/js/lupa-avatar.js` (el navegador, un módulo aparte por la CSP) y el bloque «Lupa del avatar» de `identidad.css`.
+        - **Texturas que limitan el aumento** (miden menos que lo que se ve a 2,5× en «Mi K-ME»): el gorro de punto (128 px para unos 440) y el top de lentejuelas (256 para 320). En pantallas de doble densidad, también las de la falda y la chaqueta de satén y cristal, el bolso con rizo y el lightstick. La lupa no inventa detalle: esas texturas se ven más suaves.
+        - **Tests:** `tests/lupa-calculos.test.js` y `tests/mi-kme-lupa.test.js`.
+      - **[DECIDIDO 28/11, D094; hecho en E0109, sin commit] La lupa también en Colección «K»:** un «Ver detalles» bajo cada vista previa del catálogo, una ayuda para toda la lista («Pulsa «Ver detalles» para explorar cada prenda o accesorio con la lupa.») y un panel por artículo (ids con la familia). El marcado común está en `views/_lupa.ejs`; `lupa-avatar.js` prepara todas las lupas de la página y deja abierta una cada vez. Solo para mirar: el canje, los precios y la disponibilidad no cambian. Tests en `tests/coleccion-k-lupa.test.js`.
+      - **[DECIDIDO 28/11, D093; hecho en E0109, sin commit] «Canjear Kpopis»** en «Mis Kpopis», después de «Se ganan en Mi escenario…»: un enlace con aspecto de botón dorado (los amarillos de la moneda Kpopi, texto negro, el icono de la moneda) a `/studio/coleccion-k`, con la ayuda «Ropa y accesorios de Colección «K».». Con el ratón se ilumina y sube 1 px; con movimiento reducido, solo se ilumina. Tests en `tests/mi-kme-canje.test.js`.
+      - **[PROPUESTA 28/11, P034]** Con muchos tesoros: los tres últimos en «Mi K-ME» y un álbum propio con todos (bitácora).
+      - **[PROPUESTA 28/11, P035; elegida en E0110: D095 y D096]** Pestañas del menú con material e icono, y más sitio para los fans: muestras en `privado/muestras-fans-e0109/`.
+      - **[DECIDIDO 28/11, D095; hecho en E0110, sin commit] La franja de fans:** entre la identidad y las tarjetas de la imagen de perfil (dentro de «Mi espacio», después de los adornos), que la pisan un poco por abajo; borde rasgado arriba y abajo y una cinta fucsia; decorativa (`aria-hidden`, sin pulsaciones). En el ordenador, de 220 a 300 px de alto; en el móvil, 190. Sustituye a la tira pequeña del margen y su cinta (ocultas por CSS). **Fotos:** en el móvil, el público de la foto en blanco y negro de T056 (`public/img/fans/franja-publico.webp`, 793 × 700, 53 KB, recortada y comprimida por el asistente); **desde 601 px (E0112), la foto de muchos fans de ChatGPT** (`public/img/fans/franja-fans.webp`, 2240 × 600, 45,7 KB, tal cual; T059), con `cover`, sin estirarla. Test en `tests/mi-kme-fans-ordenador.test.js`. Estilos en el bloque «La franja de fans» de `identidad.css`; tests en `tests/mi-kme-fans.test.js`.
+      - **[DECIDIDO 28/11, D096; hecho en E0110, sin commit] Pestañas con material e icono, en todas las páginas:** Mi K-ME blanco, Avatar Studio tela con costura fucsia, Sello Studio papel, Connect pastilla blanca y Mi escenario negro con canto irisado; la página actual, con la esquina doblada en fucsia. Iconos propios de una tinta (`public/img/menu/`), como máscara. El marcado del menú no cambia: todo por CSS, por el `href`. Hasta 1240 px el menú va en su propia fila; en el móvil, en dos. Con el ratón suben 1 px (quietas con movimiento reducido). **El alias antes de la imagen de perfil** desde 601 px (en el móvil, como estaba). Bloque «Pestañas con material» al final de `identidad.css`; tests en `tests/cabecera-pestanas.test.js`.
       - **Cabecera:**
         - el logo, a 80 px de alto (64 en el móvil);
         - la imagen de perfil, a su misma altura, con la misma proporción: la cara del avatar con su encuadre de rostro, o el sello entero;
         - en el móvil, el alias se parte en líneas para que todo quepa en la fila del logo.
       - **Tests:** `tests/mi-kme-espacio.test.js`.
+    - **[PRUEBA 27/11, D089; hecha en E0104, sin commit] Propuesta D «Tu luz, tu historia», solo en «Mi K-ME»:**
+      - fondo de concierto suave;
+      - collage en los márgenes y una entrada de recuerdo, que no reciben pulsaciones y desaparecen en el móvil;
+      - resplandor fijo detrás del avatar y tarjetas opacas;
+      - «Quitar» pequeño.
+      - **Hoja propia:** `public/css/mi-kme-luz.css`.
+      - **Sin tocar:** la cabecera, el logo y las funciones.
+      - **[27/11, E0105, sin commit] Con los recursos de ChatGPT (T056):** 8 WebP locales en `public/img/mi-kme-luz/`, solo como fondos de CSS:
+        - el ambiente de concierto arriba (en el móvil, su variante ligera), desvanecido antes de su público, y la franja del público al pie: el público sale una vez;
+        - la tira de público en blanco y negro y el papel rasgado, con su propio borde, por detrás de las tarjetas;
+        - la cinta (papel de fibras con veladura fucsia) y la entrada (negro con fibras, muescas y canto irisado), por delante, sin tapar texto;
+        - los controles de la página con material: votar (principal), «Quitar…» (secundario) y los cuatro destinos (Mi escenario, entrada con canto irisado; Avatar Studio, tela con costura; Sello Studio, papel y tinta; Connect, nota; *los cuatro destinos se quitaron en D091 y sus materiales se guardan sin usar*). Con el ratón se elevan; al pulsar, se hunden; con movimiento reducido, quietos; el foco, el de toda la app.
+      - **Pendiente:** la decisión de la autora antes de llevarla a otras pantallas.
     - **[PROPUESTA, P031]** Navegación deslizable en el móvil: espera la elección de la autora.
 - **Objetos distintos para cada fan**, para que no haya avatares iguales y den ganas de intercambiar.
 
@@ -809,3 +869,15 @@ Este documento **se puede cambiar** cuando la app avance. Cada cambio se hace as
 | 1.45 | 27/11/2026 | §5.2: «Mi K-ME» como «Mi espacio» (D085), en lugar de la portada de D081; logo de 80 px e imagen de perfil de la cabecera a su altura. |
 | 1.46 | 27/11/2026 | §5.2: HANGUL LIVE 002 y 003 (D086), con el botón «K» y «Clase anterior»; P032 (Kpopis por repasar), propuesta. |
 | 1.47 | 27/11/2026 | §5.2: 5 Kpopis por repasar una clase, una vez al día (D087, antes P032). |
+| 1.48 | 27/11/2026 | §5.1: 21 iconos nuevos para el mensaje de Connect, en cuatro grupos (D088). |
+| 1.49 | 27/11/2026 | §5.2: prueba de la propuesta D «Tu luz, tu historia» en «Mi K-ME» (D089); recursos pendientes (T056). |
+| 1.50 | 27/11/2026 | §5.2: la propuesta D, con las fotos y los materiales de ChatGPT (T056) y los controles de «Mi K-ME» con material (E0105). |
+| 1.51 | 27/11/2026 | §5.2: distribución de «Mi K-ME», variante A «Accesos en fila» (D090): identidad bajo el título, avatar y sello juntos, tesoros y Kpopis en fila, los cuatro accesos en fila y «TÚ DECIDES» al final. |
+| 1.52 | 28/11/2026 | §5.2: «Mi K-ME» sin los cuatro accesos y con la lupa del avatar (D091): «Ver detalles», su ayuda, el panel con «Salir de lupa», ratón, dedo, teclado y Escape; solo para mirar. La propuesta para Connect (emoción opcional y compositor), en la bitácora como P033, sin implementar. |
+| 1.53 | 28/11/2026 | §5.2: en «Mi K-ME», primero Mis Kpopis y después Mis tesoros (D092). |
+| 1.54 | 28/11/2026 | §5.2: «Canjear Kpopis» (D093) y la lupa en Colección «K» (D094); propuestas P034 (tesoros) y P035 (pestañas y fans). |
+| 1.55 | 28/11/2026 | §5.2: la franja de fans en «Mi K-ME» (D095, con foto provisional) y las pestañas con material, con el alias antes de la imagen de perfil (D096). |
+| 1.56 | 28/11/2026 | §5.1: dirección visual A+C de Connect elegida (D097), sin implementar; plan en la bitácora (E0111). |
+| 1.57 | 28/11/2026 | §5.2: la foto de muchos fans en la franja de «Mi K-ME», desde 601 px (T059). |
+| 1.58 | 28/11/2026 | §5.1: Connect A+C sin tocar la base de datos (D098): iniciador y compositor, muro en una columna con el avatar de cuerpo entero y la lupa, filtro por tipo y «Ver más»; la emoción, obligatoria. P036, la emoción opcional, después del 1/12. |
+| 1.59 | 28/11/2026 | §5.2: «Mi escenario» como «Setlist del fan» (D099). §2.8 nuevo: la tipografía común de toda K-ME (D100). |

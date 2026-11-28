@@ -1,0 +1,203 @@
+/* Connect · dirección visual A+C «Tu voz, tu identidad» (D097, E0113; la entrega de ChatGPT
+   entrega-chatgpt-connect-AC-v1/, fuera de Git). Solo la carga Connect (connectController, en
+   estilosExtra). El orden de A y el avatar completo de C, coherente con «Mi K-ME»:
+   1. papel lavanda con las luces del concierto arriba y, en pantallas muy anchas, un recorte de fans
+      con cinta en el margen (decorativos, sin pulsaciones);
+   2. la cabecera con el lema y el iniciador («Crear publicación»);
+   3. el compositor: en la página sin JavaScript; con JavaScript, un diálogo con la cabecera y el pie
+      fijos y una sola zona que se desplaza (el cuerpo);
+   4. el filtro por tipo y el muro en una columna, con tarjetas blancas: el avatar de cuerpo entero
+      sobre papel lila, el tipo como un trazo de rotulador, los iconos grandes y la emoción secundaria.
+   Recursos: los de siempre (public/img/mi-kme-luz/ y la foto de fans de public/img/fans/). El foco es
+   el de toda la app y aquí no hay animaciones. */
+
+/* 1. El fondo */
+.contenido:has(> .connect--ac) {
+  position: relative; isolation: isolate; overflow: clip;
+  background:
+    radial-gradient(circle at 6% 30%, rgb(255 214 240 / .5) 0 1.6rem, transparent 3.4rem),
+    radial-gradient(circle at 94% 22%, rgb(255 255 255 / .45) 0 2rem, transparent 3.8rem),
+    radial-gradient(circle at 92% 70%, rgb(255 214 240 / .45) 0 1.8rem, transparent 3.4rem),
+    #e6dcf6;
+}
+.contenido:has(> .connect--ac)::before {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; aspect-ratio: 5 / 3; pointer-events: none;
+  background: url('/img/mi-kme-luz/fondo-concierto.webp') center top / 100% 100% no-repeat;
+  mask-image: linear-gradient(180deg, #000 0 22%, transparent 45%);
+}
+@media (max-width: 759px) {
+  .contenido:has(> .connect--ac)::before { background-image: url('/img/mi-kme-luz/fondo-concierto-movil.webp'); }
+}
+.connect--ac { position: relative; max-width: 860px; margin-inline: auto; }
+.connect__adornos { position: absolute; inset: 0; pointer-events: none; }
+.connect__adornos > * { display: none; position: absolute; }
+/* El recorte de concierto (la foto de muchos fans, T059) con su cinta, en el margen izquierdo, junto al
+   título. Solo si hay sitio en el margen. */
+@media (min-width: 1400px) {
+  .connect__adornos > * { display: block; }
+  .connect__recorte {
+    left: -262px; top: 0; width: 220px; height: 140px; transform: rotate(-6deg);
+    background: url('/img/fans/franja-fans.webp') 22% 40% / auto 175% no-repeat, #222;
+    border: 6px solid #fff; box-shadow: 0 8px 16px rgb(40 20 60 / .25);
+  }
+  .connect__cinta {
+    left: -250px; top: -12px; width: 92px; height: 24px; transform: rotate(-14deg); opacity: .92;
+    background: linear-gradient(rgb(232 52 117 / .6), rgb(232 52 117 / .6)), url('/img/mi-kme-luz/papel-fibras.webp') center / cover;
+  }
+}
+
+/* 2. La cabecera y el iniciador */
+.connect--ac .connect__cabeza { margin-bottom: 0; padding-bottom: .25rem; border-bottom: 0; }
+.connect--ac .connect__titulo { font-size: var(--kme-t-pagina); }
+.connect--ac .connect__subtitulo { margin: .35rem 0 0; font-size: 1.2rem; font-style: italic; font-weight: 650; color: #2b2530; }
+.iniciador {
+  display: flex; align-items: center; gap: .9rem; margin: 1.25rem 0 1.5rem; padding: .7rem .85rem;
+  background: #fff; border: 1.5px solid #1a1a1a; border-radius: 16px; box-shadow: 0 6px 18px rgb(88 56 140 / .16);
+}
+.iniciador__diseno {
+  flex: none; display: grid; place-items: center; width: 54px; height: 54px; overflow: hidden;
+  border-radius: 12px; background: #ece3f8;
+}
+.iniciador__diseno svg { display: block; width: 50px; height: auto; }
+.iniciador__inicial { font-size: 1.6rem; font-weight: 900; }
+.iniciador__pregunta {
+  flex: 1; min-width: 0; margin: 0; padding-left: .9rem; border-left: 1.5px solid rgb(26 26 26 / .25);
+  font-size: 1.15rem; font-weight: 700; font-style: italic;
+}
+.iniciador__boton { margin: 0; white-space: nowrap; text-decoration: none; border-bottom: 3px solid var(--kme-acento); }
+@media (max-width: 600px) {
+  .iniciador { flex-wrap: wrap; }
+  .iniciador__pregunta { flex-basis: calc(100% - 70px); padding-left: 0; border-left: 0; font-size: 1rem; }
+  .iniciador__boton { flex: 1 1 100%; text-align: center; }
+}
+
+/* 3. El compositor. Sin JavaScript, en la página (un <dialog> abierto, sin la posición absoluta que le
+   da el navegador). Con JavaScript, como diálogo (:modal): cabecera y pie fijos, y el cuerpo es la
+   única zona que se desplaza. En el móvil, a toda la pantalla. */
+.compositor {
+  position: static; display: block; width: 100%; max-width: none; margin: 0 0 1.5rem; padding: 0;
+  border: 1.5px solid #1a1a1a; border-radius: 16px; background: #fff; color: inherit;
+  box-shadow: 0 8px 22px rgb(88 56 140 / .16);
+}
+.compositor:not([open]) { display: none; }
+.compositor:modal {
+  position: fixed; inset: 0; margin: auto; width: min(700px, calc(100% - 2rem)); max-width: none;
+  height: auto; max-height: min(92dvh, 940px); display: flex; flex-direction: column; overflow: hidden;
+}
+.compositor::backdrop { background: rgb(40 20 60 / .5); }
+.compositor .compositor__formulario { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+.compositor__cabeza { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem .75rem; border-bottom: 1.5px solid rgb(26 26 26 / .15); }
+.compositor__titulo { margin: 0; font-size: var(--kme-t-seccion); font-weight: 900; letter-spacing: -.02em; }
+.compositor__cerrar { min-height: 44px; padding: .3rem .7rem; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; font-weight: 800; cursor: pointer; }
+.compositor__cerrar:hover { background: var(--color-rosa-suave); }
+.compositor__cuerpo { display: grid; gap: 1.15rem; flex: 1 1 auto; min-height: 0; padding: 1rem 1.25rem; overflow-y: auto; }
+.compositor__subtitulo { display: block; padding: 0; margin: 0 0 .55rem; font-size: 1rem; font-weight: 900; }
+.compositor__opcional { font-size: .85rem; font-weight: 600; color: #4a4450; }
+.compositor .nota { margin: 0 0 .45rem; font-size: var(--kme-t-ayuda); }
+.compositor__ayuda { margin: 0; padding: .55rem .8rem; border-left: 4px solid var(--kme-acento); border-radius: 0 8px 8px 0; background: #f3edfb; font-size: var(--kme-t-ayuda); font-style: italic; }
+.compositor__pie { display: flex; gap: .75rem; padding: .85rem 1.25rem 1rem; border-top: 1.5px solid rgb(26 26 26 / .15); background: #fff; }
+.compositor__pie .boton { flex: 1; margin: 0; min-height: 48px; }
+.compositor .publicar__boton { border-bottom: 3px solid var(--kme-acento); }
+@media (max-width: 600px) {
+  .compositor:modal { width: 100%; height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0; }
+  .compositor__cabeza, .compositor__cuerpo, .compositor__pie { padding-inline: 1rem; }
+}
+
+/* Los tipos, en pastillas; el elegido, negro con el filo fucsia. */
+.compositor .mensaje__tipos-opciones { gap: .45rem; }
+.compositor .mensaje__tipo { position: relative; padding: .3rem .95rem; border: 1.5px solid rgb(26 26 26 / .4); background: #fff; }
+.compositor .mensaje__tipo input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.compositor .mensaje__tipo:has(input:checked) { background: #1a1a1a; border-color: #1a1a1a; color: #fff; box-shadow: 0 2px 0 var(--kme-acento); }
+
+/* El mensaje: el contador, lo elegido en grande con «× Quitar» y la paleta en pestañas, sin barra propia. */
+.mensaje__contador { margin: -.3rem 0 .45rem; font-weight: 800; text-align: right; }
+.compositor .mensaje-iconos--borrador { gap: .5rem; padding: .6rem; border: 1.5px solid rgb(26 26 26 / .2); border-radius: 12px; }
+.compositor .mensaje__elegido { display: grid; justify-items: center; gap: .25rem; width: auto; height: auto; padding: .45rem .5rem .35rem; border-color: rgb(26 26 26 / .3); background: #fff; }
+.compositor .mensaje__elegido img { width: 44px; height: 44px; }
+.mensaje__quitar { padding: .05rem .45rem; border: 1px solid rgb(26 26 26 / .35); border-radius: 999px; font-size: var(--kme-t-etiqueta); font-weight: 700; white-space: nowrap; }
+.compositor .mensaje__paleta { gap: .55rem; padding: 0; }
+.mensaje__pestanas { display: flex; flex-wrap: wrap; gap: .35rem; }
+.mensaje__pestana {
+  min-height: 40px; padding: .3rem .8rem; border: 1.5px solid rgb(26 26 26 / .35); border-radius: 999px;
+  background: #fff; color: #1a1a1a; font: inherit; font-size: .85rem; font-weight: 800; cursor: pointer;
+}
+.mensaje__pestana[aria-selected="true"] { background: #1a1a1a; border-color: #1a1a1a; color: #fff; box-shadow: 0 2px 0 var(--kme-acento); }
+.compositor .mensaje__iconos { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: .4rem; }
+.compositor .mensaje__icono { width: 100%; height: 52px; border-radius: 12px; }
+.compositor .mensaje__icono img { width: 30px; height: 30px; }
+
+/* Cómo te sientes: en el ordenador, una cuadrícula compacta (de un vistazo); en el móvil, la fila que
+   se desliza de siempre (estilos.css). */
+@media (min-width: 960px) {
+  .compositor .emociones { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .4rem; }
+  .compositor .emocion { gap: .4rem; padding: .25rem .45rem .25rem .25rem; font-size: .85rem; border-radius: 12px; }
+  .compositor .emocion img { width: 32px; height: 32px; }
+}
+
+/* 4. El filtro y el muro */
+.connect--ac .muro__titulo { font-size: var(--kme-t-seccion); font-weight: 900; }
+.muro__filtros { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; }
+.muro__filtros a {
+  display: inline-flex; align-items: center; min-height: 40px; padding: .3rem .85rem;
+  border: 1.5px solid rgb(26 26 26 / .35); border-radius: 999px; background: #fff; color: #1a1a1a;
+  font-size: .9rem; font-weight: 800; text-decoration: none;
+}
+.muro__filtros a:hover { background: var(--color-rosa-suave); }
+.muro__filtros a[aria-current="page"] { background: #1a1a1a; border-color: #1a1a1a; color: #fff; box-shadow: 0 2px 0 var(--kme-acento); }
+.muro__vuelta { margin: 0 0 1rem; }
+.muro__pie { margin: 1.25rem 0 0; text-align: center; }
+.muro__mas { margin: 0; }
+
+.connect--ac .publicacion {
+  grid-template-columns: auto minmax(0, 1fr); gap: 1.1rem; padding: 1rem 1.1rem;
+  background: #fff; border: 1.5px solid rgb(26 26 26 / .2); border-radius: 18px; box-shadow: 0 8px 22px rgb(88 56 140 / .14);
+}
+.publicacion__diseno { display: grid; justify-items: center; align-content: start; gap: .45rem; min-width: 0; }
+.publicacion__diseno[data-lupa] { position: relative; }
+/* El avatar de cuerpo entero, sobre papel lila con las rayitas fucsias del logo. */
+.connect--ac .publicacion .photocard--avatar {
+  position: relative; width: 128px; height: 168px; border: 0; border-radius: 14px;
+  background: radial-gradient(ellipse at 50% 38%, #fff 0 12%, #f6e8f8 40%, #ddd0f1 85%);
+}
+.connect--ac .publicacion .photocard--avatar svg { width: 100%; height: 100%; }
+.connect--ac .publicacion .photocard--avatar::before {
+  content: ""; position: absolute; left: 10px; top: 10px; bottom: auto; width: 3.4px; height: 11px;
+  border-radius: 2px; background: var(--kme-acento); box-shadow: 6px 2px 0 var(--kme-acento); transform: rotate(-35deg);
+}
+.connect--ac .publicacion .photocard--sello { width: 96px; height: auto; }
+.connect--ac .publicacion__alias { font-size: var(--kme-t-tarjeta); font-weight: 900; }
+.publicacion__contenido { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: .55rem 0 .8rem; }
+.connect--ac .mensaje-publicado { flex: 1 1 auto; gap: .5rem .8rem; margin: 0; }
+/* El tipo, como un trazo de rotulador rosa (texto negro: contraste alto). */
+.connect--ac .mensaje-publicado__tipo {
+  padding: .3rem .8rem; border: 0; border-radius: 3px; background: #f6b7d2; font-size: .85rem;
+  clip-path: polygon(2% 12%, 30% 4%, 70% 9%, 98% 2%, 100% 55%, 97% 94%, 60% 88%, 25% 97%, 0 90%);
+}
+.connect--ac .mensaje-iconos { gap: .5rem; }
+.connect--ac .mensaje-iconos img { width: 40px; height: 40px; }
+/* La emoción, secundaria: una etiqueta con borde de puntos. */
+.connect--ac .publicacion__emocion { margin: 0; padding: .25rem .7rem .25rem .3rem; border: 1.5px dashed rgb(26 26 26 / .45); border-radius: 10px; background: #fff; font-size: .9rem; }
+.connect--ac .publicacion__emocion img { width: 32px; height: 32px; }
+/* La lupa del muro: «Ver detalles» compacto, bajo la photocard. */
+.publicacion__diseno .lupa__abrir { min-height: 36px; padding: .2rem .65rem .2rem .45rem; border-width: 1.5px; font-size: .8rem; }
+.publicacion__diseno .lupa__icono { width: 16px; height: 16px; }
+.connect--ac > .muro > .lupa__ayuda { margin: 0 0 .8rem; font-size: var(--kme-t-ayuda); font-style: italic; color: #3d3740; }
+@media (max-width: 520px) {
+  .connect--ac .publicacion { gap: .75rem; padding: .85rem; }
+  .connect--ac .publicacion .photocard--avatar { width: 92px; height: 121px; }
+  .connect--ac .publicacion .photocard--sello { width: 72px; }
+  .connect--ac .mensaje-iconos img { width: 32px; height: 32px; }
+}
+/* Con la letra muy grande para el ancho de la pantalla (E0114: el móvil con la letra al 200 %), nada se
+   sale por el lado: cada publicación va en una columna (el diseño encima), «Crear publicación» puede
+   partirse y la cabecera y el pie del compositor bajan de fila. La consulta va en em, que sigue el
+   tamaño de letra elegido en el navegador: con la letra normal, solo por debajo de 352 px. */
+@media (max-width: 22em) {
+  .connect--ac .publicacion { grid-template-columns: minmax(0, 1fr); }
+  .publicacion__diseno { justify-items: start; }
+  .iniciador__boton { white-space: normal; }
+  .compositor__cabeza, .compositor__pie { flex-wrap: wrap; }
+  .compositor__pie .boton { flex: 1 1 100%; }
+  /* Las emociones de la fila deslizable crecen con su nombre (sin pisar la de al lado). */
+  .compositor .emocion { width: auto; min-width: 92px; max-width: 11em; }
+}

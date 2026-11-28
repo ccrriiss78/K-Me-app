@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Pregunta: el signo de interrogación, gordito y redondeado. Una tinta. -->
+  <path d="M8.3 8.4a3.7 3.7 0 1 1 5.6 3.2c-1.2.7-1.9 1.5-1.9 3v.9" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="12" cy="19.6" r="1.8"/>
+</svg>

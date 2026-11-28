@@ -16,6 +16,22 @@
   --color-rosa-suave: #fdecef;
   --radio: 12px;
 
+  /* Tipografía común (D100, E0114). Una sola familia para toda la interfaz: la de siempre de la app
+     (la letra del sistema) con los respaldos del hangul; sin fuentes nuevas ni servicios externos.
+     Y una escala compartida por todas las pantallas, del móvil al ordenador:
+     título de página, de sección y de tarjeta, texto, ayudas, etiquetas y botones.
+     El editor de avatar repite estos valores en su hoja (kme-muestras.css), porque su muestra se abre
+     sin la app; tests/tipografia.test.js comprueba que coinciden. Los dibujos (sellos, avatares, logo)
+     conservan su propia letra. */
+  --kme-fuente: system-ui, -apple-system, "Segoe UI", Roboto, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --kme-t-pagina: clamp(2rem, 1.35rem + 2.4vw, 3rem);
+  --kme-t-seccion: clamp(1.35rem, 1.15rem + .8vw, 1.6rem);
+  --kme-t-tarjeta: clamp(1.1rem, 1rem + .35vw, 1.25rem);
+  --kme-t-texto: 1rem;
+  --kme-t-ayuda: .85rem;
+  --kme-t-etiqueta: .8rem;
+  --kme-t-boton: 1rem;
+
   /* Connect (D038): cambia aquí el aspecto del muro sin tocar nada más. */
   --connect-ancho: 1120px;         /* ancho máximo de Connect (muro + panel de publicar) */
   --connect-lateral: 320px;        /* ancho del panel «Publicar» en el ordenador */
@@ -39,11 +55,14 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--kme-fuente);
+  font-size: var(--kme-t-texto);
   color: var(--color-texto);
   background: var(--color-fondo);
   line-height: 1.5;
 }
+/* Los controles, con la letra de la página (el navegador les pone la suya). */
+button, input, select, textarea { font-family: inherit; }
 
 .cabecera {
   display: flex;
@@ -90,7 +109,9 @@ body {
   padding: 1.5rem;
 }
 
-h1 { margin-top: 0; font-size: 1.5rem; }
+h1 { margin-top: 0; font-size: var(--kme-t-pagina); }
+h2 { font-size: var(--kme-t-seccion); }
+h3 { font-size: var(--kme-t-tarjeta); }
 
 /* Páginas de entrada («Entrar» y «Crear cuenta», T014): sin barra de cabecera. La marca (logo
    muy grande y lema) va dentro de la tarjeta: en el móvil, encima del formulario; desde 960 px de
@@ -196,8 +217,8 @@ h1 { margin-top: 0; font-size: 1.5rem; }
 .datos dt { font-weight: 600; }
 .datos dd { margin: 0; }
 
-.nota { color: var(--color-texto-suave); font-size: 0.9rem; }
-.nota--campo { margin: 0; font-size: 0.85rem; } /* ayuda pegada a un campo del formulario */
+.nota { color: var(--color-texto-suave); font-size: var(--kme-t-ayuda); }
+.nota--campo { margin: 0; font-size: var(--kme-t-ayuda); } /* ayuda pegada a un campo del formulario */
 .enlace { color: var(--color-marca-oscuro); }
 
 .pie { padding: 1rem; text-align: center; color: var(--color-texto-suave); font-size: 0.85rem; }
@@ -210,7 +231,7 @@ h1 { margin-top: 0; font-size: 1.5rem; }
 /* ===== Connect (D038): el muro de los fans ===== */
 .connect { width: 100%; max-width: var(--connect-ancho); }
 .connect__cabeza { margin-bottom: 1rem; }
-.connect__titulo { font-size: 2rem; margin: 0; letter-spacing: -0.02em; }
+.connect__titulo { font-size: var(--kme-t-pagina); margin: 0; letter-spacing: -0.02em; }
 .connect__subtitulo { margin: 0.25rem 0 0; color: var(--color-texto-suave); }
 
 /* Formulario de publicar: una emoción del catálogo, en «pastillas» con su carita. */
@@ -275,8 +296,9 @@ h1 { margin-top: 0; font-size: 1.5rem; }
 .mensaje .nota { font-size: 0.8rem; margin: 0.25rem 0 0.6rem; }
 .mensaje__desplegables { display: grid; gap: 0.4rem; }
 .mensaje__desplegable { display: grid; grid-template-columns: 4.5rem 1fr; align-items: center; gap: 0.5rem; font-size: 0.85rem; font-weight: 700; }
-.mensaje__paleta { display: grid; gap: 0.6rem; max-height: 15rem; overflow-y: auto; padding: 0.1rem 0.25rem 0.1rem 0.1rem; }
-.mensaje__titulo-grupo { margin: 0 0 0.25rem; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+/* La paleta, sin barra de desplazamiento propia (D097): va por grupos, en pestañas (connect-ac.css). */
+.mensaje__paleta { display: grid; gap: 0.6rem; padding: 0.1rem 0.25rem 0.1rem 0.1rem; }
+.mensaje__titulo-grupo { margin: 0 0 0.25rem; font-size: var(--kme-t-etiqueta); font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
 .mensaje__iconos { display: flex; flex-wrap: wrap; gap: 0.3rem; }
 .mensaje__icono,
 .mensaje__elegido {
@@ -314,34 +336,13 @@ h1 { margin-top: 0; font-size: 1.5rem; }
 .mensaje-publicado .mensaje-iconos { margin: 0; }
 .mensaje-publicado__tipo {
   padding: 0.2rem 0.6rem; border: 1.5px solid #000; border-radius: 999px; background: var(--color-rosa-suave);
-  color: #000; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
+  color: #000; font-size: var(--kme-t-etiqueta); font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
 }
 .mensaje-iconos img { display: block; width: var(--connect-mensaje-icono); height: var(--connect-mensaje-icono); }
 .mensaje-iconos--borrador { margin: 0 0 0.6rem; }
 
-/* Ordenador: el muro a la izquierda y «Publicar» en un panel a la derecha que se queda fijo al
-   bajar, para ver el muro nada más entrar. Las emociones, a dos columnas y más compactas. */
-@media (min-width: 960px) {
-  .connect__columnas {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--connect-lateral);
-    grid-template-areas: "muro lateral";
-    gap: 1.5rem;
-    align-items: start;
-  }
-  /* Si el panel es más alto que la pantalla (con el mensaje abierto), se desplaza por dentro: así el
-     botón «Publicar» siempre se puede alcanzar. */
-  .connect__lateral { grid-area: lateral; position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; }
-  .connect__columnas > .muro { grid-area: muro; }
-  .connect__lateral .publicar { margin-bottom: 0; padding: 1rem; }
-  .connect__lateral .publicar__pregunta { font-size: 1.05rem; margin-bottom: 0.6rem; }
-  .connect__lateral .emociones { grid-template-columns: 1fr 1fr; gap: 0.4rem; }
-  .connect__lateral .emocion { padding: 0.25rem 0.4rem 0.25rem 0.25rem; font-size: 0.82rem; gap: 0.4rem; border-radius: 12px; }
-  .connect__lateral .emocion img { width: 32px; height: 32px; }
-  .connect__lateral .publicar__pie { margin-top: 0.75rem; gap: 0.6rem; }
-  .connect__lateral .publicar__pie .nota { font-size: 0.8rem; flex-basis: 100%; }
-  .connect__lateral .publicar__boton { width: 100%; }
-}
+/* Desde D097 (E0113) no hay una columna lateral fija con «Publicar»: el compositor se abre con «Crear
+   publicación» (la dirección A+C, en connect-ac.css). */
 
 /* Móvil y pantallas medianas: «Publicar» arriba, con las emociones en una sola fila que se desliza
    con el dedo (icono encima y nombre debajo), para que el muro se vea enseguida. */
@@ -360,7 +361,7 @@ h1 { margin-top: 0; font-size: 1.5rem; }
     width: 92px;
     padding: 0.45rem 0.35rem;
     text-align: center;
-    font-size: 0.78rem;
+    font-size: var(--kme-t-etiqueta);
     scroll-snap-align: start;
   }
   .emocion img { width: 36px; height: 36px; }
@@ -369,7 +370,7 @@ h1 { margin-top: 0; font-size: 1.5rem; }
 }
 
 /* El muro */
-.muro__titulo { font-size: 1.25rem; margin: 0 0 0.75rem; }
+.muro__titulo { font-size: var(--kme-t-seccion); margin: 0 0 0.75rem; }
 .muro__vacio { padding: 1.5rem; text-align: center; color: var(--color-texto-suave); border: 2px dashed var(--color-borde); border-radius: var(--radio); }
 .muro__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
 .publicacion {
@@ -540,8 +541,8 @@ h1 { margin-top: 0; font-size: 1.5rem; }
   box-shadow: 5px 6px 0 #ede0cb;
 }
 .studio-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
-.studio-antetitulo { font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 .6rem; }
-.studio-cabecera h1 { font-size: clamp(2rem, 4.5vw, 3.5rem); line-height: 1.1; letter-spacing: -.045em; margin: 0 0 .6rem; }
+.studio-antetitulo { font-size: var(--kme-t-etiqueta); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 .6rem; }
+.studio-cabecera h1 { font-size: var(--kme-t-pagina); line-height: 1.1; letter-spacing: -.045em; margin: 0 0 .6rem; }
 .studio-intro { margin: 0; font-size: 1.05rem; }
 .studio-rayitas { display: inline-block; margin-left: .2em; color: var(--color-marca); font-style: italic; letter-spacing: -.14em; }
 .studio-etiqueta { border: 1px solid var(--studio-tinta); padding: .45rem .8rem; background: #f5bfd3; font-weight: 700; transform: rotate(3deg); }
@@ -592,7 +593,7 @@ h1 { margin-top: 0; font-size: 1.5rem; }
 .sello-editor__nombre > label { font-weight: 750; }
 .sello-bloque { min-width: 0; max-width: 100%; margin: 0; padding: 1.05rem 1.1rem 1.1rem; border: 1px solid var(--studio-linea); border-radius: 10px; background: #fff; }
 .sello-bloque > legend { max-width: 100%; padding: 0 .4rem; font-size: 1.05rem; font-weight: 800; }
-.sello-bloque__numero { color: #5a5a5a; font-size: .73rem; margin-right: .35rem; font-variant-numeric: tabular-nums; }
+.sello-bloque__numero { color: #5a5a5a; font-size: var(--kme-t-etiqueta); margin-right: .35rem; font-variant-numeric: tabular-nums; }
 .sello-bloque > p:first-of-type { margin-top: 0; }
 .sello-avatar-pendiente { border-left: 3px solid #c5b1e3; padding-left: .8rem; font-size: .9rem; }
 .sello-encuadre-titulo { font-weight: 700; font-size: .87rem; margin-bottom: .5rem; }
@@ -619,7 +620,7 @@ h1 { margin-top: 0; font-size: 1.5rem; }
 .sello-editor__mas summary { cursor: pointer; color: var(--color-error-texto); padding: .6rem .2rem; font-weight: 700; }
 .studio-crear { display: inline-flex; gap: 1rem; align-items: center; }
 .sellos-vacio { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 2rem; align-items: center; margin: 1rem 0; padding: clamp(1rem, 4vw, 3rem); border: 1px dashed var(--studio-linea); border-radius: 12px; background: #fff; }
-.sellos-vacio h2 { font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: -.025em; margin: 0; }
+.sellos-vacio h2 { font-size: var(--kme-t-seccion); letter-spacing: -.025em; margin: 0; }
 .sellos-vacio__marca { position: relative; padding: 20px; background: #ede0cb; text-align: center; transform: rotate(-4deg); }
 .sellos-vacio__marca img { display: block; margin: auto; max-width: 100%; height: auto; }
 .sellos-vacio__estrella { position: absolute; top: -24px; right: -18px; color: var(--color-marca); font-size: 3rem; }
@@ -630,10 +631,10 @@ h1 { margin-top: 0; font-size: 1.5rem; }
 .sello-card__abrir:focus-visible { outline-offset: -5px; }
 .sello-card__papel { position: relative; display: grid; place-items: center; padding: 1.6rem 1rem 1.2rem; background: #ede0cb; border-radius: 5px; min-height: 280px; }
 .sello-card__papel::before { content: ""; position: absolute; top: -7px; width: 68px; height: 18px; background: #f5bfd3; transform: rotate(-3deg); }
-.sello-card__numero { position: absolute; top: .4rem; left: .5rem; font-size: .7rem; font-weight: 750; }
+.sello-card__numero { position: absolute; top: .4rem; left: .5rem; font-size: var(--kme-t-etiqueta); font-weight: 750; }
 .sello-card__papel .sello { width: 150px; max-width: 100%; height: auto; transition: transform .15s ease; }
 .sello-card__abrir:hover .sello { transform: translateY(-3px); }
-.sellos-lista__nombre { display: block; font-size: 1.08rem; font-weight: 800; margin: .9rem 0 .25rem; overflow-wrap: anywhere; }
+.sellos-lista__nombre { display: block; font-size: var(--kme-t-tarjeta); font-weight: 800; margin: .9rem 0 .25rem; overflow-wrap: anywhere; }
 .sello-card__editar { display: flex; justify-content: space-between; font-size: .82rem; color: #5a5a5a; }
 .sello-card__acciones { padding: 0 1rem 1rem; }
 .sello-card__acciones .boton { width: 100%; }

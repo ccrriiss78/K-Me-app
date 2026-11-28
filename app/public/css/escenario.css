@@ -4,14 +4,14 @@
    el lema en amarillo, como la luz de un lightstick. Colores: los de la marca y la interfaz. */
 
 .tarjeta.escenario { max-width: 760px; }
-.escenario__miga { margin: 0 0 .8rem; font-size: .9rem; }
+.escenario__miga { margin: 0 0 .8rem; font-size: var(--kme-t-ayuda); }
 .escenario__entrada { font-size: 1.05rem; }
-.escenario__subtitulo { margin: 1.5rem 0 .8rem; font-size: 1.15rem; font-weight: 900; letter-spacing: -.02em; }
+.escenario__subtitulo { margin: 1.5rem 0 .8rem; font-size: var(--kme-t-seccion); font-weight: 900; letter-spacing: -.02em; }
 
-/* Etiquetas de estado: «Sin empezar», «En curso: 1 de 3», «Completado el…». */
+/* Etiquetas de estado: «Sin empezar», «En curso», «Completado el…». */
 .etiqueta {
   display: inline-block; margin: 0 .4rem .4rem 0; padding: .2rem .6rem;
-  border: 1px solid var(--kme-tinta); background: #fff; font-size: .8rem; font-weight: 800;
+  border: 1px solid var(--kme-tinta); background: #fff; font-size: var(--kme-t-etiqueta); font-weight: 800;
 }
 .etiqueta--hecho { background: var(--kme-tinta); color: #fff; box-shadow: 2px 2px 0 var(--kme-acento); }
 
@@ -24,11 +24,10 @@
 .reto-cartel__lema, .reto-tarjeta__lema { color: #ffd000; }
 .reto-cartel__lema { font-weight: 800; }
 
-/* «Mi escenario»: la tarjeta de cada reto. */
-.retos { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1.5rem; }
+/* «Mi escenario»: la tarjeta de cada reto (desde D099, cada tema del setlist; su bloque, más abajo). */
 .reto-tarjeta { border: 1px solid var(--kme-tinta); background: #fff; }
 .reto-tarjeta__cartel { box-shadow: none; }
-.reto-tarjeta__titulo { margin: 0; font-size: 1.6rem; font-weight: 900; letter-spacing: -.03em; line-height: 1.1; }
+.reto-tarjeta__titulo { margin: 0; color: #fff; font-size: var(--kme-t-tarjeta); font-weight: 900; letter-spacing: -.02em; line-height: 1.15; }
 .reto-tarjeta__lema { margin: .3rem 0 0; font-weight: 800; }
 .reto-tarjeta__cuerpo { padding: 1rem 1.25rem 1.25rem; }
 .reto-tarjeta__estado { margin: 0 0 .6rem; }
@@ -52,16 +51,16 @@
 .expresion__lectura { color: var(--color-texto-suave); font-weight: 700; }
 .expresion__traduccion { font-weight: 800; }
 .expresion__explicacion { font-size: .95rem; }
-.expresion__fuente { font-size: .8rem; color: var(--color-texto-suave); }
+.expresion__fuente { font-size: var(--kme-t-etiqueta); color: var(--color-texto-suave); }
 .expresion__fuente .enlace { overflow-wrap: anywhere; }
-.aviso--revision { margin-top: 1rem; background: #fff; border: 1px dashed var(--kme-contorno); font-size: .9rem; }
+.aviso--revision { margin-top: 1rem; background: #fff; border: 1px dashed var(--kme-contorno); font-size: var(--kme-t-ayuda); }
 .reto-accion { margin-top: 1.25rem; }
 .reto-accion p { margin: .6rem 0 0; }
 
 /* Una pregunta: las opciones, grandes y fáciles de pulsar. */
-.progreso { margin: 0 0 1rem; font-weight: 700; font-size: .9rem; }
+.progreso { margin: 0 0 1rem; font-weight: 700; font-size: var(--kme-t-ayuda); }
 .pregunta__opciones { margin: 0; padding: 0; border: 0; display: grid; gap: .6rem; }
-.pregunta__texto { margin: 0 0 .9rem; padding: 0; font-size: 1.15rem; font-weight: 800; }
+.pregunta__texto { margin: 0 0 .9rem; padding: 0; font-size: var(--kme-t-tarjeta); font-weight: 800; }
 .opcion {
   display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .9rem; min-height: 56px;
   padding: .6rem 1rem; background: #fff; border: 1.5px solid var(--kme-contorno); border-radius: 6px; cursor: pointer;
@@ -82,7 +81,7 @@
 .resultado [lang="ko"] { font-size: 1.15em; font-weight: 800; }
 .resultado--bien { border-color: var(--kme-acento); background: var(--color-rosa-suave); box-shadow: 4px 4px 0 var(--kme-acento); }
 .resultado--mal { border-color: var(--kme-contorno); background: var(--color-fondo); }
-.resultado__pregunta { font-size: .9rem; }
+.resultado__pregunta { font-size: var(--kme-t-ayuda); }
 .resultado__texto { font-weight: 700; }
 
 /* El final: el tesoro ganado (el dibujo ya lleva su halo lavanda) y los enlaces. */
@@ -91,7 +90,7 @@
   background: #fff; border: 1px solid var(--kme-tinta); box-shadow: 5px 5px 0 #ffd000;
 }
 .final__tesoro { flex: none; width: 120px; height: auto; }
-.final__titulo { margin: 0 0 .6rem; font-size: 1.15rem; font-weight: 900; }
+.final__titulo { margin: 0 0 .6rem; font-size: var(--kme-t-tarjeta); font-weight: 900; }
 .final__kpopis { display: flex; align-items: center; gap: .4rem; margin: 0 0 .6rem; font-weight: 800; }
 .final__acciones { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; }
 .final__acciones .boton { margin: 0; }
@@ -126,7 +125,6 @@
 
 @media (max-width: 600px) {
   .final::before { left: 50%; }
-  .reto-cartel h1 { font-size: 1.35rem; }
   .reto-cartel__lema { display: block; }
   .reto-cartel__punto { display: none; }
   .final { flex-direction: column; text-align: center; }
@@ -168,3 +166,30 @@
 /* «Clase anterior», para repasar: un botón secundario, con su flecha. */
 .reto-atras { margin: 0 0 .75rem; }
 .reto-atras .boton, .final__acciones .boton-atras { margin: 0; }
+
+/* SETLIST DEL FAN (propuesta B, D099; E0114). Las clases son los temas de un setlist: el número, grande,
+   en el cartel negro, junto al título y el lema. La clase EN CURSO destaca con el borde fucsia de la
+   marca, la etiqueta en mayúsculas («En curso» en el texto, para los lectores de pantalla), su progreso
+   en texto y «Seguir», más grande y con la sombra fucsia. Las demás se ven igual de nítidas y siguen
+   disponibles: aquí no se atenúa, ni se apaga el color, ni se bloquea nada. */
+.setlist { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1.6rem; }
+.setlist__tema .reto-tarjeta__cartel { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; align-items: center; }
+.setlist__numero {
+  grid-row: span 2; min-width: 2ch; color: #fff; font-size: 2.6rem; font-weight: 900; line-height: 1;
+  letter-spacing: -.04em; font-variant-numeric: tabular-nums;
+}
+.setlist__tema .reto-tarjeta__titulo, .setlist__tema .reto-tarjeta__lema { grid-column: 2; overflow-wrap: anywhere; }
+.setlist__tema--en-curso { border: 3px solid var(--kme-acento); box-shadow: 6px 6px 0 var(--kme-acento); }
+.setlist__tema--en-curso .setlist__numero { color: var(--kme-acento); }
+.etiqueta--en-curso { border-color: var(--kme-acento); background: var(--kme-acento); color: #000; text-transform: uppercase; letter-spacing: .08em; font-weight: 900; }
+.setlist__progreso { margin: 0 0 .7rem; font-weight: 800; }
+.setlist__seguir {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 52px; padding: .6rem 1.7rem;
+  font-size: var(--kme-t-boton); font-weight: 900; letter-spacing: .02em; box-shadow: 4px 4px 0 var(--kme-acento);
+}
+.setlist__seguir::after { content: "→"; content: "→" / ""; font-size: 1.15em; line-height: 1; }
+@media (max-width: 600px) {
+  .setlist__numero { font-size: 2.1rem; }
+  .setlist__seguir { width: 100%; }
+}
+/* fin setlist */
