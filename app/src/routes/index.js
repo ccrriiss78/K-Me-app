@@ -5,7 +5,7 @@ import { mostrarEntrar, procesarEntrar, cerrarSesion } from '../controllers/auth
 import { mostrarRegistro, procesarRegistro } from '../controllers/registroController.js';
 import { mostrarMiKme } from '../controllers/miKmeController.js';
 import {
-  mostrarMuro, publicar, reaccionar, quitarReacciones, eliminarPublicacion,
+  mostrarMuro, publicar, reaccionar, quitarReacciones, eliminarPublicacion, participarReto,
 } from '../controllers/connectController.js';
 import {
   mostrarSellos, nuevoSello, crearSello, abrirSello, guardarSello, duplicarSello, eliminarSello, vistaPrevia, borrarSellos,
@@ -20,6 +20,9 @@ import { mostrarCatalogo as mostrarCatalogoCanje, canjear as canjearPieza } from
 import {
   mostrarEscenario, mostrarReto, mostrarPregunta, responderPregunta,
 } from '../controllers/escenarioController.js';
+import {
+  mostrarEncuentro, estadoEncuentro, aportarEncuentro, recogerPremio,
+} from '../controllers/encuentroController.js';
 import { requiereSesion, requiereSesionOJson } from '../middleware/requiereSesion.js';
 import { comprobarCsrf } from '../middleware/csrf.js';
 import { limiteIntentosLogin, limiteRegistro } from '../middleware/limiteIntentos.js';
@@ -50,10 +53,18 @@ rutas.post('/connect/publicaciones', requiereSesion, comprobarCsrf, publicar);
 rutas.post('/connect/publicaciones/:id/reacciones', requiereSesion, comprobarCsrf, reaccionar);
 rutas.post('/connect/publicaciones/:id/reacciones/quitar', requiereSesion, comprobarCsrf, quitarReacciones);
 rutas.post('/connect/publicaciones/:id/eliminar', requiereSesion, comprobarCsrf, eliminarPublicacion);
+// El reto de Connect (E0115): participar publica y da su recompensa una sola vez.
+rutas.post('/connect/retos/:id/participar', requiereSesion, comprobarCsrf, participarReto);
 
 // Mi escenario (D062): los retos, de momento la miniclase HANGUL LIVE 001. Todo privado; responder,
 // con CSRF. El servidor decide si se acierta y entrega la recompensa (una sola vez).
 rutas.get('/escenario', requiereSesion, mostrarEscenario);
+// Los encuentros (E0115): «PRIMER ENCORE». Van antes que «:reto». «estado», aportar y recoger también
+// responden JSON (public/js/encuentro.js): sin sesión, 401 en JSON.
+rutas.get('/escenario/encuentros/:id', requiereSesion, mostrarEncuentro);
+rutas.get('/escenario/encuentros/:id/estado', requiereSesionOJson, estadoEncuentro);
+rutas.post('/escenario/encuentros/:id/aportar', requiereSesionOJson, comprobarCsrf, aportarEncuentro);
+rutas.post('/escenario/encuentros/:id/recoger', requiereSesionOJson, comprobarCsrf, recogerPremio);
 rutas.get('/escenario/:reto', requiereSesion, mostrarReto);
 rutas.get('/escenario/:reto/preguntas/:numero', requiereSesion, mostrarPregunta);
 rutas.post('/escenario/:reto/preguntas/:numero', requiereSesion, comprobarCsrf, responderPregunta);

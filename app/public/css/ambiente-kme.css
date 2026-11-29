@@ -1,0 +1,156 @@
+/* Dirección artística compartida, 28/11/2026. Solo presentación: los datos, formularios,
+   catálogos y funciones siguen en sus módulos. Materiales ya entregados para K-ME. */
+:root {
+  --kme-fibra: url('/img/mi-kme-luz/papel-fibras.webp');
+  --kme-tela: url('/img/mi-kme-luz/tela-algodon.webp');
+  --kme-iris: url('/img/mi-kme-luz/lamina-irisada.webp');
+  --kme-sombra-papel: 0 8px 24px rgb(52 29 74 / .09);
+}
+.kme-antetitulo { margin: 0 0 .6rem; font-size: var(--kme-t-etiqueta); font-weight: 800; letter-spacing: .14em; }
+.kme-cabecera h1 { margin: 0; font-size: var(--kme-t-pagina); line-height: 1.15; letter-spacing: -.045em; font-weight: 900; }
+.kme-entrada { margin: .7rem 0 0; font-size: 1.05rem; }
+.kme-cabecera { position: relative; }
+
+/* Mi escenario: une el cartel del concierto con el papel de un setlist. */
+.contenido:has(> .escenario) {
+  background: radial-gradient(ellipse at 6% 3%, #f8deee 0, transparent 42%), #e9e0f3;
+}
+.tarjeta.escenario:has(> .setlist) {
+  max-width: 1080px; padding: 0; border: 0; background: transparent; box-shadow: none;
+}
+/* Sin overflow oculto (29/11): con la letra al 200 % el título no cabía y se recortaba. La cabecera crece
+   con su contenido; el canto irisado lleva su propia esquina redonda. */
+.escenario__cabecera {
+  isolation: isolate; min-height: 230px; padding: 2.3rem 2.5rem;
+  border: 1px solid #302333; border-radius: 20px 20px 6px 6px; color: #fff;
+  background: linear-gradient(90deg, rgb(25 17 31 / .96), rgb(36 22 44 / .87) 56%, rgb(36 22 44 / .23)),
+    url('/img/fans/franja-fans.webp') center 42% / cover;
+  box-shadow: var(--kme-sombra-papel);
+}
+.escenario__cabecera::after {
+  content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 12px;
+  background: var(--kme-iris) center / cover; border-left: 1px dashed rgb(255 255 255 / .7);
+  border-radius: 0 20px 6px 0;
+}
+.escenario__cabecera .kme-antetitulo { color: #ffc6de; }
+.escenario__cabecera h1 { color: #fff; overflow-wrap: anywhere; hyphens: auto; }
+.escenario__lema { margin: .6rem 0; font-weight: 750; font-style: italic; font-size: 1.2rem; }
+.escenario__cabecera .escenario__entrada { max-width: 49ch; margin-bottom: 0; color: #f6eef8; font-size: 1rem; }
+.escenario > .setlist {
+  position: relative; margin: 1.8rem .7rem 0; padding: 2rem;
+  border: 1px solid #d2c6d9; border-radius: 5px 5px 15px 15px;
+  background: linear-gradient(rgb(255 253 250 / .95), rgb(255 253 250 / .95)), var(--kme-fibra) center / 500px;
+  box-shadow: 0 8px 20px rgb(61 36 79 / .1); gap: 1.2rem;
+}
+.escenario > .setlist::before {
+  content: ''; position: absolute; width: 98px; height: 24px; top: -12px; left: calc(50% - 49px);
+  background: linear-gradient(rgb(232 52 117 / .5), rgb(232 52 117 / .5)), var(--kme-fibra) center / cover;
+  transform: rotate(-3deg); pointer-events: none;
+}
+.escenario .setlist__tema {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  border-radius: 9px; border-color: #c6b9cd; box-shadow: 0 3px 0 rgb(54 31 72 / .06); min-width: 0;
+}
+.escenario .setlist__tema .reto-tarjeta__cartel {
+  padding: 1.4rem; border-right: 1px dashed #c6b9cd; border-radius: 8px 0 0 8px;
+  background: linear-gradient(rgb(33 26 39 / .96), rgb(33 26 39 / .96)), var(--kme-fibra) center / cover;
+  align-content: center; grid-template-rows: auto auto; row-gap: .3rem;
+}
+.escenario .setlist__tema .reto-tarjeta__cartel::before,
+.escenario .setlist__tema .reto-tarjeta__cartel::after { display: none; }
+/* Solo el color (29/11): el tamaño del número es del setlist (escenario.css), con su versión móvil. */
+.escenario .setlist__numero { color: #dec8ee; }
+.escenario .reto-tarjeta__lema { color: #f4cddd; font-weight: 650; }
+.escenario .reto-tarjeta__cuerpo { padding: 1.2rem 1.4rem; }
+.escenario .recompensa { align-items: flex-start; font-size: .9rem; }
+.escenario .recompensa__tesoro { width: 36px; }
+.escenario .setlist__tema--en-curso { border: 3px solid var(--kme-acento); box-shadow: 0 0 0 5px #fbe3ee, 0 8px 20px rgb(170 34 91 / .13); }
+.escenario .setlist__tema--en-curso .reto-tarjeta__cartel { border-right-color: var(--kme-acento); }
+.escenario .setlist__tema--en-curso .setlist__numero { color: #ff8dbc; }
+.escenario .setlist__seguir { background: #211a27; color: #fff; margin-top: .8rem; }
+.escenario .setlist__seguir:hover { background: #3f273b; }
+/* En las clases, el ambiente queda fuera de la zona de lectura. */
+.tarjeta.escenario:not(:has(> .setlist)) { border-radius: 18px; border-color: #d2c6d9; box-shadow: var(--kme-sombra-papel); }
+
+/* Galeries: el avatar como photocard sobre tela; el sello como papel de creación. */
+.contenido:has(> :is(.avatares-studio, .sellos-studio, .coleccion-k)) {
+  background: radial-gradient(ellipse at 95% 1%, #f4dbea, transparent 47%), #eee7f5;
+}
+.tarjeta.avatares-studio, .tarjeta.sellos-studio, .tarjeta.coleccion-k {
+  width: 100%; max-width: 1120px; border: 0; padding: 0; background: transparent; box-shadow: none;
+}
+.avatares__cabecera, .sellos-studio .studio-cabecera, .coleccion-k__cabecera {
+  padding: 1.8rem 2rem; border: 1px solid #d9cddd; border-radius: 17px 17px 5px 5px;
+  box-shadow: var(--kme-sombra-papel); margin: 0 0 1.4rem;
+}
+.avatares__cabecera {
+  background: linear-gradient(110deg, rgb(255 251 245 / .9), rgb(250 240 250 / .83)), var(--kme-tela) center / 420px;
+  border-bottom: 4px solid var(--kme-acento);
+}
+.avatares-studio .avatares-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 1.4rem; }
+.avatares-studio .avatares-lista__elemento { min-width: 0; padding: 1rem; border: 1px solid #d4c8db; border-radius: 13px; background: #fff; box-shadow: var(--kme-sombra-papel); }
+.avatares-studio .avatares-lista__dibujo {
+  display: grid; place-items: center; padding: 1.2rem .6rem; margin: .6rem 0 .8rem; border-radius: 8px;
+  background: radial-gradient(ellipse at 50% 45%, #fff4fc, #e7dcf3);
+}
+.avatares-studio .avatares-lista__dibujo svg { width: auto; max-width: 100%; height: 280px; }
+.avatares-studio .avatares-lista__nombre { color: var(--kme-tinta); font-size: var(--kme-t-tarjeta); font-weight: 800; }
+.avatares-studio .avatares-lista__elemento .boton { width: 100%; }
+.avatares-studio .borrar-varios, .sellos-studio .borrar-varios { padding: .6rem 0; }
+.sellos-studio .studio-cabecera {
+  background: linear-gradient(rgb(255 252 245 / .94), rgb(255 252 245 / .94)), var(--kme-fibra) center / 400px;
+}
+.sellos-studio .sellos-lista { grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); }
+.sellos-studio .sellos-lista__elemento { border: 1px solid #d3c6db; border-radius: 13px; box-shadow: var(--kme-sombra-papel); overflow: visible; }
+.sellos-studio .sello-card__papel { border-radius: 12px 12px 0 0; background: #fffaf4; }
+.sellos-studio .sello-card__papel .sello { max-width: 200px; }
+.sellos-studio .sello-card__numero { border-radius: 0 0 6px 0; }
+
+/* Colección K: una hoja de colección con canto irisado, producto grande y precio legible. */
+.coleccion-k__cabecera {
+  padding-right: 3rem;
+  background: linear-gradient(110deg, rgb(255 255 255 / .96), rgb(248 237 250 / .9)), var(--kme-fibra) center / cover;
+}
+.coleccion-k__cabecera::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 22px; border-left: 1px dashed #b4a8be; border-radius: 0 17px 5px 0; background: var(--kme-iris) center / cover; }
+.coleccion-k .coleccion-k__saldo { padding: .7rem 1rem; margin: .5rem 0; border: 1px solid #d6c8df; border-radius: 999px; background: #fff; }
+.coleccion-k .coleccion-k__lista { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 1.4rem; }
+.coleccion-k .pieza-k { position: relative; min-width: 0; border: 1px solid #d6c8df; border-radius: 15px; background: #fff; padding: 1rem; box-shadow: var(--kme-sombra-papel); }
+.coleccion-k .pieza-k__vista { border-radius: 9px; background: radial-gradient(ellipse at center, #fffaff, #eee4f6); padding: 1rem .5rem; }
+.coleccion-k .pieza-k__vista > svg { display: block; height: 280px; max-width: 100%; width: auto; margin: auto; }
+.coleccion-k .pieza-k__nombre { font-size: var(--kme-t-tarjeta); line-height: 1.35; font-weight: 800; }
+.coleccion-k .pieza-k__precio { font-size: 1.1rem; font-weight: 800; }
+.coleccion-k .pieza-k__canjear .boton { width: 100%; border-bottom: 3px solid var(--kme-acento); }
+
+/* Connect: el recorte se incorpora a su cabecera, también en portátil. No ocupa una columna. */
+@media (min-width: 760px) and (max-width: 1399px) {
+  .connect--ac .connect__cabeza { min-height: 128px; padding-right: 175px; }
+  .connect--ac .connect__adornos { z-index: 0; }
+  .connect--ac .connect__recorte { display: block; right: 3px; top: 2px; width: 145px; height: 108px; transform: rotate(5deg); background: url('/img/fans/franja-fans.webp') 22% 40% / auto 160% no-repeat; border: 5px solid #fff; box-shadow: 0 5px 12px #35223b25; }
+  .connect--ac .connect__cinta { display: block; right: 45px; top: -7px; width: 64px; height: 17px; transform: rotate(-7deg); background: #e8347599; }
+}
+.connect--ac .publicacion { box-shadow: var(--kme-sombra-papel); }
+
+/* Mi K-ME conserva la distribución elegida. Los textos largos no ensanchan las tarjetas. */
+.mi-kme :is(.perfil__tarjeta h3, .perfil__imagen figcaption, .kpopis__saldo, .tesoro__nombre) { overflow-wrap: anywhere; }
+@media (min-width: 980px) and (max-width: 1219px) {
+  .mi-kme--luz .luz-adornos__entrada { display: block; right: -8px; bottom: 0; transform: rotate(-6deg); width: 140px; }
+}
+@media (max-width: 700px) {
+  .escenario__cabecera { padding: 1.6rem 1.3rem; min-height: 220px; }
+  .escenario > .setlist { padding: 1.2rem .8rem; margin-inline: 0; }
+  .escenario .setlist__tema { grid-template-columns: minmax(0, 1fr); }
+  .escenario .setlist__tema .reto-tarjeta__cartel { padding: 1.1rem; border-right: 0; border-bottom: 1px dashed #b9a7c5; border-radius: 7px 7px 0 0; }
+  .escenario .reto-tarjeta__cuerpo { padding: 1.1rem; }
+  .avatares__cabecera, .sellos-studio .studio-cabecera, .coleccion-k__cabecera { padding: 1.3rem; }
+  .coleccion-k__cabecera { padding-right: 2.2rem; }
+  .avatares-studio .avatares-lista, .sellos-studio .sellos-lista, .coleccion-k .coleccion-k__lista { grid-template-columns: minmax(0, 1fr); }
+}
+/* Con la letra al 200 % en el móvil (29/11): más sitio para el título; el relleno derecho deja libre el
+   canto irisado (12 px). */
+@media (max-width: 22em) {
+  .escenario__cabecera { padding: 1.2rem calc(.5rem + 12px) 1.2rem .7rem; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.avatares-studio .avatares-lista__elemento, .sellos-studio .sellos-lista__elemento, .coleccion-k .pieza-k) { transition: box-shadow .18s ease; }
+  :is(.avatares-studio .avatares-lista__elemento, .sellos-studio .sellos-lista__elemento, .coleccion-k .pieza-k):hover { box-shadow: 0 10px 26px rgb(96 47 115 / .16); }
+}

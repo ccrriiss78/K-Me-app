@@ -10,12 +10,19 @@
 // - cada cambio avisa al formulario (evento «change»), para que connect-compositor.js guarde el
 //   borrador; y si el formulario se reinicia o se restaura un borrador, la paleta se vuelve a pintar.
 
+// Desde E0115, la paleta se monta en cada grupo de iconos de la página: el compositor normal (hasta 5)
+// y el del reto de Connect (exactamente 3). El máximo es el número de desplegables de cada uno;
+// «data-prefijo» separa sus ids y «data-sufijo» completa el contador («0 de 3 iconos»).
 (() => {
-  const grupo = document.querySelector('[data-mensaje]');
+function montar(grupo) {
   const contenedor = grupo?.querySelector('[data-mensaje-desplegables]');
   const desplegables = grupo ? [...grupo.querySelectorAll('select[name="iconos"]')] : [];
   if (!contenedor || !desplegables.length) return;
   const formulario = grupo.closest('form');
+  const prefijo = grupo.dataset.prefijo ? `${grupo.dataset.prefijo}-` : '';
+  const sufijo = grupo.dataset.sufijo ?? '';
+  // Con la paleta, los desplegables están escondidos: «required» lo comprueba el servidor (con el aviso).
+  desplegables.forEach((s) => s.removeAttribute('required'));
 
   const maximo = desplegables.length;
   // Los iconos se leen del primer desplegable, con sus grupos.
@@ -46,9 +53,9 @@
   const pestanas = crear('div', { class: 'mensaje__pestanas', role: 'tablist', 'aria-label': 'Grupos de iconos' });
   const paneles = [];
   for (const g of grupos) {
-    const pestana = crear('button', { type: 'button', class: 'mensaje__pestana', role: 'tab', id: `grupo-iconos-${g.n}`, 'aria-controls': `panel-iconos-${g.n}`, 'aria-selected': String(g.n === 0), tabindex: g.n === 0 ? '0' : '-1' }, g.texto);
+    const pestana = crear('button', { type: 'button', class: 'mensaje__pestana', role: 'tab', id: `${prefijo}grupo-iconos-${g.n}`, 'aria-controls': `${prefijo}panel-iconos-${g.n}`, 'aria-selected': String(g.n === 0), tabindex: g.n === 0 ? '0' : '-1' }, g.texto);
     pestanas.append(pestana);
-    const panel = crear('div', { class: 'mensaje__iconos', role: 'tabpanel', id: `panel-iconos-${g.n}`, 'aria-labelledby': `grupo-iconos-${g.n}` });
+    const panel = crear('div', { class: 'mensaje__iconos', role: 'tabpanel', id: `${prefijo}panel-iconos-${g.n}`, 'aria-labelledby': `${prefijo}grupo-iconos-${g.n}` });
     if (g.n !== 0) panel.hidden = true;
     for (const i of g.iconos) {
       const boton = crear('button', { type: 'button', class: 'mensaje__icono', 'data-id': i.id, 'aria-label': `Añadir: ${i.texto}`, title: i.texto });
@@ -89,7 +96,7 @@
       li.append(boton);
       return li;
     }));
-    contador.textContent = `${elegidos.length} de ${maximo}`;
+    contador.textContent = `${elegidos.length} de ${maximo}${sufijo}`;
     borrador.hidden = !elegidos.length;
     vacio.hidden = elegidos.length > 0;
     const lleno = elegidos.length >= maximo;
@@ -131,4 +138,7 @@
   contenedor.hidden = true;
   contenedor.after(contador, vacio, borrador, paleta, aviso);
   pintar({ avisar: false });
+}
+
+document.querySelectorAll('[data-mensaje]').forEach(montar);
 })();

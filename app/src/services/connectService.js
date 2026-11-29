@@ -15,7 +15,7 @@ import { dibujarAvatar } from './avatarCatalogo.js';
 import { dibujar as dibujarSello } from './selloService.js';
 import {
   REACCIONES, MAX_REACCIONES_POR_TIPO, EMOCION_RETIRADA, MAX_ICONOS_MENSAJE, TIPO_MENSAJE_POR_DEFECTO,
-  buscarEmocion, buscarReaccion, buscarIconoMensaje, buscarTipoMensaje,
+  buscarEmocion, buscarReaccion, buscarIconoMensaje, buscarTipoMensaje, buscarRetoConnect,
 } from '../catalogos/connect.js';
 
 // Tamaño del diseño en la photocard del muro. Desde D097 (E0113, la dirección A+C), el avatar de
@@ -107,7 +107,8 @@ export async function miniDiseno({ idUsuario, alias }) {
 // «antes» que no valen se ignoran (el muro entero, desde el principio). «siguiente»: el id desde el que
 // sigue «Ver más», o null si no hay más.
 export async function verPaginaMuro({ idUsuario, tipo, antes, ahora = new Date() }) {
-  const filtroTipo = typeof tipo === 'string' && buscarTipoMensaje(tipo) ? tipo : null;
+  // Desde E0115, el filtro es «Todo» o «Retos del fan» (tipo «reto»: las publicaciones unidas a un reto).
+  const filtroTipo = tipo === 'reto' ? 'reto' : null;
   const desde = leerId(antes);
   const todas = await verMuro({ idUsuario, ahora, tipo: filtroTipo, antes: desde, limite: POR_PAGINA + 1 });
   const publicaciones = todas.slice(0, POR_PAGINA);
@@ -188,12 +189,44 @@ async function copiarDiseno({ idUsuario, valor }) {
   return { tipo, origen: String(fila.id), copia: fila.composicion };
 }
 
-export async function publicar({ idUsuario, emocion, diseno, iconos, tipoMensaje }) {
+// Desde E0115 (el encargo del reto de Connect), publicar normal ya no elige tipo: con iconos es un
+// «Mensaje» (lo que llegue en tipoMensaje no cuenta; «Reto» solo se publica desde el reto). No da Kpopis.
+export async function publicar({ idUsuario, emocion, diseno, iconos }) {
   if (typeof emocion !== 'string' || !buscarEmocion(emocion)) throw errorConCodigo('EMOCION_NO_VALIDA');
   const mensaje = leerIconos(iconos);
-  const tipo = leerTipoMensaje(tipoMensaje, mensaje);
+  const tipo = leerTipoMensaje(undefined, mensaje);
   const copia = await copiarDiseno({ idUsuario, valor: diseno });
   return Publicacion.crearPublicacion({ idUsuario, emocion, diseno: copia, iconos: mensaje, tipoMensaje: tipo });
+}
+
+// EL RETO DE CONNECT (E0115): participar. Reglas, todas del servidor:
+// - el reto existe y está abierto (si no, RETO_NO_EXISTE o RETO_CERRADO);
+// - la emoción, como siempre (EMOCION_NO_VALIDA);
+// - exactamente reto.iconos iconos del catálogo, que se pueden repetir; su significado no se evalúa
+//   (si no, ICONOS_RETO_NO_VALIDOS);
+// - el diseño, como en una publicación normal (una copia del de la cuenta, o la inicial);
+// - una sola vez por cuenta y reto (si no, YA_PARTICIPASTE): la publicación, la unión al reto y los
+//   Kpopis van juntos en una transacción (publicacionModel.crearParticipacion).
+export async function participarReto({ idUsuario, idReto, emocion, diseno, iconos }) {
+  const reto = buscarRetoConnect(idReto);
+  if (!reto) throw errorConCodigo('NO_EXISTE');
+  if (!reto.abierto) throw errorConCodigo('RETO_CERRADO');
+  if (typeof emocion !== 'string' || !buscarEmocion(emocion)) throw errorConCodigo('EMOCION_NO_VALIDA');
+  const lista = iconos === undefined ? [] : [].concat(iconos);
+  if (lista.length !== reto.iconos || !lista.every((i) => typeof i === 'string' && buscarIconoMensaje(i))) throw errorConCodigo('ICONOS_RETO_NO_VALIDOS');
+  if (await Publicacion.leerParticipacion({ idUsuario, idReto: reto.id })) throw errorConCodigo('YA_PARTICIPASTE');
+  const copia = await copiarDiseno({ idUsuario, valor: diseno });
+  const hecha = await Publicacion.crearParticipacion({ idUsuario, idReto: reto.id, emocion, diseno: copia, iconos: lista, kpopis: reto.kpopis });
+  if (!hecha) throw errorConCodigo('YA_PARTICIPASTE');
+  return { ...hecha, kpopis: reto.kpopis };
+}
+
+// El reto, para su tarjeta del muro: si la cuenta ya participó y, si su publicación sigue, cuál es.
+export async function verRetoConnect({ idUsuario, idReto }) {
+  const reto = buscarRetoConnect(idReto);
+  if (!reto) return null;
+  const hecha = await Publicacion.leerParticipacion({ idUsuario, idReto: reto.id });
+  return { ...reto, completado: Boolean(hecha), idPublicacion: hecha?.id_publicacion ?? null };
 }
 
 // Suma una reacción. Devuelve 'sumada' o 'tope' (ya había dado el máximo de ese tipo).

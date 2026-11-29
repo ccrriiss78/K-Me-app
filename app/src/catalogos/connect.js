@@ -140,6 +140,22 @@ export const TIPOS_MENSAJE = [
   { id: 'recomendacion', texto: 'Recomendación' },
 ];
 export const TIPO_MENSAJE_POR_DEFECTO = 'mensaje';
+
+// EL RETO DE CONNECT (encargo de ChatGPT de actividades y lightsticks, E0115): un único reto fijo piloto,
+// sin fechas ni administración. Desde él se publica un «Reto» (el compositor normal ya no lo ofrece):
+// exactamente «iconos» iconos del catálogo (se pueden repetir), con la emoción de siempre. La primera vez
+// da «kpopis» (clave «connect-reto:<id>» en kpopis_movimientos, una sola vez por cuenta y reto).
+// «id» es estable: va en la base de datos (connect_retos_participaciones, migración 013). «abierto» en
+// false deja de aceptar participaciones.
+export const RETO_CONNECT = {
+  id: 'concierto-tres-iconos',
+  titulo: 'Tu concierto en tres iconos',
+  texto: '¿Cómo vivirías ese momento? Combina tres iconos y compártelo con tu avatar o sello',
+  iconos: 3,
+  kpopis: 5,
+  abierto: true,
+};
+export const buscarRetoConnect = (id) => (id === RETO_CONNECT.id ? RETO_CONNECT : null);
 export const buscarTipoMensaje = (id) => TIPOS_MENSAJE.find((t) => t.id === id) ?? null;
 
 export const buscarEmocion = (id) => EMOCIONES.find((e) => e.id === id) ?? null;

@@ -27,6 +27,10 @@
 
   <% if (publicada) { %><p class="aviso aviso--ok" role="status">¡Publicado en el muro!</p><% } %>
   <% if (eliminada) { %><p class="aviso aviso--ok" role="status">Publicación borrada.</p><% } %>
+  <%# Un error al participar va dentro del compositor del reto; si ya no hay compositor (el reto ya está
+      completado o cerrado), aquí, con los demás avisos. %>
+  <% if (locals.errorReto && (!locals.reto || locals.reto.completado || !locals.reto.abierto)) { %><p class="aviso aviso--error aviso--reto" role="alert"><%= errorReto %></p><% } %>
+  <% if (locals.participacion && locals.reto) { %><p class="aviso aviso--ok" role="status">¡Participación publicada! Has ganado <%= locals.reto.kpopis %> Kpopis.</p><% } %>
   <% if (error) { %><p class="aviso aviso--error" role="alert"><%= error %></p><% } %>
 
   <%# El iniciador: tu mini diseño (decorativo: tu alias ya está en la cabecera), la pregunta y el botón
@@ -36,6 +40,25 @@
     <p class="iniciador__pregunta" id="iniciador-pregunta">¿Qué quieres compartir hoy?</p>
     <a class="boton iniciador__boton" href="#compositor" data-abrir-compositor>Crear publicación</a>
   </section>
+
+  <%# El reto de Connect (E0115): una tarjeta compacta sobre el muro. «Participar» abre su compositor
+      (connect-compositor.js); sin JavaScript, lleva a «participar=1», donde el compositor del reto sale
+      abierto en la página. Ya completado: «Completado» y, si la publicación sigue, el enlace a ella. %>
+  <% const reto = locals.reto ?? null; %>
+  <% if (reto) { %>
+  <section class="reto-connect" aria-labelledby="titulo-reto-connect">
+    <p class="reto-connect__antetitulo">RETO DEL FAN</p>
+    <h2 class="reto-connect__nombre" id="titulo-reto-connect"><%= reto.titulo %></h2>
+    <p class="reto-connect__texto"><%= reto.texto %></p>
+    <p class="reto-connect__premio"><img src="/img/kpopi.svg" alt="" width="20" height="20"> +<%= reto.kpopis %> Kpopis por participar</p>
+    <% if (reto.completado) { %>
+      <p class="etiqueta etiqueta--hecho reto-connect__hecho">Completado</p>
+      <% if (reto.idPublicacion) { %><a class="enlace" href="/connect?tipo=reto#publicacion-<%= reto.idPublicacion %>">Ver mi participación</a><% } %>
+    <% } else if (reto.abierto) { %>
+      <a class="boton reto-connect__participar" href="/connect?participar=1#compositor-reto" data-abrir-reto>Participar</a>
+    <% } %>
+  </section>
+  <% } %>
 
   <%# El compositor (D097): qué es, el mensaje con iconos, cómo te sientes (obligatorio: camino A, sin
       cambiar la base de datos), el diseño y la ayuda. Cerrar y Cancelar solo funcionan con JavaScript
@@ -48,16 +71,8 @@
       <button type="button" class="compositor__cerrar" data-cerrar-compositor hidden>Cerrar <span aria-hidden="true">×</span></button>
     </div>
     <div class="compositor__cuerpo">
-      <%# Qué es el mensaje (D084): sale delante de los iconos en el muro. Sin elegir, «Mensaje». %>
-      <fieldset class="publicar__grupo compositor__tipos">
-        <legend class="compositor__subtitulo">¿Qué es?</legend>
-        <div class="mensaje__tipos-opciones">
-          <% (locals.tiposMensaje ?? []).forEach((t) => { %>
-            <label class="mensaje__tipo"><input type="radio" name="tipo_mensaje" value="<%= t.id %>"<%= t.id === tipoMensajePorDefecto ? ' checked' : '' %>> <span><%= t.texto %></span></label>
-          <% }) %>
-        </div>
-      </fieldset>
-
+      <%# Desde E0115, sin «¿Qué es?»: publicar no pide tipo (con iconos, es un «Mensaje»); «Reto» se
+          publica desde el reto. %>
       <%# Mensaje con iconos (opcional): sin JavaScript, 5 desplegables; con JavaScript, el script
           public/js/connect-publicar.js los esconde y pone la paleta por grupos, que rellena esos mismos
           desplegables (son los que se envían). %>
@@ -121,6 +136,73 @@
     </div>
   </form>
   </dialog>
+
+  <%# El compositor del reto (E0115): exactamente los iconos del reto (se pueden repetir), la emoción
+      (obligatoria) y el diseño. Sin JavaScript, solo sale abierto con «participar=1» o con un error; con
+      JavaScript, «Participar» lo abre encima del muro. Los ids llevan «reto-» para no repetir los del
+      compositor normal. %>
+  <% if (reto && reto.abierto && !reto.completado) { %>
+  <dialog class="compositor compositor--reto" id="compositor-reto" aria-labelledby="titulo-reto"<%= (locals.participar || locals.errorReto) ? ' open' : '' %>>
+  <form method="post" action="/connect/retos/<%= reto.id %>/participar" class="publicar compositor__formulario">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="compositor__cabeza">
+      <h2 class="compositor__titulo" id="titulo-reto"><%= reto.titulo %></h2>
+      <button type="button" class="compositor__cerrar" data-cerrar-reto hidden>Cerrar <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="compositor__cuerpo">
+      <% if (locals.errorReto) { %><p class="aviso aviso--error" role="alert"><%= errorReto %></p><% } %>
+      <p class="compositor__ayuda"><%= reto.texto %>.</p>
+      <fieldset class="publicar__grupo mensaje__grupo-campos" data-mensaje data-prefijo="reto" data-sufijo=" iconos">
+        <legend class="compositor__subtitulo">Tus <%= reto.iconos %> iconos</legend>
+        <p class="nota">Elige exactamente <%= reto.iconos %> iconos: se pueden repetir.</p>
+        <div class="mensaje__desplegables" data-mensaje-desplegables>
+          <% for (let n = 1; n <= reto.iconos; n++) { %>
+            <label class="mensaje__desplegable">
+              <span>Icono <%= n %></span>
+              <select name="iconos" class="publicar__desplegable" required>
+                <option value="">Elige uno</option>
+                <% gruposIconos.forEach((g) => { %><optgroup label="<%= g.texto %>">
+                  <% iconosMensaje.filter((i) => i.grupo === g.id).forEach((i) => { %><option value="<%= i.id %>" data-icono="<%= i.icono %>"><%= i.texto %></option>
+                <% }) %></optgroup>
+                <% }) %>
+              </select>
+            </label>
+          <% } %>
+        </div>
+      </fieldset>
+      <fieldset class="publicar__grupo compositor__emocion">
+        <legend class="compositor__subtitulo">¿Cómo te sientes?</legend>
+        <div class="emociones">
+          <% emociones.forEach((e) => { %>
+            <input class="emocion__radio" type="radio" name="emocion" id="reto-emocion-<%= e.id %>" value="<%= e.id %>" required>
+            <label class="emocion" for="reto-emocion-<%= e.id %>">
+              <img src="<%= e.icono %>" alt="" width="40" height="40">
+              <span><%= e.texto %></span>
+            </label>
+          <% }) %>
+        </div>
+      </fieldset>
+      <div class="publicar__grupo publicar__diseno">
+        <label for="reto-diseno" class="compositor__subtitulo">¿Con qué diseño?</label>
+        <select id="reto-diseno" name="diseno" class="publicar__desplegable" aria-describedby="ayuda-reto-diseno">
+          <option value="" selected>Mi imagen de perfil</option>
+          <% if (disenos.avatares.length) { %><optgroup label="Mis avatares">
+            <% disenos.avatares.forEach((a) => { %><option value="avatar:<%= a.id %>"><%= a.nombre %></option>
+          <% }) %></optgroup><% } %>
+          <% if (disenos.sellos.length) { %><optgroup label="Mis sellos">
+            <% disenos.sellos.forEach((s) => { %><option value="sello:<%= s.id %>"><%= s.nombre %></option>
+          <% }) %></optgroup><% } %>
+        </select>
+        <p id="ayuda-reto-diseno" class="nota">No hace falta tener un avatar: sin diseño, va tu inicial. Al publicar ganas <%= reto.kpopis %> Kpopis, una sola vez.</p>
+      </div>
+    </div>
+    <div class="compositor__pie">
+      <button type="button" class="boton boton--secundario compositor__cancelar" data-cerrar-reto hidden>Ahora no</button>
+      <button type="submit" class="boton publicar__boton">Publicar mi participación</button>
+    </div>
+  </form>
+  </dialog>
+  <% } %>
 
   <section class="muro" aria-labelledby="titulo-muro">
     <h2 id="titulo-muro" class="muro__titulo">Lo último de los fans</h2>

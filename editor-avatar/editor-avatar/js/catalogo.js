@@ -1,6 +1,32 @@
 // Carga datos/catalogo.json y todas las piezas SVG que menciona.
-import { clonar, leer, escribir } from './utilidades.js';
+import { clonar, leer, escribir, tono } from './utilidades.js';
 import { ajustarBajoPrendaKme } from './kme-ajuste-ropa.js';
+
+// EL COLOR PROPIO DE UN ACCESORIO de Colección «K» (E0115), al dibujar y sin tocar el archivo:
+// - «cambia»: los colores del dibujo que forman su zona principal (el fucsia de la tela, la estrella o
+//   la luz), cada uno con su ajuste de tono (0, el color elegido; 0,6, más claro). Solo se cambian en
+//   rellenos, trazos y paradas de degradado, así que el metal, las texturas y los brillos se quedan.
+// - «tinte» (las piezas que son una foto): un filtro tiñe del color elegido solo lo rosado (mucho rojo y
+//   poco verde) y conserva las luces y las sombras; el blanco, el negro y el metal no cambian. Su id
+//   empieza por «collage-», así que el dibujador lo hace único en cada avatar.
+function recolorear(svg, id, regla, color) {
+  if (regla.tinte) {
+    const filtro = `collage-tinte-${id}`;
+    return `<defs><filter id="${filtro}" color-interpolation-filters="sRGB">`
+      + '<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.6 -1.6 0 0 -0.15" result="rosa"/>'
+      + `<feFlood flood-color="${color}" result="color"/>`
+      + '<feBlend in="color" in2="SourceGraphic" mode="color" result="tenido"/>'
+      + '<feComposite in="tenido" in2="rosa" operator="in" result="soloRosa"/>'
+      + '<feComposite in="soloRosa" in2="SourceGraphic" operator="atop"/>'
+      + `</filter></defs><g filter="url(#${filtro})">${svg}</g>`;
+  }
+  let salida = svg;
+  for (const [original, ajuste] of Object.entries(regla.cambia ?? {})) {
+    const nuevo = ajuste ? tono(color, ajuste) : color;
+    salida = salida.replace(new RegExp(`(fill|stroke|stop-color)="${original}"`, 'gi'), `$1="${nuevo}"`);
+  }
+  return salida;
+}
 
 /**
  * Carga el catálogo y precarga las piezas (son archivos pequeños).
@@ -13,6 +39,8 @@ export async function cargarCatalogo(url = 'datos/catalogo.json') {
   const datos = await resp.json();
 
   const resolver = ruta => new URL(ruta, base).href;
+  // Los recursos de la interfaz (la marca de Colección «K»): solo su dirección, para una imagen.
+  for (const clave in datos.recursos ?? {}) datos.recursos[clave] = resolver(datos.recursos[clave]);
   const todos = new Set();
   for (const f of datos.fijas) {
     f.archivo = resolver(f.archivo);
@@ -135,6 +163,9 @@ export class Catalogo {
           // «retitular» (Spotlight, D078): los títulos internos del archivo llegaron con nombres
           // antiguos; al dibujar se cambian por el nombre visible, sin tocar el archivo entregado.
           if (p.retitular) svg = svg.replace(/<title>[\s\S]*?<\/title>/g, `<title>${escaparXml(p.nombre)}</title>`);
+          // El color propio del accesorio, si la receta lo trae (E0115).
+          const regla = this.datos.coloresPropios?.[p.id], color = avatar.coloresAccesorio?.[p.id];
+          if (regla && color && capa === 'accesorio') svg = recolorear(svg, p.id, regla, color);
           return p.gruposPorCapa?.[capa] ? extraerGrupo(svg, p.gruposPorCapa[capa]) : svg;
         });
         if (p.reemplazaCapas?.includes(capa)) reemplazos[capa] = partes;

@@ -7,8 +7,7 @@
 
 import * as connect from '../services/connectService.js';
 import {
-  EMOCIONES, MAX_REACCIONES_POR_TIPO, ICONOS_MENSAJE, GRUPOS_ICONOS, MAX_ICONOS_MENSAJE,
-  TIPOS_MENSAJE, TIPO_MENSAJE_POR_DEFECTO,
+  EMOCIONES, MAX_REACCIONES_POR_TIPO, ICONOS_MENSAJE, GRUPOS_ICONOS, MAX_ICONOS_MENSAJE, RETO_CONNECT,
 } from '../catalogos/connect.js';
 
 const ERRORES_VISIBLES = {
@@ -16,20 +15,24 @@ const ERRORES_VISIBLES = {
   REACCION_NO_VALIDA: 'Esa reacción no existe.',
   OPCION_NO_VALIDA: 'Esa opción no existe.',
   ICONOS_NO_VALIDOS: 'Elige hasta 5 iconos de la lista.',
-  TIPO_MENSAJE_NO_VALIDO: 'Elige qué es tu mensaje de la lista.',
+  // El reto de Connect (E0115).
+  ICONOS_RETO_NO_VALIDOS: `Elige exactamente ${RETO_CONNECT.iconos} iconos de la lista.`,
+  YA_PARTICIPASTE: 'Ya has participado en este reto.',
+  RETO_CERRADO: 'Este reto ya está cerrado.',
 };
 
-// El filtro del muro por tipo de mensaje (D097): «Todo» y los tipos del catálogo, en plural.
-const PLURAL = { mensaje: 'Mensajes', reto: 'Retos', pregunta: 'Preguntas', animo: 'Ánimo', recomendacion: 'Recomendaciones' };
-const FILTROS = [{ id: '', texto: 'Todo' }, ...TIPOS_MENSAJE.map((t) => ({ id: t.id, texto: PLURAL[t.id] ?? t.texto }))];
+// El filtro del muro (desde E0115): «Todo» y «Retos del fan», las participaciones unidas a un reto. Sin
+// Pregunta, Ánimo ni Recomendación (sus publicaciones de antes siguen en «Todo», con su etiqueta).
+const FILTROS = [{ id: '', texto: 'Todo' }, { id: 'reto', texto: 'Retos del fan' }];
 
 // pagina: { tipo, antes } de la dirección (solo al ver el muro; tras un error, el muro desde el principio).
 async function pintarMuro(req, res, estado, extra = {}, pagina = {}) {
   const idUsuario = req.session.usuarioId;
-  const [muro, disenos, mini] = await Promise.all([
+  const [muro, disenos, mini, reto] = await Promise.all([
     connect.verPaginaMuro({ idUsuario, tipo: pagina.tipo, antes: pagina.antes }),
     connect.disenosParaPublicar(idUsuario),
     connect.miniDiseno({ idUsuario, alias: req.session.alias }),
+    connect.verRetoConnect({ idUsuario, idReto: RETO_CONNECT.id }),
   ]);
   res.status(estado).render('connect', {
     titulo: 'Connect',
@@ -46,9 +49,13 @@ async function pintarMuro(req, res, estado, extra = {}, pagina = {}) {
     iconosMensaje: ICONOS_MENSAJE,
     gruposIconos: GRUPOS_ICONOS,
     maxIconos: MAX_ICONOS_MENSAJE,
-    tiposMensaje: TIPOS_MENSAJE,
-    tipoMensajePorDefecto: TIPO_MENSAJE_POR_DEFECTO,
     publicaciones: muro.publicaciones,
+    // El reto de Connect (E0115): su tarjeta y su compositor (abierto en la página si se pidió
+    // «participar=1» o si hubo un error al participar).
+    reto,
+    participar: false,
+    errorReto: null,
+    participacion: false,
     error: null,
     publicada: false,
     eliminada: false,
@@ -84,7 +91,12 @@ async function responderReacciones(req, res) {
 
 export async function mostrarMuro(req, res, next) {
   try {
-    await pintarMuro(req, res, 200, { publicada: req.query.publicada === '1', eliminada: req.query.eliminada === '1' }, { tipo: req.query.tipo, antes: req.query.antes });
+    await pintarMuro(req, res, 200, {
+      publicada: req.query.publicada === '1',
+      eliminada: req.query.eliminada === '1',
+      participacion: req.query.participacion === '1',
+      participar: req.query.participar === '1',
+    }, { tipo: req.query.tipo, antes: req.query.antes });
   } catch (err) {
     next(err);
   }
@@ -92,10 +104,24 @@ export async function mostrarMuro(req, res, next) {
 
 export async function publicar(req, res, next) {
   try {
-    const { emocion, diseno, iconos, tipo_mensaje: tipoMensaje } = req.body;
-    await connect.publicar({ idUsuario: req.session.usuarioId, emocion, diseno, iconos, tipoMensaje });
+    const { emocion, diseno, iconos } = req.body;
+    await connect.publicar({ idUsuario: req.session.usuarioId, emocion, diseno, iconos });
     res.redirect('/connect?publicada=1');
   } catch (err) {
+    responderError(err, req, res, next);
+  }
+}
+
+// El reto de Connect (E0115): publicar la participación. Si algo no vale, el muro con el compositor del
+// reto abierto y el aviso dentro (como el compositor normal).
+export async function participarReto(req, res, next) {
+  try {
+    const { emocion, diseno, iconos } = req.body;
+    const { id } = await connect.participarReto({ idUsuario: req.session.usuarioId, idReto: req.params.id, emocion, diseno, iconos });
+    res.redirect(`/connect?participacion=1#publicacion-${id}`);
+  } catch (err) {
+    const mensaje = ERRORES_VISIBLES[err.codigo];
+    if (mensaje && err.codigo !== 'NO_EXISTE') return pintarMuro(req, res, 400, { errorReto: mensaje, participar: true }).catch(next);
     responderError(err, req, res, next);
   }
 }

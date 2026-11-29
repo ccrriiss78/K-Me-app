@@ -156,6 +156,52 @@ Una sola lista, en el orden de la demo, con todo lo que falta revisar en tu nave
 - [ ] **Letra grande:** en el ordenador, Ctrl y + hasta el 200 %; en el móvil, la letra del sistema al máximo. Ningún texto se corta ni se pisa; si algo no cabe, baja de línea.
 - [x] **Decidido con las capturas** (E0114): te gustan los títulos con el mismo tamaño, también los de los Studios, más pequeños. Confírmalo al verlo en el navegador.
 
+## 8d. Canje de 5 Kpopis, paleta única y color de cada accesorio (T063, desde E0115)
+
+- [ ] **Canje:** con una cuenta sin Kpopis, Colección «K» empieza por Pin Mi Luz y Pulsera Primera Fila (5 Kpopis) y dice «¿Te faltan Kpopis?» con lo que puedes ganar hoy y «Ir a Mi escenario».
+- [ ] Completa una clase (20 Kpopis) y canjea el Pin: el saldo baja 5, sale «Ya es tuyo» y «Usar en Avatar Studio». La Pulsera dice «Ya es tuya»; los Pendientes, «Ya son tuyos».
+- [ ] En Avatar Studio, pestaña «K»: ponte el Pin y la Pulsera (se llevan juntos). Mira la pulsera en la muñeca con los tres cuerpos.
+- [ ] **Colores:** con el Pin y un lazo puestos, sale «Color de Pin Mi Luz» y «Color de Lazo…» por separado. Pinta uno: el otro no cambia. Guarda, sal y vuelve: siguen igual.
+- [ ] **Paleta única:** el mismo juego de colores (con Carmín y Rojo coral) en la ropa, el gorro, el pelo, los ojos («Iris · Paleta K-ME»), el maquillaje, Sello Studio y el acento de «Mi ambiente».
+- [ ] **Editor:** ya no pone «Vista al instante»; «Ver detalles» no tapa el número de la photocard en el móvil. Si ves algo pisado, haz una captura (T064).
+
+## 8e. Reto de Connect y «PRIMER ENCORE» (T066, desde E0115)
+
+Necesitas **dos cuentas de prueba** abiertas a la vez: una en una ventana normal y otra en una ventana privada (Ctrl + Mayús + N en Chrome). Llámalas A y B.
+
+- [ ] **Reto (A):** en Connect, la tarjeta «RETO DEL FAN · Tu concierto en tres iconos». «Participar» abre su ventana: elige 3 iconos (no deja un cuarto), cómo te sientes y el diseño, y «Publicar mi participación». Ves «¡Participación publicada! Has ganado 5 Kpopis.», la cabecera suma 5 y la tarjeta dice «Completado».
+- [ ] **Reto (B):** en «Retos del fan» del muro ves la publicación de A. Crear una publicación normal ya no pregunta el tipo.
+- [ ] **Entrada:** en Mi escenario, después de las clases, la entrada «PRIMER ENCORE» con la energía. «Entrar al encuentro».
+- [ ] **Apoyos (A):** pulsa «Un aplauso»: sale «Aplauso dado. ¡Gracias por tu apoyo!», el botón dice «Ya lo diste» y apareces en «Fans que han aportado» con «(tú)». La página no se recarga. Púlsalo otra vez: «Ya diste este apoyo» y la cuenta no sube.
+- [ ] **La otra cuenta lo ve sola (B):** con la página de B abierta, sin tocar nada, en unos 5 segundos aparece A en los fans y sube la energía.
+- [ ] **Teclado (B):** llega con Tab a «Un corazón» y pulsa Enter.
+- [ ] **La meta:** entre A y B, los 3 apoyos de cada una (6 aportaciones): las dos ven «¡Lo hemos encendido juntos!» y «Recoger mi lightstick».
+- [ ] **Recoger (A):** «Recoger mi lightstick» → «Guardado en Mis tesoros». En Mi K-ME, el tesoro «Primer Encore» con «Origen: PRIMER ENCORE». El encuentro no da Kpopis.
+- [ ] **En el móvil (390 px):** la entrada y la página se leen sin cortes. Con la letra grande, mira también Mi escenario y HANGUL LIVE 001: ahí hay textos que se parten o se salen (T067).
+- [ ] Ojo: las aportaciones son compartidas y se guardan. Si ya probaste con otras cuentas, la meta puede estar alcanzada desde el principio.
+
+## 8f. Colección «K» con todas las piezas en el editor (T069, desde E0115)
+
+- [ ] **Sin Kpopis:** con una cuenta nueva, abre Avatar Studio. En la pestaña «K» ves también lo que no tienes, con el borde de puntos dorado: el dibujo en color (nada gris), el nombre, el precio, «Te faltan … Kpopis» y «Cómo conseguir Kpopis» (lleva a Mi escenario).
+- [ ] **Verla no la pone:** pulsa el dibujo de una pieza por canjear: el avatar no cambia.
+- [ ] **Con Kpopis** (completa una clase): las piezas que te llegan dicen «Canjear». Púlsalo en el Pin Mi Luz: llegas a la página de canje, justo en el pin, marcado en fucsia, con «← Volver a tu avatar» arriba.
+- [ ] Canjéalo y pulsa «Usar en Avatar Studio»: vuelves al editor y el pin ya se puede poner, con su «Color de Pin Mi Luz». Ya no sale por canjear.
+- [ ] Prueba lo mismo con un avatar guardado: «Volver a tu avatar» te devuelve a ese avatar, no a uno nuevo. Si tenías cambios sin guardar, el editor te avisa antes de salir.
+- [ ] **En el móvil (390 px):** las tarjetas se leen enteras.
+
+## 8g. Continuidad de Encore y letra grande (T070, desde E0116)
+
+Otra vez con **dos cuentas** (A en una ventana normal, B en una privada).
+
+- [ ] **Mi escenario:** después de las clases, «Encuentros de fans» con dos entradas: PRIMER ENCORE (con su lightstick) y «Luces que nos unen» (con sus tres apoyos en amarillo y sin premio).
+- [ ] **«Luces que nos unen» (A):** da los tres apoyos. En «Tu participación»: «Tus apoyos: 3 de 3», «Meta colectiva: en curso» y el mensaje «Tu luz ya forma parte de este encuentro. Puedes volver para ver cómo crece nuestra energía», con «Otra ocasión de participar: PRIMER ENCORE». No hay nada que recoger.
+- [ ] **(B)** da sus tres apoyos: las dos veis «Meta colectiva: alcanzada» (A, sin recargar, en unos segundos).
+- [ ] **Primer Encore:** lo de Luces no cuenta aquí (A empieza con «0 de 3»). Con los tres apoyos de cada una: «Lightstick Primer Encore: listo para recoger»; al recogerlo, «guardado en Mis tesoros». Abajo, «Otros encuentros».
+- [ ] **Volver:** sal y vuelve a entrar en los dos encuentros: tus apoyos siguen ahí y repetir uno no suma.
+- [ ] **Letra grande:** en el móvil, con la letra al máximo (en Chrome, Ajustes › Aspecto › Tamaño de fuente: muy grande), mira Mi escenario (el número de cada clase va encima del título y «Mi escenario» se lee entero), HANGUL LIVE 001 y una pregunta, el editor («Hazlo muy tú.» y «Ver detalles» debajo del avatar) y los encuentros: nada cortado ni que obligue a desplazarse a los lados.
+- [ ] **La muestra autónoma** (`editor-avatar/editor-avatar/KME_ABRIR_MUESTRA.html`, con doble clic): la pestaña «K» lleva su marca.
+- [ ] **Vídeo** (en «Luces que nos unen»; Primer Encore no tiene): el reproductor de YouTube con «‘NEW STAR WARS’» de Mnet K-POP, que no arranca solo; «Del canal oficial Mnet K-POP» y «Ver en YouTube» debajo. Dale a reproducir y, mientras suena, da un apoyo (y que la otra cuenta dé otro): el vídeo no se corta. Verlo no da Kpopis ni apoyos. En el móvil, el reproductor se ve entero.
+
 ## 9. Teclado y contraste (T030)
 
 - [ ] Recorre con Tab «Entrar», el editor y Connect: siempre se ve dónde estás (el foco).

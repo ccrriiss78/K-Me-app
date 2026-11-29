@@ -152,7 +152,8 @@ test('Sello Studio: crear, guardar, duplicar y borrar sellos', { skip: !hayConfi
       assert.match(r.html, new RegExp(`<option[^>]*value="${p.id}"[^>]*>${p.hangul} · ${p.lectura} · `), `palabra «${p.id}»`);
     }
     for (const m of MOTIVOS) assert.match(r.html, new RegExp(`<option[^>]*value="${m.id}"`), `adorno «${m.id}»`);
-    assert.equal(COLORES.length, 35, 'los 3 del logo, 9 vivos (D046) y los 23 de la ropa del editor');
+    // 37 desde E0115 (con permiso de la autora): la paleta única de K-ME, con Carmín y Rojo coral.
+    assert.equal(COLORES.length, 37, 'los 3 del logo, 11 vivos (D046 y E0115) y los 23 de la ropa del editor');
     for (const c of COLORES) assert.match(r.html, new RegExp(`<input[^>]*name="borde"[^>]*value="${c.id}"`), `color «${c.id}»`);
     for (const e of ENCUADRES) assert.match(r.html, new RegExp(`<input[^>]*name="encuadre"[^>]*value="${e.id}"`), `encuadre «${e.id}»`);
     assert.match(r.html, /<input[^>]*type="checkbox"[^>]*name="mostrar_alias"[^>]*value="si"/);

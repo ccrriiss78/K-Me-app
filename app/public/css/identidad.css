@@ -246,12 +246,26 @@
   display: grid; justify-items: center; gap: .4rem; padding: 1rem; background: #fff;
   border: 1px solid var(--kme-tinta); box-shadow: 5px 5px 0 var(--color-rosa-suave); text-align: center;
 }
+/* Al llegar desde «Canjear» del editor (#pieza-<familia>, T068): el ancla vacía comparte la primera fila con
+   el dibujo (no añade hueco) y la pieza entera se marca con el fucsia, con su dibujo a la vista. */
+.pieza-k__ancla, .pieza-k__vista { grid-area: 1 / 1; }
+.pieza-k__ancla { align-self: start; scroll-margin-top: 1rem; }
+.pieza-k:has(> .pieza-k__ancla:target) { border-color: var(--kme-acento); box-shadow: 0 0 0 3px var(--kme-acento), 5px 5px 0 var(--color-rosa-suave); }
 .pieza-k__vista svg { display: block; height: 220px; width: auto; }
 .pieza-k__nombre { margin: 0; font-weight: 900; }
 .pieza-k__precio { margin: 0; display: inline-flex; align-items: center; gap: .3rem; font-weight: 800; }
 .pieza-k__canjear { margin: 0; }
 .pieza-k__canjear .boton { margin: 0; }
-.pieza-k .etiqueta { display: inline-block; margin: 0; padding: .2rem .6rem; border: 1px solid var(--kme-tinta); background: var(--kme-tinta); color: #fff; font-size: .8rem; font-weight: 800; }
+.pieza-k .etiqueta { display: inline-block; margin: 0; padding: .2rem .6rem; border: 1px solid var(--kme-tinta); background: var(--kme-tinta); color: #fff; font-size: var(--kme-t-etiqueta); font-weight: 800; }
+/* Lo ya canjeado lleva a Avatar Studio; si te falta saldo, cómo ganar Kpopis hoy (E0115). */
+.pieza-k__usar { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; }
+.coleccion-k__ganar {
+  margin: .9rem 0 0; padding: .8rem 1rem; border: 1.5px solid var(--kme-tinta); border-left: 6px solid #f6ad19;
+  border-radius: 0 10px 10px 0; background: #fffaf0;
+}
+.coleccion-k__ganar p { margin: 0 0 .35rem; }
+.coleccion-k__ganar .coleccion-k__ganar-titulo { font-weight: 900; }
+.coleccion-k__ganar .enlace { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; }
 
 /* Collage editorial (D067), prueba selectiva (E0075): materiales dibujados en código, sin fotos.
    - Grano de papel (public/img/collage/), cinta adhesiva semitransparente y borde rasgado.
@@ -275,6 +289,8 @@
    - Solo CSS y el grano que ya existía (public/img/collage/): sin fotos ni texturas nuevas. */
 .tesoro { --tesoro-papel: #f3efe8; --tesoro-objeto: 104px; }
 .tesoro[data-tesoro="luz-hangul-001"] { --tesoro-papel: #ddd0f1; }
+/* Primer Encore (E0115): plata, como la órbita del lightstick y la noche del primer encuentro. */
+.tesoro[data-tesoro="lightstick-primer-encore"] { --tesoro-papel: #dfe3ea; }
 .tesoro__soporte {
   position: relative; isolation: isolate; display: grid; place-items: center; min-height: 200px;
   padding: 1.2rem 1rem; border-right: 1.5px solid var(--kme-tinta);

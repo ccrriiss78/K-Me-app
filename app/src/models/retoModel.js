@@ -4,6 +4,16 @@
 
 import { consulta, obtenerPool } from '../config/db.js';
 
+// De una lista de claves de recompensa («repaso:hangul-live-001:2026-11-28»…), las que la cuenta ya
+// ha cobrado (para no prometer en el canje un repaso que ya se cobró hoy, E0115).
+export async function clavesCobradas({ idUsuario, claves }) {
+  const { rows } = await consulta(
+    'SELECT clave FROM kpopis_movimientos WHERE id_usuario = $1 AND clave = ANY($2)',
+    [idUsuario, claves],
+  );
+  return new Set(rows.map((f) => f.clave));
+}
+
 // El progreso de la cuenta en un reto: las preguntas acertadas en la ronda actual, la primera vez
 // que lo completó (o null) y la última vez que lo tocó (para el setlist de «Mi escenario», D099).
 export async function leerProgreso({ idUsuario, idReto }) {

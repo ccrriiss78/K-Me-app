@@ -6,10 +6,11 @@
 //   guardar un avatar (avatarService). Las demás piezas especiales son gratis.
 
 import * as Canje from '../models/canjeModel.js';
-import { CANJE, buscarCanje } from '../catalogos/canje.js';
+import { CANJE, buscarCanje, textoTuyo } from '../catalogos/canje.js';
 import { textoKpopis, KPOPI } from '../catalogos/recompensas.js';
 import { obtenerCatalogo, recetaPorDefecto, dibujarAvatar } from './avatarCatalogo.js';
 import { saldoDeSesion } from './recompensaService.js';
+import { oportunidadesHoy } from './retoService.js';
 
 function errorCanje(codigo, extra = {}) {
   const e = new Error(codigo);
@@ -20,11 +21,28 @@ function errorCanje(codigo, extra = {}) {
 // La familia de la pieza elegida en una parte del avatar (o su id, si no tiene familia).
 const familiaDe = (ruta, id) => obtenerCatalogo().pieza(ruta, id)?.familia ?? id;
 
-// Las familias de canje que la cuenta todavía NO tiene (el editor no las ofrece).
+// Las familias de canje que la cuenta todavía NO tiene (en el editor no se pueden poner).
 export async function familiasBloqueadas(idUsuario) {
   const tuyas = await Canje.familias(idUsuario);
   return CANJE.map((p) => p.familia).filter((f) => !tuyas.has(f));
 }
+
+// Para la pestaña «K» del editor (T068): las familias que no tienes y, de cada una, su nombre, su precio y,
+// en la ropa, su color de muestra (del catálogo del servidor, el mismo de la página de canje), con el saldo
+// de la cuenta. El editor las enseña «por canjear»; canjear se hace siempre en la página de canje, y
+// guardar una pieza que no es tuya sigue dando 403.
+export async function datosParaEditor(idUsuario) {
+  const [bloqueadas, { saldo }] = await Promise.all([familiasBloqueadas(idUsuario), saldoDeSesion(idUsuario)]);
+  const precios = Object.fromEntries(bloqueadas.map((f) => {
+    const { nombre, precio, colorMuestra } = buscarCanje(f);
+    return [f, { nombre, precio, ...(colorMuestra ? { colorMuestra } : {}) }];
+  }));
+  return { bloqueadas, canje: { saldo, precios } };
+}
+
+// «volver» (T068): la dirección del avatar del que vienes, para regresar después de canjear. Solo una de
+// tus páginas de avatar, escrita exactamente así; cualquier otra cosa (otra web, otra página), null.
+export const volverValido = (valor) => (typeof valor === 'string' && /^\/studio\/avatares\/(nuevo|\d{1,12})$/.test(valor) ? valor : null);
 
 // Lanza PIEZA_NO_ES_TUYA si la receta lleva una pieza de canje que la cuenta no tiene.
 export async function comprobarPropiedad(idUsuario, receta) {
@@ -53,13 +71,19 @@ function vistaPrevia(pieza) {
 }
 
 // El catálogo para la página: cada pieza con su precio, si ya es tuya y su vista previa; y el saldo.
+// Desde E0115: «Ya es tuyo/tuya/son tuyos» de cada pieza y, si alguna pieza que no tienes cuesta más
+// de lo que tienes, la ayuda para ganar Kpopis con lo que la cuenta puede ganar hoy (retoService).
 export async function verCatalogo(idUsuario) {
   const tuyas = await Canje.familias(idUsuario);
   const { saldo } = await saldoDeSesion(idUsuario);
+  const piezas = CANJE.map((p) => ({ ...p, precioTexto: textoKpopis(p.precio), tuya: tuyas.has(p.familia), tuyoTexto: textoTuyo(p), svg: vistaPrevia(p) }));
+  const falta = piezas.some((p) => !p.tuya && p.precio > saldo);
   return {
     saldo: textoKpopis(saldo),
     iconoKpopi: KPOPI.icono,
-    piezas: CANJE.map((p) => ({ ...p, precioTexto: textoKpopis(p.precio), tuya: tuyas.has(p.familia), svg: vistaPrevia(p) })),
+    piezas,
+    // (No «ayuda»: así se llama el texto opcional de la lupa en _lupa.ejs, que hereda las variables.)
+    ayudaKpopis: falta ? await oportunidadesHoy(idUsuario) : null,
   };
 }
 

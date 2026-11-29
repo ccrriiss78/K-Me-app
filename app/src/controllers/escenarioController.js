@@ -6,6 +6,7 @@
 
 import * as retos from '../services/retoService.js';
 import { saldoDeSesion } from '../services/recompensaService.js';
+import { resumenes as resumenesEncuentros } from '../services/encuentroService.js';
 
 const ESTILOS = ['/css/escenario.css'];
 
@@ -27,8 +28,9 @@ function responderError(err, req, res, next) {
 
 export async function mostrarEscenario(req, res, next) {
   try {
-    const tarjetas = await retos.verEscenario(req.session.usuarioId);
-    res.render('escenario', { titulo: 'Mi escenario', estilosExtra: ESTILOS, tarjetas });
+    // Las clases (el setlist) y, aparte, las entradas de los encuentros colectivos (E0115) con su energía.
+    const [tarjetas, encuentros] = await Promise.all([retos.verEscenario(req.session.usuarioId), resumenesEncuentros()]);
+    res.render('escenario', { titulo: 'Mi escenario', estilosExtra: ESTILOS, tarjetas, encuentros });
   } catch (err) {
     next(err);
   }

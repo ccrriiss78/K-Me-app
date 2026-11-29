@@ -3,10 +3,15 @@
     setlist, en orden (HANGUL LIVE 001 y, desde D086, 002 y 003). La clase EN CURSO (la que tiene
     preguntas a medias; si hay varias, la última que tocaste) destaca con el borde fucsia, la etiqueta
     «En curso», el progreso en texto y «Seguir», grande. Las demás siguen disponibles, sin candados ni
-    atenuación. No se enseñan eventos que todavía no funcionan. Estilos en /css/escenario.css. %>
+    atenuación. No se enseñan eventos que todavía no funcionan: el único es el encuentro «PRIMER ENCORE»
+    (E0115), con su entrada después del setlist. Estilos en /css/escenario.css. %>
 <section class="tarjeta escenario" aria-labelledby="titulo-escenario">
-  <h1 id="titulo-escenario">Mi escenario</h1>
-  <p class="escenario__entrada">Retos para aprender y ganar tesoros. Tu progreso se guarda en tu cuenta.</p>
+  <header class="kme-cabecera escenario__cabecera">
+    <p class="kme-antetitulo">SETLIST DEL FAN</p>
+    <h1 id="titulo-escenario">Mi escenario</h1>
+    <p class="escenario__lema">Tu voz. Nuestra luz.</p>
+    <p class="escenario__entrada">Retos para aprender y ganar tesoros. Tu progreso se guarda en tu cuenta.</p>
+  </header>
   <ol class="setlist">
     <% for (const { reto, numero, recompensa, estado, enCurso } of tarjetas) { %>
       <li class="reto-tarjeta setlist__tema<%= enCurso ? ' setlist__tema--en-curso' : '' %>" data-reto="<%= reto.id %>"<% if (enCurso) { %> aria-current="step"<% } %>>
@@ -33,5 +38,40 @@
       </li>
     <% } %>
   </ol>
+  <%# Los encuentros colectivos (E0115; desde el 29/11, dos): «Encuentros de fans», después del setlist (el
+      encore llega al final), sin ocultar las clases ni duplicar la navegación. Cada uno, una entrada de
+      concierto con su nombre, su lema, la energía de todos (la barra, solo de adorno: el número va en el
+      texto) y su acceso. En el talón, el lightstick si hay premio; si no, los tres apoyos. El encuentro sin
+      premio no anuncia ninguno. «locals.»: la vista también se pinta sin encuentros. %>
+  <% const entradas = locals.encuentros ?? []; if (entradas.length) { %>
+    <section class="encuentros-escenario" aria-labelledby="titulo-encuentros">
+      <h2 class="escenario__subtitulo encuentros-escenario__titulo" id="titulo-encuentros">Encuentros de fans</h2>
+      <div class="encuentros-escenario__lista">
+        <% for (const entrada of entradas) { %>
+          <section class="entrada-encuentro" aria-labelledby="titulo-entrada-<%= entrada.id %>">
+            <div class="entrada-encuentro__cuerpo">
+              <h3 class="entrada-encuentro__titulo" id="titulo-entrada-<%= entrada.id %>"><%= entrada.nombre %></h3>
+              <p class="entrada-encuentro__lema"><%= entrada.lema %></p>
+              <p class="entrada-encuentro__energia">Nuestra energía fandom: <strong><%= entrada.energia %>&nbsp;%</strong><% if (entrada.alcanzada) { %>. ¡Lo hemos encendido juntos!<% } %></p>
+              <span class="entrada-encuentro__barra" aria-hidden="true"><span style="width: <%= entrada.energia %>%"></span></span>
+              <% if (entrada.premio) { %>
+                <p class="entrada-encuentro__premio">Entre todos encendemos la luz. Quien aporte se lleva el lightstick <%= entrada.premio.nombre %> a Mis tesoros.</p>
+              <% } else { %>
+                <p class="entrada-encuentro__premio">Entre todos encendemos la luz: cada apoyo cuenta.</p>
+              <% } %>
+              <a class="boton entrada-encuentro__entrar" href="/escenario/encuentros/<%= entrada.id %>">Entrar al encuentro</a>
+            </div>
+            <div class="entrada-encuentro__talon" aria-hidden="true">
+              <% if (entrada.premio) { %>
+                <img class="entrada-encuentro__lightstick" src="<%= entrada.premio.imagen %>" alt="" width="64" height="96">
+              <% } else { %>
+                <% for (const simbolo of entrada.simbolos) { %><span class="entrada-encuentro__simbolo" style="--simbolo: url('<%= simbolo %>')"></span><% } %>
+              <% } %>
+            </div>
+          </section>
+        <% } %>
+      </div>
+    </section>
+  <% } %>
 </section>
 <%- include('_pie') %>

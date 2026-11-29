@@ -7,7 +7,7 @@
 
 .contenido:has(> .avatar-studio-pagina) { padding-inline: 0; }
 .avatar-studio-pagina { width: 100%; max-width: 1300px; }
-.avatar-studio { border-radius: 24px; padding-bottom: 24px; }
+.avatar-studio { border-radius: 24px; padding-bottom: 24px; display: block; height: auto; min-height: 0; }
 .avatar-studio [hidden] { display: none !important; }
 
 .volver-avatares { margin: 12px 0 0; }
@@ -63,7 +63,146 @@
 .avatar-studio .boton-canje::before { content: ''; width: 20px; height: 20px; background: url('/img/kpopi.svg') center / contain no-repeat; }
 .avatar-studio .boton-canje:hover, .avatar-studio .boton-canje:focus-visible { background: #f6ad19; }
 
+/* Por canjear (T068): las piezas de canje que la cuenta todavía no tiene, en la misma cuadrícula que las
+   demás y a todo color (nada de gris ni de transparencia). Se distinguen por el borde de puntos dorado,
+   el precio en la etiqueta amarilla con el Kpopi y su enlace: «Canjear» (lleva a esa pieza en la página
+   de canje) o, si no llega el saldo, cuántos faltan y «Cómo conseguir Kpopis». No son botones: verlas
+   no las pone. */
+.avatar-studio .pieza-pendiente {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-width: 0; padding: 8px;
+  border: 1.5px dashed #a06d00; border-radius: 16px; background: #fffaf0; text-align: center;
+}
+.avatar-studio .pieza-pendiente__dibujo > svg {
+  display: block; width: 100%; height: auto; aspect-ratio: 2; min-height: 63px; background: #fff; border-radius: 9px;
+}
+.avatar-studio .pieza-pendiente__nombre { font-size: var(--kme-t-etiqueta); font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+.avatar-studio .pieza-pendiente__precio {
+  display: inline-flex; align-self: center; align-items: center; gap: 4px; padding: 2px 9px; border: 1px solid #282126;
+  border-radius: 999px; background: #ffd000; color: #282126; font-size: var(--kme-t-etiqueta); font-weight: 800;
+}
+.avatar-studio .pieza-pendiente__precio::before { content: ''; width: 14px; height: 14px; background: url('/img/kpopi.svg') center / contain no-repeat; }
+.avatar-studio .pieza-pendiente__canjear {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 12px;
+  border: 1.5px solid #282126; border-radius: 999px; background: #282126; color: #fff; font-weight: 800;
+  text-decoration: none; box-shadow: 2px 2px 0 #e83475;
+}
+.avatar-studio .pieza-pendiente__canjear:hover, .avatar-studio .pieza-pendiente__canjear:focus-visible { background: #3a3036; }
+.avatar-studio .pieza-pendiente__falta { font-size: var(--kme-t-etiqueta); font-weight: 800; color: #8a1538; }
+.avatar-studio .pieza-pendiente__ganar {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; color: #282126;
+  font-size: var(--kme-t-etiqueta); font-weight: 800; text-decoration-color: #e83475;
+}
+.avatar-studio .pieza-pendiente :is(.pieza-pendiente__falta, .pieza-pendiente__ganar, .pieza-pendiente__canjear, .pieza-pendiente__precio) {
+  min-width: 0; max-width: 100%; overflow-wrap: anywhere;
+}
+/* Con la letra al 200 % en el móvil, una columna: en dos no caben «Te faltan…» ni «Cómo conseguir Kpopis». */
+@media (max-width: 22em) {
+  .avatar-studio .miniaturas:has(> .pieza-pendiente) { grid-template-columns: minmax(0, 1fr); }
+}
+/* fin por canjear */
+
 @media (max-width: 760px) {
   .avatar-studio { border-radius: 0; }
   .guardar-avatar button { width: 100%; }
+}
+
+/* Opción B elegida por la autora el 28/11: categorías a la izquierda, avatar central
+   grande y opciones a la derecha. Solo distribución; mismos ids y funciones del editor. */
+.avatar-studio .site-header { padding: 10px 18px; }
+.avatar-studio .site-header .marca img { height: 42px; width: auto; }
+.avatar-studio .site-header .nombre-marca { font-size: 1rem; }
+.avatar-studio .site-header .lema-principal { font-size: 1rem; }
+.avatar-studio .volver-avatares { margin: 7px 0 0; position: static; float: none; clear: both; display: block; line-height: 1.5; }
+.avatar-studio .editor-barra { clear: both; }
+.avatar-studio .photocard[data-lupa] { position: relative; }
+.avatar-studio .avatar-grande { position: relative; }
+.avatar-studio .photocard[data-lupa] > .avatar-grande { padding-top: 50px; }
+.avatar-studio .photocard[data-lupa="activa"] > .avatar-grande { cursor: crosshair; }
+.avatar-studio .photocard > .lupa__abrir { position: absolute; top: 5px; right: 5px; z-index: 2; }
+.avatar-studio .photocard > .lupa__ayuda { padding: 5px 7px; background: var(--ui-panel); }
+.avatar-studio .photocard > .lupa__panel { max-width: 100%; min-width: 0; margin-top: 8px; }
+.avatar-studio .photocard .lupa__visor { max-width: 100%; }
+.avatar-studio .presentacion { display: flex; padding: 8px 0 10px; }
+.avatar-studio .titulo-estudio { width: auto; }
+.avatar-studio .titulo-estudio h1 { margin: 0; font-size: var(--kme-t-pagina); }
+.avatar-studio .titulo-estudio .eyebrow { margin: 0 0 3px; }
+.avatar-studio .intro-derecha { display: none; }
+.avatar-studio .categorias .categoria--k { background: #fffaf7; color: #211e24; }
+.avatar-studio .categorias .categoria--k[aria-pressed="true"] { background: #fce6f0; color: #211e24; }
+.avatar-studio .guardar-avatar { padding: 9px 14px; margin-bottom: 14px; border-radius: 12px; }
+.avatar-studio .guardar-avatar__estado:empty { margin: 0; }
+.avatar-studio .editor-bases, .avatar-studio .editor-impresion { width: 100%; min-width: 0; }
+.avatar-studio :is(.editor-bases, .editor-impresion) > summary {
+  min-height: 44px; padding: 10px 13px; border: 1px solid #d7cbd9; border-radius: 10px;
+  background: var(--ui-panel); font-size: var(--kme-t-ayuda); font-weight: 750; cursor: pointer;
+}
+.avatar-studio .editor-bases .bases-bloque { padding: 10px; margin: 0; border: 0; }
+.avatar-studio .editor-bases .selector-bases { flex-direction: row; justify-content: center; flex-wrap: wrap; }
+.avatar-studio .editor-impresion .impresion-avatar { margin: 0; padding: 10px; border: 0; }
+.avatar-studio .editor-impresion .microtitulo { display: none; }
+.avatar-studio .editor-impresion .botones-impresion { grid-template-columns: repeat(3,minmax(0,1fr)); }
+@media (min-width: 961px) {
+  .avatar-studio .editor-barra { display: grid; grid-template-columns: minmax(280px,.65fr) minmax(0,1.35fr); align-items: center; gap: 16px; padding: 7px 0 13px; }
+  .avatar-studio .editor-barra .guardar-avatar { margin: 0; }
+  .avatar-studio .guardar-avatar__fila { flex-wrap: nowrap; gap: 9px; }
+  .avatar-studio .guardar-avatar__fila label { font-size: .85rem; }
+  .avatar-studio .guardar-avatar__fila input { flex-basis: 120px; }
+  .avatar-studio-pagina { max-width: 1480px; }
+  .avatar-studio .editor-visual {
+    display: grid; grid-template-columns: 100px minmax(300px,1.1fr) minmax(320px,1fr);
+    gap: 16px; min-height: 680px; height: max(680px, calc(100dvh - 240px)); align-items: stretch;
+  }
+  .avatar-studio .editor-visual > .categorias {
+    grid-column: 1; grid-row: 1; display: flex; flex-direction: column; gap: 4px;
+    padding: 8px 4px; border: 1px solid #ded3e3; border-radius: 14px;
+    background: var(--ui-panel); min-height: 0; overflow-y: auto;
+  }
+  .avatar-studio .categorias .categoria { flex: 0 0 auto; flex-direction: column; gap: 4px; min-height: 52px; padding: 7px 3px; border-radius: 9px; }
+  .avatar-studio .categorias .categoria > span { font-size: var(--kme-t-etiqueta); line-height: 1.2; }
+  .avatar-studio .categorias .categoria--k { gap: 0; }
+  .avatar-studio .categorias .categoria__marca-k { height: 23px; width: 43px; }
+  .avatar-studio .editor-visual > .escenario {
+    grid-column: 2; grid-row: 1; min-width: 0; min-height: 0; padding: 0 6px;
+    display: grid; grid-template-columns: minmax(0,1fr);
+    grid-template-rows: minmax(350px,1fr) auto auto auto; gap: 8px; overflow-y: auto;
+    background: radial-gradient(ellipse at 50% 40%, #fffafc, #f8eff6); border-radius: 14px;
+  }
+  .avatar-studio .escenario > .rotulo-escenario { display: none; }
+  .avatar-studio .escenario > .photocard {
+    grid-column: 1; grid-row: 1; height: 100%; max-height: 100%; width: auto; max-width: 100%;
+    aspect-ratio: 55 / 85; transform: none; justify-self: center; margin: 0;
+    padding: 0; border: 0; box-shadow: none; background: transparent; grid-template-rows: minmax(0,1fr) auto;
+  }
+  .avatar-studio .escenario > .photocard:has(.lupa__panel:not([hidden])) { height: auto; min-height: 0; grid-template-rows: 450px auto auto; aspect-ratio: auto; width: 100%; }
+  .avatar-studio .photocard > :is(.cabecera-photocard, .pie-photocard) { display: none; }
+  .avatar-studio .escenario > .photocard:has(.avatar-grande:not([data-marco="sin-marco"])) { aspect-ratio: 480 / 590; }
+  .avatar-studio .avatar-grande, .avatar-studio .avatar-grande > svg { height: 100%; max-height: 100%; min-height: 0; }
+  .avatar-studio .escenario > .acciones { grid-column: 1; grid-row: 2; }
+  .avatar-studio .escenario > .editor-bases { grid-column: 1; grid-row: 3; }
+  .avatar-studio .escenario > .editor-impresion { grid-column: 1; grid-row: 4; }
+  .avatar-studio .editor-visual > .mesa-edicion { grid-column: 3; grid-row: 1; grid-template-rows: auto minmax(0,1fr); border: 1px solid #ded3e3; border-radius: 14px; }
+  .avatar-studio .mesa-edicion .cabecera-mesa { padding: 12px 16px; border-bottom: 1px solid #e4dbe8; }
+  .avatar-studio .panel-editor { padding: 15px; }
+  .avatar-studio .panel-editor .miniaturas { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 960px) {
+  /* Aquí la photocard enseña su cabecera («K-ME ORIGINAL» y el número): «Ver detalles» va debajo de
+     ella, sin tapar el número (E0115). */
+  .avatar-studio .photocard > .lupa__abrir { top: 36px; right: 10px; }
+  .avatar-studio .editor-visual { display: flex; flex-direction: column; gap: 12px; width: 100%; min-width: 0; }
+  .avatar-studio .editor-visual > .escenario { order: 0; display: flex; flex-direction: column; align-items: center; padding: 0; min-width: 0; width: 100%; }
+  .avatar-studio .editor-visual > .categorias { order: 1; display: flex; overflow-x: auto; gap: 5px; padding: 8px 0; border-bottom: 1px solid #d7cbd9; width: 100%; max-width: 100%; min-width: 0; }
+  .avatar-studio .categorias .categoria { min-width: 86px; flex: 0 0 auto; }
+  .avatar-studio .editor-visual > .mesa-edicion { order: 2; width: 100%; min-width: 0; }
+  .avatar-studio .escenario > .photocard { width: min(100%,320px); height: auto; transform: none; }
+  .avatar-studio .avatar-grande > svg { height: 400px; max-height: none; }
+  .avatar-studio .escenario .acciones { width: 100%; }
+  .avatar-studio .mesa-edicion { display: block; overflow: visible; }
+  .avatar-studio .panel-editor { max-height: none; overflow: visible; }
+}
+/* Con la letra al 200 % en el móvil (29/11): «Ver detalles» crece y, flotando, tapaba el avatar y la cabecera
+   de la photocard. Aquí va en su sitio, debajo del dibujo, y el dibujo ya no le reserva hueco arriba. */
+@media (max-width: 22em) {
+  .avatar-studio .photocard > .lupa__abrir { position: static; justify-self: center; margin: 4px auto 8px; }
+  .avatar-studio .photocard[data-lupa] > .avatar-grande { padding-top: 0; }
 }

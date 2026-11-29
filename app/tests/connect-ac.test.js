@@ -89,7 +89,9 @@ test('Connect A+C en la página: cabecera, iniciador, compositor, muro en una co
     assert.match(dialogo, /<form method="post" action="\/connect\/publicaciones" class="publicar compositor__formulario" data-borrador="[^"]+">/);
     assert.match(dialogo, /<h2 class="compositor__titulo" id="titulo-compositor">Crear publicación<\/h2>/);
     assert.match(dialogo, /<button type="button" class="compositor__cerrar" data-cerrar-compositor hidden>Cerrar <span aria-hidden="true">×<\/span><\/button>/, 'Cerrar, solo con JavaScript');
-    const marcas = ['class="publicar__grupo compositor__tipos"', 'data-mensaje', 'class="publicar__grupo compositor__emocion"', 'class="publicar__grupo publicar__diseno"', 'class="compositor__ayuda"', 'class="compositor__pie"'];
+    // Desde E0115 (con permiso de la autora), sin «¿Qué es?»: el tipo ya no se elige al publicar normal.
+    assert.doesNotMatch(dialogo, /compositor__tipos|name="tipo_mensaje"/);
+    const marcas = ['data-mensaje', 'class="publicar__grupo compositor__emocion"', 'class="publicar__grupo publicar__diseno"', 'class="compositor__ayuda"', 'class="compositor__pie"'];
     const posiciones = marcas.map((m) => dialogo.indexOf(m));
     assert.ok(posiciones.every((p) => p >= 0), `falta: ${marcas.filter((m, i) => posiciones[i] < 0).join(', ')}`);
     assert.deepEqual([...posiciones].sort((a, b) => a - b), posiciones, `en orden: ${marcas.join(', ')}`);
@@ -121,21 +123,22 @@ test('Connect A+C en la página: cabecera, iniciador, compositor, muro en una co
     assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], 'ids únicos');
   });
 
-  await t.test('4. el filtro por tipo: seis opciones, la actual marcada, y solo las publicaciones de ese tipo', async () => {
-    assert.equal((await enviar('/connect/publicaciones', { emocion: 'energia', diseno: '', tipo_mensaje: 'reto', iconos: ['kpop-microfono', 'plan-baile', '', '', ''] })).estado, 302);
+  // Desde E0115 (con permiso de la autora): «Todo» y «Retos del fan», que solo enseña las participaciones
+  // unidas al reto de Connect (tests/connect-reto.test.js).
+  await t.test('4. el filtro: «Todo» y «Retos del fan», la actual marcada, y en «Retos del fan» solo las participaciones del reto', async () => {
+    assert.equal((await enviar('/connect/retos/concierto-tres-iconos/participar', { emocion: 'energia', diseno: '', iconos: ['kpop-microfono', 'plan-baile', 'plan-baile'] })).estado, 302);
     const reto = await ultima();
     assert.equal((await enviar('/connect/publicaciones', { emocion: 'calma', diseno: '' })).estado, 302);
     const soloEmocion = await ultima();
     const filtros = (html) => /<nav class="muro__filtros" aria-label="Filtrar el muro por tipo de mensaje">([\s\S]*?)<\/nav>/.exec(html)?.[1] ?? '';
     const todo = (await pedir('/connect')).html;
     assert.deepEqual([...filtros(todo).matchAll(/<a href="([^"]+)"( aria-current="page")?>([^<]+)<\/a>/g)].map((m) => [m[1], Boolean(m[2]), m[3]]), [
-      ['/connect', true, 'Todo'], ['/connect?tipo=mensaje', false, 'Mensajes'], ['/connect?tipo=reto', false, 'Retos'],
-      ['/connect?tipo=pregunta', false, 'Preguntas'], ['/connect?tipo=animo', false, 'Ánimo'], ['/connect?tipo=recomendacion', false, 'Recomendaciones'],
+      ['/connect', true, 'Todo'], ['/connect?tipo=reto', false, 'Retos del fan'],
     ]);
     const retos = (await pedir('/connect?tipo=reto')).html;
-    assert.match(filtros(retos), /<a href="\/connect\?tipo=reto" aria-current="page">Retos<\/a>/);
-    assert.ok(articulo(retos, reto), 'el reto, en «Retos»');
-    assert.equal(articulo(retos, soloEmocion), '', 'una publicación sin mensaje, no');
+    assert.match(filtros(retos), /<a href="\/connect\?tipo=reto" aria-current="page">Retos del fan<\/a>/);
+    assert.ok(articulo(retos, reto), 'la participación, en «Retos del fan»');
+    assert.equal(articulo(retos, soloEmocion), '', 'una publicación normal, no');
     assert.doesNotMatch(retos, /class="mensaje-publicado__tipo"[^>]*>(?!Reto<)/, 'solo retos');
     // Un tipo que no existe: el muro entero, como «Todo».
     const raro = await pedir('/connect?tipo=concurso');

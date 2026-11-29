@@ -201,3 +201,29 @@
   /* Las emociones de la fila deslizable crecen con su nombre (sin pisar la de al lado). */
   .compositor .emocion { width: auto; min-width: 92px; max-width: 11em; }
 }
+
+/* EL RETO DE CONNECT (E0115): una tarjeta compacta sobre el muro, como una entrada de concierto: el
+   antetítulo «Reto del fan», el título, el texto, el premio con el Kpopi y «Participar» (o «Completado»
+   y el enlace a tu participación). Superficie blanca y legible; el acento, el fucsia de la marca. */
+.reto-connect {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .35rem 1.2rem;
+  margin: 0 0 1.5rem; padding: 1rem 1.1rem 1rem 1.3rem; background: #fff;
+  border: 1.5px solid #1a1a1a; border-left: 8px solid var(--kme-acento); border-radius: 14px;
+  box-shadow: 0 6px 18px rgb(88 56 140 / .14);
+}
+.reto-connect > * { grid-column: 1; margin: 0; }
+.reto-connect__antetitulo { font-size: var(--kme-t-etiqueta); font-weight: 900; letter-spacing: .1em; color: #8a1538; }
+.reto-connect__nombre { font-size: var(--kme-t-tarjeta); font-weight: 900; letter-spacing: -.01em; }
+.reto-connect__texto { font-size: var(--kme-t-ayuda); }
+.reto-connect__premio { display: inline-flex; align-items: center; gap: .35rem; font-weight: 800; }
+.reto-connect__participar, .reto-connect__hecho, .reto-connect > .enlace {
+  grid-column: 2; grid-row: 1 / span 2; justify-self: end; align-self: center;
+}
+.reto-connect > .enlace { grid-row: 3 / span 2; font-weight: 800; }
+.reto-connect__participar { margin: 0; text-decoration: none; border-bottom: 3px solid var(--kme-acento); white-space: nowrap; }
+@media (max-width: 600px) {
+  .reto-connect { grid-template-columns: minmax(0, 1fr); }
+  .reto-connect__participar, .reto-connect__hecho, .reto-connect > .enlace { grid-column: 1; grid-row: auto; justify-self: start; }
+  .reto-connect__participar { width: 100%; text-align: center; }
+}
+/* fin reto */

@@ -14,7 +14,7 @@
 
 import * as Avatar from '../models/avatarModel.js';
 import { obtenerCatalogo, normalizarReceta } from './avatarCatalogo.js';
-import { valoresPermitidos, accesoriosExtraValidos } from '../../../editor-avatar/editor-avatar/js/kme-receta.js';
+import { valoresPermitidos, accesoriosExtraValidos, coloresAccesorioValidos } from '../../../editor-avatar/editor-avatar/js/kme-receta.js';
 import { leerIds, pideTodos } from './borrarVarios.js';
 import { comprobarPropiedad } from './canjeService.js';
 
@@ -50,6 +50,11 @@ function reglasDeCampos() {
       // Varios accesorios a la vez (D071): la lista se valida entera, con la regla del editor.
       if (ruta === 'accesoriosExtra') {
         reglas.push({ ruta, valido: (v, receta) => accesoriosExtraValidos(catalogo, receta) });
+        continue;
+      }
+      // Un color por accesorio de Colección «K» (E0115): la regla del editor (kme-receta.js).
+      if (ruta === 'coloresAccesorio') {
+        reglas.push({ ruta, valido: (v) => coloresAccesorioValidos(catalogo, v) });
         continue;
       }
       if (Array.isArray(porDefecto)) { reglas.push({ ruta, valido: () => false }); continue; }

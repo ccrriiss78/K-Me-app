@@ -23,6 +23,17 @@ export function accesoriosExtraValidos(catalogo, avatar) {
   return new Set(piezas.map((p) => p.ranura)).size === piezas.length;
 }
 
+// UN COLOR POR ACCESORIO de Colección «K» (E0115). «coloresAccesorio» es un mapa { idDelAccesorio:
+// color }. La regla, la misma para el editor y el servidor: un objeto (no una lista), solo con piezas
+// que el catálogo deja recolorear («coloresPropios») y solo con colores de la paleta única (la de la
+// ropa). Vacío vale: el avatar se ve como siempre.
+export function coloresAccesorioValidos(catalogo, mapa) {
+  if (!mapa || typeof mapa !== 'object' || Array.isArray(mapa)) return false;
+  const propios = catalogo.datos.coloresPropios ?? {};
+  const paleta = catalogo.paleta('arriba');
+  return Object.entries(mapa).every(([id, color]) => Object.hasOwn(propios, id) && typeof color === 'string' && paleta.includes(color));
+}
+
 export function valoresPermitidos(catalogo) {
   return {
     grosorCejas: [...grosoresKme],

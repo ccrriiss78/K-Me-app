@@ -96,6 +96,13 @@ export class EditorVisual {
     this.elegirPieza('ojos.estilo',`kme-${familia}-${expresion}-${brillo}`);
   }
   elegirColor(ruta,color){
+    // El color propio de un accesorio de Colección «K» (E0115): solo piezas recoloreables y la paleta única.
+    if(ruta.startsWith('coloresAccesorio.')){
+      const id=ruta.slice('coloresAccesorio.'.length);
+      if(!Object.hasOwn(this.catalogo.datos.coloresPropios??{},id)||!this.catalogo.paleta('arriba').includes(color))throw new Error('Color no válido');
+      if(this.avatar.coloresAccesorio?.[id]===color)return;
+      this.guardar();this.avatar.coloresAccesorio={...(this.avatar.coloresAccesorio??{}),[id]:color};return;
+    }
     if(/^pelo\.mechon[123]$/.test(ruta)){
       if(!coloresMechonesKme(this.catalogo).includes(color))throw new Error('Color no válido');
       if(leer(this.avatar,ruta)===color)return;
@@ -108,7 +115,9 @@ export class EditorVisual {
       if(leer(this.avatar,ruta)===color)return;
       this.guardar();escribir(this.avatar,ruta,color);return;
     }
-    if(!paletas[ruta]||!this.catalogo.paleta(paletas[ruta]).includes(color))throw new Error('Color no válido');
+    // El iris acepta también la paleta única de K-ME (E0115), que va en su propia gama.
+    const extra=ruta==='ojos.color'?(this.catalogo.datos.gruposPaleta?.ojos?.kme||[]):[];
+    if(!paletas[ruta]||!(this.catalogo.paleta(paletas[ruta]).includes(color)||extra.includes(color)))throw new Error('Color no válido');
     if(leer(this.avatar,ruta)===color)return;
     this.guardar();escribir(this.avatar,ruta,color);
   }

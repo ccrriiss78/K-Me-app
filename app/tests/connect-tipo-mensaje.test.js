@@ -89,21 +89,20 @@ test('Tipo de mensaje en Connect', { skip: !hayConfiguracion() && 'falta app/.en
 
   // Desde D097 (E0113, con el permiso de la autora): los tipos van en el compositor «Crear publicación»,
   // con los mismos ids, textos y «Mensaje» marcado (antes, dentro de «Añadir un mensaje con iconos»).
-  await t.test('1. en el compositor «Crear publicación», se elige qué es: los cinco tipos, con «Mensaje» marcado', async () => {
+  // Desde E0115 (con permiso de la autora): el compositor normal ya no pide «¿Qué es?»; «Reto» se publica
+  // desde el reto de Connect (tests/connect-reto.test.js). Las publicaciones de antes conservan su tipo.
+  await t.test('1. en el compositor «Crear publicación» ya no se elige qué es (E0115)', async () => {
     const html = (await pedir('/connect')).html;
     const detalles = /<dialog[^>]*id="compositor"[\s\S]*?<\/dialog>/.exec(html)?.[0] ?? '';
-    assert.match(detalles, /<legend[^>]*>¿Qué es\?<\/legend>/);
-    const opciones = [...detalles.matchAll(/<input type="radio" name="tipo_mensaje" value="([\w-]+)"( checked)?>\s*<span>([^<]+)<\/span>/g)];
-    assert.deepEqual(opciones.map((m) => [m[1], m[3]]), TIPOS_MENSAJE.map((x) => [x.id, x.texto]));
-    assert.deepEqual(opciones.filter((m) => m[2]).map((m) => m[1]), ['mensaje'], 'solo «Mensaje», marcado');
+    assert.ok(detalles, 'el compositor sigue');
+    assert.doesNotMatch(detalles, /<legend[^>]*>¿Qué es\?<\/legend>/);
+    assert.doesNotMatch(detalles, /name="tipo_mensaje"/);
+    assert.ok(TIPOS_MENSAJE.some((x) => x.id === 'pregunta'), 'el catálogo conserva los tipos, para lo publicado antes');
   });
 
-  await t.test('2. un reto con iconos se guarda como reto, y en el muro sale «Reto» delante de los iconos, dando nombre a la lista', async () => {
-    const r = await enviar('/connect/publicaciones', { emocion: 'energia', diseno: '', tipo_mensaje: 'reto', iconos: ['kpop-microfono', 'kpop-camara', '', '', ''] });
-    assert.equal(r.estado, 302);
-    const p = await ultima();
-    assert.equal(p.tipo_mensaje, 'reto');
-    const m = mensajeDe(articulo((await pedir('/connect')).html, p.id));
+  await t.test('2. un «Reto» de antes sigue saliendo con «Reto» delante de sus iconos, dando nombre a la lista', async () => {
+    const { rows } = await consulta("INSERT INTO publicaciones (id_usuario, emocion, iconos, tipo_mensaje) VALUES ($1, 'energia', ARRAY['kpop-microfono', 'kpop-camara'], 'reto') RETURNING id::text AS id", [A.id]);
+    const m = mensajeDe(articulo((await pedir('/connect')).html, rows[0].id));
     assert.ok(m, 'el tipo va delante de los iconos');
     assert.equal(m[2], 'Reto');
     assert.equal(m[3], m[1], 'la lista de iconos se llama como el tipo');
@@ -121,12 +120,14 @@ test('Tipo de mensaje en Connect', { skip: !hayConfiguracion() && 'falta app/.en
     assert.doesNotMatch(articulo((await pedir('/connect')).html, p.id), /mensaje-publicado|mensaje-iconos/);
   });
 
-  await t.test('4. un tipo que no está en la lista: 400 con el aviso, y no se publica', async () => {
+  await t.test('4. lo que llegue como tipo al publicar normal no cuenta: con iconos, siempre «Mensaje» (E0115)', async () => {
     const antes = await cuantas();
-    const r = await enviar('/connect/publicaciones', { emocion: 'calma', diseno: '', tipo_mensaje: 'concurso', iconos: ['kpop-album', '', '', '', ''] });
-    assert.equal(r.estado, 400);
-    assert.match(r.html, /Elige qué es tu mensaje de la lista\./);
-    assert.equal(await cuantas(), antes);
+    for (const tipo of ['concurso', 'reto', 'pregunta']) {
+      const r = await enviar('/connect/publicaciones', { emocion: 'calma', diseno: '', tipo_mensaje: tipo, iconos: ['kpop-album', '', '', '', ''] });
+      assert.equal(r.estado, 302, tipo);
+      assert.equal((await ultima()).tipo_mensaje, 'mensaje', tipo);
+    }
+    assert.equal(await cuantas(), antes + 3);
   });
 
   await t.test('5. una publicación de antes, con iconos y sin tipo guardado, se ve como «Mensaje»', async () => {

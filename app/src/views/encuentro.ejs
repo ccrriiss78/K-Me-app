@@ -1,0 +1,164 @@
+<%- include('_cabecera') %>
+<%# Un encuentro colectivo (E0115): «PRIMER ENCORE · Sin fan no hay idol» o, desde el 29/11, «Luces que nos
+    unen», sin premio (retoman P019 sin audio, chat, ranking ni cámara). Todo lo que se ve lo calcula el
+    servidor (services/encuentroService.js):
+    - la energía: aportaciones ÷ meta, sin pasar de 100 %;
+    - tus tres apoyos, uno de cada: un formulario con tres botones (el que ya diste lo dice) y «Tu
+      participación»: tus apoyos, la meta colectiva y, si hay premio, el tesoro, por separado; con los tres
+      apoyos, el reconocimiento y otra ocasión de participar;
+    - el premio, si lo hay: recogerlo es un POST protegido, una sola vez;
+    - «Fans que han aportado»: el diseño de perfil, el alias y sus símbolos. Nunca un número de conectados;
+    - «Otros encuentros»: el acceso a los demás.
+    Las zonas «data-zona» las renueva public/js/encuentro.js cada 5 segundos, con la página a la vista; sin
+    JavaScript, «Actualizar». Estilos en /css/escenario.css (bloque «ENCUENTRO»). %>
+<%
+  const e = encuentro;
+  const ruta = `/escenario/encuentros/${e.id}`;
+  const cuenta = (n) => `${n} ${n === 1 ? 'aportación' : 'aportaciones'}`;
+  // Lo que decide cómo se ve el premio: el script solo lo renueva si cambia.
+  const clavePremio = [e.alcanzada, e.puedeRecoger, e.recogido, e.abierto].join('|');
+  // El estado del tesoro en «Tu participación» (solo si el encuentro tiene premio).
+  const estadoTesoro = !e.premio ? null
+    : e.recogido ? 'guardado en Mis tesoros'
+    : e.alcanzada && e.mias.length > 0 ? 'listo para recoger'
+    : e.alcanzada ? (e.abierto ? 'da un apoyo para recogerlo' : 'era para quienes dieron su apoyo')
+    : 'se recoge al llegar a la meta';
+%>
+<section class="tarjeta escenario encuentro<%= e.alcanzada ? ' encuentro--encendido' : '' %>" aria-labelledby="titulo-encuentro" data-encuentro="<%= ruta %>" data-estado="<%= JSON.stringify(estadoPublico) %>">
+  <p class="escenario__miga"><a class="enlace" href="/escenario">Mi escenario</a></p>
+  <div class="reto-cartel encuentro__cartel">
+    <p class="encuentro__antetitulo">ENCUENTRO DE FANS</p>
+    <h1 id="titulo-encuentro"><%= e.nombre %> <span class="reto-cartel__lema"><span class="reto-cartel__punto" aria-hidden="true">· </span><%= e.lema %></span></h1>
+  </div>
+  <% if (e.texto) { %><p class="escenario__entrada encuentro__texto"><%= e.texto %></p><% } %>
+  <p class="escenario__entrada encuentro__regla">Cada fan puede dar cada apoyo una vez. Con <%= e.meta %> aportaciones entre todos, la luz se enciende.</p>
+
+  <%# El vídeo (bloque 3, 29/11), solo si el encuentro lo tiene: el reproductor oficial de YouTube, entero y
+      sin nada encima, que cada fan inicia cuando quiere. Va fuera de las zonas «data-zona»: el script nunca
+      lo reconstruye. Verlo no cuenta como apoyo; el encuentro funciona aunque YouTube no cargue. %>
+  <% if (e.video) { %>
+    <section class="encuentro__video" aria-labelledby="titulo-video">
+      <h2 class="escenario__subtitulo" id="titulo-video">El vídeo del encuentro</h2>
+      <div class="video-encuentro">
+        <iframe src="<%= e.video.embed %>" title="Vídeo de YouTube: <%= e.video.titulo %>" width="560" height="315" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      </div>
+      <p class="encuentro__ayuda"><% if (e.video.canal) { %>Del canal oficial <%= e.video.canal %>. <% } %>Pulsa reproducir cuando quieras: cada fan lo ve a su ritmo, no es un directo. Verlo no cuenta como apoyo.</p>
+      <p><a class="enlace" href="<%= e.video.enlace %>">Ver en YouTube</a></p>
+    </section>
+  <% } %>
+
+  <% if (error) { %><p class="aviso aviso--error" role="alert"><%= error %></p><% } %>
+  <%# Lo que pasa con TUS apoyos (aquí escribe el script; sin JavaScript, el aviso al volver). %>
+  <div class="encuentro__avisos" id="encuentro-aviso" role="status"><% if (aviso) { %><p class="aviso aviso--ok"><%= aviso %></p><% } %></div>
+
+  <section class="encuentro__energia" aria-labelledby="titulo-energia" data-zona="energia">
+    <h2 class="escenario__subtitulo" id="titulo-energia">Nuestra energía fandom</h2>
+    <div class="energia" role="progressbar" aria-labelledby="titulo-energia" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<%= e.energia %>" aria-valuetext="<%= e.energia %> %, <%= cuenta(e.aportaciones) %>">
+      <span class="energia__luz" style="width: <%= e.energia %>%"></span>
+    </div>
+    <p class="energia__datos"><strong><%= e.energia %>&nbsp;%</strong> · <%= cuenta(e.aportaciones) %> · meta: <%= e.meta %></p>
+    <p class="energia__falta"><% if (e.alcanzada) { %>Meta conseguida: la luz está encendida.<% } else { %>Faltan <%= cuenta(e.meta - e.aportaciones) %> para encender la luz.<% } %></p>
+  </section>
+  <p class="encuentro__actualizar">
+    <a class="boton boton--secundario" href="<%= ruta %>">Actualizar</a>
+    <span class="encuentro__ayuda" data-ayuda-actualizar>Para ver los apoyos nuevos, pulsa «Actualizar».</span>
+  </p>
+  <%# Si falla la red, el script lo dice aquí y deja lo último que llegó. %>
+  <div class="encuentro__avisos" role="status" data-aviso-red></div>
+
+  <section class="encuentro__apoyo" id="tu-apoyo" aria-labelledby="titulo-apoyo" data-zona="acciones">
+    <h2 class="escenario__subtitulo" id="titulo-apoyo">Tu apoyo</h2>
+    <% if (e.abierto) { %>
+      <form class="acciones-encuentro" method="post" action="<%= ruta %>/aportar" data-aportar>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <% for (const a of e.acciones) { %>
+          <button type="submit" name="accion" value="<%= a.id %>" class="boton boton--secundario accion-encuentro<%= a.usada ? ' accion-encuentro--usada' : '' %>">
+            <img class="accion-encuentro__simbolo" src="<%= a.simbolo %>" alt="" width="40" height="40">
+            <span class="accion-encuentro__texto" data-hecho="<%= a.hecho %>"><%= a.texto %></span>
+            <span class="accion-encuentro__estado" data-estado><% if (a.usada) { %>Ya lo diste<% } %></span>
+          </button>
+        <% } %>
+      </form>
+      <p class="encuentro__ayuda">Sin coste: aquí no se gastan Kpopis.</p>
+    <% } else { %>
+      <p>Este encuentro está cerrado: ya no se puede aportar.</p>
+    <% } %>
+    <%# Tu participación: tres cosas distintas, cada una con su texto (la marca de hecho es solo adorno). %>
+    <div class="participacion">
+      <h3 class="participacion__titulo">Tu participación</h3>
+      <ul class="participacion__estados">
+        <li class="participacion__estado<%= e.completo ? ' participacion__estado--hecho' : '' %>">Tus apoyos: <strong><%= e.mias.length %> de <%= e.acciones.length %></strong></li>
+        <li class="participacion__estado<%= e.alcanzada ? ' participacion__estado--hecho' : '' %>">Meta colectiva: <strong><%= e.alcanzada ? 'alcanzada' : 'en curso' %></strong></li>
+        <% if (e.premio) { %><li class="participacion__estado<%= e.recogido ? ' participacion__estado--hecho' : '' %>"><%= e.premio.clase %> <%= e.premio.nombre %>: <strong><%= estadoTesoro %></strong></li><% } %>
+      </ul>
+      <% if (e.completo) { %>
+        <p class="participacion__reconocimiento"><%= e.reconocimiento %></p>
+        <% for (const otro of e.otros) { %>
+          <p class="participacion__otra">Otra ocasión de participar: <a class="enlace" href="/escenario/encuentros/<%= otro.id %>"><%= otro.nombre %></a></p>
+        <% } %>
+      <% } %>
+    </div>
+  </section>
+
+  <% if (e.premio) { %>
+    <section class="encuentro__premio" id="premio" aria-labelledby="titulo-premio" data-zona="premio" data-clave="<%= clavePremio %>">
+      <img class="encuentro__lightstick" src="<%= e.premio.imagen %>" alt="<%= e.premio.clase %> <%= e.premio.nombre %>: un globo con una estrella fucsia y una órbita plateada" width="128" height="192">
+      <div class="encuentro__premio-texto">
+        <% if (e.recogido) { %>
+          <h2 class="escenario__subtitulo" id="titulo-premio" tabindex="-1">Tu lightstick <%= e.premio.nombre %></h2>
+          <p><span class="etiqueta etiqueta--hecho">Guardado en Mis tesoros</span></p>
+          <p><a class="enlace" href="/mi-kme#mis-tesoros">Ver en Mis tesoros</a></p>
+        <% } else if (e.alcanzada) { %>
+          <h2 class="escenario__subtitulo" id="titulo-premio" tabindex="-1">¡Lo hemos encendido juntos!</h2>
+          <% if (e.puedeRecoger) { %>
+            <p>Diste tu apoyo: este lightstick también es tuyo. Al recogerlo, se guarda en Mis tesoros.</p>
+            <form method="post" action="<%= ruta %>/recoger" data-recoger data-hecho="¡Tu lightstick <%= e.premio.nombre %> ya está en Mis tesoros!">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="boton encuentro__recoger" type="submit">Recoger mi lightstick</button>
+            </form>
+          <% } else if (e.abierto) { %>
+            <p>Da al menos un apoyo y podrás recoger tu lightstick <%= e.premio.nombre %>.</p>
+          <% } else { %>
+            <p>El encuentro ya está cerrado: el lightstick era para quienes dieron su apoyo.</p>
+          <% } %>
+        <% } else { %>
+          <h2 class="escenario__subtitulo" id="titulo-premio" tabindex="-1">El premio: el lightstick <%= e.premio.nombre %></h2>
+          <p>Cuando lleguemos a <%= e.meta %> aportaciones, quien haya dado al menos un apoyo podrá recogerlo y guardarlo en Mis tesoros.</p>
+        <% } %>
+      </div>
+    </section>
+  <% } %>
+
+  <section class="encuentro__fans" aria-labelledby="titulo-fans" data-zona="fans">
+    <h2 class="escenario__subtitulo" id="titulo-fans">Fans que han aportado</h2>
+    <p class="encuentro__ayuda encuentro__fans-nota">Quienes han dado algún apoyo, aunque no estén aquí ahora.</p>
+    <% if (e.fans.length === 0) { %>
+      <p>Todavía nadie. ¡Da el primer apoyo!</p>
+    <% } else { %>
+      <ul class="fans-encuentro">
+        <% for (const f of e.fans) { %>
+          <li class="fan-encuentro<%= f.esMio ? ' fan-encuentro--mio' : '' %>">
+            <span class="fan-encuentro__diseno" aria-hidden="true"><% if (f.diseno && f.diseno.tipo === 'avatar') { %><%- f.diseno.svg %><% } else if (f.diseno && f.diseno.tipo === 'sello') { %><%- include('_sello', { dibujo: f.diseno.dibujo, ancho: f.diseno.ancho, clase: 'sello--encuentro' }) %><% } else { %><span class="fan-encuentro__inicial"><%= f.alias.charAt(0).toUpperCase() %></span><% } %></span>
+            <span class="fan-encuentro__alias"><%= f.alias %><% if (f.esMio) { %> <span class="fan-encuentro__tu">(tú)</span><% } %></span>
+            <span class="fan-encuentro__simbolos">
+              <% for (const id of f.acciones) { const a = e.acciones.find((x) => x.id === id); if (!a) continue; %>
+                <img class="fan-encuentro__simbolo" src="<%= a.simbolo %>" alt="<%= a.hecho %>" width="28" height="28">
+              <% } %>
+            </span>
+          </li>
+        <% } %>
+      </ul>
+    <% } %>
+  </section>
+
+  <% if (e.otros.length) { %>
+    <nav class="encuentro__otros" aria-labelledby="titulo-otros">
+      <h2 class="escenario__subtitulo" id="titulo-otros">Otros encuentros</h2>
+      <ul class="encuentro__otros-lista">
+        <% for (const otro of e.otros) { %><li><a class="enlace" href="/escenario/encuentros/<%= otro.id %>"><%= otro.nombre %></a></li><% } %>
+      </ul>
+    </nav>
+  <% } %>
+</section>
+<script type="module" src="/js/encuentro.js"></script>
+<%- include('_pie') %>

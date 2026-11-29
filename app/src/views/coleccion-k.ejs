@@ -3,28 +3,48 @@
     precio y «Canjear». El servidor comprueba el saldo y la cobra una sola vez. Las vistas previas
     las dibuja el servidor a partir del catálogo, nunca algo enviado por el navegador. %>
 <section class="tarjeta coleccion-k" aria-labelledby="titulo-coleccion">
-  <p class="escenario__miga"><a class="enlace" href="/studio/avatares">← K-ME Studio</a></p>
-  <h1 id="titulo-coleccion">Colección <span class="marca-k"><span class="marca-k__comilla" aria-hidden="true">«</span>K<span class="marca-k__comilla" aria-hidden="true">»</span></span></h1>
+  <%# Si vienes del editor (T068), «Volver a tu avatar»; «volver» ya viene comprobado del controlador. %>
+  <% const volver = locals.volver; %>
+  <p class="escenario__miga"><% if (volver) { %><a class="enlace" href="<%= volver %>">← Volver a tu avatar</a><% } else { %><a class="enlace" href="/studio/avatares">← K-ME Studio</a><% } %></p>
+  <header class="kme-cabecera coleccion-k__cabecera">
+    <p class="kme-antetitulo">ELIGE TU PRÓXIMO LOOK</p>
+    <h1 id="titulo-coleccion">Colección <span class="marca-k"><span class="marca-k__comilla" aria-hidden="true">«</span>K<span class="marca-k__comilla" aria-hidden="true">»</span></span></h1>
+  </header>
   <p>Piezas especiales que se canjean con Kpopis. Mira cómo quedan antes de canjear: la vista previa no gasta nada.</p>
   <p class="coleccion-k__saldo"><img src="<%= iconoKpopi %>" alt="" width="24" height="24"> Tienes <%= saldo %></p>
   <% if (mensaje) { %><p class="aviso aviso--ok" role="status"><%= mensaje %></p><% } %>
   <% if (error) { %><p class="aviso aviso--error" role="alert"><%= error %></p><% } %>
+  <%# Si te falta saldo para alguna pieza (E0115): cómo ganar Kpopis hoy, sin prometer lo que la cuenta ya
+      no puede cobrar (lo calcula el servidor). %>
+  <% if (locals.ayudaKpopis) { %>
+    <div class="coleccion-k__ganar">
+      <p class="coleccion-k__ganar-titulo">¿Te faltan Kpopis?</p>
+      <% if (ayudaKpopis.clases > 0) { %><p>Completa una clase nueva de Mi escenario: la primera vez te da <%= ayudaKpopis.kpopisClase %>.</p><% } %>
+      <% if (ayudaKpopis.repasos > 0) { %><p>Un repaso completado puede darte <%= ayudaKpopis.kpopisRepaso %>, una vez al día por clase.</p><% } %>
+      <% if (!ayudaKpopis.clases && !ayudaKpopis.repasos) { %><p>Hoy ya has cobrado todos los repasos. Mañana podrás volver a ganar Kpopis repasando.</p><% } %>
+      <a class="enlace" href="/escenario">Ir a Mi escenario</a>
+    </div>
+  <% } %>
   <%# La lupa (D094, como la de «Mi K-ME»): una ayuda para toda la lista y, en cada artículo, «Ver
       detalles» y su panel (_lupa.ejs, con la familia en los ids). Solo para mirar: no canjea nada. %>
   <p class="lupa__ayuda" id="lupa-ayuda" hidden>Pulsa «Ver detalles» para explorar cada prenda o accesorio con la lupa.</p>
   <ul class="coleccion-k__lista">
     <% for (const p of piezas) { %>
       <li class="pieza-k" data-pieza="<%= p.familia %>">
+        <%# El ancla a la que lleva «Canjear» desde el editor (#pieza-<familia>, T068): vacía, arriba del todo. %>
+        <span class="pieza-k__ancla" id="pieza-<%= p.familia %>"></span>
         <div class="pieza-k__vista" role="img" aria-label="Vista previa: <%= p.nombre %>"><%- p.svg %><span class="lupa__marco" aria-hidden="true" hidden></span></div>
         <%- include('_lupa', { sufijo: p.familia, objeto: 'la vista previa' }) %>
         <p class="pieza-k__nombre"><%= p.nombre %></p>
         <p class="pieza-k__precio"><img src="<%= iconoKpopi %>" alt="" width="18" height="18"> <%= p.precioTexto %></p>
         <% if (p.tuya) { %>
-          <p class="etiqueta etiqueta--hecho">Ya es tuya</p>
+          <p class="etiqueta etiqueta--hecho"><%= p.tuyoTexto %></p>
+          <a class="enlace pieza-k__usar" href="<%= volver || '/studio/avatares/nuevo' %>">Usar en Avatar Studio</a>
         <% } else { %>
           <form method="post" action="/studio/coleccion-k/canjear" class="pieza-k__canjear">
             <input type="hidden" name="_csrf" value="<%= csrfToken %>">
             <input type="hidden" name="familia" value="<%= p.familia %>">
+            <% if (volver) { %><input type="hidden" name="volver" value="<%= volver %>"><% } %>
             <button type="submit" class="boton">Canjear</button>
           </form>
         <% } %>

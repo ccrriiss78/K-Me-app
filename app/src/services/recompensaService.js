@@ -6,6 +6,8 @@ import * as Recompensa from '../models/recompensaModel.js';
 import { textoKpopis, buscarTesoro, KPOPI } from '../catalogos/recompensas.js';
 import { buscarReto } from '../catalogos/hangul-live.js';
 import { buscarCanje } from '../catalogos/canje.js';
+import { buscarRetoConnect } from '../catalogos/connect.js';
+import { buscarEncuentro } from '../catalogos/encuentros.js';
 
 // Las fechas, como día/mes/año en la hora de Madrid («24/11/2026»).
 const formatoFecha = new Intl.DateTimeFormat('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Madrid' });
@@ -17,7 +19,9 @@ function concepto(clave) {
   const reto = tipo === 'reto' || tipo === 'repaso' ? buscarReto(id) : null;
   if (reto) return tipo === 'repaso' ? `Repaso de ${reto.titulo}` : `${reto.titulo} completado`; // repaso: D087
   const pieza = tipo === 'canje' ? buscarCanje(id) : null; // un gasto en Colección «K» (E0083)
-  return pieza ? `Canje: ${pieza.nombre}` : clave;
+  if (pieza) return `Canje: ${pieza.nombre}`;
+  const retoConnect = tipo === 'connect-reto' ? buscarRetoConnect(id) : null; // el reto de Connect (E0115)
+  return retoConnect ? `Reto de Connect: ${retoConnect.titulo}` : clave;
 }
 
 // El saldo de la cabecera, para todas las páginas.
@@ -47,7 +51,8 @@ export async function misRecompensas(idUsuario) {
       .filter(({ tesoro }) => tesoro)
       .map(({ fila, tesoro }) => ({
         ...tesoro,
-        origen: buscarReto(fila.origen)?.titulo ?? fila.origen,
+        // El origen: una clase de Mi escenario o, desde E0115, un encuentro (PRIMER ENCORE).
+        origen: buscarReto(fila.origen)?.titulo ?? buscarEncuentro(fila.origen)?.nombre ?? fila.origen,
         fecha: fechaCorta(fila.ganado_en),
         fechaIso: fila.ganado_en.toISOString(),
       })),

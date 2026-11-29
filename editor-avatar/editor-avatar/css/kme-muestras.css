@@ -213,8 +213,14 @@ footer>span:first-child{font-weight:800;letter-spacing:.12em}
 @media(max-width:480px){.categoria{flex-direction:column;min-height:57px}}
 @media(max-width:22em){
   .titulo-estudio h1,.lema-principal{white-space:normal}
+  .presentacion h1:after{left:auto;right:0;margin:0}
   .categorias{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bases-bloque>.microtitulo{letter-spacing:0;overflow-wrap:anywhere;hyphens:auto}
   .botones-impresion,.ayudas-impresion{grid-template-columns:minmax(0,1fr)}
 }
+.categoria--k .categoria__marca-k{display:block;width:42px;height:25px;flex:none;object-fit:contain}
+.categoria.categoria--k{padding-inline:5px;gap:3px;background:#fffaf7;color:#211e24}
+.categoria.categoria--k[aria-pressed=true]{background:#fce6f0;color:#211e24;border-color:#e83475}
+.categoria--k>span{font-size:.8rem}
+.color-elegido{padding:6px 9px;border-left:3px solid var(--brand-pink);background:var(--ui-accent-soft);color:var(--ui-ink);font-weight:700}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}

@@ -62,6 +62,24 @@ function estado(reto, progreso) {
   };
 }
 
+// Lo que la cuenta todavía puede ganar hoy en «Mi escenario» (para la ayuda del canje, E0115), sin
+// prometer nada que ya no pueda cobrar:
+// - clases: las clases sin completar, con lo que da la primera vez (la mayor de ellas);
+// - repasos: las clases completadas cuyo repaso de hoy (día de Madrid) aún no se ha cobrado.
+export async function oportunidadesHoy(idUsuario, ahora = new Date()) {
+  const progresos = await Promise.all(RETOS.map(async (reto) => ({ reto, progreso: await Reto.leerProgreso({ idUsuario, idReto: reto.id }) })));
+  const sinCompletar = progresos.filter((x) => !x.progreso.completado_en).map((x) => x.reto);
+  const completadas = progresos.filter((x) => x.progreso.completado_en).map((x) => x.reto);
+  const claves = completadas.map((r) => claveRepaso(r.id, ahora));
+  const cobradas = claves.length ? await Reto.clavesCobradas({ idUsuario, claves }) : new Set();
+  return {
+    clases: sinCompletar.length,
+    kpopisClase: textoKpopis(Math.max(0, ...sinCompletar.map((r) => r.recompensa.kpopis))),
+    repasos: claves.filter((c) => !cobradas.has(c)).length,
+    kpopisRepaso: textoKpopis(REPASO.kpopis),
+  };
+}
+
 // «Mi escenario» como un setlist (D099): los retos, en orden, con su número («01») y el progreso de la
 // cuenta. La clase EN CURSO es la que tiene preguntas a medias; si hay varias, la última que se tocó; si
 // no hay ninguna a medias, ninguna (la autora, E0114). Las demás siguen disponibles igual.

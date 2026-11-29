@@ -30,10 +30,18 @@ async function iniciar() {
   const guardado = crearGuardado({ fetch: (url, opciones) => window.fetch(url, { credentials: 'same-origin', ...opciones }), csrf, id, version });
   const catalogo = await cargarCatalogo(urlCatalogo);
   montarAmbienteVisual(document);
-  // Colección «K» (E0083): abierta al cargar, sin las piezas de canje que la cuenta aún no tiene.
+  // Colección «K» (E0083): abierta al cargar. Las piezas de canje que la cuenta aún no tiene no se pueden
+  // poner; desde T068 se ven «por canjear», con su precio y el saldo (canje, del servidor). «Canjear» lleva
+  // a la página de canje y de vuelta a este avatar (volver: la dirección de ahora, que cambia al guardar
+  // uno nuevo); sin saldo, «Cómo conseguir Kpopis» lleva a Mi escenario.
   let bloqueadas = [];
+  let canje = null;
   try { bloqueadas = JSON.parse(raiz.dataset.bloqueadas || '[]'); } catch { /* sin bloqueos */ }
-  const vista = montarEditorVisual(document, catalogo, { categoriaInicial: 'coleccion', bloqueadas, urlCanje: raiz.dataset.urlCanje || null });
+  try { canje = JSON.parse(raiz.dataset.canje || 'null'); } catch { /* sin precios: no se enseña nada por canjear */ }
+  const vista = montarEditorVisual(document, catalogo, {
+    categoriaInicial: 'coleccion', bloqueadas, urlCanje: raiz.dataset.urlCanje || null,
+    canje, urlGanar: '/escenario', volver: () => location.pathname,
+  });
 
   // Un avatar guardado se abre con su receta de la cuenta.
   if (id) {

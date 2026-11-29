@@ -16,6 +16,14 @@ for (const lista of Object.values(datos.piezas)) for (const pieza of lista) {
     }
   }
 }
+// Los recursos de la interfaz del catálogo (la marca de Colección «K»), incrustados como los dibujos: la
+// muestra abre sin servidor y el editor los recibe del catálogo, sin casos especiales en el código.
+const tipos = { '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp' };
+for (const clave in datos.recursos ?? {}) {
+  const ruta = datos.recursos[clave];
+  const bytes = await readFile(new URL(ruta, new URL('datos/kme.json', raiz)));
+  datos.recursos[clave] = `data:${tipos[ruta.slice(ruta.lastIndexOf('.'))] ?? 'application/octet-stream'};base64,` + bytes.toString('base64');
+}
 const modulos = ['utilidades','kme-ajuste-ropa','catalogo','kme-maquillaje','kme-grosores','colores','estado','kme-iris-acuarela','kme-cabello-acuarela','kme-cabello-pinceladas','renderizador','kme-ropa','kme-opciones-ojos','../assets/kme/marcos','kme-marcos','kme-impresion','kme-receta','kme-editor-visual','kme-vista-visual','kme-ambiente-visual'];
 let codigo = '';
 for (const modulo of modulos) {

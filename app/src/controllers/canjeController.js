@@ -5,9 +5,12 @@
 import * as canje from '../services/canjeService.js';
 import { saldoDeSesion } from '../services/recompensaService.js';
 
+// «volver» (T068): si vienes del editor, la dirección de tu avatar (en la URL o, al canjear, en el
+// formulario). Solo vale una página de avatar; si no, null y todo lleva a un avatar nuevo, como siempre.
 async function pintar(req, res, estado, extra = {}) {
   const catalogo = await canje.verCatalogo(req.session.usuarioId);
-  res.status(estado).render('coleccion-k', { titulo: 'Colección «K»', ...catalogo, mensaje: null, error: null, ...extra });
+  const volver = canje.volverValido(req.body?.volver ?? req.query.volver);
+  res.status(estado).render('coleccion-k', { titulo: 'Colección «K»', ...catalogo, volver, mensaje: null, error: null, ...extra });
 }
 
 export async function mostrarCatalogo(req, res, next) {

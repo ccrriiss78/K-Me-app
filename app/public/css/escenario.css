@@ -6,7 +6,7 @@
 .tarjeta.escenario { max-width: 760px; }
 .escenario__miga { margin: 0 0 .8rem; font-size: var(--kme-t-ayuda); }
 .escenario__entrada { font-size: 1.05rem; }
-.escenario__subtitulo { margin: 1.5rem 0 .8rem; font-size: var(--kme-t-seccion); font-weight: 900; letter-spacing: -.02em; }
+.escenario__subtitulo { margin: 1.5rem 0 .8rem; font-size: var(--kme-t-seccion); font-weight: 900; letter-spacing: -.02em; overflow-wrap: anywhere; }
 
 /* Etiquetas de estado: «Sin empezar», «En curso», «Completado el…». */
 .etiqueta {
@@ -20,7 +20,7 @@
   position: relative; padding: 1.1rem 1.25rem; background: #000; color: #fff;
   box-shadow: 5px 5px 0 var(--color-rosa-suave);
 }
-.reto-cartel h1 { margin: 0; color: #fff; font-weight: 900; letter-spacing: -.03em; }
+.reto-cartel h1 { margin: 0; color: #fff; font-weight: 900; letter-spacing: -.03em; overflow-wrap: anywhere; hyphens: auto; }
 .reto-cartel__lema, .reto-tarjeta__lema { color: #ffd000; }
 .reto-cartel__lema { font-weight: 800; }
 
@@ -53,6 +53,9 @@
 .expresion__explicacion { font-size: .95rem; }
 .expresion__fuente { font-size: var(--kme-t-etiqueta); color: var(--color-texto-suave); }
 .expresion__fuente .enlace { overflow-wrap: anywhere; }
+/* Las palabras largas (lecturas como «annyeonghaseyo», traducciones, opciones) se parten antes que salirse
+   de su tarjeta con la letra grande (29/11). Con la letra normal caben y no cambian. */
+.expresion__lectura, .expresion__traduccion, .expresion__explicacion, .opcion__lectura, .pregunta__texto { overflow-wrap: anywhere; }
 .aviso--revision { margin-top: 1rem; background: #fff; border: 1px dashed var(--kme-contorno); font-size: var(--kme-t-ayuda); }
 .reto-accion { margin-top: 1.25rem; }
 .reto-accion p { margin: .6rem 0 0; }
@@ -130,6 +133,13 @@
   .final { flex-direction: column; text-align: center; }
   .final__kpopis, .final__acciones { justify-content: center; }
 }
+/* Con la letra al 200 % en el móvil (29/11): menos relleno en la tarjeta y el cartel de las clases y de los
+   encuentros (el relleno crece con la letra y dejaba al título 148 px). */
+@media (max-width: 22em) {
+  .tarjeta.escenario { padding-inline: .6rem; }
+  .reto-cartel { padding-inline: .7rem; }
+  .expresion, .opcion { padding-inline: .6rem; }
+}
 
 /* Las clases 002 y 003 (D086) no dan tesoro: sin dibujo, sin la cinta que lo sujetaba. */
 .final--sin-tesoro::before { display: none; }
@@ -175,7 +185,7 @@
 .setlist { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1.6rem; }
 .setlist__tema .reto-tarjeta__cartel { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; align-items: center; }
 .setlist__numero {
-  grid-row: span 2; min-width: 2ch; color: #fff; font-size: 2.6rem; font-weight: 900; line-height: 1;
+  grid-row: span 2; min-width: 2ch; color: #fff; font-size: 2.7rem; font-weight: 900; line-height: 1;
   letter-spacing: -.04em; font-variant-numeric: tabular-nums;
 }
 .setlist__tema .reto-tarjeta__titulo, .setlist__tema .reto-tarjeta__lema { grid-column: 2; overflow-wrap: anywhere; }
@@ -192,4 +202,178 @@
   .setlist__numero { font-size: 2.1rem; }
   .setlist__seguir { width: 100%; }
 }
+/* Con la letra al 200 % en el móvil (29/11): el número, encima del título, que tiene todo el ancho (al lado,
+   el número se comía el sitio y el título se partía letra a letra). */
+@media (max-width: 22em) {
+  .setlist__tema .reto-tarjeta__cartel { grid-template-columns: minmax(0, 1fr); }
+  .setlist__numero { grid-row: auto; }
+  .setlist__tema .reto-tarjeta__titulo, .setlist__tema .reto-tarjeta__lema { grid-column: 1; }
+}
 /* fin setlist */
+
+/* ENCUENTRO (E0115): «PRIMER ENCORE · Sin fan no hay idol», el encuentro colectivo.
+   - En Mi escenario, su entrada va después del setlist, como una entrada de concierto: el cuerpo, en
+     blanco, y el talón negro con el lightstick, separados por la línea de puntos por donde se corta. La
+     sombra es amarilla (la del cartel), no fucsia: el fucsia es de la clase en curso.
+   - En su página: la energía (una barra fucsia y amarilla, y el número en el texto), tus tres apoyos, el
+     premio y los fans que han aportado. Superficies blancas y legibles; el collage, solo en el cartel y el
+     soporte del premio. Encendido: un halo fijo, sin parpadeo.
+   - Movimiento: el pequeño salto de un apoyo nuevo y la barra al crecer, solo sin prefers-reduced-motion. */
+.entrada-encuentro {
+  display: grid; grid-template-columns: minmax(0, 1fr) 120px; margin: 2.2rem 0 .4rem;
+  border: 2px solid var(--kme-tinta); background: #fff; box-shadow: 6px 6px 0 #ffd000;
+}
+.entrada-encuentro__cuerpo { padding: 1.1rem 1.25rem 1.25rem; }
+.entrada-encuentro__antetitulo {
+  margin: 0 0 .3rem; color: var(--color-marca-oscuro); font-size: var(--kme-t-etiqueta); font-weight: 900; letter-spacing: .12em;
+}
+.entrada-encuentro__titulo { margin: 0; font-size: var(--kme-t-seccion); font-weight: 900; letter-spacing: -.02em; line-height: 1.1; overflow-wrap: anywhere; }
+.entrada-encuentro__lema { margin: .25rem 0 .8rem; font-weight: 800; }
+.entrada-encuentro__energia { margin: 0 0 .4rem; }
+.entrada-encuentro__barra, .energia {
+  position: relative; display: block; overflow: hidden; border: 1.5px solid var(--kme-tinta); border-radius: 999px; background: #fff;
+}
+.entrada-encuentro__barra { height: 12px; max-width: 360px; }
+.entrada-encuentro__barra > span, .energia__luz {
+  display: block; height: 100%; min-width: 0; background: linear-gradient(90deg, var(--kme-acento), #ffd000);
+}
+.entrada-encuentro__premio { margin: .8rem 0 0; font-size: var(--kme-t-ayuda); }
+.entrada-encuentro__entrar {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: .9rem; padding: .6rem 1.4rem;
+  font-weight: 900; text-decoration: none;
+}
+.entrada-encuentro__talon {
+  position: relative; display: grid; place-items: center; padding: .8rem; border-left: 2px dashed var(--kme-tinta);
+  background: var(--collage-grano-claro) 0 0 / 180px 180px, #000;
+}
+.entrada-encuentro__lightstick { width: 64px; height: auto; filter: drop-shadow(0 0 10px rgb(255 208 0 / .45)); }
+
+/* La página del encuentro. */
+.encuentro__cartel { margin-bottom: 1.4rem; }
+/* Con la letra al 200 % en el móvil, el cartel y la tarjeta usan las reglas comunes de las clases (más
+   arriba: menos relleno y el título que se parte antes que cortarse). */
+.encuentro__antetitulo { margin: 0 0 .3rem; color: #fff; font-size: var(--kme-t-etiqueta); font-weight: 900; letter-spacing: .14em; }
+.encuentro__regla { font-weight: 700; }
+.encuentro__avisos > .aviso { margin: 0 0 1rem; }
+.encuentro__energia { margin-top: 1.2rem; }
+.energia { height: 30px; border-width: 2px; }
+.energia__datos { margin: .55rem 0 .2rem; font-weight: 800; }
+.energia__falta { margin: 0; }
+.encuentro--encendido .energia { box-shadow: 0 0 0 4px rgb(255 208 0 / .45), 0 0 18px rgb(232 52 117 / .4); }
+.encuentro__actualizar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 1rem 0; }
+.encuentro__actualizar > .boton { display: inline-flex; align-items: center; margin: 0; padding: .5rem 1.1rem; text-decoration: none; }
+.encuentro__ayuda { color: var(--color-texto-suave); font-size: var(--kme-t-ayuda); }
+p.encuentro__ayuda { margin: .6rem 0 0; }
+
+/* Tus tres apoyos: botones grandes, con su símbolo. El que ya diste lo dice («Ya lo diste»). */
+.acciones-encuentro { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .75rem; }
+.accion-encuentro {
+  display: grid; justify-items: center; align-content: center; gap: .3rem; min-height: 120px; margin: 0; padding: .8rem .6rem;
+  font-weight: 900; text-align: center;
+}
+.accion-encuentro__simbolo { width: 40px; height: 40px; }
+.accion-encuentro__estado { min-height: 1.2em; color: var(--color-marca-oscuro); font-size: var(--kme-t-etiqueta); font-weight: 800; }
+.accion-encuentro--usada { border-width: 2px; border-color: var(--kme-acento); background: var(--color-rosa-suave); }
+
+/* El premio: el lightstick sobre el negro del escenario, con su cinta. */
+.encuentro__premio {
+  position: relative; display: flex; align-items: center; gap: 1.25rem; margin-top: 1.6rem; padding: 1.25rem;
+  border: 1.5px solid var(--kme-tinta); background: #fff; box-shadow: 5px 5px 0 #ffd000;
+}
+.encuentro__lightstick {
+  flex: none; box-sizing: content-box; width: 96px; height: auto; padding: 10px 14px;
+  background: var(--collage-grano-claro) 0 0 / 180px 180px, #000; transform: rotate(-2deg);
+}
+.encuentro--encendido .encuentro__lightstick { filter: drop-shadow(0 0 14px rgb(255 208 0 / .55)); }
+.encuentro__premio::before {
+  content: ''; position: absolute; z-index: 1; top: .5rem; left: calc(1.25rem + 62px); width: 70px; height: 22px;
+  background: var(--collage-cinta); clip-path: var(--collage-cinta-forma); transform: translateX(-50%) rotate(4deg); pointer-events: none;
+}
+.encuentro__premio-texto > :first-child { margin-top: 0; }
+.encuentro__premio-texto > :last-child { margin-bottom: 0; }
+.encuentro__premio .etiqueta { margin: 0; }
+.encuentro__recoger { min-height: 52px; margin-top: .2rem; padding: .6rem 1.5rem; font-weight: 900; box-shadow: 4px 4px 0 var(--kme-acento); }
+
+/* Fans que han aportado: su diseño de perfil (o la inicial), su alias y sus símbolos. */
+.encuentro__fans { margin-top: 1.6rem; }
+.fans-encuentro { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .75rem; }
+.fan-encuentro {
+  display: grid; justify-items: center; align-content: start; gap: .35rem; padding: .8rem .6rem; border: 1px solid var(--kme-tinta);
+  background: #fff; text-align: center;
+}
+.fan-encuentro--mio { border: 2px solid var(--kme-acento); }
+.fan-encuentro__diseno { display: grid; place-items: center; height: 64px; }
+.fan-encuentro__diseno > svg { width: auto; height: 64px; }
+.fan-encuentro__diseno > svg.sello { width: 46px; height: auto; }
+.fan-encuentro__inicial {
+  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--kme-tinta); color: #fff;
+  font-size: var(--kme-t-seccion); font-weight: 900;
+}
+.fan-encuentro__alias { font-weight: 800; overflow-wrap: anywhere; }
+.fan-encuentro__tu { color: var(--color-texto-suave); font-weight: 700; }
+.fan-encuentro__simbolos { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem; }
+.fan-encuentro__simbolo { width: 28px; height: 28px; }
+
+/* Continuidad de Encore (29/11): los dos encuentros en Mi escenario, «Tu participación» y los otros
+   encuentros. Las entradas, en una lista (dos columnas en el ordenador), alineadas con el setlist; en el
+   talón del encuentro sin premio, sus tres apoyos en amarillo (los mismos dibujos, como máscara). */
+.escenario > .encuentros-escenario { margin: 2.2rem .7rem 0; }
+.encuentros-escenario__titulo { margin-top: 0; }
+.encuentros-escenario__lista { display: grid; gap: 1.4rem; }
+.encuentros-escenario .entrada-encuentro { margin: 0; }
+@media (min-width: 980px) {
+  .encuentros-escenario__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Como el setlist (ambiente-kme.css): sin margen a los lados por debajo de 700 px. */
+@media (max-width: 700px) {
+  .escenario > .encuentros-escenario { margin-inline: 0; }
+}
+.entrada-encuentro__talon { gap: .7rem; align-content: center; }
+.entrada-encuentro__simbolo {
+  display: block; width: 34px; height: 34px; background: #ffd000;
+  -webkit-mask: var(--simbolo) center / contain no-repeat; mask: var(--simbolo) center / contain no-repeat;
+}
+.encuentro__texto { font-weight: 700; }
+.participacion { margin-top: 1.1rem; padding: .9rem 1rem; border: 1.5px solid var(--kme-tinta); border-radius: 10px; background: #fff; }
+.participacion__titulo { margin: 0 0 .5rem; font-size: var(--kme-t-tarjeta); font-weight: 900; overflow-wrap: anywhere; }
+/* Con la letra al 200 % en el móvil, más sitio para el texto de «Tu participación». */
+@media (max-width: 22em) {
+  .participacion { padding-inline: .5rem; }
+}
+.participacion__estados { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.participacion__estado { display: flex; gap: .5rem; align-items: baseline; overflow-wrap: anywhere; }
+.participacion__estado::before { content: "○"; content: "○" / ""; flex: none; font-weight: 900; }
+.participacion__estado--hecho::before { content: "✓"; content: "✓" / ""; color: var(--color-marca-oscuro); }
+.participacion__reconocimiento {
+  margin: .8rem 0 .3rem; padding: .7rem .9rem; border-left: 5px solid var(--kme-acento);
+  background: var(--color-rosa-suave); font-weight: 800;
+}
+.participacion__otra { margin: 0; }
+.participacion__otra a, .encuentro__otros-lista a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; }
+.encuentro__fans-nota { margin: -.4rem 0 .8rem; }
+.encuentro__otros { margin-top: 1.6rem; }
+/* El vídeo (29/11): el reproductor de YouTube entero, sin nada encima, de 16:9 y nunca por debajo de
+   200 × 200 px (lo exige YouTube); en el móvil, el alto mínimo manda y YouTube encaja el vídeo dentro. */
+.encuentro__video { margin-top: 1.2rem; }
+.video-encuentro { width: 100%; max-width: 640px; min-width: 200px; aspect-ratio: 16 / 9; min-height: 200px; background: #000; }
+.video-encuentro > iframe { display: block; width: 100%; height: 100%; border: 0; }
+.encuentro__otros-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .energia__luz { transition: width .6s ease-out; }
+  .accion-encuentro--salto, .fan-encuentro__simbolo--nuevo { animation: encuentro-salto .6s ease-out; }
+  @keyframes encuentro-salto {
+    0% { transform: scale(1); }
+    35% { transform: translateY(-4px) scale(1.2); }
+    100% { transform: scale(1); }
+  }
+}
+@media (max-width: 600px) {
+  .entrada-encuentro { grid-template-columns: minmax(0, 1fr); }
+  .entrada-encuentro__talon { grid-row: 1; grid-auto-flow: column; justify-content: center; border-left: 0; border-bottom: 2px dashed var(--kme-tinta); padding: .6rem; }
+  .entrada-encuentro__lightstick { width: 44px; }
+  .entrada-encuentro__entrar { width: 100%; }
+  .encuentro__premio { flex-direction: column; text-align: center; }
+  .encuentro__premio::before { left: 50%; }
+}
+/* fin encuentro */

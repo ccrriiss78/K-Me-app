@@ -32,10 +32,16 @@ const HUECO = 16; // entre la imagen y el panel, y con el borde de la pantalla
 // La lupa abierta (como mucho una): sus piezas, la copia, el centro de la zona ampliada (en unidades
 // del dibujo), el paso de las flechas, el arrastre en curso y el controlador de sus escuchadores.
 let abierta = null;
+const preparadas = new WeakSet();
 
-for (const boton of document.querySelectorAll('.lupa__abrir')) preparar(boton);
+// El editor dibuja su SVG después de cargar. Las páginas estáticas siguen preparándose al entrar.
+export function prepararLupas(raiz = document) {
+  for (const boton of raiz.querySelectorAll('.lupa__abrir')) preparar(boton);
+}
+prepararLupas();
 
 function preparar(abrir) {
+  if (preparadas.has(abrir)) return;
   const raiz = abrir.parentElement;
   const zona = raiz?.querySelector(':scope > [role="img"]');
   const original = zona?.querySelector(':scope > svg');
@@ -47,6 +53,7 @@ function preparar(abrir) {
   const caja = leerCaja(original?.getAttribute('viewBox'));
   if (!(raiz && zona && original && marco && panel && salir && visor && caja)) return;
   const l = { raiz, zona, original, marco, abrir, panel, salir, visor, caja };
+  preparadas.add(abrir);
 
   raiz.dataset.lupa = 'lista';
   abrir.hidden = false;
@@ -112,7 +119,7 @@ function colocar() {
   const { r } = medidas(l);
   const lado = Math.round(Math.min(320, Math.max(220, r.height - 110)));
   const anchoPanel = lado + 26; // el visor, el relleno (2 × 12) y el borde
-  const sitio = ladoDelPanel(r, document.documentElement.clientWidth, anchoPanel, HUECO, HUECO);
+  const sitio = l.raiz.dataset.lupaColocacion === 'debajo' ? 'debajo' : ladoDelPanel(r, document.documentElement.clientWidth, anchoPanel, HUECO, HUECO);
   l.panel.dataset.lado = sitio;
   if (sitio === 'debajo') {
     for (const p of ['--lupa-visor', 'left', 'top']) l.panel.style.removeProperty(p);
@@ -158,6 +165,15 @@ function apuntar(clienteX, clienteY) {
 
 function abrirLupa(l) {
   if (abierta) cerrarLupa({ devolverFoco: false }); // una lupa cada vez
+  // La receta puede haber cambiado desde que se preparó el botón.
+  l.original = l.zona.querySelector(':scope > svg');
+  l.marco = l.zona.querySelector(':scope > .lupa__marco');
+  l.caja = leerCaja(l.original?.getAttribute('viewBox'));
+  if (l.original && !l.marco) {
+    l.marco = document.createElement('span'); l.marco.className = 'lupa__marco';
+    l.marco.hidden = true; l.marco.setAttribute('aria-hidden', 'true'); l.zona.append(l.marco);
+  }
+  if (!(l.original && l.marco && l.caja)) return;
   // La copia: el mismo dibujo, con ids propios, sin tamaño fijo (lo llena el visor) y oculta a los
   // lectores de pantalla (el visor ya dice qué es).
   l.visor.innerHTML = renombrarIds(l.original.outerHTML, 'lupa');
@@ -182,6 +198,25 @@ function abrirLupa(l) {
   // El foco, al visor (para las flechas). En el móvil, el panel va debajo: se trae a la vista.
   l.visor.focus({ preventScroll: true });
   if (l.panel.dataset.lado === 'debajo') l.panel.scrollIntoView({ block: 'nearest' });
+}
+
+// Actualiza el detalle de una lupa abierta cuando el editor sustituye su SVG. Conserva el foco,
+// el aumento y el centro; pintar() limita el recorte a la nueva caja. Las otras páginas no lo llaman.
+export function refrescarLupa(raiz) {
+  if (!abierta || !raiz.contains(abierta.l.abrir)) return;
+  const { l } = abierta;
+  const original = l.zona.querySelector(':scope > svg');
+  const marco = l.zona.querySelector(':scope > .lupa__marco');
+  const caja = leerCaja(original?.getAttribute('viewBox'));
+  if (!(original && marco && caja)) { cerrarLupa(); return; }
+  l.original = original; l.marco = marco; l.caja = caja;
+  l.visor.innerHTML = renombrarIds(original.outerHTML, 'lupa');
+  const copia = l.visor.querySelector('svg');
+  copia.removeAttribute('width'); copia.removeAttribute('height');
+  copia.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+  copia.setAttribute('aria-hidden', 'true'); copia.setAttribute('focusable', 'false');
+  abierta.copia = copia; marco.hidden = false;
+  colocar(); programar();
 }
 
 function cerrarLupa({ devolverFoco = true } = {}) {

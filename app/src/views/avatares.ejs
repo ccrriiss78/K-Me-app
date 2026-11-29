@@ -6,7 +6,11 @@
   validada (nunca algo enviado por el navegador): por eso se insertan sin escapar.
 -%>
 <section class="tarjeta avatares-studio" aria-labelledby="titulo-avatares">
-  <h1 id="titulo-avatares">Mis avatares</h1>
+  <header class="kme-cabecera avatares__cabecera">
+    <p class="kme-antetitulo">AVATAR STUDIO · TU IDENTIDAD FAN</p>
+    <h1 id="titulo-avatares">Mis avatares</h1>
+    <p class="kme-entrada">Tu estilo. Tus versiones. Muy tú.</p>
+  </header>
   <% if (eliminado) { %><p class="aviso aviso--ok" role="status">Avatar borrado.</p><% } %>
   <% if (locals.borrados) { %><p class="aviso aviso--ok" role="status"><%= borrados === 1 ? 'Se ha borrado 1 avatar.' : `Se han borrado ${borrados} avatares.` %></p><% } %>
   <% if (error) { %><p class="aviso aviso--error" role="alert"><%= error %></p><% } %>

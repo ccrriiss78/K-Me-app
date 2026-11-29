@@ -8,7 +8,7 @@
 import * as avatares from '../services/avatarService.js';
 import { dibujarAvatar, recetaPorDefecto } from '../services/avatarCatalogo.js';
 import { estaConfirmado, leerBorrados } from '../services/borrarVarios.js';
-import { familiasBloqueadas } from '../services/canjeService.js';
+import { datosParaEditor } from '../services/canjeService.js';
 import { recetaPresentacion } from '../catalogos/presentacion.js';
 
 const ERRORES = {
@@ -99,12 +99,13 @@ export async function borrarAvatares(req, res, next) {
 }
 
 async function pintarEditor(req, res, { id = '', version = '', nombre = 'Mi avatar' } = {}) {
-  // Colección «K» (E0083): las piezas de canje que la cuenta aún no tiene no se ofrecen en el editor.
-  const bloqueadas = await familiasBloqueadas(req.session.usuarioId);
+  // Colección «K» (E0083): las piezas de canje que la cuenta aún no tiene no se pueden poner; desde T068 se
+  // ven «por canjear», con su nombre y su precio, y el saldo de la cuenta (canje).
+  const { bloqueadas, canje } = await datosParaEditor(req.session.usuarioId);
   // Un avatar nuevo empieza con el de presentación (E0083); uno guardado, con su receta.
   const presentacion = id ? null : avatares.leerReceta(recetaPresentacion(recetaPorDefecto()));
   res.render('avatar-editor', {
-    titulo: id ? 'Editar avatar' : 'Nuevo avatar', id, version, nombre, bloqueadas, presentacion,
+    titulo: id ? 'Editar avatar' : 'Nuevo avatar', id, version, nombre, bloqueadas, canje, presentacion,
     // Los estilos aprobados del editor, limitados a su contenedor (T037).
     // y los de las partes propias de la app (nombre, «Guardar», límite).
     estilosExtra: ['/editor/css/kme-muestras-app.css', '/css/avatar-studio.css'],

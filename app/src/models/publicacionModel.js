@@ -2,7 +2,50 @@
 // Todas las consultas usan parámetros ($1...). Quién publica, reacciona o borra llega siempre de la
 // sesión (idUsuario), nunca del formulario.
 
-import { consulta } from '../config/db.js';
+import { consulta, obtenerPool } from '../config/db.js';
+
+// EL RETO DE CONNECT (E0115). Publica la participación y la une al reto en UNA transacción, con su
+// recompensa: la publicación, la fila de connect_retos_participaciones (una por cuenta y reto) y los
+// Kpopis (clave única «connect-reto:<id>»). Si la cuenta ya había participado (también con dos
+// peticiones a la vez: la segunda espera a la primera y choca con su clave), se deshace todo y devuelve
+// null; si no, { id } de la publicación nueva.
+export async function crearParticipacion({ idUsuario, idReto, emocion, diseno = null, iconos, kpopis }) {
+  const cliente = await obtenerPool().connect();
+  try {
+    await cliente.query('BEGIN');
+    const { rows: [publicacion] } = await cliente.query(
+      "INSERT INTO publicaciones (id_usuario, emocion, diseno, iconos, tipo_mensaje) VALUES ($1, $2, $3, $4, 'reto') RETURNING id",
+      [idUsuario, emocion, diseno, iconos],
+    );
+    const unida = await cliente.query(
+      `INSERT INTO connect_retos_participaciones (id_usuario, id_reto, id_publicacion) VALUES ($1, $2, $3)
+       ON CONFLICT (id_usuario, id_reto) DO NOTHING`,
+      [idUsuario, idReto, publicacion.id],
+    );
+    if (unida.rowCount === 0) { await cliente.query('ROLLBACK'); return null; }
+    await cliente.query(
+      'INSERT INTO kpopis_movimientos (id_usuario, cantidad, clave) VALUES ($1, $2, $3) ON CONFLICT ON CONSTRAINT kpopis_movimientos_clave_unica DO NOTHING',
+      [idUsuario, kpopis, `connect-reto:${idReto}`],
+    );
+    await cliente.query('COMMIT');
+    return { id: publicacion.id };
+  } catch (err) {
+    await cliente.query('ROLLBACK').catch(() => {});
+    throw err;
+  } finally {
+    cliente.release();
+  }
+}
+
+// La participación de la cuenta en un reto de Connect: { id_publicacion (o null si se borró),
+// completado_en }, o null si no ha participado.
+export async function leerParticipacion({ idUsuario, idReto }) {
+  const { rows } = await consulta(
+    'SELECT id_publicacion, completado_en FROM connect_retos_participaciones WHERE id_usuario = $1 AND id_reto = $2',
+    [idUsuario, idReto],
+  );
+  return rows[0] ?? null;
+}
 
 // «diseno»: la copia del avatar o del sello (o null); «iconos»: los ids del mensaje, en orden;
 // «tipoMensaje»: qué es el mensaje (D084), o null si no hay mensaje.
@@ -26,7 +69,11 @@ export async function crearPublicacion({ idUsuario, emocion, diseno = null, icon
 export async function listarMuro({ idUsuario, limite = 50, tipo = null, antes = null }) {
   const parametros = [idUsuario, limite];
   const condiciones = [];
-  if (tipo) {
+  // «reto» (desde E0115, «Retos del fan»): solo las publicaciones unidas de verdad a un reto de Connect
+  // (migración 013); un «Reto» de antes, sin esa unión, no sale aquí (sigue en «Todo»).
+  if (tipo === 'reto') {
+    condiciones.push('EXISTS (SELECT 1 FROM connect_retos_participaciones rp WHERE rp.id_publicacion = p.id)');
+  } else if (tipo) {
     parametros.push(tipo);
     const n = parametros.length;
     condiciones.push(tipo === 'mensaje'

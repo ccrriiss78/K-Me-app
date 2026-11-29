@@ -44,7 +44,10 @@ test('La paleta visible amplía fondos, paneles y acentos con colores diferencia
   const {doc}=documentoAmbiente(),a=new AmbienteVisual(doc);
   assert.ok(a.opciones.fondo.length>=8);assert.ok(a.opciones.paneles.length>=7);assert.ok(a.opciones.acento.length>=10);
   const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
-  for(const colores of Object.values(a.opciones)){
+  // Desde E0115 (con permiso de la autora), el acento es la paleta única de K-ME (la de Sello Studio,
+  // que ya tenía tonos cercanos aprobados): la separación mínima se exige en fondos y paneles.
+  for(const [campo,colores] of Object.entries(a.opciones)){
+    if(campo==='acento')continue;
     for(let i=0;i<colores.length;i++){
       assert.ok(colores[i].nombre.length>2);
       for(let j=i+1;j<colores.length;j++){

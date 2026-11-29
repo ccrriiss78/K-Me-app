@@ -3240,6 +3240,44 @@
         "capas": {
           "accesorio": "../assets/kme/accesorio/collage-k06-lazo-saten.svg"
         }
+      },
+      {
+        "id": "collage-k-pin-mi-luz",
+        "nombre": "Pin Mi Luz",
+        "coleccion": "collage-mi-luz",
+        "zona": "cuerpo",
+        "ranura": "pecho",
+        "retitular": true,
+        "indicePorCuerpo": {"relajado": 0, "recto": 1, "amplio": 2},
+        "miniatura": {"recorte": "140 298 66 40", "capas": ["accesorio"]},
+        "capas": {
+          "accesorio": [
+            "../assets/kme/accesorio/collage-pin-mi-luz-delgado.svg",
+            "../assets/kme/accesorio/collage-pin-mi-luz-medio.svg",
+            "../assets/kme/accesorio/collage-pin-mi-luz-grueso.svg"
+          ]
+        }
+      },
+      {
+        "id": "collage-k-pulsera-primera-fila",
+        "nombre": "Pulsera Primera Fila",
+        "coleccion": "collage-mi-luz",
+        "zona": "muneca",
+        "ranura": "muneca",
+        "retitular": true,
+        "indicePorCuerpo": {"relajado": 0, "recto": 1, "amplio": 2},
+        "indiceSinPerfilIntegrado": {"relajado": 3, "recto": 4, "amplio": 5},
+        "miniatura": {"recorte": "112 325 72 42", "capas": ["accesorio"]},
+        "capas": {
+          "accesorio": [
+            "../assets/kme/accesorio/collage-pulsera-primera-fila-delgado.svg",
+            "../assets/kme/accesorio/collage-pulsera-primera-fila-medio.svg",
+            "../assets/kme/accesorio/collage-pulsera-primera-fila-grueso.svg",
+            "../assets/kme/accesorio/collage-pulsera-primera-fila-camiseta-delgado.svg",
+            "../assets/kme/accesorio/collage-pulsera-primera-fila-camiseta-medio.svg",
+            "../assets/kme/accesorio/collage-pulsera-primera-fila-camiseta-grueso.svg"
+          ]
+        }
       }
     ]
   },
@@ -3268,7 +3306,42 @@
       "#282126",
       "#674336",
       "#cab28d",
-      "#e83475"
+      "#e83475",
+      "#000000",
+      "#ffffff",
+      "#e2231a",
+      "#b5122e",
+      "#ff6f61",
+      "#e65725",
+      "#f6ad19",
+      "#ffd000",
+      "#d0eb39",
+      "#18844a",
+      "#007c91",
+      "#2457d6",
+      "#8e4cd3",
+      "#fffaf7",
+      "#6e737b",
+      "#ede0cb",
+      "#c7ab8d",
+      "#8b6248",
+      "#503a32",
+      "#293b58",
+      "#557a9d",
+      "#6b9cd1",
+      "#b8d9ec",
+      "#f5bfd3",
+      "#cc7797",
+      "#c5b1e3",
+      "#9673b7",
+      "#6a4ba1",
+      "#b8d8c7",
+      "#56866d",
+      "#818449",
+      "#f5d975",
+      "#e8a15b",
+      "#c94d58",
+      "#793549"
     ],
     "ojos": [
       "#282126",
@@ -3289,6 +3362,20 @@
       "#ffd000"
     ],
     "arriba": [
+      "#000000",
+      "#ffffff",
+      "#e83475",
+      "#e2231a",
+      "#b5122e",
+      "#ff6f61",
+      "#e65725",
+      "#f6ad19",
+      "#ffd000",
+      "#d0eb39",
+      "#18844a",
+      "#007c91",
+      "#2457d6",
+      "#8e4cd3",
       "#fffaf7",
       "#282126",
       "#6e737b",
@@ -3302,7 +3389,6 @@
       "#b8d9ec",
       "#f5bfd3",
       "#cc7797",
-      "#e83475",
       "#c5b1e3",
       "#9673b7",
       "#6a4ba1",
@@ -3315,6 +3401,20 @@
       "#793549"
     ],
     "abajo": [
+      "#000000",
+      "#ffffff",
+      "#e83475",
+      "#e2231a",
+      "#b5122e",
+      "#ff6f61",
+      "#e65725",
+      "#f6ad19",
+      "#ffd000",
+      "#d0eb39",
+      "#18844a",
+      "#007c91",
+      "#2457d6",
+      "#8e4cd3",
       "#fffaf7",
       "#282126",
       "#6e737b",
@@ -3328,7 +3428,6 @@
       "#b8d9ec",
       "#f5bfd3",
       "#cc7797",
-      "#e83475",
       "#c5b1e3",
       "#9673b7",
       "#6a4ba1",
@@ -3345,7 +3444,24 @@
   "colecciones": {
     "collage-spotlight": {"titulo": "COLECCIÓN K · SPOTLIGHT", "lema": "Brilla en tu propio escenario"}
   },
+  "recursos": {"marcaColeccion": "../assets/kme/marca-coleccion.svg"},
   "ranurasAccesorio": ["gorro", "orejas", "auriculares", "gafas", "pin", "pecho", "bolso", "muneca", "mano"],
+  "coloresPropios": {
+    "collage-lightstick-estudio": {"cambia": {"#e83475": 0}},
+    "collage-lightstick-estudio-encendido": {"cambia": {"#e83475": 0, "#ffb8dc": 0.6}},
+    "collage-k-pendientes-cometa": {"cambia": {"#e83475": 0}},
+    "collage-k-brazalete-fanchant": {"cambia": {"#e83475": 0}},
+    "collage-k-bolso-encore-rizo": {"cambia": {"#e83475": 0}},
+    "collage-k-lazo-saten": {"cambia": {"#e83475": 0}},
+    "collage-k06-pendientes-cometa": {"cambia": {"#e83475": 0}},
+    "collage-k06-pulseras-fanchant": {"cambia": {"#e83475": 0}},
+    "collage-k06-pines-fan-signal": {"cambia": {"#e83475": 0}},
+    "collage-k06-bolso-encore": {"cambia": {"#e83475": 0}},
+    "collage-k06-bolso-encore-rizo": {"cambia": {"#e83475": 0}},
+    "collage-k06-lazo-saten": {"cambia": {"#e83475": 0}},
+    "collage-k-pin-mi-luz": {"tinte": true},
+    "collage-k-pulsera-primera-fila": {"tinte": true}
+  },
   "porDefecto": {
     "version": 1,
     "rostro": "redondo",
@@ -3393,7 +3509,8 @@
     "accesorio": "auriculares",
     "colorGorro": "#c5b1e3",
     "fondo": "ninguno",
-    "accesoriosExtra": []
+    "accesoriosExtra": [],
+    "coloresAccesorio": {}
   },
   "bases": [
     {
@@ -3551,6 +3668,18 @@
     }
   ],
   "nombresColor": {
+    "#000000": "Negro K-ME",
+    "#ffffff": "Blanco K-ME",
+    "#e2231a": "Rojo",
+    "#b5122e": "Carmín",
+    "#ff6f61": "Rojo coral",
+    "#e65725": "Naranja",
+    "#f6ad19": "Amarillo pop",
+    "#d0eb39": "Lima",
+    "#18844a": "Verde",
+    "#007c91": "Turquesa",
+    "#2457d6": "Azul eléctrico",
+    "#8e4cd3": "Orquídea",
     "#fff5ef": "Marfil cálido",
     "#f6d3b8": "Melocotón",
     "#eab894": "Arena",
@@ -3639,6 +3768,45 @@
         "#ff672d",
         "#f5a5f8",
         "#ffd000"
+      ],
+      "kme": [
+        "#000000",
+        "#ffffff",
+        "#e83475",
+        "#e2231a",
+        "#b5122e",
+        "#ff6f61",
+        "#e65725",
+        "#f6ad19",
+        "#ffd000",
+        "#d0eb39",
+        "#18844a",
+        "#007c91",
+        "#2457d6",
+        "#8e4cd3",
+        "#fffaf7",
+        "#282126",
+        "#6e737b",
+        "#ede0cb",
+        "#c7ab8d",
+        "#8b6248",
+        "#503a32",
+        "#293b58",
+        "#557a9d",
+        "#6b9cd1",
+        "#b8d9ec",
+        "#f5bfd3",
+        "#cc7797",
+        "#c5b1e3",
+        "#9673b7",
+        "#6a4ba1",
+        "#b8d8c7",
+        "#56866d",
+        "#818449",
+        "#f5d975",
+        "#e8a15b",
+        "#c94d58",
+        "#793549"
       ]
     }
   }

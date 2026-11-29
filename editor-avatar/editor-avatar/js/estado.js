@@ -14,7 +14,12 @@ export function normalizarAvatar(avatar, porDefecto) {
     if (Array.isArray(r[k])) {
       if (k in avatar) r[k] = Array.isArray(avatar[k]) ? [...avatar[k]] : avatar[k];
     } else if (r[k] && typeof r[k] === 'object') {
-      if (avatar[k] && typeof avatar[k] === 'object') {
+      // Un objeto vacío por defecto es un mapa libre (coloresAccesorio, E0115): se copia tal cual llega
+      // (si no es un objeto, también, para que la validación del servidor lo rechace). Sin el campo (un
+      // avatar anterior), queda vacío.
+      if (!Object.keys(r[k]).length) {
+        if (k in avatar) r[k] = avatar[k] && typeof avatar[k] === 'object' && !Array.isArray(avatar[k]) ? { ...avatar[k] } : avatar[k];
+      } else if (avatar[k] && typeof avatar[k] === 'object') {
         for (const j in r[k]) if (j in avatar[k]) r[k][j] = avatar[k][j];
       }
     } else if (k in avatar) {

@@ -76,6 +76,8 @@ after(async () => {
 
 test('El catálogo de canje: el Top Destello y la Chaqueta Denim Collage a 20 Kpopis, y Encore con sus precios propuestos; cada familia existe en el editor', () => {
   assert.deepEqual(CANJE.map((p) => [p.familia, p.precio]), [
+    // Los dos de 5 Kpopis (E0115, con permiso de la autora), los primeros para que sea fácil probar.
+    ['collage-k-pin-mi-luz', 5], ['collage-k-pulsera-primera-fila', 5],
     [TOP, 20], [CHAQUETA, 20],
     // Encore (E0086): precios propuestos por ChatGPT, pendientes de que la autora los confirme.
     ['collage-k-chaqueta-cristal', 25], ['collage-k-falda-saten', 20], ['collage-k-pendientes-cometa', 10],
@@ -131,7 +133,8 @@ test('Canje en Colección «K»', { skip: !hayConfiguracion() && 'falta app/.env
     assert.ok(texto(r.html).includes('¡Canjeado! Ya tienes Top Destello.'));
     assert.equal(await saldo(A.id), 0);
     assert.deepEqual(await piezas(A.id), [TOP]);
-    assert.ok(texto(r.html).includes('Ya es tuya'));
+    // Cada pieza, con su género desde E0115 (con permiso de la autora): «el top», «Ya es tuyo».
+    assert.ok(texto(r.html).includes('Ya es tuyo'));
     assert.equal((await navA.api('/studio/avatares', { nombre: 'Con top', receta: conTop() })).estado, 201);
     const mi = texto((await navA.pedir('/mi-kme')).html);
     assert.ok(mi.includes('−20 Kpopis · Canje: Top Destello'), 'el gasto en «Mis Kpopis»');

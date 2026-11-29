@@ -158,7 +158,8 @@ test('Las 3 preguntas ofrecen las 3 expresiones en distinto orden, y la respuest
 
 test('La recompensa es 20 Kpopis y Luz Hangul 001, con su dibujo; el Kpopi tiene icono propio y singular y plural (D063, D064)', () => {
   assert.deepEqual(buscarReto('hangul-live-001').recompensa, { kpopis: 20, tesoro: 'luz-hangul-001' });
-  assert.equal(TESOROS.length, 1);
+  // Desde E0115 también está el lightstick Primer Encore, premio del encuentro (tests/encuentro.test.js).
+  assert.deepEqual(TESOROS.map((t) => t.id), ['luz-hangul-001', 'lightstick-primer-encore']);
   const luz = buscarTesoro('luz-hangul-001');
   assert.equal(luz.nombre, 'Luz Hangul 001');
   assert.ok(existsSync(publico(luz.imagen)), 'falta el dibujo de Luz Hangul 001');

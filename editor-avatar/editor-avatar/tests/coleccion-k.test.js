@@ -19,14 +19,18 @@ async function cargar() {
 }
 const especiales = (c) => ['ropa.arriba', 'ropa.abajo', 'accesorio'].flatMap(r => c.piezas(r).filter(p => (p.coleccion || '').startsWith('collage-')));
 
-test('En K-ME Studio, Colección «K» se abre al cargar, resaltada, con «Canjear Kpopis», y sin las piezas de canje que no tienes', async () => {
+// Cambiada con permiso de la autora (T068, 29/11): antes, las piezas de canje que no tienes no aparecían;
+// ahora salen «por canjear» (coleccion-k-pendientes.test.js), pero siguen sin poder ponerse.
+test('En K-ME Studio, Colección «K» se abre al cargar, resaltada, con «Canjear Kpopis»; las piezas de canje que no tienes salen por canjear, sin poder ponértelas', async () => {
   const c = await cargar(), doc = documentoVisual();
-  montarEditorVisual(doc, c, { categoriaInicial: 'coleccion', bloqueadas: ['collage-top-lentejuelas', 'collage-chaqueta-denim'], urlCanje: '/studio/coleccion-k' });
+  const canje = { saldo: 0, precios: { 'collage-top-lentejuelas': { nombre: 'Top Destello', precio: 20 }, 'collage-chaqueta-denim': { nombre: 'Chaqueta Denim Collage', precio: 20 } } };
+  montarEditorVisual(doc, c, { categoriaInicial: 'coleccion', bloqueadas: ['collage-top-lentejuelas', 'collage-chaqueta-denim'], urlCanje: '/studio/coleccion-k', canje });
   const pestana = doc.buscar('Categoría: Colección «K»');
   assert.equal(pestana.getAttribute('aria-pressed'), 'true', 'abierta al cargar');
   assert.match(pestana.className, /categoria--k/, 'resaltada');
   assert.equal(doc.buscar('Canjear Kpopis')?.href, '/studio/coleccion-k');
-  assert.equal(doc.buscar('Parte superior: Top Destello · delgado'), undefined, 'el top de canje no es tuyo');
+  assert.equal(doc.buscar('Parte superior: Top Destello · delgado'), undefined, 'el top de canje no es tuyo: no se puede poner');
+  assert.ok(doc.buscar('Por canjear: Top Destello'), 'pero se ve, por canjear');
   assert.ok(doc.buscar('Parte inferior: Falda con bolsillos de tela · delgado'), 'las especiales gratis sí');
   assert.ok(doc.buscar('Accesorio: Gorro de punto'));
 });

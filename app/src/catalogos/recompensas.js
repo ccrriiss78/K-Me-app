@@ -19,6 +19,15 @@ export const TESOROS = [
     clase: 'Lightstick',
     imagen: '/img/tesoros/luz-hangul-001.svg',
   },
+  // El premio del encuentro «PRIMER ENCORE» (E0115): se gana entre todos y nunca se canjea. El dibujo es
+  // el de la entrega de ChatGPT, tal cual (WebP con transparencia). De momento se exhibe en Mis tesoros:
+  // todavía no se puede llevar en la mano del avatar.
+  {
+    id: 'lightstick-primer-encore',
+    nombre: 'Primer Encore',
+    clase: 'Lightstick',
+    imagen: '/img/lightsticks/primer-encore.webp',
+  },
 ];
 
 export const buscarTesoro = (id) => TESOROS.find((t) => t.id === id) ?? null;

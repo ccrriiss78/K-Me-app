@@ -280,7 +280,9 @@ test('Connect con diseño: cada publicación lleva una copia del diseño elegido
 
   await t.test('10. sin JavaScript, el mensaje se compone con 5 desplegables de iconos; con JavaScript, con la paleta', async () => {
     const html = (await navA.pedir('/connect')).html;
-    const desplegables = html.match(/<select[^>]*name="iconos"/g) ?? [];
+    // Los del compositor normal (desde E0115, con permiso de la autora: el del reto lleva los suyos, 3).
+    const compositor = /<dialog class="compositor" id="compositor"[\s\S]*?<\/dialog>/.exec(html)?.[0] ?? '';
+    const desplegables = compositor.match(/<select[^>]*name="iconos"/g) ?? [];
     assert.equal(desplegables.length, 5);
     for (const i of ICONOS_MENSAJE) assert.ok(html.includes(`<option value="${i.id}" data-icono="${i.icono}">${i.texto}</option>`), i.id);
     assert.match(html, /<script src="\/js\/connect-publicar\.js" defer><\/script>/);

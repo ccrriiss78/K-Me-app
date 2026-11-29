@@ -25,11 +25,18 @@ export const LARGO_NOMBRE_SELLO = { min: 1, max: 40 }; // el nombre con el que l
 // turquesa, azul eléctrico y orquídea. De Mi ambiente no se traen «Cereza» (muy parecida al rojo y
 // al rojo cereza) ni «Tinta noche» (no es un color vivo). Por último, los otros 23 de la ropa del
 // editor de avatar, con sus mismos nombres (editor-avatar/editor-avatar/datos/kme.json, «paletas.arriba»).
+// Desde E0115 es la PALETA ÚNICA de K-ME (la autora): la misma, en el mismo orden, en el editor de
+// avatar (ropa, accesorios, gorro, pelo, ojos y maquillaje, junto a sus tonos naturales) y en el acento
+// de «Mi ambiente». El editor la repite en kme.json y en kme-ambiente-visual.js (su muestra se abre sin
+// la app); tests/paleta-unica.test.js comprueba que coinciden. Si cambias un color, cámbialo en los tres.
 export const COLORES = [
   { id: 'negro', nombre: 'Negro K-ME', valor: '#000000' },
   { id: 'blanco', nombre: 'Blanco K-ME', valor: '#ffffff' },
   { id: 'fucsia', nombre: 'Fucsia K-ME', valor: '#e83475' },
   { id: 'rojo', nombre: 'Rojo', valor: '#e2231a' },
+  // Dos rojos más (la autora, E0115), al hacer de esta la paleta única de K-ME.
+  { id: 'carmin', nombre: 'Carmín', valor: '#b5122e' },
+  { id: 'rojo-coral', nombre: 'Rojo coral', valor: '#ff6f61' },
   { id: 'naranja', nombre: 'Naranja', valor: '#e65725' },
   { id: 'amarillo-pop', nombre: 'Amarillo pop', valor: '#f6ad19' },
   { id: 'amarillo', nombre: 'Amarillo', valor: '#ffd000' },

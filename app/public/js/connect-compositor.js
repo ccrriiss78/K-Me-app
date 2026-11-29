@@ -96,11 +96,36 @@
 
   // Si la página llega con un error del formulario (con JavaScript, los demás errores llegan en JSON), el
   // aviso pasa al principio del compositor, que se abre para corregirlo: detrás del diálogo no se leería.
-  const error = document.querySelector('.connect > .aviso--error');
+  // (Un aviso del reto de Connect, aviso--reto, no es de este compositor: se queda donde está.)
+  const error = document.querySelector('.connect > .aviso--error:not(.aviso--reto)');
   if (error) {
     dialogo.querySelector('.compositor__cuerpo').prepend(error);
     mostrar();
   } else if (location.hash === '#compositor') {
     mostrar();
   }
+})();
+
+// EL RETO DE CONNECT (E0115): su compositor se abre igual que el normal, con «Participar», encima del
+// muro; Escape, «Cerrar» y «Ahora no» lo cierran y el foco vuelve a «Participar». Sin borrador. Si la
+// página llega con él abierto («participar=1» o un error al participar), se abre como diálogo.
+(() => {
+  const dialogo = document.getElementById('compositor-reto');
+  if (!dialogo || typeof dialogo.showModal !== 'function') return; // sin <dialog>: en la página
+  const abrir = document.querySelector('[data-abrir-reto]');
+  const estabaAbierto = dialogo.hasAttribute('open');
+  dialogo.close();
+  let abierto = false;
+  const mostrar = () => { abierto = true; dialogo.showModal(); };
+  for (const boton of dialogo.querySelectorAll('[data-cerrar-reto]')) {
+    boton.hidden = false;
+    boton.addEventListener('click', () => dialogo.close());
+  }
+  abrir?.addEventListener('click', (e) => { e.preventDefault(); mostrar(); });
+  dialogo.addEventListener('close', () => {
+    if (!abierto) return;
+    abierto = false;
+    abrir?.focus();
+  });
+  if (estabaAbierto) mostrar();
 })();

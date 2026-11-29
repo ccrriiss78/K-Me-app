@@ -43,6 +43,8 @@ test('Catálogo: cada accesorio tiene su ranura, en el orden gorro, orejas, auri
     'collage-k-pendientes-cometa': 'orejas', 'collage-k-brazalete-fanchant': 'muneca', 'collage-k-bolso-encore-rizo': 'bolso', 'collage-k-lazo-saten': 'pin',
     'collage-k06-pendientes-cometa': 'orejas', 'collage-k06-pulseras-fanchant': 'muneca', 'collage-k06-pines-fan-signal': 'pecho',
     'collage-k06-bolso-encore': 'bolso', 'collage-k06-bolso-encore-rizo': 'bolso', 'collage-k06-lazo-saten': 'pin',
+    // Los dos canjes de 5 Kpopis (E0115, con permiso de la autora): el pin en el pecho y la pulsera en la muñeca.
+    'collage-k-pin-mi-luz': 'pecho', 'collage-k-pulsera-primera-fila': 'muneca',
   });
   assert.equal(c.porDefecto.accesorio, 'auriculares', 'el valor anterior no cambia');
   assert.deepEqual(c.porDefecto.accesoriosExtra, []);
