@@ -12,6 +12,9 @@
 
 .volver-avatares { margin: 12px 0 0; }
 .volver-avatares a { font-weight: 700; }
+/* «← Volver a tu sello» (D115): solo si vienes de Sello Studio, justo encima de «← Mis avatares». */
+.avatar-studio .volver-sello { margin: 10px 0 0; position: static; float: none; clear: both; display: block; line-height: 1.5; }
+.volver-sello a { font-weight: 800; }
 
 .guardar-avatar {
   margin: 0 0 24px; padding: 16px 18px;

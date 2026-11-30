@@ -1,11 +1,10 @@
-// AVATAR DE PRESENTACIÓN de K-ME Studio (E0083): con el que empieza un avatar nuevo, para que se vean
-// enseguida las piezas especiales de Colección «K». Solo lleva especiales gratis (nunca una de canje:
-// una cuenta nueva no la tiene). Los avatares guardados no cambian. Cambiarlo es editar este archivo.
-// Pendiente: ojos con iris de aspecto fotográfico, cuando lleguen del lote de ChatGPT.
-export function recetaPresentacion(porDefecto) {
-  const receta = structuredClone(porDefecto);
-  receta.ropa = { ...receta.ropa, abajo: 'collage-falda-botas-piel-delgado', colorAbajo: '#c5b1e3' };
-  receta.accesorio = 'collage-gorro-punto';
-  receta.colorGorro = '#e83475';
-  return receta;
+// AVATAR DE PRESENTACIÓN de K-ME Studio: con el que empieza un avatar nuevo.
+// Desde E0123 (la autora, 30/11; D125): la Base 01 del editor TAL CUAL (kme.json, «bases»): moño, auriculares
+// de estrella, camiseta con la estrella, falda negra y los ojos «Dulces» de iris realista, con el guiño
+// derecho, en Azul eléctrico (#2457d6). Es también a la que lleva «Restaurar base»: un solo sitio que cambiar
+// (kme.json, con su prueba en editor-avatar/editor-avatar/tests/base-01-ojos.test.js y la de
+// app/tests/canje.test.js). Antes (E0083) llevaba el gorro de punto y la falda con botas de Colección «K».
+// Los avatares guardados no cambian.
+export function recetaPresentacion(base) {
+  return structuredClone(base);
 }

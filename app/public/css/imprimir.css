@@ -1,0 +1,148 @@
+/* «IMPRIMIR Y LLEVAR CONTIGO» (D119): la impresión de las creaciones, reunida. Dos apartados bien
+   distintos (photocards, con la sombra fucsia; otros productos, con la amarilla), en tarjetas blancas de
+   tinta, con la familia de controles de la app (píldoras de 44 px, foco de 3 px). Los botones de las
+   photocards del avatar tienen los mismos ids y textos que en Avatar Studio; aquí, su aspecto. */
+
+.tarjeta.imprimir { max-width: 1100px; }
+.imprimir__migas { display: flex; flex-wrap: wrap; gap: .3rem .6rem; margin: 0 0 .8rem; }
+.imprimir__sin-compra { margin: -1rem 0 1.4rem; font-weight: 700; }
+.imprimir-eleccion { display: grid; gap: 1.6rem; }
+
+/* Tus creaciones */
+.imprimir-creaciones {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem 1.5rem;
+  min-width: 0; margin: 0; padding: 1rem 1.1rem; border: 1.5px solid var(--kme-tinta); border-radius: 12px; background: #fff;
+}
+.imprimir-creaciones > legend { padding: 0 .4rem; font-weight: 900; }
+.imprimir-creacion { min-width: 0; }
+.imprimir-creacion label { display: block; margin-bottom: .3rem; font-weight: 800; }
+.imprimir-creacion select {
+  width: 100%; min-height: 44px; padding: .4rem .6rem; font: inherit; color: var(--kme-tinta);
+  border: 1px solid #6e737b; border-radius: 8px; background: #fff;
+}
+.imprimir-creacion select:focus-visible { outline: 3px solid var(--kme-tinta); outline-offset: 2px; }
+.imprimir-creacion__falta { margin: 0; overflow-wrap: anywhere; }
+
+/* Los dos apartados */
+.imprimir-apartado {
+  min-width: 0; padding: 1.2rem 1.25rem 1.4rem; border: 1.5px solid var(--kme-tinta); border-radius: 14px; background: #fff;
+  box-shadow: 5px 5px 0 var(--kme-acento);
+}
+#otros-productos { box-shadow: 5px 5px 0 #ffd000; }
+.imprimir-apartado__titulo { margin: 0 0 .4rem; font-size: var(--kme-t-seccion); font-weight: 900; overflow-wrap: anywhere; }
+.imprimir-ayuda { margin: 0 0 .4rem; font-weight: 700; }
+.imprimir-vacio { margin: .6rem 0 0; font-weight: 700; }
+
+/* Las opciones: píldoras con su botón de opción (la elegida, en tinta). */
+.imprimir-opciones { display: flex; flex-wrap: wrap; gap: .5rem; min-width: 0; margin: .8rem 0; padding: 0; border: 0; }
+.imprimir-opciones > legend { width: 100%; margin-bottom: .4rem; padding: 0; font-weight: 800; }
+.imprimir-opciones > .nota { width: 100%; margin: .2rem 0 0; }
+.imprimir-opcion {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .35rem .9rem;
+  border: 1.5px solid var(--kme-tinta); border-radius: 999px; background: #fff; font-weight: 700; cursor: pointer;
+}
+.imprimir-opcion input { margin: 0; accent-color: var(--kme-acento); }
+.imprimir-opcion:has(input:checked) { background: var(--kme-tinta); color: #fff; box-shadow: 3px 3px 0 var(--kme-acento); }
+.imprimir-opcion:has(input:focus-visible) { outline: 3px solid var(--kme-tinta); outline-offset: 2px; }
+.imprimir-opcion--falta { border-style: dashed; color: var(--color-texto-suave); cursor: default; }
+
+/* Photocards: el dibujo elegido y sus opciones de siempre. */
+.imprimir-foto { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 1.2rem; align-items: start; margin-top: .6rem; }
+.imprimir-foto[hidden] { display: none; }
+.imprimir-foto__dibujo { display: grid; place-items: center; padding: .8rem; border: 1px solid var(--color-borde); border-radius: 10px; background: #fffdf9; }
+.imprimir-foto__dibujo > svg { display: block; width: 100%; height: auto; max-height: 300px; }
+.imprimir-foto__opciones { min-width: 0; }
+.botones-impresion { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .6rem; }
+.botones-impresion button {
+  display: grid; justify-items: start; gap: .15rem; min-height: 64px; padding: .6rem .8rem; font: inherit; text-align: left;
+  color: var(--kme-tinta); background: #fff; border: 1.5px solid var(--kme-tinta); border-radius: 10px; cursor: pointer;
+}
+.botones-impresion button svg { width: 22px; height: 22px; }
+.botones-impresion button span { font-size: var(--kme-t-ayuda); color: var(--color-texto-suave); }
+.botones-impresion button:hover { background: var(--color-rosa-suave); }
+.botones-impresion button:focus-visible { outline: 3px solid var(--kme-tinta); outline-offset: 2px; }
+.botones-impresion button:disabled { cursor: default; }
+#ayuda-photocards { margin: .6rem 0 0; }
+#estado-impresion { min-height: 1.4em; margin: .4rem 0 0; }
+.imprimir .sello-impresion { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* Otros productos: las opciones y, al lado (desde 820 px), el ejemplo y la descarga. */
+.imprimir-productos { display: grid; gap: 1.2rem; }
+.imprimir-productos__opciones, .imprimir-productos__resultado { min-width: 0; }
+.imprimir-productos__resultado { display: grid; gap: 1rem; }
+.producto-vista { margin: 0; padding: .8rem; border: 1px solid var(--color-borde); border-radius: 12px; background: var(--color-fondo); }
+.producto-vista__svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+.producto-vista__nota { margin-top: .5rem; font-size: var(--kme-t-ayuda); text-align: center; }
+.imprimir-descarga > * { margin: 0 0 .55rem; }
+.imprimir-medidas { font-weight: 800; overflow-wrap: anywhere; }
+.imprimir-descarga .boton { min-height: 48px; }
+.imprimir-texturas { padding: .5rem .7rem; border-left: 4px solid #ffd000; background: var(--color-fondo); }
+.imprimir-estado:empty { display: none; }
+@media (min-width: 820px) {
+  .imprimir-productos { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: start; }
+}
+@media (max-width: 600px) {
+  .imprimir-foto { grid-template-columns: minmax(0, 1fr); }
+  .imprimir-foto__dibujo > svg { max-height: 240px; }
+}
+/* --- E0123: tres apartados (A, B, C), cada uno con su destino --- */
+.imprimir-indice { display: flex; flex-wrap: wrap; gap: .5rem; margin: -.6rem 0 1.4rem; }
+.imprimir-indice__enlace {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .3rem .9rem .3rem .35rem;
+  border: 1.5px solid var(--kme-tinta); border-radius: 999px; background: #fff; color: var(--kme-tinta);
+  font-weight: 800; text-decoration: none;
+}
+.imprimir-indice__enlace span {
+  display: inline-grid; place-items: center; width: 2em; height: 2em; border-radius: 50%;
+  background: var(--kme-tinta); color: #fff; font-size: var(--kme-t-etiqueta);
+}
+.imprimir-indice__enlace:hover { background: var(--color-rosa-suave); }
+.imprimir-indice__enlace:focus-visible { outline: 3px solid var(--kme-tinta); outline-offset: 2px; }
+.imprimir-apartado__destino { margin: 0 0 .2rem; font-size: var(--kme-t-etiqueta); font-weight: 900; letter-spacing: .08em; color: #a0144f; }
+#impresion-libre { box-shadow: 5px 5px 0 #7e6bd6; }
+.imprimir-formatos { margin: .7rem 0 0; padding-left: 1.2rem; }
+.imprimir-formatos li { margin: .2rem 0; overflow-wrap: anywhere; }
+
+/* Los campos de centímetros (B y C): etiqueta encima y un número cómodo de escribir. */
+.imprimir-campo { display: grid; gap: .3rem; width: 100%; max-width: 16rem; margin: .2rem 0; }
+.imprimir-campo label { font-weight: 800; }
+.imprimir-campo input {
+  min-height: 44px; padding: .4rem .6rem; font: inherit; color: var(--kme-tinta);
+  border: 1px solid #6e737b; border-radius: 8px; background: #fff;
+}
+.imprimir-campo input:focus-visible { outline: 3px solid var(--kme-tinta); outline-offset: 2px; }
+.imprimir-opciones > .aviso { width: 100%; margin: .2rem 0; }
+
+/* B. Impresión libre en casa: los ajustes y, al lado (desde 820 px), la creación elegida. */
+.imprimir-libre { display: grid; gap: 1.2rem; align-items: start; }
+.imprimir-libre__ajustes { min-width: 0; }
+.imprimir-libre__ajustes > .nota, .imprimir-libre__ajustes > .imprimir-medidas { margin: .4rem 0; }
+.imprimir-libre__botones { display: flex; flex-wrap: wrap; gap: .6rem; margin: .6rem 0; }
+.imprimir-libre__botones .boton { min-height: 48px; margin: 0; }
+.imprimir-libre__dibujo { display: grid; place-items: center; padding: .8rem; border: 1px solid var(--color-borde); border-radius: 10px; background: #fff; }
+.imprimir-libre__dibujo > svg { display: block; width: 100%; height: auto; max-height: 320px; }
+@media (min-width: 820px) {
+  .imprimir-libre { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+}
+/* Un botón desactivado mientras se prepara: que se note. */
+.imprimir .boton:disabled, .botones-impresion button:disabled { cursor: progress; border-style: dashed; }
+
+/* La hoja de impresión (imprimir-hoja.js): en pantalla no se ve; al imprimir, es lo único que sale, a su
+   medida en centímetros (los márgenes de la página los pone a 0 el script; aquí, el margen propio). */
+.hoja-impresion { display: none; }
+@media print {
+  html.imprimiendo-hoja body > :not(.hoja-impresion) { display: none; }
+  html.imprimiendo-hoja body { margin: 0; background: #fff; }
+  html.imprimiendo-hoja .hoja-impresion { display: block; padding: 12mm; }
+  html.imprimiendo-hoja .hoja-impresion img { display: block; max-width: none; margin: 0 auto; }
+}
+
+/* Con la letra al 200 % en el móvil: menos relleno (la tarjeta y sus apartados, uno dentro de otro) y los
+   títulos que se parten por sílabas, no por letras. */
+@media (max-width: 22em) {
+  .tarjeta.imprimir { padding-inline: .6rem; }
+  .imprimir-apartado, .imprimir-creaciones { padding-inline: .5rem; }
+  .imprimir-apartado { box-shadow: 3px 3px 0 var(--kme-acento); }
+  #otros-productos { box-shadow: 3px 3px 0 #ffd000; }
+  .imprimir-apartado__titulo, .imprimir h1 { overflow-wrap: break-word; hyphens: auto; }
+}

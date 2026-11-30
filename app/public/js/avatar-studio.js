@@ -73,9 +73,12 @@ async function iniciar() {
   function mostrar(r) {
     conflicto.hidden = r.tipo !== 'conflicto';
     if (r.tipo !== 'limite') cerrarLimite();
-    decir(r.mensaje);
+    // Si vienes de un sello (D115), se dice que ya puedes volver a él.
+    const haySello = (r.tipo === 'creado' || r.tipo === 'guardado') && document.querySelector('[data-volver-sello]');
+    decir(haySello ? `${r.mensaje} Ya puedes volver a tu sello.` : r.mensaje);
     if (r.tipo === 'creado') {
-      history.replaceState(null, '', r.direccion);
+      // «?volver=…» se conserva: si recargas, sigue «← Volver a tu sello».
+      history.replaceState(null, '', r.direccion + location.search);
       raiz.dataset.id = r.id;
       document.title = 'Editar avatar · K-ME';
     }

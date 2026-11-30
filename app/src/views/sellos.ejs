@@ -50,6 +50,8 @@
             <button type="submit" class="boton boton--pequeno boton--secundario" aria-label="Usar <%= s.nombre %> en mi perfil">Usar en mi perfil</button>
           </form>
         <% } %>
+        <%# D119: photocards y diseños para otros productos, con este sello ya elegido. %>
+        <a class="enlace imprimir-enlace" href="/studio/imprimir?sello=<%= s.id %>">Imprimir y llevar contigo<span class="solo-lectores">: <%= s.nombre %></span></a>
         <form method="post" action="/studio/sellos/<%= s.id %>/duplicar" class="sello-card__acciones">
           <input type="hidden" name="_csrf" value="<%= csrfToken %>">
           <button type="submit" class="boton boton--pequeno boton--secundario" aria-label="Duplicar <%= s.nombre %>">Duplicar</button>

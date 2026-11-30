@@ -12,7 +12,7 @@ import {
 } from '../controllers/selloController.js';
 import {
   mostrarAvatares, nuevoAvatar, abrirAvatar, crearAvatar, guardarAvatar, duplicarAvatar, eliminarAvatar, erroresJsonAvatar,
-  borrarAvatares,
+  borrarAvatares, renombrarAvatar,
 } from '../controllers/avatarController.js';
 import { elegirAvatarPerfil, elegirSelloPerfil } from '../controllers/perfilController.js';
 import { votar as votarTuDecides } from '../controllers/tuDecidesController.js';
@@ -22,7 +22,9 @@ import {
 } from '../controllers/escenarioController.js';
 import {
   mostrarEncuentro, estadoEncuentro, aportarEncuentro, recogerPremio,
+  publicarMensaje, reaccionarMensaje, quitarReaccionesMensaje, eliminarMensaje,
 } from '../controllers/encuentroController.js';
+import { mostrarImprimir, disenoCreacion } from '../controllers/imprimirController.js';
 import { requiereSesion, requiereSesionOJson } from '../middleware/requiereSesion.js';
 import { comprobarCsrf } from '../middleware/csrf.js';
 import { limiteIntentosLogin, limiteRegistro } from '../middleware/limiteIntentos.js';
@@ -65,12 +67,20 @@ rutas.get('/escenario/encuentros/:id', requiereSesion, mostrarEncuentro);
 rutas.get('/escenario/encuentros/:id/estado', requiereSesionOJson, estadoEncuentro);
 rutas.post('/escenario/encuentros/:id/aportar', requiereSesionOJson, comprobarCsrf, aportarEncuentro);
 rutas.post('/escenario/encuentros/:id/recoger', requiereSesionOJson, comprobarCsrf, recogerPremio);
+// La conversación de «Luces que nos unen» (D118): mensajes de iconos sobre una actuación y sus reacciones.
+rutas.post('/escenario/encuentros/:id/mensajes', requiereSesionOJson, comprobarCsrf, publicarMensaje);
+rutas.post('/escenario/encuentros/:id/mensajes/:idMensaje/reacciones', requiereSesionOJson, comprobarCsrf, reaccionarMensaje);
+rutas.post('/escenario/encuentros/:id/mensajes/:idMensaje/reacciones/quitar', requiereSesionOJson, comprobarCsrf, quitarReaccionesMensaje);
+rutas.post('/escenario/encuentros/:id/mensajes/:idMensaje/eliminar', requiereSesionOJson, comprobarCsrf, eliminarMensaje);
 rutas.get('/escenario/:reto', requiereSesion, mostrarReto);
 rutas.get('/escenario/:reto/preguntas/:numero', requiereSesion, mostrarPregunta);
 rutas.post('/escenario/:reto/preguntas/:numero', requiereSesion, comprobarCsrf, responderPregunta);
 
 // Sello Studio (D041): los sellos personales de cada cuenta. Todo privado; cada POST, con CSRF.
 // «vista-previa» y «nuevo» van antes que «:id» para que no se lean como un id.
+// «Imprimir y llevar contigo» (D119): photocards y diseños para otros productos, de las creaciones propias.
+rutas.get('/studio/imprimir', requiereSesion, mostrarImprimir);
+rutas.get('/studio/imprimir/diseno/:tipo/:id', requiereSesionOJson, disenoCreacion);
 rutas.get('/studio/sellos', requiereSesion, mostrarSellos);
 rutas.get('/studio/sellos/nuevo', requiereSesion, nuevoSello);
 rutas.get('/studio/sellos/vista-previa', requiereSesion, vistaPrevia);
@@ -95,6 +105,7 @@ rutas.post('/studio/avatares', requiereSesionOJson, leerJson, comprobarCsrf, cre
 rutas.post('/studio/avatares/borrar', requiereSesionOJson, leerJson, comprobarCsrf, borrarAvatares); // varios o todos (D058)
 rutas.get('/studio/avatares/:id', requiereSesionOJson, abrirAvatar);
 rutas.post('/studio/avatares/:id', requiereSesionOJson, leerJson, comprobarCsrf, guardarAvatar);
+rutas.post('/studio/avatares/:id/nombre', requiereSesionOJson, leerJson, comprobarCsrf, renombrarAvatar); // solo el nombre (E0123)
 rutas.post('/studio/avatares/:id/duplicar', requiereSesionOJson, leerJson, comprobarCsrf, duplicarAvatar);
 rutas.post('/studio/avatares/:id/eliminar', requiereSesionOJson, leerJson, comprobarCsrf, eliminarAvatar);
 rutas.use('/studio/avatares', erroresJsonAvatar);

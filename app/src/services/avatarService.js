@@ -142,6 +142,22 @@ export async function guardar({ idUsuario, idAvatar, nombre, receta, version }) 
   return { id: String(actual.id), nombre: limpio, version: nueva };
 }
 
+// Cambiar SOLO el nombre (E0123, «Mis avatares»): con la versión que se abrió, como al guardar. El mismo
+// nombre no es un cambio (la versión no sube). La receta y el alias no se tocan.
+export async function renombrar({ idUsuario, idAvatar, nombre, version }) {
+  const actual = await abrir({ idUsuario, idAvatar });
+  const limpio = leerNombreAvatar(nombre);
+  if (!Number.isInteger(version) || version < 1) throw errorAvatar('VERSION', { version: actual.version });
+  if (version === actual.version && limpio === actual.nombre) return { id: String(actual.id), nombre: limpio, version: actual.version };
+  const nueva = await Avatar.renombrar({ idUsuario, idAvatar: actual.id, version, nombre: limpio });
+  if (nueva === null) {
+    const ahora = await Avatar.buscar({ idUsuario, idAvatar: actual.id });
+    if (!ahora) throw errorAvatar('NO_EXISTE');
+    throw errorAvatar('VERSION', { version: ahora.version });
+  }
+  return { id: String(actual.id), nombre: limpio, version: nueva };
+}
+
 export async function duplicar({ idUsuario, idAvatar }) {
   const original = await abrir({ idUsuario, idAvatar });
   const nombre = [...`Copia de ${original.nombre}`].slice(0, LARGO_NOMBRE.max).join('');

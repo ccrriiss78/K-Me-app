@@ -15,6 +15,7 @@ import { ENCUENTROS, buscarEncuentro } from '../catalogos/encuentros.js';
 import { buscarTesoro } from '../catalogos/recompensas.js';
 import { miniDiseno } from './connectService.js';
 import { datosVideo } from './videoEncuentro.js';
+import { verConversacion, firmaMuro } from './conversacionService.js';
 
 function error(codigo) {
   const e = new Error(codigo);
@@ -41,10 +42,15 @@ async function estadoDe(idUsuario, e, catalogo) {
   const mias = fans.find((f) => String(f.id_usuario) === String(idUsuario))?.acciones ?? [];
   const alcanzada = aportaciones >= e.meta;
   const premio = e.premio ? buscarTesoro(e.premio) : null;
+  // D118: la conversación (si el encuentro tiene actuaciones) y su firma, para que el script renueve el muro.
+  const conversacion = Boolean(e.actuaciones?.length);
   return {
     estado: {
       id: e.id, nombre: e.nombre, lema: e.lema, texto: e.texto ?? null, meta: e.meta, abierto: e.abierto,
       aportaciones, energia: energia(aportaciones, e.meta), alcanzada,
+      // Fans distintos que han aportado su luz (por sus aportaciones; nunca gente conectada o viendo).
+      fansLuz: fans.length,
+      conversacion, muro: conversacion ? await firmaMuro(e.id) : undefined,
       acciones: e.acciones.map((a) => ({ ...a, usada: mias.includes(a.id) })),
       fans: fans.map((f) => ({ alias: f.alias, acciones: f.acciones, esMio: String(f.id_usuario) === String(idUsuario) })),
       mias, completo: e.acciones.every((a) => mias.includes(a.id)), reconocimiento: e.reconocimiento,
@@ -62,17 +68,27 @@ export async function verEstado({ idUsuario, id, catalogo = ENCUENTROS }) {
 }
 
 // Para la página: el estado y, de cada fan que ha aportado, su diseño de perfil (la cara del avatar, el
-// sello o la inicial), dibujado en el servidor.
-export async function verPagina({ idUsuario, id, catalogo = ENCUENTROS }) {
-  const { estado, filas } = await estadoDe(idUsuario, encuentroOError(id, catalogo), catalogo);
-  const disenos = await Promise.all(filas.map((f) => miniDiseno({ idUsuario: f.id_usuario, alias: f.alias })));
-  return { ...estado, fans: estado.fans.map((f, n) => ({ ...f, diseno: disenos[n] })) };
+// sello o la inicial), dibujado en el servidor. Con conversación (D118), también la actuación elegida
+// («actuacion»), la lista (filtrada por «busqueda») y el muro («vista»: «todo» o la actuación); el
+// reproductor es el de la actuación elegida.
+export async function verPagina({ idUsuario, id, catalogo = ENCUENTROS, actuacion, vista, busqueda }) {
+  const e = encuentroOError(id, catalogo);
+  const { estado, filas } = await estadoDe(idUsuario, e, catalogo);
+  const [disenos, conv] = await Promise.all([
+    Promise.all(filas.map((f) => miniDiseno({ idUsuario: f.id_usuario, alias: f.alias }))),
+    estado.conversacion ? verConversacion({ idUsuario, encuentro: e, actuacion, vista, busqueda }) : null,
+  ]);
+  return {
+    ...estado, fans: estado.fans.map((f, n) => ({ ...f, diseno: disenos[n] })),
+    conv, video: conv ? conv.elegida.video : estado.video,
+  };
 }
 
-// Lo que va en JSON al navegador (cada 5 segundos): sin dibujos ni ids.
+// Lo que va en JSON al navegador (cada 5 segundos): sin dibujos ni ids. «muro», la firma de la
+// conversación (solo si la hay).
 export function publico(estado) {
-  const { aportaciones, meta, energia: e, alcanzada, abierto, fans, mias, completo, recogido, puedeRecoger } = estado;
-  return { aportaciones, meta, energia: e, alcanzada, abierto, fans: fans.map(({ alias, acciones, esMio }) => ({ alias, acciones, esMio })), mias, completo, recogido, puedeRecoger };
+  const { aportaciones, meta, energia: e, alcanzada, abierto, fans, mias, completo, recogido, puedeRecoger, muro } = estado;
+  return { aportaciones, meta, energia: e, alcanzada, abierto, fans: fans.map(({ alias, acciones, esMio }) => ({ alias, acciones, esMio })), mias, completo, recogido, puedeRecoger, muro };
 }
 
 // Para las entradas de Mi escenario: de cada encuentro, el nombre y la energía compartida, en el orden del

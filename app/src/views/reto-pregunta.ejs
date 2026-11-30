@@ -67,5 +67,13 @@
       <button type="submit" class="boton">Comprobar</button>
     </form>
   <% } %>
+  <%# Para dejar la clase a medias (la autora, 29/11): los aciertos ya están guardados y, al volver, la clase
+      sale «En curso» y sigue en la pregunta pendiente. En el final no hace falta: ya lleva sus salidas. %>
+  <% if (!final) { %>
+    <div class="reto-salir">
+      <a class="boton boton--enlace boton--secundario reto-salir__boton" href="/escenario">Salir a Mi escenario</a>
+      <p class="reto-salir__nota">Tus aciertos se guardan: al volver, sigues donde lo dejaste.</p>
+    </div>
+  <% } %>
 </section>
 <%- include('_pie') %>

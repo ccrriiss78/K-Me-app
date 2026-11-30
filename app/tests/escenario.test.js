@@ -209,14 +209,17 @@ test('Mi escenario: HANGUL LIVE 001, Kpopis y Mis tesoros', { skip: !hayConfigur
     assert.match(mi.html, /<a href="\/escenario">Mi escenario<\/a>/);
   });
 
-  await t.test('la miniclase enseña primero las 3 expresiones con lectura, traducción y fuente, avisa de la revisión pendiente y lleva a la primera pregunta', async () => {
+  // Cambiada con permiso de la autora (29/11): el aviso de revisión pendiente es un recordatorio interno y no
+  // se enseña en la app (antes, la prueba exigía que se viera).
+  await t.test('la miniclase enseña primero las 3 expresiones con lectura, traducción y fuente, sin el aviso interno de revisión, y lleva a la primera pregunta', async () => {
     const r = await navA.pedir(RUTA);
     assert.equal(r.estado, 200);
     const reto = buscarReto('hangul-live-001');
     const leido = texto(r.html);
-    for (const frase of ['HANGUL LIVE 001', 'Tu voz. Nuestra luz', reto.entrada, reto.aviso]) {
+    for (const frase of ['HANGUL LIVE 001', 'Tu voz. Nuestra luz', reto.entrada]) {
       assert.ok(leido.includes(frase), `falta «${frase}»`);
     }
+    assert.doesNotMatch(r.html, /aviso--revision|Pendiente de revisar|persona que hable coreano/, 'el recordatorio de revisión no sale en la app');
     for (const e of reto.expresiones) {
       assert.match(r.html, new RegExp(`lang="ko"[^>]*>${e.hangul}<`), `${e.hangul} sin lang="ko"`);
       for (const frase of [e.lectura, e.traduccion, e.explicacion, e.fuente.entrada]) {

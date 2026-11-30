@@ -61,6 +61,19 @@ export async function guardar({ idUsuario, idAvatar, version, nombre, composicio
   return rows[0]?.version ?? null;
 }
 
+// Cambia SOLO el nombre (E0123, «Mis avatares»), si la versión es la que se abrió; sube la versión, para que
+// un editor abierto con la de antes no lo pise al guardar. No toca la receta ni la fecha (el avatar no cambia
+// de sitio en la colección). Devuelve la versión nueva, o null si no es de la cuenta o ya había cambiado.
+export async function renombrar({ idUsuario, idAvatar, version, nombre }) {
+  const { rows } = await consulta(
+    `UPDATE avatares SET nombre = $4, version = version + 1
+      WHERE id = $1 AND id_usuario = $2 AND version = $3
+      RETURNING version`,
+    [idAvatar, idUsuario, version, nombre],
+  );
+  return rows[0]?.version ?? null;
+}
+
 // Los avatares de la cuenta con estos ids, para confirmar el borrado (D058). Los de otra cuenta no salen.
 export async function buscarVarios({ idUsuario, ids }) {
   const { rows } = await consulta(

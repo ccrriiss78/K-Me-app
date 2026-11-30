@@ -7,6 +7,8 @@
 // Lo que no depende del navegador está en kme-photocard.js, con sus tests.
 
 import { PIXELES, FONDO, svgSelloPhotocard, crearPdfPhotocard, nombreArchivo } from './kme-photocard.js';
+// El PNG dice en el propio archivo que es de 300 ppp (E0123): antes solo lo decía el mensaje.
+import { pngConPpp } from './png-ppp.js';
 
 const bloque = document.querySelector('[data-sello-impresion]');
 
@@ -99,7 +101,8 @@ if (bloque) {
         descargar(new Blob([pdf], { type: 'application/pdf' }), nombreArchivo(nombre, 'pdf'));
         decir('PDF A4 preparado · 55 × 85 mm. Imprímelo al 100 %, sin ajustar a la página.');
       } else {
-        descargar(await comoBlob(lienzo, 'image/png'), nombreArchivo(nombre, 'png'));
+        const png = pngConPpp(new Uint8Array(await (await comoBlob(lienzo, 'image/png')).arrayBuffer()), 300);
+        descargar(new Blob([png], { type: 'image/png' }), nombreArchivo(nombre, 'png'));
         decir('PNG preparado · 55 × 85 mm a 300 ppp.');
       }
     } catch (error) {

@@ -31,6 +31,8 @@
       </div>
     </details>
   </header>
+  <%# Si vienes de Sello Studio (D115): «← Volver a tu sello»; volverSello ya viene comprobado del controlador. %>
+  <% if (locals.volverSello) { %><p class="volver-sello"><a href="<%= volverSello %>" data-volver-sello>← Volver a tu sello</a></p><% } %>
   <p class="volver-avatares"><a href="/studio/avatares">← Mis avatares</a></p>
   <div class="editor-barra">
   <section class="presentacion" aria-label="Crea tu avatar">
@@ -83,6 +85,8 @@
           <p id="ayuda-photocards">Descarga el PDF e imprímelo en tamaño real.</p>
         </div>
         <p id="estado-impresion" role="status"></p>
+        <%# E0123: la zona común de impresión, con este avatar (lo guardado). %>
+        <% if (id) { %><p class="impresion-mas"><a class="enlace" href="/studio/imprimir?avatar=<%= id %>">Más formas de imprimir: en casa, a tu medida, y para productos</a> <span class="nota">Con lo último que guardaste.</span></p><% } %>
       </section>
       </details>
     </section>

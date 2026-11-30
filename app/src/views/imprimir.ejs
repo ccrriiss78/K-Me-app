@@ -1,0 +1,241 @@
+<%- include('_cabecera') %>
+<%# «IMPRIMIR Y LLEVAR CONTIGO» (D119; tres apartados desde E0123): la impresión de las creaciones de la cuenta.
+    - Arriba: tu avatar y tu sello (solo los tuyos; si vienes de uno, ya elegido).
+    - A. «Photocards»: las opciones de siempre, con sus nombres y medidas, y LAS MISMAS funciones: las del
+      avatar (el módulo kme-impresion.js del editor: mismos ids que en Avatar Studio) y las del sello
+      (sello-impresion.js: mismo marcado que en Sello Studio). El sello no gana los tamaños del avatar.
+    - B. «Impresión libre en casa»: una creación, al ancho que elijas en cm (el alto sale solo), con el diálogo
+      de impresión del navegador (imprimir-hoja.js) o en PNG, a 300 o 150 ppp.
+    - C. «Diseños para otros productos»: qué lleva (solo avatar, solo sello o los dos), el producto (camiseta,
+      tote bag o taza), con los dos cómo van y cuál va primero, y el tamaño y la resolución del archivo; un
+      ejemplo orientativo y el PNG del diseño (public/js/kme-productos.js).
+    Sin JavaScript, «Ver» vuelve a pintar la página con lo elegido; imprimir y descargar necesitan JavaScript
+    (public/js/imprimir.js). Nada se compra ni se envía. Estilos en /css/imprimir.css. %>
+<section class="tarjeta imprimir" aria-labelledby="titulo-imprimir" data-imprimir>
+  <p class="imprimir__migas"><a class="enlace" href="/studio/avatares">← Mis avatares</a> <span aria-hidden="true">·</span> <a class="enlace" href="/studio/sellos">Mis sellos</a></p>
+  <header class="studio-cabecera">
+    <div>
+      <p class="studio-antetitulo">Mi rincón fan</p>
+      <h1 id="titulo-imprimir">Imprimir y llevar contigo</h1>
+      <p class="studio-intro">Tus creaciones, en papel y en lo que te quieras llevar.</p>
+    </div>
+  </header>
+  <p class="imprimir__sin-compra">Aquí no se compra nada: preparas tus archivos y los imprimes donde quieras.</p>
+  <nav class="imprimir-indice" aria-label="Apartados de impresión">
+    <a class="imprimir-indice__enlace" href="#photocards"><span aria-hidden="true">A</span> Photocards</a>
+    <a class="imprimir-indice__enlace" href="#impresion-libre"><span aria-hidden="true">B</span> Impresión libre en casa</a>
+    <a class="imprimir-indice__enlace" href="#otros-productos"><span aria-hidden="true">C</span> Diseños para otros productos</a>
+  </nav>
+
+  <form method="get" action="/studio/imprimir" class="imprimir-eleccion" data-imprimir-eleccion>
+    <fieldset class="imprimir-creaciones">
+      <legend>Tus creaciones</legend>
+      <div class="imprimir-creacion">
+        <% if (avatares.length) { %>
+          <label for="imprimir-avatar-elegido">Tu avatar</label>
+          <select id="imprimir-avatar-elegido" name="avatar" data-elegir="avatar">
+            <% for (const a of avatares) { %><option value="<%= a.id %>"<% if (avatar && a.id === avatar.id) { %> selected<% } %>><%= a.nombre %></option><% } %>
+          </select>
+        <% } else { %>
+          <p class="imprimir-creacion__falta"><strong>Todavía no tienes avatares.</strong> <a class="enlace" href="/studio/avatares/nuevo">Crea uno en Avatar Studio</a> y vuelve aquí.</p>
+        <% } %>
+      </div>
+      <div class="imprimir-creacion">
+        <% if (sellos.length) { %>
+          <label for="imprimir-sello-elegido">Tu sello</label>
+          <select id="imprimir-sello-elegido" name="sello" data-elegir="sello">
+            <% for (const s of sellos) { %><option value="<%= s.id %>"<% if (sello && s.id === sello.id) { %> selected<% } %>><%= s.nombre %></option><% } %>
+          </select>
+        <% } else { %>
+          <p class="imprimir-creacion__falta"><strong>Todavía no tienes sellos.</strong> <a class="enlace" href="/studio/sellos/nuevo">Crea uno en Sello Studio</a> y vuelve aquí.</p>
+        <% } %>
+      </div>
+    </fieldset>
+
+    <%# A. PHOTOCARDS: archivos para imprimir tarjetas a su tamaño real. Formatos fijos: aquí solo se dicen. %>
+    <section class="imprimir-apartado" id="photocards" aria-labelledby="titulo-photocards">
+      <p class="imprimir-apartado__destino">A · Para tu portaphotocard</p>
+      <h2 class="imprimir-apartado__titulo" id="titulo-photocards">Photocards</h2>
+      <p class="imprimir-ayuda">Imprime tu avatar o tu sello en formato tarjeta para llevarlo en tu portaphotocard, junto a tus idols.</p>
+      <p class="nota">Archivos para imprimir tarjetas a su tamaño real.</p>
+      <% if (!avatar && !sello) { %>
+        <p class="imprimir-vacio">Para imprimir una photocard, crea antes un avatar o un sello.</p>
+      <% } else { %>
+        <fieldset class="imprimir-opciones">
+          <legend>¿Qué quieres en tu photocard?</legend>
+          <label class="imprimir-opcion"><input type="radio" name="foto" value="avatar"<% if (foto === 'avatar') { %> checked<% } %><% if (!avatar) { %> disabled<% } %>> <span>Tu avatar</span></label>
+          <label class="imprimir-opcion"><input type="radio" name="foto" value="sello"<% if (foto === 'sello') { %> checked<% } %><% if (!sello) { %> disabled<% } %>> <span>Tu sello</span></label>
+        </fieldset>
+      <% } %>
+      <% if (avatar) { %>
+      <div class="imprimir-foto" data-foto-opciones="avatar"<% if (foto !== 'avatar') { %> hidden<% } %>>
+        <div class="imprimir-foto__dibujo" data-dibujo-avatar aria-hidden="true"><%- avatar.svg %></div>
+        <div class="imprimir-foto__opciones">
+          <%# Los mismos botones (ids, textos y medidas) que en Avatar Studio: los monta su módulo. %>
+          <div class="botones-impresion" role="group" aria-label="Opciones de impresión del avatar">
+            <button type="button" id="imprimir-avatar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/><path d="M16 11h1"/></svg><strong>Imprimir avatar</strong><span>Tamaño libre</span></button>
+            <button type="button" id="imprimir-55x85" aria-describedby="ayuda-photocards"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 17h8M10 19h4M12 6v6m-3-3h6"/></svg><strong>Photocard</strong><span>PDF · 55 × 85 mm</span></button>
+            <button type="button" id="imprimir-54x86" aria-describedby="ayuda-photocards"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 17h8M10 19h4M12 6v6m-3-3h6"/></svg><strong>Photocard</strong><span>PDF · 54 × 86 mm</span></button>
+          </div>
+          <ul class="imprimir-formatos">
+            <li><strong>Imprimir avatar:</strong> abre el diálogo de impresión de tu navegador; el tamaño y el papel los eliges allí.</li>
+            <% for (const f of formatos) { %><li><strong>Photocard <%= f.ancho %> × <%= f.alto %> mm:</strong> PDF en A4 con guías de corte · <%= f.ancho %> × <%= f.alto %> mm · <%= f.anchoPx %> × <%= f.altoPx %> px a 300 ppp.</li><% } %>
+          </ul>
+          <p id="ayuda-photocards" class="nota">Imprime los PDF al 100 %, sin ajustar a la página: así la tarjeta sale a su tamaño real.</p>
+          <p id="estado-impresion" role="status"></p>
+          <noscript><p class="nota">Para imprimir o descargar hace falta JavaScript.</p></noscript>
+        </div>
+      </div><!-- fin avatar -->
+      <% } %>
+      <% if (sello) { %>
+      <div class="imprimir-foto" data-foto-opciones="sello"<% if (foto !== 'sello') { %> hidden<% } %>>
+        <div class="imprimir-foto__dibujo" data-sello-dibujo>
+          <%- sello.svg %>
+        </div>
+        <div class="imprimir-foto__opciones">
+          <%# El mismo bloque que en Sello Studio: lo monta sello-impresion.js, que lee este dibujo y, para el
+              nombre del archivo, «#nombre» (aquí, el nombre del sello elegido). %>
+          <input type="hidden" id="nombre" value="<%= sello.nombre %>">
+          <div class="sello-impresion" data-sello-impresion hidden>
+            <p class="nota">Photocard de 55 × 85 mm con tu sello.</p>
+            <div class="sello-impresion__botones">
+              <button type="button" class="boton boton--secundario" data-imprimir="imprimir">Imprimir</button>
+              <button type="button" class="boton boton--secundario" data-imprimir="pdf">Photocard 55 × 85 mm (PDF)</button>
+              <button type="button" class="boton boton--secundario" data-imprimir="png">Descargar PNG</button>
+            </div>
+            <p class="nota" data-sello-impresion-estado role="status" aria-live="polite"></p>
+          </div>
+          <ul class="imprimir-formatos">
+            <li><strong>Imprimir:</strong> abre el diálogo de impresión con la photocard a 55 × 85 mm.</li>
+            <li><strong>Photocard 55 × 85 mm (PDF):</strong> en A4, con guías de corte.</li>
+            <li><strong>Descargar PNG:</strong> 55 × 85 mm · <%= formatos[0].anchoPx %> × <%= formatos[0].altoPx %> px a 300 ppp.</li>
+          </ul>
+          <p class="nota">Imprime el PDF al 100 %, sin ajustar a la página.</p>
+          <noscript><p class="nota">Para imprimir o descargar hace falta JavaScript.</p></noscript>
+        </div>
+      </div><!-- fin sello -->
+      <% } %>
+    </section>
+
+    <%# B. IMPRESIÓN LIBRE EN CASA (E0123): una creación, a la medida que elijas, con tu impresora. %>
+    <section class="imprimir-apartado" id="impresion-libre" aria-labelledby="titulo-libre">
+      <p class="imprimir-apartado__destino">B · En tu impresora</p>
+      <h2 class="imprimir-apartado__titulo" id="titulo-libre">Impresión libre en casa</h2>
+      <p class="imprimir-ayuda">Imprime tu avatar o tu sello a la medida que elijas, con tu impresora.</p>
+      <% if (!libre) { %>
+        <p class="imprimir-vacio">Para imprimir en casa, crea antes un avatar o un sello.</p>
+      <% } else { %>
+      <div class="imprimir-libre">
+        <div class="imprimir-libre__ajustes">
+          <fieldset class="imprimir-opciones">
+            <legend>¿Qué imprimes?</legend>
+            <label class="imprimir-opcion<%= avatar ? '' : ' imprimir-opcion--falta' %>"><input type="radio" name="libre" value="avatar"<% if (libre === 'avatar') { %> checked<% } %><% if (!avatar) { %> disabled<% } %>> <span>Tu avatar</span></label>
+            <label class="imprimir-opcion<%= sello ? '' : ' imprimir-opcion--falta' %>"><input type="radio" name="libre" value="sello"<% if (libre === 'sello') { %> checked<% } %><% if (!sello) { %> disabled<% } %>> <span>Tu sello</span></label>
+          </fieldset>
+          <div class="imprimir-campo">
+            <label for="ancho-libre">Ancho (cm)</label>
+            <input type="number" id="ancho-libre" name="ancho_libre" min="<%= limitesLibre.anchoMin %>" max="<%= limitesLibre.anchoMax %>" step="0.1" value="<%= anchoLibre %>" inputmode="decimal" aria-describedby="ayuda-ancho-libre">
+          </div>
+          <p class="nota" id="ayuda-ancho-libre">El alto se calcula solo, para no deformar tu creación. De <%= limitesLibre.anchoMin %> a <%= limitesLibre.anchoMax %> cm de ancho y hasta <%= limitesLibre.altoMax %> cm de alto, para que quepa en un folio.</p>
+          <p class="aviso aviso--error" role="alert" data-error-libre<% if (!errorLibre) { %> hidden<% } %>><%= errorLibre %></p>
+          <fieldset class="imprimir-opciones">
+            <legend>Resolución del archivo PNG</legend>
+            <% for (const r of resoluciones) { %>
+              <label class="imprimir-opcion"><input type="radio" name="ppp_libre" value="<%= r %>"<% if (r === pppLibre) { %> checked<% } %>> <span><%= r %> ppp</span></label>
+            <% } %>
+            <p class="nota">Es la del archivo: no cambia la calidad de tu impresora, que se elige en el diálogo de impresión.</p>
+          </fieldset>
+          <p class="imprimir-medidas" data-medidas-libre><%= medidasLibre %></p>
+          <div class="imprimir-libre__botones">
+            <button type="button" class="boton" data-imprimir-libre>Imprimir</button>
+            <button type="button" class="boton boton--secundario" data-descargar-libre>Descargar PNG</button>
+          </div>
+          <p class="imprimir-estado" role="status" data-estado-libre></p>
+          <p class="nota">«Imprimir» abre el diálogo de impresión de tu navegador: allí eliges la impresora (o «Guardar como PDF»), el papel, la orientación y la calidad. Para que salga a esta medida, imprime al 100 % («Tamaño real» o escala 100), sin «Ajustar a la página».</p>
+          <p class="imprimir-ver"><button type="submit" class="boton boton--secundario" data-ver>Ver</button></p>
+          <noscript><p class="nota">Para imprimir o descargar hace falta JavaScript.</p></noscript>
+        </div>
+        <div class="imprimir-libre__dibujo" data-libre-dibujo aria-hidden="true"><%- dibujoLibre %></div>
+      </div>
+      <% } %>
+    </section>
+
+    <%# C. DISEÑOS PARA OTROS PRODUCTOS: el archivo del diseño para una imprenta; el producto es un ejemplo. %>
+    <section class="imprimir-apartado" id="otros-productos" aria-labelledby="titulo-productos">
+      <p class="imprimir-apartado__destino">C · Para una imprenta</p>
+      <h2 class="imprimir-apartado__titulo" id="titulo-productos">Diseños para otros productos</h2>
+      <p class="imprimir-ayuda">Prepara tu avatar, tu sello o ambos para imprimirlos en una camiseta, una tote bag o una taza.</p>
+      <div class="imprimir-productos">
+        <div class="imprimir-productos__opciones">
+          <fieldset class="imprimir-opciones">
+            <legend>¿Qué lleva?</legend>
+            <% for (const c of composiciones) { const puede = c.necesita.every((t) => hay[t]); %>
+              <label class="imprimir-opcion<%= puede ? '' : ' imprimir-opcion--falta' %>"><input type="radio" name="composicion" value="<%= c.id %>"<% if (c.id === composicion) { %> checked<% } %><% if (!puede) { %> disabled<% } %>> <span><%= c.nombre %></span></label>
+            <% } %>
+            <% if (!hay.avatar || !hay.sello) { %><p class="nota">Para las opciones que faltan, crea <%= !hay.avatar && !hay.sello ? 'un avatar y un sello' : !hay.avatar ? 'un avatar' : 'un sello' %> (arriba te decimos dónde).</p><% } %>
+          </fieldset>
+          <fieldset class="imprimir-opciones">
+            <legend>¿Dónde?</legend>
+            <% for (const p of productos) { %>
+              <label class="imprimir-opcion"><input type="radio" name="producto" value="<%= p.id %>"<% if (p.id === producto) { %> checked<% } %>> <span><%= p.nombre %></span></label>
+            <% } %>
+          </fieldset>
+          <%# Con los dos (la autora, 29/11): uno al lado del otro o, si el soporte lo permite, uno encima del
+              otro; y tú eliges cuál va primero (a la izquierda, o arriba). %>
+          <fieldset class="imprimir-opciones" data-disposicion>
+            <legend>Con los dos, ¿cómo van?</legend>
+            <% for (const d of disposiciones) { const puede = composicion === 'ambos' && (d.id !== 'columna' || admiteColumna); %>
+              <label class="imprimir-opcion<%= puede ? '' : ' imprimir-opcion--falta' %>"><input type="radio" name="disposicion" value="<%= d.id %>"<% if (d.id === disposicion) { %> checked<% } %><% if (!puede) { %> disabled<% } %>> <span><%= d.nombre %></span></label>
+            <% } %>
+            <p class="nota" data-nota-disposicion="fila"<% if (disposicion !== 'fila') { %> hidden<% } %>>Con la misma altura y sobre la misma línea; la separación depende del producto.</p>
+            <p class="nota" data-nota-disposicion="columna"<% if (disposicion !== 'columna') { %> hidden<% } %>>Con el mismo ancho y centrados uno sobre otro; la separación depende del producto.</p>
+            <p class="nota" data-sin-columna<% if (admiteColumna) { %> hidden<% } %>>En la <%= nombreProducto.toLowerCase() %> no caben uno encima del otro: van uno al lado del otro.</p>
+          </fieldset>
+          <fieldset class="imprimir-opciones" data-orden>
+            <legend data-orden-pregunta><%= disposicion === 'columna' ? '¿Cuál va arriba?' : '¿Cuál va a la izquierda?' %></legend>
+            <% for (const o of ordenes) { %>
+              <label class="imprimir-opcion<%= composicion === 'ambos' ? '' : ' imprimir-opcion--falta' %>"><input type="radio" name="orden" value="<%= o.id %>"<% if (o.id === orden) { %> checked<% } %><% if (composicion !== 'ambos') { %> disabled<% } %>> <span><%= o.nombre %></span></label>
+            <% } %>
+          </fieldset>
+          <%# E0123: el tamaño del diseño (el lado largo o, en la taza, el alto) y la resolución del archivo. %>
+          <fieldset class="imprimir-opciones" data-tamano>
+            <legend>Tamaño y resolución del archivo</legend>
+            <div class="imprimir-campo">
+              <label for="tamano-diseno" data-tamano-etiqueta><%= tamano.medida === 'alto' ? 'Alto' : 'Lado largo' %> del diseño (cm)</label>
+              <input type="number" id="tamano-diseno" name="tamano" min="<%= tamano.cmMin %>" max="<%= tamano.cmMax %>" step="0.1" value="<%= tamanoValor %>" inputmode="decimal" aria-describedby="ayuda-tamano">
+            </div>
+            <p class="nota" id="ayuda-tamano" data-tamano-ayuda>De <%= String(tamano.cmMin).replace('.', ',') %> a <%= String(tamano.cmMax).replace('.', ',') %> cm. Para empezar, <%= String(tamano.cmPorDefecto).replace('.', ',') %> cm (<%= tamano.pxPorDefecto %> px a 300 ppp).</p>
+            <p class="aviso aviso--error" role="alert" data-tamano-error<% if (!tamanoError) { %> hidden<% } %>><%= tamanoError %></p>
+            <% for (const r of resoluciones) { %>
+              <label class="imprimir-opcion"><input type="radio" name="ppp" value="<%= r %>"<% if (r === ppp) { %> checked<% } %>> <span><%= r %> ppp</span></label>
+            <% } %>
+            <p class="nota">Más ppp no mejoran una textura de foto pequeña: solo hacen el archivo más grande.</p>
+          </fieldset>
+          <p class="imprimir-ver"><button type="submit" class="boton boton--secundario" data-ver>Ver</button></p>
+        </div>
+        <% if (vista) { %>
+          <div class="imprimir-productos__resultado">
+            <figure class="producto-vista" data-vista-producto>
+              <%- vista %>
+              <figcaption class="producto-vista__nota"><strong>Ejemplo orientativo.</strong> No representa un modelo comercial concreto ni garantiza su área de impresión.</figcaption>
+            </figure>
+            <div class="imprimir-descarga">
+              <p class="imprimir-medidas" data-medidas><%= medidas %></p>
+              <button type="button" class="boton" data-descargar-diseno>Descargar PNG</button>
+              <p class="imprimir-ayuda">Descarga tu diseño y consulta con tu imprenta el tamaño y el formato que necesita.</p>
+              <p class="nota">El archivo es solo tu diseño, con el fondo transparente: sin el producto del ejemplo. El tamaño es el de tu diseño, no el área de impresión de un producto concreto, y no sirve igual para cualquier tamaño o soporte.</p>
+              <p class="nota imprimir-texturas" data-aviso-texturas hidden></p>
+              <p class="imprimir-estado" role="status" data-estado-diseno></p>
+              <noscript><p class="nota">Para descargar el PNG hace falta JavaScript.</p></noscript>
+            </div>
+          </div>
+        <% } else { %>
+          <p class="imprimir-vacio">Para preparar un diseño, crea antes un avatar o un sello.</p>
+        <% } %>
+      </div>
+    </section>
+  </form>
+</section>
+<script type="module" src="/js/imprimir.js"></script>
+<script type="module" src="/js/sello-impresion.js"></script>
+<%- include('_pie') %>

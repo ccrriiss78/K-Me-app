@@ -1,5 +1,7 @@
 // «K-ME · TÚ DECIDES» (D080, E0093): en «Mi K-ME», la primera pantalla tras entrar, los fans votan qué
-// propuesta futura quieren primero: K-ME EXCHANGE, MY STAGE o FAN EVENTS.
+// propuesta futura quieren primero: K-ME EXCHANGE, MY STAGE o, desde D120 (29/11, con permiso de la autora
+// para cambiar estas pruebas), K-ME PRINT · Compra integrada, que sustituye a FAN EVENTS (su retirada y
+// sus votos, en tu-decides-retirada.test.js).
 // - Un voto por cuenta (clave primaria), que se cambia: nunca se suman votos de la misma cuenta.
 // - El voto lo decide la sesión: un campo del formulario no puede votar por otra cuenta.
 // - Solo las tres propuestas del catálogo; lo demás, 400 «Esa propuesta no existe.».
@@ -14,17 +16,17 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { PROPUESTAS, porcentajes } from '../src/catalogos/tu-decides.js';
 
 test('Las tres propuestas futuras del catálogo, con su título y su texto', () => {
-  assert.deepEqual(PROPUESTAS.map((p) => [p.id, p.titulo]), [['exchange', 'K-ME EXCHANGE'], ['my-stage', 'MY STAGE'], ['fan-events', 'FAN EVENTS']]);
+  assert.deepEqual(PROPUESTAS.map((p) => [p.id, p.titulo]), [['exchange', 'K-ME EXCHANGE'], ['my-stage', 'MY STAGE'], ['kme-print', 'K-ME PRINT · Compra integrada']]);
   assert.equal(PROPUESTAS[0].texto, 'Intercambia prendas y accesorios de tu colección con otros fans.');
   assert.equal(PROPUESTAS[1].texto, 'Crea pequeñas actuaciones musicales con tu avatar y compártelas dentro de K-ME.');
-  assert.equal(PROPUESTAS[2].texto, 'Participa en eventos colectivos, aporta energía al escenario y consigue recuerdos exclusivos.');
+  assert.equal(PROPUESTAS[2].texto, 'Encarga productos con tu avatar y tu sello desde K-ME y recíbelos en casa.');
 });
 
 test('Los porcentajes salen de los votos reales y siempre suman 100 (o 0 si no hay votos)', () => {
-  assert.deepEqual(porcentajes({ exchange: 2, 'my-stage': 1 }), { exchange: 67, 'my-stage': 33, 'fan-events': 0 });
-  assert.deepEqual(porcentajes({ exchange: 1, 'my-stage': 1, 'fan-events': 1 }), { exchange: 34, 'my-stage': 33, 'fan-events': 33 });
-  assert.deepEqual(porcentajes({}), { exchange: 0, 'my-stage': 0, 'fan-events': 0 });
-  assert.deepEqual(porcentajes({ 'fan-events': 5 }), { exchange: 0, 'my-stage': 0, 'fan-events': 100 });
+  assert.deepEqual(porcentajes({ exchange: 2, 'my-stage': 1 }), { exchange: 67, 'my-stage': 33, 'kme-print': 0 });
+  assert.deepEqual(porcentajes({ exchange: 1, 'my-stage': 1, 'kme-print': 1 }), { exchange: 34, 'my-stage': 33, 'kme-print': 33 });
+  assert.deepEqual(porcentajes({}), { exchange: 0, 'my-stage': 0, 'kme-print': 0 });
+  assert.deepEqual(porcentajes({ 'kme-print': 5 }), { exchange: 0, 'my-stage': 0, 'kme-print': 100 });
 });
 
 // Los iconos: solo dibujo vectorial simple, con el negro, el blanco y el fucsia del logo.
@@ -117,7 +119,7 @@ test('K-ME · TÚ DECIDES', { skip: !hayConfiguracion() && 'falta app/.env.local
     assert.equal(r.estado, 200);
     const b = bloque(r.html), leido = texto(b);
     assert.ok(b, 'el bloque está en «Mi K-ME»');
-    for (const frase of ['K-ME · TÚ DECIDES', '¿Qué viene después?', 'No solo formas parte de K-ME. También puedes decidir en qué se convierte', 'K-ME EXCHANGE', 'MY STAGE', 'FAN EVENTS', '¡Esta es mi favorita!']) assert.ok(leido.includes(frase), frase);
+    for (const frase of ['K-ME · TÚ DECIDES', '¿Qué viene después?', 'No solo formas parte de K-ME. También puedes decidir en qué se convierte', 'K-ME EXCHANGE', 'MY STAGE', 'K-ME PRINT', '¡Esta es mi favorita!']) assert.ok(leido.includes(frase), frase);
     assert.equal((leido.match(/Propuesta futura/g) ?? []).length, 3, 'las tres, marcadas como futuras');
     assert.match(b, /<form method="post" action="\/tu-decides"[\s\S]*name="_csrf"/);
     assert.equal(elegida(r.html), null);
@@ -167,9 +169,9 @@ test('K-ME · TÚ DECIDES', { skip: !hayConfiguracion() && 'falta app/.env.local
   });
 
   await t.test('5. una cuenta no puede votar por otra: el voto es siempre de la sesión', async () => {
-    assert.equal((await navB.enviar('/tu-decides', { propuesta: 'fan-events', id_usuario: String(A.id), usuario: A.usuario })).estado, 302);
+    assert.equal((await navB.enviar('/tu-decides', { propuesta: 'kme-print', id_usuario: String(A.id), usuario: A.usuario })).estado, 302);
     assert.deepEqual(await votoDe(A.id), ['exchange'], 'el de A no cambia');
-    assert.deepEqual(await votoDe(B.id), ['fan-events'], 'el voto es de B');
+    assert.deepEqual(await votoDe(B.id), ['kme-print'], 'el voto es de B');
     assert.equal(elegida((await navC.pedir('/mi-kme')).html), null, 'C sigue sin voto');
   });
 
@@ -183,7 +185,7 @@ test('K-ME · TÚ DECIDES', { skip: !hayConfiguracion() && 'falta app/.env.local
   });
 
   await t.test('7. los porcentajes son los de todos los votos reales, sin nombres de nadie', async () => {
-    assert.equal((await navC.enviar('/tu-decides', { propuesta: 'fan-events' })).estado, 302);
+    assert.equal((await navC.enviar('/tu-decides', { propuesta: 'kme-print' })).estado, 302);
     const esperados = porcentajes(await recuento());
     const b = bloque((await navC.pedir('/mi-kme')).html);
     for (const p of PROPUESTAS) {
@@ -196,7 +198,7 @@ test('K-ME · TÚ DECIDES', { skip: !hayConfiguracion() && 'falta app/.env.local
     const anonimo = navegador();
     assert.equal((await anonimo.pedir('/tu-decides', { metodo: 'POST', datos: { propuesta: 'exchange' } })).destino, '/entrar');
     assert.equal((await navC.pedir('/tu-decides', { metodo: 'POST', datos: { propuesta: 'exchange' } })).estado, 403);
-    assert.deepEqual(await votoDe(C.id), ['fan-events']);
+    assert.deepEqual(await votoDe(C.id), ['kme-print']);
   });
 
   // La autora (E0098): al votar, la página se recargaba y saltaba hasta la votación. Con JavaScript, el

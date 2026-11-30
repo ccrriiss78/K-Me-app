@@ -109,13 +109,14 @@
 .compositor .mensaje__tipo input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .compositor .mensaje__tipo:has(input:checked) { background: #1a1a1a; border-color: #1a1a1a; color: #fff; box-shadow: 0 2px 0 var(--kme-acento); }
 
-/* El mensaje: el contador, lo elegido en grande con «× Quitar» y la paleta en pestañas, sin barra propia. */
+/* El mensaje: el contador, lo elegido en grande con «× Quitar» y la paleta en pestañas, sin barra propia.
+   Desde D118, igual en el compositor de «Luces que nos unen» (.compositor-encuentro). */
 .mensaje__contador { margin: -.3rem 0 .45rem; font-weight: 800; text-align: right; }
-.compositor .mensaje-iconos--borrador { gap: .5rem; padding: .6rem; border: 1.5px solid rgb(26 26 26 / .2); border-radius: 12px; }
-.compositor .mensaje__elegido { display: grid; justify-items: center; gap: .25rem; width: auto; height: auto; padding: .45rem .5rem .35rem; border-color: rgb(26 26 26 / .3); background: #fff; }
-.compositor .mensaje__elegido img { width: 44px; height: 44px; }
+:is(.compositor, .compositor-encuentro) .mensaje-iconos--borrador { gap: .5rem; padding: .6rem; border: 1.5px solid rgb(26 26 26 / .2); border-radius: 12px; }
+:is(.compositor, .compositor-encuentro) .mensaje__elegido { display: grid; justify-items: center; gap: .25rem; width: auto; height: auto; padding: .45rem .5rem .35rem; border-color: rgb(26 26 26 / .3); background: #fff; }
+:is(.compositor, .compositor-encuentro) .mensaje__elegido img { width: 44px; height: 44px; }
 .mensaje__quitar { padding: .05rem .45rem; border: 1px solid rgb(26 26 26 / .35); border-radius: 999px; font-size: var(--kme-t-etiqueta); font-weight: 700; white-space: nowrap; }
-.compositor .mensaje__paleta { gap: .55rem; padding: 0; }
+:is(.compositor, .compositor-encuentro) .mensaje__paleta { gap: .55rem; padding: 0; }
 .mensaje__pestanas { display: flex; flex-wrap: wrap; gap: .35rem; }
 .mensaje__pestana {
   min-height: 40px; padding: .3rem .8rem; border: 1.5px solid rgb(26 26 26 / .35); border-radius: 999px;

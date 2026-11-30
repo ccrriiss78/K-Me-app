@@ -12,6 +12,11 @@
 // - «premio»: el tesoro que recoge, una vez, quien haya aportado al menos una vez cuando se llega a la
 //   meta (src/catalogos/recompensas.js). Nunca se canjea. null: sin premio. Ningún encuentro da Kpopis.
 
+// - «actuaciones» (opcional, D118): las que se pueden ver y comentar en el encuentro. Con ellas, la página
+//   lleva el buscador, el reproductor y la conversación; sin ellas (Primer Encore), nada de eso.
+
+import { ACTUACIONES } from './actuaciones.js';
+
 // Los tres apoyos, los mismos en todos los encuentros.
 const APOYOS = [
   { id: 'aplauso', texto: 'Un aplauso', hecho: 'Aplauso dado', simbolo: '/img/connect/reacciones/aplauso.svg' },
@@ -41,14 +46,10 @@ export const ENCUENTROS = [
     acciones: APOYOS,
     reconocimiento: 'Tu luz ya forma parte de este encuentro. Puedes volver para ver cómo crece nuestra energía',
     premio: null,
-    // El vídeo (D111): una actuación grabada de un canal oficial, elegida por la autora (29/11:
-    // https://youtu.be/2UitQkvkNqI) y comprobada para insertarse (oEmbed de YouTube, 29/11). Canal: Mnet
-    // K-POP (@Mnet), «[#2026MAMA] LNGSHOT X MODYSSEY X TUIDE - ‘NEW STAR WARS’», emitido el 20/11/2026.
-    video: {
-      id: '2UitQkvkNqI',
-      titulo: '‘NEW STAR WARS’, LNGSHOT X MODYSSEY X TUIDE (2026 MAMA)',
-      canal: 'Mnet K-POP',
-    },
+    // Desde D118 (29/11), en vez de un vídeo fijo (D111, el de Mnet K-POP que eligió la autora), cada fan
+    // elige entre las 12 actuaciones del catálogo (catalogos/actuaciones.js) y habla de ellas con mensajes
+    // de iconos y reacciones. Los apoyos de arriba siguen, como participación secundaria.
+    actuaciones: ACTUACIONES,
   },
 ];
 

@@ -148,10 +148,15 @@ test('Canje en Colección «K»', { skip: !hayConfiguracion() && 'falta app/.env
     assert.deepEqual(bloqueadas(pagA), CANJE.map((p) => p.familia).filter((f) => f !== TOP), 'A ya tiene el top: le faltan las demás');
     const pagB = (await navB.pedir('/studio/avatares/nuevo')).html;
     assert.deepEqual(bloqueadas(pagB), CANJE.map((p) => p.familia), 'B no tiene ninguna');
-    // Un avatar nuevo empieza con el de presentación: especiales gratis, válido y sin piezas de canje.
+    // Un avatar nuevo empieza con el de presentación, válido y sin piezas de canje. Cambiada con permiso de la
+    // autora (E0123, 30/11): la Base 01 del editor (auriculares de estrella, falda negra) con los ojos
+    // «Dulces» de iris realista, guiño derecho, en Azul eléctrico; ya no el gorro ni la falda con botas.
     const presentacion = JSON.parse(/data-presentacion="([^"]+)"/.exec(pagB)[1].replace(/&#34;/g, '"'));
-    assert.equal(presentacion.accesorio, 'collage-gorro-punto');
-    assert.equal(presentacion.ropa.abajo, 'collage-falda-botas-piel-delgado');
+    const base01 = (await import('../src/services/avatarCatalogo.js')).obtenerCatalogo().datos.bases[0].avatar;
+    assert.deepEqual(presentacion.ojos, { estilo: 'kme-dulces-guino-derecho-estrella', color: '#2457d6' });
+    assert.equal(presentacion.accesorio, 'auriculares');
+    for (const campo of ['rostro', 'cuerpo', 'cejas', 'boca', 'piel', 'pelo', 'ropa', 'accesorio']) assert.deepEqual(presentacion[campo], base01[campo], `${campo}, como en la Base 01`);
+    assert.ok(!JSON.stringify(presentacion).includes('collage-'), 'sin piezas especiales');
     assert.equal((await navB.api('/studio/avatares', { nombre: 'Presentación', receta: presentacion })).estado, 201, 'una cuenta nueva puede guardarlo tal cual');
   });
 

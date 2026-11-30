@@ -8,7 +8,15 @@
   </header>
   <% if (guardado) { %><p class="aviso aviso--ok" role="status">Sello guardado.</p><% } %>
   <% if (error) { %><p class="aviso aviso--error" role="alert"><%= error %></p><% } %>
-  <form method="post" action="<%= accion %>" class="sello-editor" data-sello-editor data-sello-id="<%= idSello || '' %>" data-sello-pendiente="<%= error || conflicto ? 'true' : 'false' %>">
+  <%# Ir a Avatar Studio y volver (D115): la dirección de este sello («nuevo» o su número). sello.js la
+      añade al enlace «Crea uno en Avatar Studio» (?volver=…; Avatar Studio necesita JavaScript de todos
+      modos) y la usa para el borrador (public/js/sello-borrador.js), que es de esta cuenta y de este sello.
+      Al volver, sello.js recupera el sello a medias y lo dice aquí. %>
+  <% const rutaSello = idSello ? `/studio/sellos/${idSello}` : '/studio/sellos/nuevo'; %>
+  <%# ¿Este sello ya es la imagen de perfil? (D116: «En tu perfil» en vez de «Usar en mi perfil»). %>
+  <% const enPerfil = Boolean(idSello && locals.perfilSesion && String(perfilSesion.idSello) === String(idSello)); %>
+  <p class="aviso aviso--ok" data-sello-recuperado role="status" hidden></p>
+  <form method="post" action="<%= accion %>" class="sello-editor" data-sello-editor data-sello-id="<%= idSello || '' %>" data-sello-pendiente="<%= error || conflicto ? 'true' : 'false' %>" data-sello-ruta="<%= rutaSello %>" data-sello-cuenta="<%= aliasSesion %>">
     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
     <% if (idSello) { %><input type="hidden" name="version" value="<%= version %>"><% } %>
     <div class="sello-editor__vista">
@@ -36,6 +44,8 @@
         <p class="nota" data-sello-impresion-estado role="status" aria-live="polite"></p>
       </div>
       <noscript><p class="nota">Para imprimir o descargar el sello hace falta JavaScript.</p></noscript>
+      <%# E0123: la zona común de impresión, con este sello (lo guardado). %>
+      <% if (idSello) { %><p class="sello-impresion__mas"><a class="enlace" href="/studio/imprimir?sello=<%= idSello %>">Más formas de imprimir: en casa, a tu medida, y para productos</a> <span class="nota">Con lo último que guardaste.</span></p><% } %>
     </div>
     <div class="sello-editor__opciones">
       <nav class="sello-categorias" data-sello-categorias aria-label="Opciones del sello">
@@ -61,7 +71,7 @@
       <fieldset class="sello-bloque">
         <legend class="solo-lectores">Avatar</legend>
         <% if (!avatares.length && !tieneCopiaAvatar) { %>
-          <p class="sello-avatar-pendiente">Todavía no tienes avatares guardados. <a href="/studio/avatares/nuevo">Crea uno en Avatar Studio</a> y podrás añadirlo a tu sello.</p>
+          <p class="sello-avatar-pendiente">Todavía no tienes avatares guardados. <a href="/studio/avatares/nuevo" data-sello-ir-avatar>Crea uno en Avatar Studio</a> y podrás añadirlo a tu sello.</p>
           <input type="hidden" name="avatar" value="">
         <% } else { %>
           <label for="avatar">Avatar del sello</label>
@@ -103,7 +113,8 @@
           <label for="motivo<%= i + 1 %>">Adorno <%= i + 1 %></label>
           <select id="motivo<%= i + 1 %>" name="motivo<%= i + 1 %>">
             <option value="">Sin adorno</option>
-            <% motivos.forEach((mo) => { %><option value="<%= mo.id %>"<% if (mo.id === m.id) { %> selected<% } %>><%= mo.texto %></option><% }) %>
+            <%# data-icono (D117): el dibujo de cada adorno, para que sello-adornos.js lo enseñe junto a su nombre. %>
+            <% motivos.forEach((mo) => { %><option value="<%= mo.id %>" data-icono="<%= mo.icono %>"<% if (mo.id === m.id) { %> selected<% } %>><%= mo.texto %></option><% }) %>
           </select>
           <%- include('_muestras-color', { campo: 'color_motivo' + (i + 1), elegido: m.color, colores, titulo: 'Color del adorno ' + (i + 1) }) %>
         </div><% }) %>
@@ -124,9 +135,32 @@
             <a href="/studio/sellos/<%= idSello %>">Volver a abrir el sello</a>
           <% } %>
         </div>
+        <%# Después de guardar (D116): «Sello guardado» aquí mismo, junto al botón (el servidor vuelve a
+            #sello-guardado), y «Usar en mi perfil». Su formulario va fuera, después del editor (un formulario
+            no puede ir dentro de otro): el botón lo envía con form="usar-en-perfil". sello.js esconde el
+            bloque mientras haya cambios sin guardar: lo que se pone en el perfil es lo guardado. %>
+        <% if (guardado && idSello) { %>
+        <div class="sello-guardado" id="sello-guardado" data-sello-guardado>
+          <p class="sello-guardado__texto"><span class="sello-guardado__marca" aria-hidden="true">✓</span> Sello guardado en «Mis sellos».</p>
+          <div class="sello-guardado__acciones">
+            <% if (enPerfil) { %>
+              <p class="perfil-marca">En tu perfil</p>
+            <% } else { %>
+              <button type="submit" form="usar-en-perfil" class="boton boton--secundario">Usar en mi perfil</button>
+            <% } %>
+            <a class="enlace" href="/studio/sellos">Ver «Mis sellos»</a>
+          </div>
+        </div><!-- fin sello guardado -->
+        <% } %>
       </div>
     </div>
   </form>
+  <% if (guardado && idSello && !enPerfil) { %>
+  <form id="usar-en-perfil" method="post" action="/perfil/sello">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="sello" value="<%= idSello %>">
+  </form>
+  <% } %>
   <% if (idSello) { %><div class="sello-editor__mas">
     <form method="post" action="/studio/sellos/<%= idSello %>/duplicar">
       <input type="hidden" name="_csrf" value="<%= csrfToken %>">
@@ -140,6 +174,8 @@
     </details>
   </div><% } %>
 </section>
+<script src="/js/sello-borrador.js" defer></script>
+<script src="/js/sello-adornos.js" defer></script>
 <script src="/js/svg-seguro.js" defer></script>
 <script src="/js/sello.js" defer></script>
 <script src="/js/sello-paneles.js" defer></script>

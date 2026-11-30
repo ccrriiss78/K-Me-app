@@ -47,7 +47,13 @@
   box-shadow: 4px 4px 0 var(--color-rosa-suave);
 }
 .expresion p { margin: 0 0 .5rem; }
-.expresion__hangul { font-size: 2rem; font-weight: 800; line-height: 1.2; }
+/* La franja del hangul (la autora, 29/11; opción A): el fucsia de las comillas del logo (#E83475) con menos
+   saturación, #BD426F, y el hangul en blanco (contraste 5,0:1). Solo en las expresiones, no en las preguntas. */
+.expresion__hangul {
+  font-size: 2rem; font-weight: 800; line-height: 1.2;
+  padding: .55rem 1rem .6rem; background: #bd426f; color: #fff;
+  border-bottom: 1px solid var(--kme-tinta); border-radius: 5px 5px 0 0;
+}
 .expresion__lectura { color: var(--color-texto-suave); font-weight: 700; }
 .expresion__traduccion { font-weight: 800; }
 .expresion__explicacion { font-size: .95rem; }
@@ -56,7 +62,6 @@
 /* Las palabras largas (lecturas como «annyeonghaseyo», traducciones, opciones) se parten antes que salirse
    de su tarjeta con la letra grande (29/11). Con la letra normal caben y no cambian. */
 .expresion__lectura, .expresion__traduccion, .expresion__explicacion, .opcion__lectura, .pregunta__texto { overflow-wrap: anywhere; }
-.aviso--revision { margin-top: 1rem; background: #fff; border: 1px dashed var(--kme-contorno); font-size: var(--kme-t-ayuda); }
 .reto-accion { margin-top: 1.25rem; }
 .reto-accion p { margin: .6rem 0 0; }
 
@@ -139,6 +144,7 @@
   .tarjeta.escenario { padding-inline: .6rem; }
   .reto-cartel { padding-inline: .7rem; }
   .expresion, .opcion { padding-inline: .6rem; }
+  .expresion__hangul { padding-inline: .5rem; }
 }
 
 /* Las clases 002 y 003 (D086) no dan tesoro: sin dibujo, sin la cinta que lo sujetaba. */
@@ -173,6 +179,14 @@
 @media (prefers-reduced-motion: reduce) {
   .boton-k:has(a:hover, a:focus-visible) .boton-k__k { box-shadow: none; }
 }
+/* Salir de una clase a medias (29/11): al pie de cada pregunta, separado de las respuestas, un botón
+   secundario a Mi escenario y la nota de que los aciertos se guardan. */
+.reto-salir {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1.6rem; padding-top: 1rem;
+  border-top: 1px dashed var(--kme-contorno);
+}
+.reto-salir .boton { margin: 0; }
+.reto-salir__nota { margin: 0; color: var(--color-texto-suave); font-size: var(--kme-t-ayuda); }
 /* «Clase anterior», para repasar: un botón secundario, con su flecha. */
 .reto-atras { margin: 0 0 .75rem; }
 .reto-atras .boton, .final__acciones .boton-atras { margin: 0; }
@@ -377,3 +391,116 @@ p.encuentro__ayuda { margin: .6rem 0 0; }
   .encuentro__premio::before { left: 50%; }
 }
 /* fin encuentro */
+
+/* SALA DE ACTUACIONES (D118): «Luces que nos unen» con las 12 actuaciones, el reproductor de cada fan, el
+   compositor de mensajes de iconos y la conversación. En el ordenador, la tarjeta se ensancha: arriba,
+   elegir; a la izquierda, ver y escribir; a la derecha, la conversación, con su propia barra. En el móvil,
+   en ese orden: la lista de actuaciones en una fila que se desliza, el vídeo y, justo debajo, el
+   compositor (el muro, después: nunca lo aleja del vídeo). Nada encima del reproductor. */
+.tarjeta.escenario.encuentro--sala { max-width: 1180px; }
+.sala { display: grid; gap: 1.4rem; margin: .4rem 0 1.8rem; }
+.sala > * { min-width: 0; }
+/* Lo escondido (la lista sin JavaScript de la paleta, grupos que no coinciden…), escondido: este selector
+   pesa más que los que les dan «display», sin forzar la prioridad. */
+.encuentro--sala .sala [hidden] { display: none; }
+.sala .escenario__subtitulo { margin-top: 0; }
+.energia__fans { margin: .2rem 0; font-weight: 700; }
+.encuentro__invitacion { margin: .6rem 0 0; font-weight: 700; }
+.encuentro__invitacion .enlace { font-weight: 900; }
+
+/* Buscar grupo y la lista: en el móvil, una fila que se desliza; desde 700 px, en rejilla. */
+.buscar-grupo { margin: 0 0 .7rem; }
+.buscar-grupo label { display: block; margin-bottom: .3rem; font-weight: 800; }
+.buscar-grupo__fila { display: flex; flex-wrap: wrap; gap: .5rem; }
+.buscar-grupo__fila input {
+  flex: 1 1 12rem; min-width: 0; min-height: 44px; padding: .45rem .7rem; font: inherit;
+  border: 1px solid #6e737b; border-radius: 8px; background: #fff; color: var(--kme-tinta);
+}
+.buscar-grupo__fila input:focus-visible { outline: 3px solid var(--kme-tinta); outline-offset: 2px; }
+.buscar-grupo__fila .boton { margin: 0; min-height: 44px; }
+.buscar-grupo__resultado:empty { display: none; }
+.actuaciones {
+  list-style: none; margin: 0; padding: .2rem .1rem .6rem; display: flex; gap: .55rem;
+  overflow-x: auto; scroll-snap-type: x proximity;
+}
+.actuaciones__item { flex: 0 0 auto; scroll-snap-align: start; }
+.actuacion {
+  display: grid; align-content: start; gap: .1rem; box-sizing: border-box; width: 11rem; height: 100%; min-height: 64px; padding: .55rem .75rem;
+  border: 1.5px solid var(--kme-tinta); border-radius: 10px; background: #fff; color: var(--kme-tinta); text-decoration: none;
+}
+.actuacion__grupo { font-weight: 900; overflow-wrap: anywhere; }
+.actuacion__titulo { font-size: var(--kme-t-ayuda); overflow-wrap: anywhere; }
+.actuacion:hover { background: var(--color-rosa-suave); }
+.actuacion:focus-visible { outline: 3px solid var(--kme-tinta); outline-offset: 2px; }
+.actuacion[aria-current="true"] { background: var(--kme-tinta); color: #fff; box-shadow: 3px 3px 0 var(--kme-acento); }
+@media (min-width: 700px) {
+  .actuaciones { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); overflow: visible; }
+  .actuacion { width: auto; }
+}
+
+/* El reproductor, a lo ancho de su columna; debajo, «Ver en YouTube» y «Condiciones de YouTube». */
+.sala .encuentro__video { margin-top: 0; }
+.sala .video-encuentro { max-width: none; }
+.encuentro__video-titulo { margin: 0 0 .6rem; overflow-wrap: anywhere; }
+.encuentro__video-titulo:focus { outline: none; }
+.encuentro__video-titulo:focus-visible { outline: 3px solid var(--kme-tinta); outline-offset: 2px; }
+.encuentro__enlaces-video { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; margin: .5rem 0 0; }
+.encuentro__enlaces-video .enlace { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; }
+
+/* El compositor: la paleta de iconos de Connect (connect-publicar.js), en una tarjeta. */
+.sala__compositor { padding: 1rem 1.1rem; border: 1.5px solid var(--kme-tinta); border-radius: 12px; background: #fff; box-shadow: 4px 4px 0 var(--kme-acento); }
+.compositor-encuentro__destino { margin: 0 0 .6rem; font-weight: 700; overflow-wrap: anywhere; }
+.compositor-encuentro__pregunta { margin: 0 0 .8rem; padding: .6rem .8rem; border-left: 5px solid var(--kme-acento); background: var(--color-rosa-suave); }
+.compositor-encuentro__pregunta p { margin: 0 0 .5rem; font-weight: 700; overflow-wrap: anywhere; }
+.compositor-encuentro .mensaje__grupo-campos { min-width: 0; margin: 0; padding: 0; border: 0; }
+.compositor-encuentro__publicar { min-height: 48px; margin: .8rem 0 0; padding-inline: 1.6rem; font-weight: 900; }
+.compositor-encuentro__estado .aviso { margin: .7rem 0 0; }
+
+/* La conversación: los filtros, y cada mensaje con su perfil, la actuación, los iconos y las reacciones. */
+.conversacion__lista:focus-visible { outline: 3px solid var(--kme-tinta); outline-offset: 2px; }
+.filtros-muro { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .6rem; }
+.filtro-muro {
+  display: inline-flex; align-items: center; min-height: 44px; padding: .3rem .9rem; border: 1.5px solid var(--kme-tinta);
+  border-radius: 999px; background: #fff; color: var(--kme-tinta); font-weight: 800; text-decoration: none;
+}
+.filtro-muro[aria-current="true"] { background: var(--kme-tinta); color: #fff; }
+.filtro-muro:focus-visible { outline: 3px solid var(--kme-tinta); outline-offset: 2px; }
+.conversacion__que { margin: 0 0 .7rem; font-weight: 700; overflow-wrap: anywhere; }
+.conversacion__vacia { margin: 0; }
+.mensajes-encuentro { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.mensaje-encuentro {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .7rem; padding: .8rem; scroll-margin-top: 1rem;
+  border: 1px solid var(--kme-tinta); border-radius: 10px; background: #fff;
+}
+.mensaje-encuentro__perfil { display: grid; place-items: center; width: 52px; height: 52px; }
+.mensaje-encuentro__perfil > svg { width: auto; height: 52px; }
+.mensaje-encuentro__perfil > svg.sello { width: 38px; height: auto; }
+.mensaje-encuentro__inicial {
+  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--kme-tinta); color: #fff; font-weight: 900;
+}
+.mensaje-encuentro__cabeza { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; margin: 0; }
+.mensaje-encuentro__alias { overflow-wrap: anywhere; }
+.mensaje-encuentro__tu, .mensaje-encuentro__cabeza time { color: var(--color-texto-suave); font-size: var(--kme-t-ayuda); }
+.mensaje-encuentro__sobre { margin: .2rem 0 .45rem; font-size: var(--kme-t-ayuda); overflow-wrap: anywhere; }
+.mensaje-encuentro .mensaje-iconos { margin: 0 0 .3rem; }
+.mensaje-encuentro__acciones-ver { margin: 0 0 .3rem; }
+.mensaje-encuentro__ver { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; }
+
+@media (min-width: 960px) {
+  .sala {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-areas: "elegir elegir" "ver conversacion" "escribir conversacion";
+    align-items: start; column-gap: 1.6rem;
+  }
+  .sala__elegir { grid-area: elegir; }
+  .sala .encuentro__video { grid-area: ver; }
+  .sala__compositor { grid-area: escribir; }
+  .sala__conversacion { grid-area: conversacion; position: sticky; top: 1rem; }
+  .conversacion__lista { max-height: calc(100vh - 6rem); overflow-y: auto; padding-right: .3rem; }
+}
+/* Con la letra al 200 % en el móvil: menos relleno y el mensaje debajo de su perfil. */
+@media (max-width: 22em) {
+  .sala__compositor { padding: .8rem .6rem; }
+  .actuacion { width: 9.5rem; }
+  .mensaje-encuentro { grid-template-columns: minmax(0, 1fr); }
+}
+/* fin sala */

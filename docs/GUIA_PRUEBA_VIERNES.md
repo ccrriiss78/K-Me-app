@@ -202,6 +202,65 @@ Otra vez con **dos cuentas** (A en una ventana normal, B en una privada).
 - [ ] **La muestra autónoma** (`editor-avatar/editor-avatar/KME_ABRIR_MUESTRA.html`, con doble clic): la pestaña «K» lleva su marca.
 - [ ] **Vídeo** (en «Luces que nos unen»; Primer Encore no tiene): el reproductor de YouTube con «‘NEW STAR WARS’» de Mnet K-POP, que no arranca solo; «Del canal oficial Mnet K-POP» y «Ver en YouTube» debajo. Dale a reproducir y, mientras suena, da un apoyo (y que la otra cuenta dé otro): el vídeo no se corta. Verlo no da Kpopis ni apoyos. En el móvil, el reproductor se ve entero.
 
+## 8h. Sello Studio: ir a Avatar Studio y volver, «Usar en mi perfil» y adornos (T073, desde E0117)
+
+Con una cuenta **sin avatares** (crea una nueva en «Crear cuenta»).
+
+- [ ] **Ir y volver:** en «Nuevo sello», cambia algo (un color, el nombre). Abre «02 · Avatar» y pulsa «Crea uno en Avatar Studio»: va a Avatar Studio **sin** la ventana «¿Salir del sitio?». Arriba, «← Volver a tu sello».
+- [ ] **Guarda el avatar:** el mensaje dice «Avatar guardado en tu cuenta. Ya puedes volver a tu sello.». Pulsa «← Volver a tu sello»: tu sello está como lo dejaste, con «Hemos recuperado tu sello a medias. Ya puedes elegir tu avatar en «02 · Avatar».», «02 · Avatar» abierto y tu avatar nuevo en la lista.
+- [ ] **Con «Atrás»** (otra cuenta sin avatares): lo mismo, pero volviendo con la flecha del navegador: también recupera el sello y el avatar nuevo sale en la lista.
+- [ ] **Guardar el sello:** al pulsar «Guardar sello», la página vuelve justo ahí, con «✓ Sello guardado en «Mis sellos».», «Usar en mi perfil» y «Ver «Mis sellos»». Si cambias algo, el bloque se esconde hasta que guardes. «Usar en mi perfil» te lleva a Mi K-ME con el sello en tu perfil; al volver a guardarlo, dice «En tu perfil».
+- [ ] **Adornos:** en «Detalles», cada adorno es un desplegable como el de los colores: cerrado, «Adorno 1: Corazón» con su dibujo; abierto, una casilla por adorno con su dibujo y su nombre. Elegir otro cambia la vista previa. Con el teclado: Tab llega a las casillas y las flechas cambian de adorno.
+- [ ] **En el móvil:** las casillas de los adornos van en dos columnas (en una con la letra al máximo) y el bloque «Sello guardado» se lee entero.
+
+## 8i. «Luces que nos unen»: actuaciones, mensajes y reacciones (T074, desde E0118)
+
+Abre la app con **http://localhost:3000** (no con 127.0.0.1: así, YouTube no deja reproducir algunos vídeos). Con **dos cuentas** (A en una ventana normal, B en una privada), en Mi escenario › «Luces que nos unen».
+
+- [ ] **Elegir:** arriba, «Buscar grupo» y las 12 actuaciones. Escribe «txt» y luego «tomorrow»: queda solo TOMORROW X TOGETHER (TXT). Borra y pulsa otra (por ejemplo, TWICE): cambia el vídeo sin recargar la página y **no empieza a sonar** hasta que pulsas reproducir. B sigue con el suyo.
+- [ ] **Debajo del vídeo:** solo el título, «Ver en YouTube» y «Condiciones de YouTube».
+- [ ] **Escribir (A):** en «¿Qué te hace sentir esta actuación?», «Tu mensaje será sobre: TWICE · TT». Elige dos o tres iconos y, **antes de publicar**, pulsa otra actuación: el mensaje sigue siendo sobre TWICE y aparece «Que sea sobre…» para cambiarlo. Publica: «Tu mensaje sobre TWICE · TT ya está en la conversación.» y el vídeo no se ha cortado.
+- [ ] **La conversación:** en «Todo el encuentro», el mensaje con tu imagen de perfil, tu alias, «Sobre TWICE · TT», los iconos y «Ver esta actuación». En «Esta actuación», solo los de la que estás viendo.
+- [ ] **B:** con un icono elegido en su compositor (sin publicar), espera unos segundos: le llega el mensaje de A sin recargar, y su icono y su vídeo siguen ahí. Reacciona con un corazón: A lo ve en unos segundos. «Ver esta actuación» le pone a B el vídeo de TWICE, parado.
+- [ ] **Borrar:** B no tiene «Borrar» en el mensaje de A; A borra el suyo y desaparece también para B.
+- [ ] **Límites:** publica dos mensajes seguidos: el segundo dice «Espera unos segundos antes de publicar otro mensaje.».
+- [ ] **Luz fandom:** «N fans han aportado su luz» cuenta a quienes dieron apoyos (publicar no suma). Los tres apoyos siguen debajo; con la meta, «Sigue en la conversación».
+- [ ] **Sin premios:** publicar y reaccionar no cambian tus Kpopis ni tus tesoros.
+- [ ] **En el móvil (y con la letra al máximo):** las actuaciones en una fila que se desliza; justo debajo del vídeo, el compositor; después, la conversación. Nada se sale de lado.
+- [ ] **Primer Encore:** igual que antes, sin vídeo ni conversación.
+
+## 8j. «Imprimir y llevar contigo» y «TÚ DECIDES» (T076, desde E0119)
+
+Con una cuenta que tenga al menos un avatar y un sello.
+
+- [ ] **Llegar:** en «Mis avatares», con un avatar a la vista, «Imprimir y llevar contigo»: la página se abre con ese avatar elegido y sus photocards. Lo mismo desde «Mis sellos» con un sello, y desde el editor de un avatar o de un sello ya guardado («Más formas de imprimir…», debajo de sus botones de imprimir).
+- [ ] **Tres apartados (E0123):** arriba, tres botones llevan a «A · Photocards», «B · Impresión libre en casa» y «C · Diseños para otros productos».
+- [ ] **Photocards (avatar):** «Imprimir avatar» (tamaño libre) abre **el diálogo de impresión** de tu navegador (antes solo abría el dibujo en otra pestaña): elige tu impresora o «Guardar como PDF», o pulsa «Cancelar»; al terminar, la pestaña del dibujo se cierra sola y vuelves a la página. «Photocard · PDF · 55 × 85 mm» y «54 × 86 mm» descargan el mismo PDF A4 con guías que en Avatar Studio. Debajo se dicen sus medidas y píxeles y que los PDF se imprimen al 100 %.
+- [ ] **Impresión libre en casa (B, con tu impresora):** elige «Tu avatar», escribe un ancho (por ejemplo, 8): el alto y los píxeles salen solos. Pulsa «Imprimir»: se abre el diálogo de impresión; en «Más ajustes», pon la escala al 100 % (o «Tamaño real») e imprime. **Mide la hoja con una regla:** el avatar debe medir el ancho que escribiste. Prueba también con tu sello, «Descargar PNG» a 150 y a 300 ppp, y un ancho que no vale (30): avisa y no deja imprimir.
+- [ ] **Tamaño de los diseños (C):** en «Tamaño y resolución del archivo», cambia el lado largo (por ejemplo, 30) y la resolución (150 ppp): los píxeles cambian; al cambiar de producto, el tamaño vuelve al de partida de ese producto (en la taza, «Alto»).
+- [ ] **Photocards (sello):** «Imprimir», «Photocard 55 × 85 mm (PDF)» y «Descargar PNG», igual que en Sello Studio. El sello no tiene el tamaño 54 × 86.
+- [ ] **Cambiar de creación:** elige otro avatar u otro sello arriba: cambian el dibujo y lo que se imprime, sin recargar.
+- [ ] **Otros productos:** prueba «Solo avatar», «Solo sello» y «Avatar y sello juntos» en camiseta, tote bag y taza: el ejemplo cambia (dice «Ejemplo orientativo») y debajo salen los píxeles y los centímetros a 300 ppp. Descarga un PNG y ábrelo: es solo tu diseño, entero, con el fondo transparente, sin la camiseta ni botones, y su nombre dice qué es (por ejemplo, «kme-taza-avatar-y-sello-….png»).
+- [ ] **Los dos juntos:** con «Avatar y sello juntos», en los tres productos van uno al lado del otro, igual de altos y apoyados en la misma línea; en la taza, más separados. En «¿Cuál va a la izquierda?», elige «El sello»: el sello pasa a la izquierda en el ejemplo y en el PNG (su nombre dice «sello-y-avatar»).
+- [ ] **Uno encima del otro (D122):** con la camiseta o la tote bag, en «Con los dos, ¿cómo van?», elige «Uno encima del otro». La pregunta cambia a «¿Cuál va arriba?»; prueba los dos. En el ejemplo y en el PNG, uno encima del otro, igual de anchos y centrados (su nombre dice «avatar-sobre-sello» o «sello-sobre-avatar»). Después elige la taza: «Uno encima del otro» se desactiva, vuelven a ir uno al lado del otro y debajo pone «En la taza no caben uno encima del otro…».
+- [ ] **Texturas:** con un avatar con el gorro de punto u otra pieza de tela, en la camiseta sale el aviso de que las texturas pueden verse borrosas.
+- [ ] **Nada se compra:** no hay carrito, pagos ni envíos.
+- [ ] **En el móvil (y con la letra al máximo):** todo se lee sin cortes ni salirse de lado; las opciones se eligen con el dedo y con el teclado (flechas).
+- [ ] **TÚ DECIDES (Mi K-ME):** tres propuestas: K-ME EXCHANGE, MY STAGE y K-ME PRINT · Compra integrada, con su icono de impresora y la nota de que imprimir y descargar ya se puede. FAN EVENTS ya no está. Vota y cambia el voto, con y sin recargar.
+
+## 8k. «Mis avatares» con el diseño aprobado (T077, desde E0123)
+
+Con una cuenta con tres avatares o más (y, para el último punto, una sin ninguno).
+
+- [ ] **La página:** arriba, la foto de la photocard con la cinta fucsia y «Mis avatares»; debajo, un solo avatar grande y, a su lado, «Nombre y acciones». Ninguna miniatura.
+- [ ] **Elegir:** con «Ver avatar» o con las flechas, cambia el avatar, su nombre y «2 de 3», sin recargar. En el primero no hay «←» y en el último no hay «→». Con el teclado (Tab e Intro) también.
+- [ ] **Las acciones son las del que ves:** «Abrir avatar» abre ese en el editor; «Usar en mi perfil» (o «En tu perfil»), «Imprimir y llevar contigo», «Duplicar» (enseña la copia) y «Borrar» (plegado, con «Sí, borrar»).
+- [ ] **El nombre:** pulsa una idea («Look de concierto», «Día de comeback», «Mi luz», «A mi manera»): solo rellena el campo y avisa de «Sin guardar». Si cambias de avatar sin guardar, te pregunta. Pulsa «Guardar nombre»: dice «Nombre guardado.» y tu alias no cambia. Prueba un nombre vacío o de más de 40 caracteres: no se guarda.
+- [ ] **Gestionar colección:** se abre una ventana con los nombres y sus casillas, sin nada marcado; «Borrar los seleccionados» está desactivado hasta que marcas uno. «Cancelar», la «×» y Escape la cierran sin borrar nada. Si eliges y borras, primero sale la confirmación de siempre.
+- [ ] **En el móvil (y con la letra al máximo):** el avatar arriba y el nombre y las acciones debajo; nada se sale de lado; la ventana de gestión cabe en la pantalla.
+- [ ] **Sin avatares:** «Todavía no tienes avatares» y «Crear un avatar».
+- [ ] **Un avatar nuevo (D125):** al pulsar «Crear un avatar», empieza con el moño, los auriculares de estrella, la camiseta con estrella y la falda negra, y los ojos «Dulces» en azul eléctrico con el guiño derecho. Cambia algo y pulsa «Restaurar base»: vuelve a ese mismo avatar.
+
 ## 9. Teclado y contraste (T030)
 
 - [ ] Recorre con Tab «Entrar», el editor y Connect: siempre se ve dónde estás (el foco).

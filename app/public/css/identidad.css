@@ -100,6 +100,44 @@
 .sello-editor__acciones { justify-content: flex-start; }
 .sello-editor__acciones .boton { margin-top: 0; }
 .sello-editor__acciones button[value="guardar"], .studio-crear { box-shadow: 4px 4px 0 var(--kme-acento); }
+/* «Sello guardado» junto al botón, con «Usar en mi perfil» (D116). El editor vuelve aquí al guardar
+   (#sello-guardado): el margen deja ver encima «Guardar sello». */
+.sello-guardado {
+  display: grid; gap: .5rem; padding: .8rem 1rem; scroll-margin-top: 9rem;
+  border: 1px solid var(--color-ok-texto); border-radius: 8px; background: var(--color-ok-fondo); color: var(--color-ok-texto);
+}
+.sello-guardado[hidden] { display: none; }
+.sello-guardado__texto { margin: 0; font-weight: 800; }
+.sello-guardado__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.1rem; }
+.sello-guardado__acciones .boton, .sello-guardado__acciones .perfil-marca { margin: 0; }
+.sello-guardado .enlace { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; }
+/* Los adornos con su dibujo y su nombre (D117): sello-adornos.js cambia cada lista por estas casillas,
+   dentro del desplegable de los colores (.muestras). Primero el dibujo y al lado el nombre; sin JavaScript
+   queda la lista de siempre. */
+.adornos__actual, .adorno-opcion__dibujo {
+  display: grid; place-items: center; flex: 0 0 auto; background: #fff;
+  border: 1px solid var(--kme-contorno); border-radius: 6px;
+}
+.adornos__actual { width: 30px; height: 30px; }
+.adornos__actual img { width: 22px; height: 22px; }
+.adorno-opcion__dibujo { width: 38px; height: 38px; }
+.adorno-opcion__dibujo img { width: 30px; height: 30px; }
+.adornos__actual--vacio, .adorno-opcion__dibujo--vacio { border-style: dashed; }
+.adornos__lista {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: 6px;
+  min-width: 0; margin: 0; padding: .3rem 0 .8rem; border: 0;
+}
+.adorno-opcion {
+  position: relative; display: flex; align-items: center; gap: .55rem; min-width: 0; min-height: 50px;
+  padding: .35rem .6rem .35rem .4rem; background: #fff; border: 1px solid var(--kme-contorno); border-radius: 8px;
+  font-size: var(--kme-t-ayuda); font-weight: 650; cursor: pointer;
+}
+.adorno-opcion > input { position: absolute; width: 1px; height: 1px; margin: -1px; clip: rect(0 0 0 0); clip-path: inset(50%); overflow: hidden; }
+.adorno-opcion__nombre { min-width: 0; overflow-wrap: anywhere; }
+.adorno-opcion:hover { background: var(--color-rosa-suave); }
+.adorno-opcion:has(input:checked) { border-color: var(--kme-tinta); box-shadow: inset 0 0 0 1px var(--kme-tinta), 3px 3px 0 var(--kme-acento); font-weight: 800; }
+.adorno-opcion:has(input:checked) .adorno-opcion__nombre::after { content: " ✓" / ""; }
+.adorno-opcion:has(input:focus-visible) { outline: 3px solid var(--kme-tinta); outline-offset: 2px; }
 .sellos-lista { gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 250px)); }
 .sellos-lista__elemento { border-color: var(--kme-tinta); border-radius: 6px; }
 .sello-card__papel { background: #fff; border-radius: 0; padding: 1.5rem 1rem; }
@@ -461,6 +499,10 @@
 .tu-decides__etiqueta { align-self: flex-start; padding: .1rem .45rem; border: 1px solid var(--kme-tinta); border-radius: 999px; font-size: var(--kme-t-etiqueta); font-weight: 800; letter-spacing: .04em; }
 .tu-decides__titulo { font-size: var(--kme-t-tarjeta); letter-spacing: .03em; }
 .tu-decides__descripcion { font-size: .88rem; line-height: 1.4; }
+/* D120: la aclaración de K-ME PRINT (lo que ya se puede y lo que se vota) y el aviso a quien votó una
+   propuesta retirada. */
+.tu-decides__nota { font-size: var(--kme-t-ayuda); line-height: 1.4; color: var(--color-texto-suave); }
+.tu-decides__retirada { margin: 0 0 .8rem; padding: .55rem .8rem; border-left: 4px solid var(--kme-contorno); border-radius: 6px; background: var(--color-fondo); color: var(--kme-tinta); }
 .tu-decides__resultado { display: flex; align-items: center; gap: .5rem; margin-top: auto; padding-top: .45rem; }
 .tu-decides__barra { flex: 1; height: .55rem; border: 1px solid var(--kme-tinta); border-radius: 999px; background: #fff; overflow: hidden; }
 .tu-decides__barra > span { display: block; height: 100%; background: var(--kme-acento); }

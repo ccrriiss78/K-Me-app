@@ -32,7 +32,8 @@ test('Forma, expresión y color se combinan de manera independiente y el brillo 
 test('Cambiar de base conserva sus ediciones, deshacer revierte solo la base activa y restaurar recupera su inicio',async()=>{
   const e=await editor();e.elegirForma('almendrados');e.cambiarBase(1);e.elegirColor('ojos.color','#b878ff');
   e.cambiarBase(0);assert.equal(e.avatar.ojos.estilo,'kme-almendrados-guino-derecho-estrella');
-  e.deshacer();assert.equal(e.avatar.ojos.estilo,'kme-redondos-guino-derecho-estrella');
+  // Cambiada con permiso de la autora (E0123, D125): la Base 01 empieza con los ojos «Dulces», guiño derecho.
+  e.deshacer();assert.equal(e.avatar.ojos.estilo,'kme-dulces-guino-derecho-estrella');
   e.cambiarBase(1);assert.equal(e.avatar.ojos.color,'#b878ff');e.restaurar();assert.equal(e.avatar.ojos.color,'#775d43');
 });
 test('Las miniaturas de cuerpo y ropa siguen coordinando tamaños y la piel se aplica a las extremidades',async()=>{

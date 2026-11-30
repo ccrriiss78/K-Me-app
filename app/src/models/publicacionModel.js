@@ -3,6 +3,7 @@
 // sesión (idUsuario), nunca del formulario.
 
 import { consulta, obtenerPool } from '../config/db.js';
+import * as Reacciones from './reaccionesModel.js';
 
 // EL RETO DE CONNECT (E0115). Publica la participación y la une al reto en UNA transacción, con su
 // recompensa: la publicación, la fila de connect_retos_participaciones (una por cuenta y reto) y los
@@ -104,54 +105,21 @@ export async function listarMuro({ idUsuario, limite = 50, tipo = null, antes = 
   return rows;
 }
 
-// Las reacciones de una publicación: el total de cada tipo y las que ha dado quien mira.
-export async function reaccionesDe({ idPublicacion, idUsuario }) {
-  const { rows } = await consulta(
-    `SELECT COALESCE(json_object_agg(tipo, total) FILTER (WHERE total > 0), '{}'::json) AS totales,
-            COALESCE(json_object_agg(tipo, mias) FILTER (WHERE mias > 0), '{}'::json) AS mias
-       FROM (SELECT tipo, count(*)::int AS total, count(*) FILTER (WHERE id_usuario = $2)::int AS mias
-               FROM reacciones WHERE id_publicacion = $1 GROUP BY tipo) t`,
-    [idPublicacion, idUsuario],
-  );
-  return rows[0];
-}
+// Las reacciones, con las reglas de siempre (D038), están en reaccionesModel.js desde D118: las comparten
+// este muro y la conversación de «Luces que nos unen». Aquí, las mismas funciones de antes para Connect.
 
-export async function existePublicacion(id) {
-  const { rowCount } = await consulta('SELECT 1 FROM publicaciones WHERE id = $1', [id]);
-  return rowCount === 1;
-}
+// Las reacciones de una publicación: el total de cada tipo y las que ha dado quien mira.
+export const reaccionesDe = ({ idPublicacion, idUsuario }) => Reacciones.reaccionesDe({ muro: 'connect', id: idPublicacion, idUsuario });
+
+export const existePublicacion = (id) => Reacciones.existe({ muro: 'connect', id });
 
 // Suma una reacción si quien reacciona no ha llegado al tope de ese tipo en esa publicación.
 // Devuelve 'sumada', 'tope', o null si la publicación no existe.
-// (Dos pulsaciones exactamente a la vez podrían pasar el tope en una; para el muro no importa.)
-export async function sumarReaccion({ idPublicacion, idUsuario, tipo, maximo }) {
-  const { rows } = await consulta(
-    `WITH pub AS (SELECT id FROM publicaciones WHERE id = $1),
-          dadas AS (SELECT count(*)::int AS n FROM reacciones
-                     WHERE id_publicacion = $1 AND id_usuario = $2 AND tipo = $3),
-          nueva AS (INSERT INTO reacciones (id_publicacion, id_usuario, tipo)
-                    SELECT pub.id, $2, $3 FROM pub, dadas WHERE dadas.n < $4
-                    RETURNING id)
-     SELECT (SELECT count(*) FROM pub)::int AS existe, (SELECT count(*) FROM nueva)::int AS sumada`,
-    [idPublicacion, idUsuario, tipo, maximo],
-  );
-  const { existe, sumada } = rows[0];
-  if (!existe) return null;
-  return sumada ? 'sumada' : 'tope';
-}
+export const sumarReaccion = ({ idPublicacion, idUsuario, tipo, maximo }) => Reacciones.sumarReaccion({ muro: 'connect', id: idPublicacion, idUsuario, tipo, maximo });
 
 // Quita reacciones de quien lo pide, nunca las de otra cuenta: la última que dio en esa
 // publicación, o todas las suyas. Devuelve cuántas ha quitado, o null si la publicación no existe.
-export async function quitarReacciones({ idPublicacion, idUsuario, todas }) {
-  if (!(await existePublicacion(idPublicacion))) return null;
-  const sql = todas
-    ? 'DELETE FROM reacciones WHERE id_publicacion = $1 AND id_usuario = $2'
-    : `DELETE FROM reacciones WHERE id = (
-         SELECT id FROM reacciones WHERE id_publicacion = $1 AND id_usuario = $2
-          ORDER BY creado_en DESC, id DESC LIMIT 1)`;
-  const { rowCount } = await consulta(sql, [idPublicacion, idUsuario]);
-  return rowCount;
-}
+export const quitarReacciones = ({ idPublicacion, idUsuario, todas }) => Reacciones.quitarReacciones({ muro: 'connect', id: idPublicacion, idUsuario, todas });
 
 // Borra la publicación solo si es de quien lo pide (sus reacciones se borran con ella).
 // Devuelve true si la ha borrado; false si no existe o es de otra cuenta.

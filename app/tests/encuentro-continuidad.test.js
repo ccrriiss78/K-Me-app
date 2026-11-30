@@ -118,7 +118,13 @@ test('Continuidad de los encuentros', { skip: !hayConfiguracion() && 'falta app/
     for (const frase of ['Luces que nos unen', 'Cada fan aporta su luz', 'Un aplauso, un corazón y una luz en alto. Cada apoyo cuenta para encender juntos este encuentro', 'Con 6 aportaciones entre todos, la luz se enciende.', 'Nuestra energía fandom', 'Fans que han aportado']) assert.ok(leido.includes(frase), frase);
     for (const accion of ['aplauso', 'corazon', 'luz']) assert.match(zona, new RegExp(`<button type="submit" name="accion" value="${accion}" class="[^"]*accion-encuentro[^"]*">`));
     assert.doesNotMatch(zona, /data-zona="premio"|Recoger mi lightstick/);
-    assert.doesNotMatch(leido, /lightstick|premio|tesoro/i, 'sin anunciar premio');
+    // Desde D118 (29/11, con permiso de la autora): la paleta y las reacciones de Connect tienen un icono
+    // llamado «Lightstick». Que no se anuncia ningún premio se comprueba donde se anunciaría (la energía,
+    // los apoyos y la participación); en toda la página, ni «premio» ni «tesoro».
+    const apoyos = ['energia', 'acciones'].map((z) => texto(new RegExp(`data-zona="${z}"[\\s\\S]*?</section>`).exec(zona)?.[0] ?? '')).join(' ');
+    assert.ok(apoyos.includes('Tu apoyo'), 'las zonas de los apoyos, encontradas');
+    assert.doesNotMatch(apoyos, /lightstick|premio|tesoro/i, 'sin anunciar premio');
+    assert.doesNotMatch(leido, /premio|tesoro/i);
     assert.match(zona, new RegExp(`<a class="enlace" href="${pagina(PRIMER)}">PRIMER ENCORE</a>`), 'desde aquí, el otro encuentro');
     assert.match(delEncuentro((await navA.pedir(pagina(PRIMER))).html), new RegExp(`<a class="enlace" href="${pagina(LUCES)}">Luces que nos unen</a>`), 'y desde Primer Encore, este');
     assert.ok(texto(zona).includes('Quienes han dado algún apoyo'), 'la lista es de quienes aportaron, no de quien está conectado');
@@ -158,7 +164,11 @@ test('Continuidad de los encuentros', { skip: !hayConfiguracion() && 'falta app/
     const luces = texto(delEncuentro((await navA.pedir(pagina(LUCES))).html));
     assert.ok(luces.includes('Tus apoyos: 1 de 3'), 'en Luces, A sigue con uno');
     assert.ok(!luces.includes('Tu luz ya forma parte'));
-    assert.doesNotMatch(luces, /Lightstick/i, 'en Luces no hay línea de tesoro');
+    // Desde D118 (29/11, con permiso de la autora), dentro de «Tu participación»: la paleta de iconos de
+    // Connect tiene uno llamado «Lightstick».
+    const participacionLuces = texto(/<div class="participacion">[\s\S]*?<\/ul>/.exec(delEncuentro((await navA.pedir(pagina(LUCES))).html))?.[0] ?? '');
+    assert.ok(participacionLuces.includes('Tus apoyos'), '«Tu participación», encontrada');
+    assert.doesNotMatch(participacionLuces, /Lightstick/i, 'en Luces no hay línea de tesoro');
     await aportar(navA, LUCES, 'corazon');
     await aportar(navA, LUCES, 'luz');
     assert.ok(texto(delEncuentro((await navA.pedir(pagina(LUCES))).html)).includes(RECONOCIMIENTO_LUCES));

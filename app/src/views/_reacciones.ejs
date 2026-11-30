@@ -1,7 +1,9 @@
 <% const accesos = new Set(['corazon', 'aplauso', 'lightstick', 'minicorazon', 'fuego']);
    const adicionales = p.reacciones.filter(r => !accesos.has(r.id));
    const totalExtra = adicionales.reduce((n,r) => n + r.total, 0); %>
-<form method="post" action="/connect/publicaciones/<%= p.id %>/reacciones" class="reacciones" aria-label="Reacciones a la publicación de <%= p.alias %>">
+<%# Desde D118 la usa también la conversación de «Luces que nos unen», con su dirección y su nombre
+    (accionReacciones y etiquetaReacciones); sin ellos, los de Connect, como siempre. %>
+<form method="post" action="<%= locals.accionReacciones || `/connect/publicaciones/${p.id}/reacciones` %>" class="reacciones" aria-label="<%= locals.etiquetaReacciones || `Reacciones a la publicación de ${p.alias}` %>">
   <input type="hidden" name="_csrf" value="<%= csrfToken %>">
   <% p.reacciones.filter(r => accesos.has(r.id)).forEach(r => { %>
     <%- include('_reaccion', { r, conNombre: false }) %>

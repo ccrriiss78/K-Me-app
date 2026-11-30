@@ -224,15 +224,17 @@ const PREGUNTAS_003 = [
 
 // Las clases, en el orden en que se siguen («Siguiente clase» y «Clase anterior»).
 // - queSeAprende: el título de lo que enseña la clase (por defecto, «Las 3 expresiones»).
-// - aviso: solo si alguna palabra está pendiente de revisar.
 // - recompensa: los Kpopis y, si lo hay, el tesoro; solo la primera vez que se completa.
+// Las revisiones pendientes de una palabra son recordatorios internos (aquí y en la bitácora): no se
+// enseñan en la app (la autora, 29/11).
 export const RETOS = [
   {
     id: 'hangul-live-001',
     titulo: 'HANGUL LIVE 001',
     lema: 'Tu voz. Nuestra luz',
     entrada: 'Antes de un concierto, los fans se saludan, se dan las gracias y animan a su idol. Aprende a hacerlo en coreano y gana tu primer lightstick.',
-    aviso: '안녕하세요 y 고마워요 son formas educadas de palabras del diccionario. Pendiente de revisar por una persona que hable coreano.',
+    // Recordatorio interno (no sale en la app): 안녕하세요 y 고마워요 son formas educadas de palabras del
+    // diccionario; pendiente de revisar por una persona que hable coreano.
     expresiones: EXPRESIONES_001,
     preguntas: PREGUNTAS_001,
     recompensa: { kpopis: 20, tesoro: 'luz-hangul-001' },

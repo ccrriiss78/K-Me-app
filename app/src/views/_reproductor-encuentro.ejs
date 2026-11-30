@@ -1,0 +1,12 @@
+<%# El reproductor de un encuentro (D111; desde D118, el de la actuación que elige cada fan): el oficial de
+    YouTube, un iframe sencillo, entero y sin nada encima, que cada fan inicia cuando quiere. Va fuera de las
+    zonas «data-zona»: el script de las zonas nunca lo reconstruye. Debajo, el título, «Ver en YouTube» y
+    «Condiciones de YouTube» (las Políticas para desarrolladores de YouTube piden enlazarlas). El encuentro
+    y los mensajes funcionan aunque YouTube no cargue. %>
+<section class="encuentro__video" id="reproductor" aria-labelledby="titulo-video">
+  <h2 class="escenario__subtitulo encuentro__video-titulo" id="titulo-video" tabindex="-1"><span class="solo-lectores">Actuación elegida: </span><span data-titulo-video><%= video.titulo %></span></h2>
+  <div class="video-encuentro">
+    <iframe src="<%= video.embed %>" title="Vídeo de YouTube: <%= video.titulo %>" width="560" height="315" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+  <p class="encuentro__enlaces-video" data-enlaces-video><a class="enlace" href="<%= video.enlace %>">Ver en YouTube</a> <span aria-hidden="true">·</span> <a class="enlace" href="https://www.youtube.com/t/terms">Condiciones de YouTube</a></p>
+</section>

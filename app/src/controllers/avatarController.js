@@ -6,10 +6,11 @@
 // Todas son privadas (requiereSesionOJson) y los POST llevan CSRF (ver routes/index.js).
 
 import * as avatares from '../services/avatarService.js';
-import { dibujarAvatar, recetaPorDefecto } from '../services/avatarCatalogo.js';
+import { dibujarAvatar, obtenerCatalogo } from '../services/avatarCatalogo.js';
 import { estaConfirmado, leerBorrados } from '../services/borrarVarios.js';
 import { datosParaEditor } from '../services/canjeService.js';
 import { recetaPresentacion } from '../catalogos/presentacion.js';
+import { SUGERENCIAS_NOMBRE } from '../catalogos/avatar-nombres.js';
 
 const ERRORES = {
   OPCION_NO_VALIDA: [400, 'Esa opción no existe.'],
@@ -35,15 +36,30 @@ function noExiste(res) {
   return res.status(404).render('error', { titulo: 'No encontrado', mensaje: 'Ese avatar no existe.' });
 }
 
-// La página «Mis avatares», con un aviso o un error si los hay.
-async function pintarLista(req, res, estado = 200, { error = null } = {}) {
+// La página «Mis avatares» (diseño aprobado por la autora el 30/11; E0123): UN avatar cada vez, el que pide
+// ?avatar=<id> si es de la cuenta (si no, el primero: el más reciente), con su posición, el anterior y el
+// siguiente; todos por su nombre en el selector y en «Gestionar colección». Con un aviso o un error si los
+// hay. «elegir» y «nombreEscrito»: al volver de un nombre que no se ha guardado, ese avatar y lo escrito.
+async function pintarLista(req, res, estado = 200, { error = null, elegir = null, nombreEscrito = null } = {}) {
   const filas = await avatares.verAvatares(req.session.usuarioId);
+  const pedido = String(elegir ?? req.query.avatar ?? '');
+  const indice = Math.max(0, filas.findIndex((f) => String(f.id) === pedido));
+  const fila = filas[indice] ?? null;
   res.status(estado).render('avatares', {
     titulo: 'Mis avatares',
-    avatares: filas.map((f) => ({ ...avatares.resumen(f), dibujo: dibujarAvatar(f.composicion, { encuadre: 'cuerpo' }) })),
+    estilosExtra: ['/css/mis-avatares.css'],
+    avatares: filas.map((f) => ({ id: String(f.id), nombre: f.nombre })),
+    elegido: fila ? { ...avatares.resumen(fila), dibujo: dibujarAvatar(fila.composicion, { encuadre: 'cuerpo' }) } : null,
+    posicion: indice + 1,
+    anterior: indice > 0 ? { id: String(filas[indice - 1].id), nombre: filas[indice - 1].nombre } : null,
+    siguiente: filas[indice + 1] ? { id: String(filas[indice + 1].id), nombre: filas[indice + 1].nombre } : null,
+    sugerencias: SUGERENCIAS_NOMBRE,
+    nombreEscrito,
     maximo: avatares.MAX_AVATARES,
     eliminado: req.query.eliminado === '1',
     borrados: leerBorrados(req.query.borrados, avatares.MAX_AVATARES),
+    duplicado: req.query.duplicado === '1',
+    nombreGuardado: req.query.nombre === 'guardado',
     error,
   });
 }
@@ -98,14 +114,21 @@ export async function borrarAvatares(req, res, next) {
   }
 }
 
+// «Volver a tu sello» (D115): si vienes de Sello Studio, la dirección de ese sello. Solo una dirección de
+// un sello de K-ME («nuevo» o un número), escrita tal cual: nada de otras páginas ni de otros sitios. Si el
+// sello no es de la cuenta, al volver su página da 404, como siempre.
+const volverASello = (valor) => (typeof valor === 'string' && /^\/studio\/sellos\/(nuevo|\d{1,12})$/.test(valor) ? valor : null);
+
 async function pintarEditor(req, res, { id = '', version = '', nombre = 'Mi avatar' } = {}) {
   // Colección «K» (E0083): las piezas de canje que la cuenta aún no tiene no se pueden poner; desde T068 se
   // ven «por canjear», con su nombre y su precio, y el saldo de la cuenta (canje).
   const { bloqueadas, canje } = await datosParaEditor(req.session.usuarioId);
-  // Un avatar nuevo empieza con el de presentación (E0083); uno guardado, con su receta.
-  const presentacion = id ? null : avatares.leerReceta(recetaPresentacion(recetaPorDefecto()));
+  // Un avatar nuevo empieza con el de presentación (la Base 01 del editor con los ojos que eligió la autora,
+  // E0123); uno guardado, con su receta.
+  const presentacion = id ? null : avatares.leerReceta(recetaPresentacion(obtenerCatalogo().datos.bases[0].avatar));
   res.render('avatar-editor', {
     titulo: id ? 'Editar avatar' : 'Nuevo avatar', id, version, nombre, bloqueadas, canje, presentacion,
+    volverSello: volverASello(req.query.volver),
     // Los estilos aprobados del editor, limitados a su contenedor (T037).
     // y los de las partes propias de la app (nombre, «Guardar», límite).
     estilosExtra: ['/editor/css/kme-muestras-app.css', '/css/avatar-studio.css'],
@@ -154,28 +177,39 @@ export async function guardarAvatar(req, res, next) {
   }
 }
 
-// Duplicar y borrar: JSON para el script, o volver a «Mis avatares» desde un formulario.
-async function listaConError(req, res, estado, mensaje) {
-  const filas = await avatares.verAvatares(req.session.usuarioId);
-  res.status(estado).render('avatares', {
-    titulo: 'Mis avatares',
-    avatares: filas.map((f) => ({ ...avatares.resumen(f), dibujo: dibujarAvatar(f.composicion, { encuadre: 'cuerpo' }) })),
-    maximo: avatares.MAX_AVATARES,
-    eliminado: false,
-    error: mensaje,
-  });
+// Cambiar solo el nombre desde «Mis avatares» (E0123): con la versión que se vio. Formulario: vuelve a ese
+// avatar con «Nombre guardado.»; si no se puede, la página otra vez, con el mensaje y LO ESCRITO en el campo
+// (nunca se pierde sin avisar). JSON: { id, nombre, version } o el error.
+const CAMBIO_EN_OTRO_SITIO = 'Este avatar ha cambiado desde que abriste la página (por ejemplo, en el editor). Arriba ves el nombre que tiene ahora; si prefieres el tuyo, vuelve a guardarlo.';
+export async function renombrarAvatar(req, res, next) {
+  const json = quiereJson(req);
+  const version = typeof req.body?.version === 'string' ? Number(req.body.version) : req.body?.version;
+  try {
+    const r = await avatares.renombrar({ idUsuario: req.session.usuarioId, idAvatar: req.params.id, nombre: req.body?.nombre, version });
+    if (json) return res.json(r);
+    res.redirect(`/studio/avatares?avatar=${r.id}&nombre=guardado`);
+  } catch (err) {
+    if (json) return responderErrorJson(err, res, next);
+    if (err.codigo === 'NO_EXISTE') return noExiste(res);
+    const escrito = typeof req.body?.nombre === 'string' ? req.body.nombre : '';
+    if (err.codigo === 'NOMBRE_NO_VALIDO') return pintarLista(req, res, 400, { error: ERRORES.NOMBRE_NO_VALIDO[1], elegir: req.params.id, nombreEscrito: escrito }).catch(next);
+    if (err.codigo === 'VERSION') return pintarLista(req, res, 409, { error: CAMBIO_EN_OTRO_SITIO, elegir: req.params.id, nombreEscrito: escrito }).catch(next);
+    next(err);
+  }
 }
 
+// Duplicar y borrar: JSON para el script, o volver a «Mis avatares» desde un formulario (al duplicar, con la
+// copia a la vista).
 export async function duplicarAvatar(req, res, next) {
   const json = quiereJson(req);
   try {
     const copia = await avatares.duplicar({ idUsuario: req.session.usuarioId, idAvatar: req.params.id });
     if (json) return res.status(201).json(copia);
-    res.redirect('/studio/avatares');
+    res.redirect(`/studio/avatares?avatar=${copia.id}&duplicado=1`);
   } catch (err) {
     if (json) return responderErrorJson(err, res, next);
     if (err.codigo === 'NO_EXISTE') return noExiste(res);
-    if (err.codigo === 'LIMITE') return listaConError(req, res, 409, ERRORES.LIMITE[1]).catch(next);
+    if (err.codigo === 'LIMITE') return pintarLista(req, res, 409, { error: ERRORES.LIMITE[1], elegir: req.params.id }).catch(next);
     next(err);
   }
 }

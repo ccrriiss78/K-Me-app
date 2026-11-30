@@ -9,6 +9,10 @@
   <% if (tuDecides.guardado) { %>
     <p class="tu-decides__aviso" role="status">¡Voto guardado! Puedes cambiarlo cuando quieras.</p>
   <% } %>
+  <%# Desde D120: a quien votó una propuesta retirada (FAN EVENTS), por qué ya no está; puede elegir otra. %>
+  <% if (locals.tuDecides.votoRetirado) { %>
+    <p class="tu-decides__retirada">Votaste por <%= tuDecides.votoRetirado.titulo %>, que ya no está en la votación. <%= tuDecides.votoRetirado.motivo %> Si quieres, elige otra propuesta.</p>
+  <% } %>
   <form method="post" action="/tu-decides" class="tu-decides__formulario">
     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
     <fieldset>
@@ -26,6 +30,7 @@
               </span>
             </span>
             <span class="tu-decides__descripcion"><%= p.texto %></span>
+            <% if (p.nota) { %><span class="tu-decides__nota"><%= p.nota %></span><% } %>
             <% if (tuDecides.conResultados) { %>
               <span class="tu-decides__resultado" data-porcentaje="<%= p.id %>">
                 <span class="tu-decides__barra" aria-hidden="true"><span style="width: <%= p.porcentaje %>%"></span></span>

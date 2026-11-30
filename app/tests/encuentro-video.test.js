@@ -68,9 +68,9 @@ test('La página con vídeo: el reproductor oficial, con título, Referer y tama
   assert.match(marco, /allowfullscreen/);
   assert.doesNotMatch(marco, /autoplay/);
   assert.match(html, new RegExp(`<a class="enlace" href="https://www\\.youtube\\.com/watch\\?v=${INVENTADO}">Ver en YouTube</a>`));
-  const texto = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-  assert.ok(texto.includes('Verlo no cuenta como apoyo'), 'sin premio por verlo');
-  assert.ok(texto.includes('no es un directo'), 'cada fan a su ritmo; sin anunciar sincronización');
+  // Desde D118 (29/11, con permiso de la autora) ya no se exigen los textos «Verlo no cuenta como apoyo» y
+  // «no es un directo»: la autora no los quiere si no son obligatorios, y las condiciones de YouTube no los
+  // piden (que no se premie verlo lo comprueban las pruebas de recompensas).
   // Fuera de las zonas que el script renueva cada 5 segundos: nunca se reconstruye.
   const zonas = [...html.matchAll(/<section[^>]*data-zona="[^"]+"[\s\S]*?<\/section>/g)].map((m) => m[0]).join('');
   assert.doesNotMatch(zonas, /<iframe/);

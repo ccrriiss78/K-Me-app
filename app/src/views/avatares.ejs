@@ -1,70 +1,173 @@
 <%- include('_cabecera') %>
 <%#
-  «Mis avatares» (Avatar Studio, contrato v1). Vista funcional; desde D056 la mantiene Claude.
-  Se conservan los textos y enlaces que comprueban tests/avatares.test.js y tests/borrar-varios.test.js.
-  Las miniaturas las dibuja el servidor con el dibujador del editor, a partir de la receta ya
-  validada (nunca algo enviado por el navegador): por eso se insertan sin escapar.
+  «MIS AVATARES» (Avatar Studio). Diseño aprobado por la autora el 30/11 (E0123): la fotografía en la cabecera,
+  UN avatar grande cada vez y, a su lado, su nombre y sus acciones. Desde D056 la mantiene Claude.
+  - El avatar que se ve lo elige el servidor (?avatar=<id>, solo los de la cuenta). Sin JavaScript, el selector
+    es un formulario GET con «Ver» y las flechas son enlaces; con JavaScript (public/js/mis-avatares.js), se
+    cambia sin recargar, trayendo esta misma página (zonas «paso» y «espacio»).
+  - Cada acción lleva el id del avatar que se ve, y ninguno más (tests/mis-avatares.test.js).
+  - «Gestionar colección»: un <dialog> con los nombres y sus casillas, que lleva a la confirmación de siempre
+    (borrar-varios.ejs). Sin JavaScript se ve abierto, al final de la página.
+  Se conservan los textos y formularios que comprueban tests/avatares.test.js, tests/borrar-varios.test.js y
+  tests/perfil.test.js. El dibujo lo hace el servidor con el dibujador del editor, a partir de la receta ya
+  validada (nunca algo enviado por el navegador): por eso se inserta sin escapar.
 -%>
-<section class="tarjeta avatares-studio" aria-labelledby="titulo-avatares">
-  <header class="kme-cabecera avatares__cabecera">
-    <p class="kme-antetitulo">AVATAR STUDIO · TU IDENTIDAD FAN</p>
-    <h1 id="titulo-avatares">Mis avatares</h1>
-    <p class="kme-entrada">Tu estilo. Tus versiones. Muy tú.</p>
+<% const enPerfil = (id) => Boolean(locals.perfilSesion && perfilSesion.idAvatar === String(id)); %>
+<section class="tarjeta mis-avatares" aria-labelledby="titulo-avatares" data-mis-avatares>
+  <header class="mis-avatares__cabecera">
+    <div class="mis-avatares__cabecera-texto">
+      <p class="mis-avatares__antetitulo">AVATAR STUDIO · TU IDENTIDAD FAN</p>
+      <h1 id="titulo-avatares">Mis <span class="mis-avatares__subrayado">avatares</span></h1>
+      <p class="mis-avatares__lema">Tu estilo. Tus versiones. Muy tú.</p>
+    </div>
   </header>
+
   <% if (eliminado) { %><p class="aviso aviso--ok" role="status">Avatar borrado.</p><% } %>
   <% if (locals.borrados) { %><p class="aviso aviso--ok" role="status"><%= borrados === 1 ? 'Se ha borrado 1 avatar.' : `Se han borrado ${borrados} avatares.` %></p><% } %>
+  <% if (duplicado) { %><p class="aviso aviso--ok" role="status">Copia creada: es la que ves.</p><% } %>
+  <% if (nombreGuardado) { %><p class="aviso aviso--ok" role="status">Nombre guardado.</p><% } %>
   <% if (error) { %><p class="aviso aviso--error" role="alert"><%= error %></p><% } %>
 
   <% if (!avatares.length) { %>
-    <p>Todavía no tienes avatares. Crea el primero con el editor de Avatar Studio.</p>
-  <% } %>
-  <% if (avatares.length < maximo) { %>
-    <p><a class="boton" href="/studio/avatares/nuevo">Crear un avatar</a></p>
-  <% } %>
+    <div class="mis-avatares__vacio">
+      <p>Todavía no tienes avatares. Crea el primero con el editor de Avatar Studio.</p>
+      <a class="boton" href="/studio/avatares/nuevo"><span aria-hidden="true">＋</span> Crear un avatar</a>
+    </div>
+  <% } else { %>
+    <div class="mis-avatares__barra">
+      <% if (avatares.length > 1) { %>
+        <form method="get" action="/studio/avatares" class="mis-avatares__selector" data-selector-avatar>
+          <label for="ver-avatar">Ver avatar</label>
+          <select id="ver-avatar" name="avatar" data-ver-avatar>
+            <% for (const a of avatares) { %><option value="<%= a.id %>"<% if (a.id === elegido.id) { %> selected<% } %>><%= a.nombre %></option><% } %>
+          </select>
+          <button type="submit" class="boton boton--pequeno boton--secundario" data-ver-sin-js>Ver</button>
+          <span class="mis-avatares__paso" data-zona="paso">
+            <% if (anterior) { %><a class="mis-avatares__flecha" href="/studio/avatares?avatar=<%= anterior.id %>" data-paso="anterior"><span aria-hidden="true">←</span><span class="solo-lectores">Avatar anterior: <%= anterior.nombre %></span></a><% } else { %><span class="mis-avatares__flecha" aria-disabled="true" data-paso="anterior"><span aria-hidden="true">←</span><span class="solo-lectores">No hay avatar anterior</span></span><% } %>
+            <% if (siguiente) { %><a class="mis-avatares__flecha" href="/studio/avatares?avatar=<%= siguiente.id %>" data-paso="siguiente"><span aria-hidden="true">→</span><span class="solo-lectores">Avatar siguiente: <%= siguiente.nombre %></span></a><% } else { %><span class="mis-avatares__flecha" aria-disabled="true" data-paso="siguiente"><span aria-hidden="true">→</span><span class="solo-lectores">No hay avatar siguiente</span></span><% } %>
+            <span class="mis-avatares__posicion"><%= posicion %> de <%= avatares.length %></span>
+          </span>
+          <p class="solo-lectores" role="status" data-anuncio></p>
+        </form>
+      <% } %>
+      <div class="mis-avatares__herramientas">
+        <button type="button" class="mis-avatares__gestionar" data-abrir-gestion aria-haspopup="dialog" aria-controls="gestionar" hidden>Gestionar colección</button>
+        <a class="mis-avatares__gestionar" href="#gestionar" data-gestion-sin-js>Gestionar colección</a>
+        <% if (avatares.length < maximo) { %>
+          <a class="boton" href="/studio/avatares/nuevo"><span aria-hidden="true">＋</span> Crear un avatar</a>
+        <% } else { %>
+          <p class="nota mis-avatares__limite">Tienes <%= maximo %> avatares, el máximo: borra uno para crear otro.</p>
+        <% } %>
+      </div>
+    </div>
 
-  <% if (avatares.length) { %>
-    <%# Borrar varios o todos (D058): las casillas de cada avatar pertenecen a este formulario
-        (atributo form), porque en HTML no se puede poner un formulario dentro de otro. Antes de
-        borrar se pide confirmación. %>
-    <form method="post" id="borrar-varios" action="/studio/avatares/borrar" class="borrar-varios">
-      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-      <button type="submit" class="boton boton--pequeno boton--secundario">Borrar los seleccionados</button>
-      <button type="submit" name="todos" value="si" class="boton boton--pequeno boton--peligro">Borrar todos</button>
-    </form>
-    <ul class="avatares-lista">
-      <% avatares.forEach((a) => { %>
-        <li class="avatares-lista__elemento">
-          <label class="borrar-varios__casilla"><input type="checkbox" name="ids" value="<%= a.id %>" form="borrar-varios"> <span>Elegir para borrar<span class="solo-lectores">: <%= a.nombre %></span></span></label>
-          <a href="/studio/avatares/<%= a.id %>" class="avatares-lista__abrir">
-            <span class="avatares-lista__dibujo" aria-hidden="true"><%- a.dibujo %></span>
-            <span class="avatares-lista__nombre"><%= a.nombre %></span>
-          </a>
-          <%# Imagen de perfil (D044): versión funcional; el diseño lo hará ChatGPT. %>
-          <% if (locals.perfilSesion && perfilSesion.idAvatar === String(a.id)) { %>
-            <p class="perfil-marca">En tu perfil</p>
+    <div class="mis-avatares__espacio" data-zona="espacio">
+      <section class="mis-avatares__visor" aria-labelledby="nombre-visible">
+        <div class="mis-avatares__visor-cabeza">
+          <p class="mis-avatares__etiqueta">Avatar seleccionado</p>
+          <span class="mis-avatares__pastillas">
+            <% if (enPerfil(elegido.id)) { %><span class="mis-avatares__pastilla mis-avatares__pastilla--perfil">En tu perfil</span><% } %>
+            <span class="mis-avatares__pastilla">Guardado</span>
+          </span>
+        </div>
+        <div class="mis-avatares__escenario" role="img" aria-label="Tu avatar «<%= elegido.nombre %>», de cuerpo entero"><%- elegido.dibujo %></div>
+        <div class="mis-avatares__visor-pie">
+          <h2 class="mis-avatares__nombre" id="nombre-visible"><%= elegido.nombre %></h2>
+          <p class="nota">Tu creación<% if (avatares.length > 1) { %> · <span data-posicion><%= posicion %> de <%= avatares.length %></span><% } %></p>
+        </div>
+      </section>
+
+      <section class="mis-avatares__detalles" aria-labelledby="titulo-nombre-acciones">
+        <p class="mis-avatares__etiqueta">Tu versión fan</p>
+        <h2 class="mis-avatares__titulo" id="titulo-nombre-acciones">Nombre y acciones</h2>
+        <%# El nombre: SOLO el nombre, con la versión que se ve (nunca la receta). Las ideas rellenan el campo;
+            se guarda con el botón. %>
+        <form method="post" action="/studio/avatares/<%= elegido.id %>/nombre" class="mis-avatares__nombre-form" data-form-nombre>
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <input type="hidden" name="version" value="<%= elegido.version %>">
+          <label for="nombre-avatar">Nombre del avatar</label>
+          <% const valorNombre = nombreEscrito ?? elegido.nombre; %>
+          <input type="text" id="nombre-avatar" name="nombre" value="<%= valorNombre %>" maxlength="40" required autocomplete="off" aria-describedby="ayuda-nombre estado-nombre" data-nombre-guardado="<%= elegido.nombre %>">
+          <p class="nota" id="ayuda-nombre">Puedes elegir una idea o escribir otra. Hasta 40 caracteres.</p>
+          <div class="mis-avatares__sugerencias" role="group" aria-label="Ideas para el nombre" data-sugerencias hidden>
+            <% for (const s of sugerencias) { %><button type="button" class="mis-avatares__sugerencia" data-sugerencia="<%= s %>" aria-pressed="<%= s === valorNombre ? 'true' : 'false' %>"><%= s %></button><% } %>
+          </div>
+          <div class="mis-avatares__guardar-nombre">
+            <button type="submit" class="boton boton--pequeno boton--secundario">Guardar nombre</button>
+            <p class="nota mis-avatares__estado-nombre" id="estado-nombre" role="status" data-estado-nombre><% if (nombreEscrito !== null && nombreEscrito !== elegido.nombre) { %>Sin guardar.<% } %></p>
+          </div>
+        </form>
+
+        <p class="mis-avatares__etiqueta mis-avatares__etiqueta--acciones">Con este avatar</p>
+        <div class="mis-avatares__acciones">
+          <a class="boton mis-avatares__accion mis-avatares__accion--principal" href="/studio/avatares/<%= elegido.id %>" data-accion-avatar>Abrir avatar</a>
+          <%# Imagen de perfil (D044). %>
+          <% if (enPerfil(elegido.id)) { %>
+            <p class="perfil-marca mis-avatares__accion">En tu perfil</p>
           <% } else { %>
-            <form method="post" action="/perfil/avatar">
+            <form method="post" action="/perfil/avatar" class="mis-avatares__accion-form">
               <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-              <input type="hidden" name="avatar" value="<%= a.id %>">
-              <button type="submit" class="boton boton--pequeno boton--secundario">Usar en mi perfil</button>
+              <input type="hidden" name="avatar" value="<%= elegido.id %>">
+              <button type="submit" class="boton boton--secundario mis-avatares__accion">Usar en mi perfil</button>
             </form>
           <% } %>
-          <form method="post" action="/studio/avatares/<%= a.id %>/duplicar">
-            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-            <button type="submit" class="boton boton--pequeno boton--secundario">Duplicar</button>
-          </form>
-          <details>
+          <%# D119: la zona de impresión, con este avatar ya elegido (photocards, en casa y para productos). %>
+          <a class="boton boton--secundario mis-avatares__accion" href="/studio/imprimir?avatar=<%= elegido.id %>" data-accion-avatar>Imprimir y llevar contigo</a>
+          <div class="mis-avatares__duplicar">
+            <form method="post" action="/studio/avatares/<%= elegido.id %>/duplicar">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button type="submit" class="boton boton--pequeno boton--secundario">Duplicar</button>
+            </form>
+            <p class="nota">Crea otra versión a partir de esta.</p>
+          </div>
+          <details class="mis-avatares__borrar">
             <summary>Borrar</summary>
-            <p>Se borrará para siempre.</p>
-            <form method="post" action="/studio/avatares/<%= a.id %>/eliminar">
+            <p>Se borrará para siempre.<% if (enPerfil(elegido.id)) { %> Es tu imagen de perfil: el perfil se quedará sin él.<% } %></p>
+            <form method="post" action="/studio/avatares/<%= elegido.id %>/eliminar">
               <input type="hidden" name="_csrf" value="<%= csrfToken %>">
               <button type="submit" class="boton boton--pequeno boton--peligro">Sí, borrar</button>
             </form>
           </details>
-        </li>
-      <% }) %>
-    </ul>
-    <p class="nota">Tienes <%= avatares.length %> de <%= maximo %> avatares.</p>
+        </div>
+        <p class="nota mis-avatares__ayuda">El nombre acompaña a esta creación. Tu alias de perfil se mantiene.</p>
+      </section>
+    </div><!-- fin espacio -->
+
+    <footer class="mis-avatares__pie">
+      <p class="nota"><%= avatares.length %> de <%= maximo %> avatares · Guardados en tu cuenta</p>
+    </footer>
+
+    <%# Borrar varios o todos (D058), organizado en un diálogo (E0123): elegir NO borra; se pide confirmación
+        con los nombres (borrar-varios.ejs). Sin JavaScript se ve abierto aquí; con JavaScript, se abre como
+        ventana modal desde «Gestionar colección». %>
+    <dialog class="gestion-coleccion" id="gestionar" aria-labelledby="titulo-gestion" data-gestion open>
+      <div class="gestion-coleccion__cabeza">
+        <div>
+          <p class="mis-avatares__etiqueta">Mis avatares</p>
+          <h2 id="titulo-gestion">Gestionar colección</h2>
+        </div>
+        <button type="button" class="gestion-coleccion__cerrar" data-cerrar-gestion aria-label="Cerrar Gestionar colección" hidden><span aria-hidden="true">×</span></button>
+      </div>
+      <p class="gestion-coleccion__intro">Selecciona los avatares que quieres borrar. Antes de borrar, te pediremos confirmación.</p>
+      <form method="post" id="borrar-varios" action="/studio/avatares/borrar" class="gestion-coleccion__form">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <fieldset class="gestion-coleccion__lista">
+          <legend>Elegir para borrar</legend>
+          <% for (const a of avatares) { %>
+            <label class="gestion-coleccion__fila"><input type="checkbox" name="ids" value="<%= a.id %>" form="borrar-varios"><span><%= a.nombre %></span><% if (enPerfil(a.id)) { %><span class="gestion-coleccion__marca">En tu perfil</span><% } %></label>
+          <% } %>
+        </fieldset>
+        <div class="gestion-coleccion__botones">
+          <button type="submit" class="boton boton--pequeno boton--secundario" data-borrar-seleccionados>Borrar los seleccionados</button>
+          <button type="submit" name="todos" value="si" class="boton boton--pequeno boton--peligro">Borrar todos</button>
+        </div>
+        <p class="nota" role="status" data-recuento>Se pedirá confirmación antes de borrar.</p>
+        <div class="gestion-coleccion__cancelar">
+          <button type="button" class="boton boton--pequeno boton--secundario" data-cerrar-gestion hidden>Cancelar</button>
+        </div>
+      </form>
+    </dialog>
   <% } %>
 </section>
+<script type="module" src="/js/mis-avatares.js"></script>
 <%- include('_pie') %>

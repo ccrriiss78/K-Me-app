@@ -245,13 +245,18 @@ test('Avatar Studio: guardar y recuperar avatares en la cuenta', { skip: !hayCon
     assert.deepEqual((await avatarEnBd(r.cuerpo.id)).composicion, (await avatarEnBd(idAvatar)).composicion);
   });
 
-  await t.test('13. «Mis avatares» lista los avatares con su miniatura y el nombre escapado', async () => {
+  // Cambiada con permiso de la autora (E0123, 30/11): «Mis avatares» enseña un solo avatar cada vez; antes
+  // exigía el enlace al editor de todos a la vez.
+  await t.test('13. «Mis avatares» enseña un avatar cada vez: todos en el selector con el nombre escapado, el dibujo del servidor y «Abrir avatar» del que se ve', async () => {
     const otro = await navA.api('/studio/avatares', { nombre: '<b>Hola</b>', receta: receta() });
     assert.equal(otro.estado, 201);
     const r = await navA.pedir('/studio/avatares');
-    assert.match(r.html, new RegExp(`href="/studio/avatares/${idAvatar}"`));
     assert.ok(r.html.includes('&lt;b&gt;Hola&lt;/b&gt;') && !r.html.includes('<b>Hola</b>'), 'nombre escapado');
-    assert.match(r.html, /<svg\b[^>]*viewBox/, 'miniatura dibujada en el servidor');
+    assert.match(r.html, new RegExp(`<option value="${idAvatar}"`), 'el otro, en el selector');
+    assert.match(r.html, new RegExp(`href="/studio/avatares/${otro.cuerpo.id}"`), 'el que se ve (el más reciente), con su enlace al editor');
+    assert.match(r.html, /<svg\b[^>]*viewBox/, 'dibujado en el servidor');
+    const elegido = await navA.pedir(`/studio/avatares?avatar=${idAvatar}`);
+    assert.match(elegido.html, new RegExp(`href="/studio/avatares/${idAvatar}"`), 'con ?avatar=, el otro');
   });
 
   await t.test('14. con 20 avatares no se puede crear ni duplicar otro (409)', async () => {

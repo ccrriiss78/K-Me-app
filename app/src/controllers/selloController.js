@@ -19,6 +19,8 @@ const ERRORES = {
 };
 
 const PALABRAS_POR_GRUPO = GRUPOS_HANGUL.map((g) => ({ ...g, palabras: PALABRAS_HANGUL.filter((p) => p.grupo === g.id) }));
+// Al guardar, el editor vuelve justo a «Sello guardado», junto al botón, con «Usar en mi perfil» (D116).
+const VOLVER_A_GUARDADO = '?guardado=1#sello-guardado';
 const texto = (valor) => (typeof valor === 'string' ? valor : '');
 
 // Lo elegido en el editor, para marcar cada opción: desde una receta guardada o desde el formulario.
@@ -167,7 +169,7 @@ export async function crearSello(req, res, next) {
   if (req.body.accion === 'vista') return verComoQueda(req, res, next);
   try {
     const id = await sellos.crear({ idUsuario: req.session.usuarioId, cuerpo: req.body });
-    res.redirect(`/studio/sellos/${id}?guardado=1`);
+    res.redirect(`/studio/sellos/${id}${VOLVER_A_GUARDADO}`);
   } catch (err) {
     await responderErrorEditor(err, req, res, next);
   }
@@ -202,7 +204,7 @@ export async function guardarSello(req, res, next) {
   if (req.body.accion === 'vista') return verComoQueda(req, res, next, contexto);
   try {
     await sellos.guardar({ idUsuario: req.session.usuarioId, idSello: sello.id, cuerpo: req.body });
-    res.redirect(`/studio/sellos/${sello.id}?guardado=1`);
+    res.redirect(`/studio/sellos/${sello.id}${VOLVER_A_GUARDADO}`);
   } catch (err) {
     await responderErrorEditor(err, req, res, next, contexto);
   }

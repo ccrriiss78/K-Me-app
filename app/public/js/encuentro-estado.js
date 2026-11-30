@@ -3,7 +3,8 @@
 // devuelve «/estado») y dicen qué zonas de la página hay que renovar. El servidor decide todo: aquí no se
 // calcula la energía ni quién puede recoger, solo se compara lo que ha llegado.
 
-export const ZONAS = ['energia', 'acciones', 'premio', 'fans'];
+// «muro» (D118): la conversación de «Luces que nos unen»; cambia con su firma (mensajes y reacciones).
+export const ZONAS = ['energia', 'acciones', 'premio', 'fans', 'muro'];
 
 // Lo que decide cómo se ve el premio (la misma clave que pone la vista en «data-clave»).
 export const clavePremio = (e) => [e.alcanzada, e.puedeRecoger, e.recogido, e.abierto].join('|');
@@ -22,6 +23,7 @@ export function zonasQueCambian(antes, ahora) {
     || antes.alcanzada !== ahora.alcanzada || antes.recogido !== ahora.recogido) cambian.add('acciones');
   if (clavePremio(antes) !== clavePremio(ahora)) cambian.add('premio');
   if (!fansIguales(antes.fans, ahora.fans)) cambian.add('fans');
+  if (antes.muro !== ahora.muro) cambian.add('muro');
   return ZONAS.filter((z) => cambian.has(z));
 }
 

@@ -18,6 +18,16 @@ export async function miVoto(idUsuario) {
   return rows[0]?.propuesta ?? null;
 }
 
+// El voto retirado más reciente de la cuenta (desde D120: el de una propuesta que salió de la votación,
+// guardado con su significado en votos_tu_decides_retirados), o null.
+export async function votoRetirado(idUsuario) {
+  const { rows } = await consulta(
+    'SELECT propuesta FROM votos_tu_decides_retirados WHERE id_usuario = $1 ORDER BY votado_en DESC LIMIT 1',
+    [idUsuario],
+  );
+  return rows[0]?.propuesta ?? null;
+}
+
 // Cuántos votos tiene cada propuesta ({ id: votos }). Sin nombres ni cuentas: solo los totales.
 export async function recuento() {
   const { rows } = await consulta('SELECT propuesta, COUNT(*)::int AS votos FROM votos_tu_decides GROUP BY propuesta');

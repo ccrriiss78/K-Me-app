@@ -11,7 +11,8 @@
   const plantilla = document.getElementById('plantilla-mis-reacciones');
   const ultimaPeticion = new WeakMap(); // por publicación: solo vale la respuesta de la última pulsación
 
-  const esDeReacciones = (form) => /\/connect\/publicaciones\/\d+\/reacciones(\/quitar)?$/.test(new URL(form.action).pathname);
+  // Desde D118, también los mensajes de la conversación de «Luces que nos unen», con las mismas reglas.
+  const esDeReacciones = (form) => /^\/(connect\/publicaciones|escenario\/encuentros\/[a-z0-9-]+\/mensajes)\/\d+\/reacciones(\/quitar)?$/.test(new URL(form.action).pathname);
 
   // El desplegable nativo funciona sin JS. Esta mejora añade Escape y cierre al pulsar fuera.
   document.addEventListener('keydown', evento => {
@@ -81,7 +82,8 @@
     if (estado.totalMias > 0) {
       if (!mis && plantilla && acciones) {
         mis = plantilla.content.firstElementChild.cloneNode(true);
-        mis.querySelector('form').action = `/connect/publicaciones/${articulo.dataset.publicacion}/reacciones/quitar`;
+        // La dirección de quitar es la de reaccionar más «/quitar» (en Connect y en el encuentro).
+        mis.querySelector('form').action = `${articulo.querySelector('form.reacciones').getAttribute('action')}/quitar`;
         acciones.prepend(mis);
       }
       const cuenta = mis?.querySelector('[data-total-mias]');

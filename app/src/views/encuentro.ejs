@@ -2,15 +2,20 @@
 <%# Un encuentro colectivo (E0115): «PRIMER ENCORE · Sin fan no hay idol» o, desde el 29/11, «Luces que nos
     unen», sin premio (retoman P019 sin audio, chat, ranking ni cámara). Todo lo que se ve lo calcula el
     servidor (services/encuentroService.js):
-    - la energía: aportaciones ÷ meta, sin pasar de 100 %;
+    - la energía: aportaciones ÷ meta, sin pasar de 100 %, y cuántos fans distintos han aportado su luz;
     - tus tres apoyos, uno de cada: un formulario con tres botones (el que ya diste lo dice) y «Tu
       participación»: tus apoyos, la meta colectiva y, si hay premio, el tesoro, por separado; con los tres
       apoyos, el reconocimiento y otra ocasión de participar;
     - el premio, si lo hay: recogerlo es un POST protegido, una sola vez;
     - «Fans que han aportado»: el diseño de perfil, el alias y sus símbolos. Nunca un número de conectados;
     - «Otros encuentros»: el acceso a los demás.
+    Desde D118, en los encuentros con actuaciones («Luces que nos unen»), primero la sala: elegir una de las
+    12 actuaciones (con «Buscar grupo»), UN reproductor (el de la elección de cada fan, que no se guarda),
+    el compositor de mensajes de iconos y la conversación («Esta actuación» o «Todo el encuentro», con las
+    reacciones de Connect). Los apoyos quedan después, como participación secundaria.
     Las zonas «data-zona» las renueva public/js/encuentro.js cada 5 segundos, con la página a la vista; sin
-    JavaScript, «Actualizar». Estilos en /css/escenario.css (bloque «ENCUENTRO»). %>
+    JavaScript, «Actualizar». El reproductor y el compositor nunca están en una zona: no se reconstruyen.
+    Estilos en /css/escenario.css (bloques «ENCUENTRO» y «SALA DE ACTUACIONES»). %>
 <%
   const e = encuentro;
   const ruta = `/escenario/encuentros/${e.id}`;
@@ -23,33 +28,159 @@
     : e.alcanzada && e.mias.length > 0 ? 'listo para recoger'
     : e.alcanzada ? (e.abierto ? 'da un apoyo para recogerlo' : 'era para quienes dieron su apoyo')
     : 'se recoge al llegar a la meta';
+  const conv = locals.encuentro.conv ?? null; // la sala (D118), solo con actuaciones
 %>
-<section class="tarjeta escenario encuentro<%= e.alcanzada ? ' encuentro--encendido' : '' %>" aria-labelledby="titulo-encuentro" data-encuentro="<%= ruta %>" data-estado="<%= JSON.stringify(estadoPublico) %>">
+<section class="tarjeta escenario encuentro<%= e.alcanzada ? ' encuentro--encendido' : '' %><%= conv ? ' encuentro--sala' : '' %>" aria-labelledby="titulo-encuentro" data-encuentro="<%= ruta %>" data-estado="<%= JSON.stringify(estadoPublico) %>">
   <p class="escenario__miga"><a class="enlace" href="/escenario">Mi escenario</a></p>
   <div class="reto-cartel encuentro__cartel">
     <p class="encuentro__antetitulo">ENCUENTRO DE FANS</p>
     <h1 id="titulo-encuentro"><%= e.nombre %> <span class="reto-cartel__lema"><span class="reto-cartel__punto" aria-hidden="true">· </span><%= e.lema %></span></h1>
   </div>
-  <% if (e.texto) { %><p class="escenario__entrada encuentro__texto"><%= e.texto %></p><% } %>
-  <p class="escenario__entrada encuentro__regla">Cada fan puede dar cada apoyo una vez. Con <%= e.meta %> aportaciones entre todos, la luz se enciende.</p>
+  <%# Sin sala, la explicación de los apoyos va arriba, como siempre; con sala, junto a los apoyos. %>
+  <% if (!conv) { %>
+    <% if (e.texto) { %><p class="escenario__entrada encuentro__texto"><%= e.texto %></p><% } %>
+    <p class="escenario__entrada encuentro__regla">Cada fan puede dar cada apoyo una vez. Con <%= e.meta %> aportaciones entre todos, la luz se enciende.</p>
+  <% } %>
 
-  <%# El vídeo (bloque 3, 29/11), solo si el encuentro lo tiene: el reproductor oficial de YouTube, entero y
-      sin nada encima, que cada fan inicia cuando quiere. Va fuera de las zonas «data-zona»: el script nunca
-      lo reconstruye. Verlo no cuenta como apoyo; el encuentro funciona aunque YouTube no cargue. %>
-  <% if (e.video) { %>
-    <section class="encuentro__video" aria-labelledby="titulo-video">
-      <h2 class="escenario__subtitulo" id="titulo-video">El vídeo del encuentro</h2>
-      <div class="video-encuentro">
-        <iframe src="<%= e.video.embed %>" title="Vídeo de YouTube: <%= e.video.titulo %>" width="560" height="315" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-      </div>
-      <p class="encuentro__ayuda"><% if (e.video.canal) { %>Del canal oficial <%= e.video.canal %>. <% } %>Pulsa reproducir cuando quieras: cada fan lo ve a su ritmo, no es un directo. Verlo no cuenta como apoyo.</p>
-      <p><a class="enlace" href="<%= e.video.enlace %>">Ver en YouTube</a></p>
-    </section>
+  <% if (e.video && !conv) { %>
+    <%- include('_reproductor-encuentro', { video: e.video }) %>
   <% } %>
 
   <% if (error) { %><p class="aviso aviso--error" role="alert"><%= error %></p><% } %>
-  <%# Lo que pasa con TUS apoyos (aquí escribe el script; sin JavaScript, el aviso al volver). %>
+  <%# Lo que pasa con TUS apoyos y tus mensajes (aquí escribe el script; sin JavaScript, el aviso al volver). %>
   <div class="encuentro__avisos" id="encuentro-aviso" role="status"><% if (aviso) { %><p class="aviso aviso--ok"><%= aviso %></p><% } %></div>
+
+  <% if (conv) { %>
+  <%# LA SALA (D118). Sin JavaScript: los enlaces de la lista recargan la página con ?actuacion=, «Buscar»
+      filtra en el servidor (?buscar=) y el compositor se envía como un formulario. Con JavaScript
+      (public/js/encuentro-conversacion.js): elegir cambia SOLO tu reproductor, sin recargar; la búsqueda
+      filtra al escribir; publicar, reaccionar y borrar van por detrás, y el muro se renueva solo. %>
+  <div class="sala" data-sala>
+    <section class="sala__elegir" aria-labelledby="titulo-elegir">
+      <h2 class="escenario__subtitulo" id="titulo-elegir">Elige una actuación</h2>
+      <form class="buscar-grupo" method="get" action="<%= ruta %>" role="search" data-buscar-grupo>
+        <input type="hidden" name="actuacion" value="<%= conv.elegida.id %>">
+        <label for="buscar-grupo">Buscar grupo</label>
+        <div class="buscar-grupo__fila">
+          <input type="search" id="buscar-grupo" name="buscar" value="<%= conv.busqueda %>" autocomplete="off" aria-describedby="buscar-grupo-resultado">
+          <button type="submit" class="boton boton--secundario">Buscar</button>
+        </div>
+        <p class="encuentro__ayuda buscar-grupo__resultado" id="buscar-grupo-resultado" role="status" data-buscar-resultado><% if (conv.busqueda.trim()) { %><%= conv.encontradas.size ? `${conv.encontradas.size} ${conv.encontradas.size === 1 ? 'actuación' : 'actuaciones'}` : `Ningún grupo coincide con «${conv.busqueda}».` %><% } %></p>
+      </form>
+      <ul class="actuaciones" data-actuaciones>
+        <% for (const a of conv.actuaciones) { %>
+          <li class="actuaciones__item"<% if (!conv.encontradas.has(a.id)) { %> hidden<% } %>>
+            <a class="actuacion" href="<%= ruta %>?actuacion=<%= a.id %>"<% if (a.id === conv.elegida.id) { %> aria-current="true"<% } %> data-actuacion="<%= a.id %>" data-grupo="<%= a.grupo %>" data-alias="<%= (a.alias ?? []).join('|') %>" data-nombre="<%= a.nombre %>" data-embed="<%= a.video.embed %>" data-enlace="<%= a.video.enlace %>">
+              <span class="actuacion__grupo"><%= a.grupo %></span>
+              <span class="actuacion__titulo"><%= a.titulo %></span>
+            </a>
+          </li>
+        <% } %>
+      </ul>
+      <p class="solo-lectores" role="status" data-sala-estado></p>
+    </section>
+
+    <%- include('_reproductor-encuentro', { video: conv.elegida.video }) %>
+
+    <section class="sala__compositor" id="compositor-encuentro" aria-labelledby="titulo-compositor-encuentro">
+      <h2 class="escenario__subtitulo" id="titulo-compositor-encuentro">¿Qué te hace sentir esta actuación?</h2>
+      <form method="post" action="<%= ruta %>/mensajes" class="compositor-encuentro" data-compositor-encuentro>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="hidden" name="actuacion" value="<%= conv.elegida.id %>" data-destino>
+        <p class="compositor-encuentro__destino">Tu mensaje será sobre: <strong data-destino-nombre><%= conv.elegida.nombre %></strong></p>
+        <%# Si cambias de actuación con un mensaje a medias, sigue siendo sobre la de antes y aquí se pregunta. %>
+        <div class="compositor-encuentro__pregunta" data-destino-pregunta hidden>
+          <p data-destino-texto></p>
+          <button type="button" class="boton boton--secundario boton--pequeno" data-destino-cambiar></button>
+        </div>
+        <fieldset class="publicar__grupo mensaje__grupo-campos" data-mensaje data-prefijo="encuentro">
+          <legend class="solo-lectores">Tu mensaje con iconos</legend>
+          <p class="nota">De 1 a <%= conv.maxIconos %> iconos, en el orden que quieras. Se publica solo en K-ME.</p>
+          <div class="mensaje__desplegables" data-mensaje-desplegables>
+            <% for (let n = 1; n <= conv.maxIconos; n++) { %>
+              <label class="mensaje__desplegable">
+                <span>Icono <%= n %></span>
+                <select name="iconos" class="publicar__desplegable">
+                  <option value="">Ninguno</option>
+                  <% for (const g of conv.gruposIconos) { %><optgroup label="<%= g.texto %>">
+                    <% for (const i of conv.iconos.filter((x) => x.grupo === g.id)) { %><option value="<%= i.id %>" data-icono="<%= i.icono %>"><%= i.texto %></option>
+                  <% } %></optgroup>
+                  <% } %>
+                </select>
+              </label>
+            <% } %>
+          </div>
+        </fieldset>
+        <button type="submit" class="boton compositor-encuentro__publicar">Publicar</button>
+        <div class="compositor-encuentro__estado" role="status" data-compositor-estado></div>
+      </form>
+    </section>
+
+    <section class="sala__conversacion conversacion" id="conversacion" aria-labelledby="titulo-conversacion">
+      <h2 class="escenario__subtitulo" id="titulo-conversacion">Conversación de fans</h2>
+      <%# La lista tiene su propia barra en el ordenador; la zona de dentro es lo que se renueva. %>
+      <div class="conversacion__lista" tabindex="0" role="region" aria-labelledby="titulo-conversacion">
+        <div class="conversacion__zona" data-zona="muro">
+          <nav class="filtros-muro" aria-label="Qué mensajes ver">
+            <a class="filtro-muro" href="<%= ruta %>?actuacion=<%= conv.elegida.id %>&amp;muro=actuacion"<% if (conv.vista === 'actuacion') { %> aria-current="true"<% } %>>Esta actuación</a>
+            <a class="filtro-muro" href="<%= ruta %>?actuacion=<%= conv.elegida.id %>&amp;muro=todo"<% if (conv.vista === 'todo') { %> aria-current="true"<% } %>>Todo el encuentro</a>
+          </nav>
+          <p class="conversacion__que"><%= conv.vista === 'todo' ? 'Mensajes sobre todas las actuaciones' : `Mensajes sobre ${conv.elegida.nombre}` %></p>
+          <% if (!conv.mensajes.length) { %>
+            <p class="conversacion__vacia"><%= conv.vista === 'todo' ? 'Todavía no hay mensajes en este encuentro. ¡Estrena la conversación!' : 'Todavía no hay mensajes sobre esta actuación. ¡Sé quien empiece!' %></p>
+          <% } else { %>
+            <ol class="mensajes-encuentro">
+              <% for (const m of conv.mensajes) { %>
+                <li>
+                  <article id="mensaje-<%= m.id %>" class="mensaje-encuentro" data-publicacion="<%= m.id %>" aria-labelledby="autor-m<%= m.id %>">
+                    <span class="mensaje-encuentro__perfil" aria-hidden="true"><% if (m.diseno && m.diseno.tipo === 'avatar') { %><%- m.diseno.svg %><% } else if (m.diseno && m.diseno.tipo === 'sello') { %><%- include('_sello', { dibujo: m.diseno.dibujo, ancho: m.diseno.ancho, clase: 'sello--encuentro' }) %><% } else { %><span class="mensaje-encuentro__inicial"><%= m.inicial %></span><% } %></span>
+                    <div class="mensaje-encuentro__cuerpo">
+                      <p class="mensaje-encuentro__cabeza">
+                        <strong id="autor-m<%= m.id %>" class="mensaje-encuentro__alias"><%= m.alias %></strong><% if (m.esMio) { %> <span class="mensaje-encuentro__tu">(tú)</span><% } %>
+                        <time datetime="<%= m.creadoEn.toISOString() %>"><%= m.hace %></time>
+                      </p>
+                      <p class="mensaje-encuentro__sobre">Sobre <strong><%= m.actuacion ? m.actuacion.nombre : 'una actuación que ya no está' %></strong></p>
+                      <ul class="mensaje-iconos" aria-label="Mensaje de <%= m.alias %>">
+                        <% for (const i of m.iconos) { %><li><img src="<%= i.icono %>" alt="<%= i.texto %>" width="28" height="28"></li><% } %>
+                      </ul>
+                      <% if (m.actuacion) { %><p class="mensaje-encuentro__acciones-ver"><a class="enlace mensaje-encuentro__ver" href="<%= ruta %>?actuacion=<%= m.actuacion.id %>#reproductor" data-ver-actuacion="<%= m.actuacion.id %>">Ver esta actuación</a></p><% } %>
+                      <%- include('_reacciones', { p: m, accionReacciones: `${ruta}/mensajes/${m.id}/reacciones`, etiquetaReacciones: `Reacciones al mensaje de ${m.alias}` }) %>
+                      <%# Como en Connect: «Tus reacciones» (quitar) y, si es tuyo, «Borrar». El script de Connect
+                          añade «Tus reacciones» aquí al dar la primera, sin recargar. %>
+                      <div class="publicacion__acciones">
+                        <% if (m.totalMias > 0) { %>
+                          <details class="desplegable" data-mis-reacciones>
+                            <summary>Tus reacciones (<span data-total-mias><%= m.totalMias %></span>)</summary>
+                            <form method="post" action="<%= ruta %>/mensajes/<%= m.id %>/reacciones/quitar" class="desplegable__contenido">
+                              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                              <button type="submit" name="que" value="ultima" class="boton boton--secundario boton--pequeno">Quitar la última</button>
+                              <button type="submit" name="que" value="todas" class="boton boton--secundario boton--pequeno">Quitar todas las mías</button>
+                            </form>
+                          </details>
+                        <% } %>
+                        <% if (m.esMio) { %>
+                          <details class="desplegable">
+                            <summary>Borrar</summary>
+                            <form method="post" action="<%= ruta %>/mensajes/<%= m.id %>/eliminar" class="desplegable__contenido" data-borrar-mensaje>
+                              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                              <p class="desplegable__texto">¿Borrar este mensaje? No se puede deshacer.</p>
+                              <button type="submit" class="boton boton--peligro boton--pequeno">Sí, borrar</button>
+                            </form>
+                          </details>
+                        <% } %>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+              <% } %>
+            </ol>
+            <% if (conv.hayMas) { %><p class="encuentro__ayuda">Se ven los <%= conv.enMuro %> mensajes más recientes.</p><% } %>
+          <% } %>
+        </div><!-- fin muro -->
+      </div>
+    </section>
+  </div>
+  <% } %>
 
   <section class="encuentro__energia" aria-labelledby="titulo-energia" data-zona="energia">
     <h2 class="escenario__subtitulo" id="titulo-energia">Nuestra energía fandom</h2>
@@ -57,7 +188,10 @@
       <span class="energia__luz" style="width: <%= e.energia %>%"></span>
     </div>
     <p class="energia__datos"><strong><%= e.energia %>&nbsp;%</strong> · <%= cuenta(e.aportaciones) %> · meta: <%= e.meta %></p>
+    <%# D118: los fans distintos que han aportado su luz (por sus aportaciones; nunca gente conectada). %>
+    <% if (typeof e.fansLuz === 'number') { %><p class="energia__fans"><strong><%= e.fansLuz %></strong> <%= e.fansLuz === 1 ? 'fan ha' : 'fans han' %> aportado su luz</p><% } %>
     <p class="energia__falta"><% if (e.alcanzada) { %>Meta conseguida: la luz está encendida.<% } else { %>Faltan <%= cuenta(e.meta - e.aportaciones) %> para encender la luz.<% } %></p>
+    <% if (e.alcanzada && e.conversacion) { %><p class="encuentro__invitacion"><a class="enlace" href="#conversacion">Sigue en la conversación</a>: elige otra actuación y cuenta qué te hace sentir.</p><% } %>
   </section>
   <p class="encuentro__actualizar">
     <a class="boton boton--secundario" href="<%= ruta %>">Actualizar</a>
@@ -65,6 +199,11 @@
   </p>
   <%# Si falla la red, el script lo dice aquí y deja lo último que llegó. %>
   <div class="encuentro__avisos" role="status" data-aviso-red></div>
+
+  <% if (conv) { %>
+    <% if (e.texto) { %><p class="escenario__entrada encuentro__texto"><%= e.texto %></p><% } %>
+    <p class="escenario__entrada encuentro__regla">Cada fan puede dar cada apoyo una vez. Con <%= e.meta %> aportaciones entre todos, la luz se enciende.</p>
+  <% } %>
 
   <section class="encuentro__apoyo" id="tu-apoyo" aria-labelledby="titulo-apoyo" data-zona="acciones">
     <h2 class="escenario__subtitulo" id="titulo-apoyo">Tu apoyo</h2>
@@ -93,6 +232,7 @@
       </ul>
       <% if (e.completo) { %>
         <p class="participacion__reconocimiento"><%= e.reconocimiento %></p>
+        <% if (e.conversacion) { %><p class="encuentro__invitacion"><a class="enlace" href="#conversacion">Sigue en la conversación</a>: elige otra actuación y cuenta qué te hace sentir.</p><% } %>
         <% for (const otro of e.otros) { %>
           <p class="participacion__otra">Otra ocasión de participar: <a class="enlace" href="/escenario/encuentros/<%= otro.id %>"><%= otro.nombre %></a></p>
         <% } %>
@@ -160,5 +300,23 @@
     </nav>
   <% } %>
 </section>
+<% if (conv) { %>
+  <%# Para las reacciones (el script de Connect): el aviso que leen los lectores de pantalla y la plantilla
+      de «Tus reacciones» que copia en un mensaje cuando das tu primera reacción. %>
+  <p id="connect-aviso" class="solo-lectores" aria-live="polite"></p>
+  <template id="plantilla-mis-reacciones">
+    <details class="desplegable" data-mis-reacciones>
+      <summary>Tus reacciones (<span data-total-mias>0</span>)</summary>
+      <form method="post" action="" class="desplegable__contenido">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button type="submit" name="que" value="ultima" class="boton boton--secundario boton--pequeno">Quitar la última</button>
+        <button type="submit" name="que" value="todas" class="boton boton--secundario boton--pequeno">Quitar todas las mías</button>
+      </form>
+    </details>
+  </template>
+  <script src="/js/connect.js" defer></script>
+  <script src="/js/connect-publicar.js" defer></script>
+  <script type="module" src="/js/encuentro-conversacion.js"></script>
+<% } %>
 <script type="module" src="/js/encuentro.js"></script>
 <%- include('_pie') %>

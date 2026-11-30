@@ -58,8 +58,9 @@ export function haceCuanto(fecha, ahora = new Date()) {
 }
 
 // Las reacciones del catálogo con sus números para quien mira: total, suyas, si ha llegado al tope
-// y la etiqueta que lee un lector de pantalla. La usan el muro y las respuestas en JSON.
-function construirReacciones(totales, mias) {
+// y la etiqueta que lee un lector de pantalla. La usan el muro y las respuestas en JSON (y, desde D118,
+// la conversación de «Luces que nos unen», con las mismas reglas).
+export function construirReacciones(totales, mias) {
   const reacciones = REACCIONES.map((r) => {
     const total = totales[r.id] ?? 0;
     const suyas = mias[r.id] ?? 0;

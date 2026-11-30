@@ -45,13 +45,24 @@ export function crearPdfPhotocard(jpeg,{formato='55x85',hojaA4=false,anchoPx,alt
   const resultado=new Uint8Array(longitud);let pos=0;for(const p of partes){resultado.set(p,pos);pos+=p.length;}return resultado;
 }
 
+// La ventana nace del clic (si no, el navegador la bloquea). En Chrome, document.open() borra los escuchadores
+// de la ventana y «load» no llega nunca (E0123): por eso se escucha después de escribir y, si el documento ya
+// está completo, se imprime en cuanto sus imágenes (las texturas) están listas. Al imprimir o cancelar, la
+// ventana se cierra y vuelves a la app.
+async function imagenesListas(doc){
+  const hrefs=[...(doc.querySelectorAll?.('image')??[])].map(i=>i.getAttribute('href')??i.getAttribute('xlink:href')).filter(Boolean);
+  await Promise.all(hrefs.map(h=>{const img=new Image();img.src=h;return img.decode().catch(()=>{});}));
+}
 export function abrirImpresionAvatar(svg,abrir=()=>window.open('','_blank')){
-  const ventana=abrir();if(!ventana)throw new Error('Permite la ventana de impresión y vuelve a intentarlo.');
-  ventana.addEventListener('load',()=>{ventana.focus();ventana.print();},{once:true});
-  ventana.addEventListener('afterprint',()=>ventana.close(),{once:true});
+  const ventana=abrir();
+  if(!ventana)throw new Error('El navegador ha bloqueado la ventana de impresión. Permítela y vuelve a intentarlo, o descarga la photocard en PDF.');
   ventana.document.open();
   ventana.document.write('<!doctype html><html lang="es"><meta charset="utf-8"><title>K-ME · Imprimir avatar</title><style>@page{size:auto;margin:12mm}html,body{margin:0;background:white}svg{display:block;width:100%;height:90vh}</style><body>'+svg+'</body></html>');
   ventana.document.close();
+  let hecho=false;
+  const imprimir=()=>{if(hecho||ventana.closed)return;hecho=true;ventana.addEventListener('afterprint',()=>ventana.close(),{once:true});ventana.focus();ventana.print();};
+  ventana.addEventListener('load',imprimir,{once:true});
+  if(ventana.document.readyState==='complete')imagenesListas(ventana.document).then(()=>setTimeout(imprimir,50));
 }
 async function descargarPhotocardPdf(catalogo,avatar,formato,doc){
   const f=formatoPhotocard(formato),anchoPx=Math.round(f.ancho/25.4*300),altoPx=Math.round(f.alto/25.4*300);

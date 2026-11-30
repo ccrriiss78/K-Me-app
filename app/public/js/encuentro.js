@@ -64,23 +64,48 @@ function iniciar(raiz) {
     return datos;
   }
 
-  // El foco: si estaba en una zona que se renueva, vuelve al mismo botón o enlace; si ya no está, al título.
-  function recordarFoco(elemento) {
-    if (elemento.matches('button[name][value]')) return `button[name="${CSS.escape(elemento.name)}"][value="${CSS.escape(elemento.value)}"]`;
-    if (elemento.matches('a[href]')) return `a[href="${CSS.escape(elemento.getAttribute('href'))}"]`;
-    return null;
+  // Lo que tiene dentro una zona se busca por el elemento con id que lo contiene (en el muro, cada mensaje):
+  // así, el botón «Corazón» de un mensaje no se confunde con el del mensaje de al lado.
+  function ambitoDe(elemento, zona) {
+    const dueno = elemento.parentElement?.closest('[id]');
+    return dueno && zona.contains(dueno) ? `#${CSS.escape(dueno.id)} ` : '';
   }
-  function devolverFoco(zona, selector) {
-    const destino = (selector && zona.querySelector(selector)) || zona.querySelector('h2');
+  // El foco: si estaba en una zona que se renueva, vuelve al mismo botón, enlace o desplegable; si ya no
+  // está, al título.
+  function recordarFoco(elemento, zona) {
+    const ambito = ambitoDe(elemento, zona);
+    let selector = null;
+    if (elemento.matches('button[name][value]')) selector = `${ambito}button[name="${CSS.escape(elemento.name)}"][value="${CSS.escape(elemento.value)}"]`;
+    else if (elemento.matches('a[href]')) selector = `${ambito}a[href="${CSS.escape(elemento.getAttribute('href'))}"]`;
+    else if (elemento.matches('summary, button')) selector = `${ambito}${elemento.localName}`;
+    if (!selector) return null;
+    return { selector, n: [...zona.querySelectorAll(selector)].indexOf(elemento) };
+  }
+  function devolverFoco(zona, recuerdo) {
+    const destino = (recuerdo && zona.querySelectorAll(recuerdo.selector)[Math.max(0, recuerdo.n)]) || zona.querySelector('h2');
     if (!destino) return;
-    if (!destino.matches('a[href], button, input, select, textarea, [tabindex]')) destino.setAttribute('tabindex', '-1');
+    if (!destino.matches('a[href], button, input, select, textarea, summary, [tabindex]')) destino.setAttribute('tabindex', '-1');
     destino.focus({ preventScroll: true });
+  }
+  // Los desplegables abiertos (más reacciones, tus reacciones, borrar) siguen abiertos tras renovar.
+  function recordarAbiertos(zona) {
+    return [...zona.querySelectorAll('details[open]')].map((d) => {
+      const selector = `${ambitoDe(d, zona)}details`;
+      return { selector, n: [...zona.querySelectorAll(selector)].indexOf(d) };
+    });
+  }
+  function reabrir(zona, abiertos) {
+    for (const { selector, n } of abiertos) {
+      const d = zona.querySelectorAll(selector)[n];
+      if (d) d.open = true;
+    }
   }
 
   // Trae la página (HTML del servidor, con los diseños ya dibujados) y cambia solo las zonas que han cambiado.
+  // La página se pide con la dirección de ahora (D118: ?actuacion= y ?muro=, que elige cada fan).
   async function renovar(zonas) {
     if (zonas.length === 0) return;
-    const respuesta = await fetch(ruta, { credentials: 'same-origin', cache: 'no-store', headers: { accept: 'text/html' } });
+    const respuesta = await fetch(location.pathname + location.search, { credentials: 'same-origin', cache: 'no-store', headers: { accept: 'text/html' } });
     if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
     const pagina = new DOMParser().parseFromString(await respuesta.text(), 'text/html');
     const nuevaRaiz = pagina.querySelector('[data-encuentro]');
@@ -90,10 +115,12 @@ function iniciar(raiz) {
       const nueva = nuevaRaiz.querySelector(`[data-zona="${nombre}"]`);
       if (!vieja || !nueva) continue;
       const tenia = vieja.contains(document.activeElement);
-      const selector = tenia ? recordarFoco(document.activeElement) : null;
+      const recuerdo = tenia ? recordarFoco(document.activeElement, vieja) : null;
+      const abiertos = recordarAbiertos(vieja);
       const puesta = document.importNode(nueva, true);
       vieja.replaceWith(puesta);
-      if (tenia) devolverFoco(puesta, selector);
+      reabrir(puesta, abiertos);
+      if (tenia) devolverFoco(puesta, recuerdo);
     }
     raiz.classList.toggle('encuentro--encendido', nuevaRaiz.classList.contains('encuentro--encendido'));
   }
@@ -184,6 +211,12 @@ function iniciar(raiz) {
     } finally {
       enviando = false;
     }
+  });
+
+  // La conversación (encuentro-conversacion.js) pide renovar el muro al publicar, borrar, cambiar de
+  // actuación o de vista: en la misma fila que las consultas, sin tocar el reproductor ni el compositor.
+  raiz.addEventListener('kme:renovar-muro', () => {
+    enCola(() => renovar(['muro'])).catch(() => decir(avisoRed, 'No hemos podido actualizar la conversación. Lo volvemos a intentar en unos segundos.', 'error'));
   });
 
   document.addEventListener('visibilitychange', () => {
