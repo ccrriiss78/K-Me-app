@@ -2,7 +2,7 @@
 
 > **El hilo conductor de K-ME es personalizar un producto para que el fan tenga el protagonismo que merece dentro del mundo del K-pop.** La primera conversación exploraba un posible proyecto de máquina de vending; esa era una forma posible de materializar la idea. El propósito de dar protagonismo al fan es lo que conecta aquel origen con el proyecto actual.
 
-- **Revisión del archivo:** R0136.
+- **Revisión del archivo:** R0137.
 - **Carpeta actual del proyecto:** `C:\Users\<usuario>\Desktop\ACTIVA2026\k-me` (renombrada por la autora; véase E0006).
 - **Última actualización:** 2026-11-25 · Europe/Madrid.
 - **Responsable de las decisiones:** la autora del proyecto.
@@ -543,6 +543,7 @@ Actualización del editor: E0042 amplía el trabajo de E0015–E0031 con recurso
 | V164 | 2026-11-30 | Ejecutado por el asistente (E0123): la prueba antes que el código; Chrome sin ventana con una cuenta ficticia (borrada). | **Test nuevo del editor:** `base-01-ojos` (2: la Base 01 con los ojos «Dulces», guiño derecho, #2457d6 y lo demás como siempre, y las otras bases sin cambios; el editor empieza con ellos y «Restaurar base» vuelve a ellos). En rojo por lo que comprueba (salían los de siempre).<br>**Cambiados con permiso:** la huella de las bases (`collage-ids-anteriores.json`, con la anterior en su nota) y la prueba de `editor-visual` que esperaba los ojos redondos al deshacer en la Base 01.<br>**Resultados:** muestra regenerada; **editor 242 de 242; app 626 de 626**, sin omitidos.<br>**Chrome:** al abrir un avatar nuevo y tras «Restaurar base», el mismo avatar («Mockup · dulces · guino-derecho», auriculares de estrella), sin errores; captura vista.<br>**Sin revisión de la autora.** |
 | V165 | 2026-11-30 | ChatGPT, E0124. Pruebas de app y revisión estática con datos ficticios. | Base: 626/626. Dos pruebas nuevas fallan antes del cambio y pasan después. La primera ejecución sin permisos falla por EACCES de PostgreSQL; repetida con acceso local. Tras adaptar las expectativas de Mi K-ME (permiso de la autora), 46/46 dirigidas y finalmente npm test: 628/628, 0 fallos y 0 omitidas. Un fallo aislado previo de mis-avatares desaparece en ambas repeticiones, sin editar ese test. Capturas de plantilla y CSS reales a 1440 y 600 px, sin ejecutar scripts de navegador ni usar una cuenta real; revisión visual de la autora pendiente. Editor no ejecutado: no se modifica. |
 | V166 | 2026-11-30 | ChatGPT, E0125. Texto de K-ME PRINT. | La prueba adaptada falla primero por la nota que todavía existe. Tras retirarla, npm test: 628/628, 0 fallos y 0 omitidas. Se mantienen la descripción principal, los ids y las pruebas de votos y retirada de FAN EVENTS. |
+| V167 | 2026-11-30 | Ejecutado por el asistente (E0126), antes de los commits. | **Separación comprobada:** cada archivo compartido se rehízo desde el commit `5172bbb` con solo las ediciones del asistente de esta conversación. CLAUDE.md y la guía salen idénticos (ChatGPT no los tocó). En los seis compartidos, lo que sobra son solo los cambios de E0124 y E0125. Los siete archivos de «Mi K-ME» no tienen ediciones del asistente.<br>**Pruebas con todo junto:** app 628 de 628 y editor 242 de 242, sin omitidos. El commit 1 corresponde al estado de V164 (app 626 de 626, editor 242 de 242).<br>**Comprobación previa a cada commit** (`.githooks`): sin secretos ni correos. |
 
 Las pruebas V005–V008 son resultados declarados por Claude y distinguidos de la comprobación documental V009. Los escenarios siguientes siguen pendientes para el producto completo:
 
@@ -3959,6 +3960,28 @@ Las respuestas se añaden en la sesión correspondiente, con ejemplos. No rellen
 - **Pendientes:** revisión visual de la autora. Sin commit ni push.
 - **Revisión resultante:** R0136.
 
+### E0126 · 2026-11-30 · Commits de lo pendiente: el trabajo del asistente y el de ChatGPT, por separado
+
+- **Autoría y entorno:** autora y asistente (Claude Code, app de escritorio).
+- **Objetivo:** guardar en Git todo lo pendiente antes de seguir. La autora pide preparar el commit de ChatGPT (E0124 y E0125) separado del trabajo del asistente y explicar las dependencias.
+- **Base leída:** R0136, E0124, E0125, `git status` y las diferencias de cada archivo.
+- **Dependencia explicada:** E0125 quita la aclaración de K-ME PRINT, que solo existía en el trabajo sin commit del asistente (D120). Seis archivos tenían cambios de los dos (la bitácora, TECH_SPEC, `identidad.css`, `tu-decides.js`, `tu-decides.test.js` y `tu-decides-retirada.test.js`). Por eso, primero el commit del asistente y después el de ChatGPT.
+- **Hechos (aprobados por la autora: «Sí, los tres»), en la rama `prueba/mi-kme-tu-luz-recursos`:**
+  - **`c753995`** (asistente; E0116–E0123, D112–D125): 85 archivos. Los seis compartidos, en la versión del asistente, preparados en el índice sin tocar los archivos de trabajo. Con la línea de coautoría de Claude.
+  - **`234a47d`** (ChatGPT; E0124–E0125, D126): 13 archivos (los siete suyos y sus partes de los seis compartidos), sin la línea de coautoría de Claude.
+  - **El tercero** (asistente): CLAUDE.md al día con D126 y E0125 (el alias y la fecha, la foto de la franja, K-ME PRINT sin la nota y 628 tests) y esta sesión.
+  - **Sin push.**
+- **Fuera de Git, como siempre:** las carpetas `entrega-chatgpt-*`, `privado/`, `app/.env.local` y las notas sueltas de la autora.
+- **Decidido por el asistente sin preguntar:** cómo separar los archivos compartidos: rehacer la versión del asistente desde sus propias ediciones y prepararla en el índice.
+- **Pruebas:** V167.
+- **Problemas y pendientes:**
+  - **Más lenta:** la comprobación previa al commit tarda varios minutos con la muestra del editor (10 MB). La búsqueda de correos recorre despacio los textos largos sin espacios, como las imágenes incrustadas.
+  - **Sin usar:** el estilo `.tu-decides__nota` y la parte de `_tu-decides.ejs` que pinta la nota.
+  - **Revisiones de la autora pendientes:** T077 y T078.
+- **Aprendizaje:** cuando dos agentes cambian el mismo archivo sin commit entre medias, separar su trabajo después cuesta mucho. Un commit al terminar cada encargo lo evita.
+- **Siguiente paso:** lo que la autora pase a continuación.
+- **Revisión resultante:** R0137.
+
 <!-- AÑADIR AQUÍ LAS NUEVAS SESIONES, EN ORDEN DE REGISTRO. NO BORRAR E0001. -->
 
 ## 10. Plantilla para una nueva sesión
@@ -4205,5 +4228,6 @@ PROPUESTA PROCEDENTE DEL OTRO CHAT:
 | R0134 | 2026-11-30 | E0123 | «Restaurar base» lleva también a ese avatar: la Base 01 de `kme.json` con los ojos «Dulces», guiño derecho, en Azul eléctrico, y la presentación de la app es la Base 01 tal cual (D125 ampliado). V164: test nuevo `base-01-ojos`; huella de las bases y prueba de `editor-visual` cambiadas con permiso; editor 242 de 242, app 626 de 626; Chrome. Sin commit. TECH_SPEC v1.75. |
 | R0135 | 2026-11-30 | E0124 | Traspaso a ChatGPT limitado a Mi K-ME. Fotografía en la franja existente; alias solo en la cabecera y fecha fuera de la portada (D126). Orden y tamaños conservados. Tests adaptados con permiso: V165, app 628/628; capturas a 1440 y 600 px con datos ficticios. No se edita Hangul, vídeos, navegación ni editor. T078 pendiente. Sin commit. TECH_SPEC v1.76. |
 | R0136 | 2026-11-30 | E0125 | Se retira solo la aclaración redundante de K-ME PRINT, conservando la descripción principal, el id y los votos. Test existente adaptado: V166, 628/628. Sin commit. TECH_SPEC v1.77. |
+| R0137 | 2026-11-30 | E0126 | Commits de lo pendiente, aprobados por la autora y sin push: `c753995` (asistente, E0116–E0123) y `234a47d` (ChatGPT, E0124–E0125), separados en los archivos compartidos. CLAUDE.md al día con D126 y E0125. V167: app 628 de 628, editor 242 de 242. |
 
 <!-- FIN DE LA BITÁCORA. Las revisiones posteriores deben conservar las entradas históricas. -->
