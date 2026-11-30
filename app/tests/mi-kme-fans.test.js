@@ -38,7 +38,7 @@ test('Estilos de la franja: grande en el ordenador, más baja en el móvil, las 
   const css = await readFile(HOJA, 'utf8');
   const bloque = /\/\* La franja de fans[\s\S]*?\/\* fin franja \*\//.exec(css)?.[0] ?? '';
   assert.ok(bloque, 'el bloque en identidad.css');
-  assert.match(bloque, /\.mi-kme__fans > span \{[^}]*background: url\('\/img\/fans\/franja-publico\.webp'\)/, 'la foto');
+  assert.match(bloque, /\.mi-kme__fans > span \{[^}]*background: url\('\/img\/fans\/mi-kme-fans-color\.png'\)/, 'la foto elegida, en el mismo soporte');
   assert.match(bloque, /\.mi-kme__fans \{[^}]*pointer-events: none;/, 'sin pulsaciones');
   assert.match(bloque, /\.mi-kme__fans \{[^}]*margin-bottom: -4\.5rem;/, 'las tarjetas la pisan por abajo');
   assert.match(bloque, /\.mi-kme__fans > span \{[^}]*height: clamp\(220px, 24vw, 300px\);/, 'grande en el ordenador');

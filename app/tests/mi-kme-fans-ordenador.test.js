@@ -22,11 +22,11 @@ test('La foto del ordenador: byte a byte la de la entrega (huella), WebP de 2240
   assert.ok(b.length <= 80_000, `pesa ${b.length} bytes`);
 });
 
-test('Desde 601 px, la franja lleva la foto de muchos fans, sin estirarla; en el móvil, el recorte A2', async () => {
+test('Desde 601 px, la franja lleva la foto en color sin estirarla; el móvil conserva su encuadre', async () => {
   const css = await readFile(HOJA, 'utf8');
   const bloque = /\/\* La franja de fans[\s\S]*?\/\* fin franja \*\//.exec(css)?.[0] ?? '';
   const ordenador = /@media \(min-width: 601px\) \{([^@]*?)\n\}/.exec(bloque)?.[1] ?? '';
-  assert.match(ordenador, /\.mi-kme__fans > span \{[^}]*background-image: url\('\/img\/fans\/franja-fans\.webp'\);[^}]*background-size: cover;/, 'la foto nueva, con cover');
-  assert.doesNotMatch(bloque, /franja-fans\.webp'\)[^;]*100% 100%/, 'nunca estirada');
+  assert.match(ordenador, /\.mi-kme__fans > span \{[^}]*background-image: url\('\/img\/fans\/mi-kme-fans-color\.png'\);[^}]*background-size: cover;/, 'la foto nueva, con cover');
+  assert.doesNotMatch(bloque, /mi-kme-fans-color\.png'\)[^;]*100% 100%/, 'nunca estirada');
   assert.match(bloque, /@media \(max-width: 600px\) \{[^@]*\.mi-kme__fans > span \{[^}]*background-position: center 40%;/, 'en el móvil, el recorte de siempre');
 });

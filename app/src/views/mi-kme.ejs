@@ -3,7 +3,7 @@
     desde D091 (E0107), sin los cuatro accesos (sus destinos ya están en la navegación de arriba) y con la
     lupa del avatar. La página, sin recuadro propio. En el orden en que se lee (también con teclado y
     lector de pantalla):
-    1. la identidad: el título, el alias (una sola vez) y, discreta, la fecha de alta, sobre el fondo;
+    1. la identidad: el título; el alias permanece en la cabecera, sin repetirlo aquí;
     2. la imagen de perfil: el avatar (con su lupa) y el sello juntos, cada uno en su tarjeta (sin
        tarjetas vacías);
     3. Mis Kpopis y Mis tesoros (en ese orden desde E0108);
@@ -15,8 +15,6 @@
     pantalla y sin recibir pulsaciones. %>
 <section class="tarjeta mi-kme mi-kme--luz" aria-labelledby="titulo-mi-kme">
   <h1 id="titulo-mi-kme">Mi K-ME</h1>
-  <p class="mi-kme__alias"><span class="solo-lectores">Tu alias: </span><%= cuenta.alias %></p>
-  <p class="mi-kme__alta">Cuenta creada el <time datetime="<%= alta.fechaIso %>"><%= alta.fecha %></time></p>
   <div class="mi-kme__espacio" data-perfil-principal="<%= principal %>">
   <div class="luz-adornos" aria-hidden="true">
     <span class="luz-adornos__tira"></span>

@@ -13,14 +13,14 @@ import { PROPUESTAS, RETIRADAS, porcentajes, esPropuesta } from '../src/catalogo
 
 const leer = (ruta) => readFileSync(new URL(ruta, import.meta.url), 'utf8');
 
-test('FAN EVENTS, retirada con su significado original; K-ME PRINT, con un id nuevo y su nota', () => {
+test('FAN EVENTS, retirada con su significado original; K-ME PRINT explica el encargo sin una nota repetida', () => {
   assert.deepEqual(RETIRADAS.map((p) => [p.id, p.titulo, p.texto]), [['fan-events', 'FAN EVENTS', 'Participa en eventos colectivos, aporta energía al escenario y consigue recuerdos exclusivos.']]);
   assert.match(RETIRADAS[0].motivo, /Mi escenario/);
   assert.equal(esPropuesta('fan-events'), false, 'no se puede votar');
   assert.ok(!PROPUESTAS.some((p) => p.id === 'fan-events'), 'su id no se reutiliza');
   const print = PROPUESTAS.find((p) => p.id === 'kme-print');
-  assert.match(print.nota, /photocards/i, 'deja claro que imprimir y descargar ya se puede');
-  assert.match(print.nota, /recib/i, 'y que lo que se vota es encargarlo y recibirlo');
+  assert.equal(print.texto, 'Encarga productos con tu avatar y tu sello desde K-ME y recíbelos en casa.');
+  assert.equal(print.nota, undefined, 'sin la aclaración adicional que la autora ha retirado');
   assert.notEqual(leer(`../public${print.icono}`), leer('../public/img/tu-decides/tu-decides-fan-events.svg'), 'un icono propio, no el de los eventos');
 });
 

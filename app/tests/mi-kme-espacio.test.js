@@ -111,7 +111,7 @@ test('«Mi K-ME» como «Mi espacio»: primero lo propio y después «TÚ DECIDE
   const posicion = (html, marca) => html.indexOf(marca);
   async function comprobarOrden(html, { avatar, sello }) {
     const marcas = [
-      'id="titulo-mi-kme"', 'class="mi-kme__alias"', 'class="mi-kme__alta"', 'id="titulo-perfil"',
+      'id="titulo-mi-kme"', 'id="titulo-perfil"',
       ...(avatar ? ['id="titulo-avatar-perfil"'] : []), ...(sello ? ['id="titulo-sello-perfil"'] : []),
       // Desde E0108, primero Mis Kpopis y después Mis tesoros (la autora: «primero ha de estar kpopis y
       // luego mis tesoros»).
@@ -120,11 +120,11 @@ test('«Mi K-ME» como «Mi espacio»: primero lo propio y después «TÚ DECIDE
     const posiciones = marcas.map((m) => posicion(html, m));
     for (const [i, p] of posiciones.entries()) assert.ok(p >= 0, `falta ${marcas[i]}`);
     assert.deepEqual([...posiciones].sort((a, b) => a - b), posiciones, `en orden: ${marcas.join(', ')}`);
-    // La identidad: el alias bajo el título, una sola vez y sin tarjeta, y la fecha de alta, discreta.
-    assert.match(identidad(html), new RegExp(`^<h1 id="titulo-mi-kme">Mi K-ME</h1>\\s*<p class="mi-kme__alias"><span class="solo-lectores">Tu alias: </span>${A.alias}</p>\\s*<p class="mi-kme__alta">Cuenta creada el <time datetime="[^"]+">\\d{2}/\\d{2}/\\d{4}</time></p>\\s*$`), 'el título, el alias y la fecha de alta');
-    // Una sola vez en el cuerpo de la página (la cabecera saluda aparte, y el sello puede llevarlo dibujado).
+    // Solo el título en el cuerpo: el alias permanece en la cabecera y se retira la fecha.
+    assert.match(identidad(html), /^<h1 id="titulo-mi-kme">Mi K-ME<\/h1>\s*$/, 'solo el título, sin alias ni fecha repetidos');
+    // El sello puede llevar el alias dibujado; fuera de los SVG no se repite en el cuerpo.
     const cuerpo = (/<main[\s\S]*<\/main>/.exec(html)?.[0] ?? '').replace(/<svg[\s\S]*?<\/svg>/g, '');
-    assert.equal(cuerpo.split(A.alias).length - 1, 1, 'el alias, una sola vez');
+    assert.equal(cuerpo.split(A.alias).length - 1, 0, 'el alias no se repite en el cuerpo');
     assert.doesNotMatch(html, /class="saludo"|<dl class="datos perfil__datos">|<dt>Alias<\/dt>/, 'sin la franja de datos ni el saludo con el alias repetido');
     assert.match(espacio(html), /<div class="mi-kme__mio">[\s\S]*id="mis-kpopis"[\s\S]*id="mis-tesoros"/, 'Kpopis y tesoros, juntos (primero Kpopis)');
     assert.equal((perfil(html).match(/class="perfil__tarjeta"/g) ?? []).length, [avatar, sello].filter(Boolean).length, 'una tarjeta por imagen, sin recuadros vacíos');

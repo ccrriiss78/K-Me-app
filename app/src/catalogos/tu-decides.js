@@ -13,7 +13,6 @@ export const PROPUESTAS = [
   { id: 'my-stage', titulo: 'MY STAGE', texto: 'Crea pequeñas actuaciones musicales con tu avatar y compártelas dentro de K-ME.', icono: '/img/tu-decides/tu-decides-my-stage.svg' },
   {
     id: 'kme-print', titulo: 'K-ME PRINT · Compra integrada', texto: 'Encarga productos con tu avatar y tu sello desde K-ME y recíbelos en casa.',
-    nota: 'Imprimir tus photocards y descargar tus diseños ya se puede, desde Mis avatares y Mis sellos: lo que se vota es encargarlos desde K-ME y recibirlos en casa.',
     icono: '/img/tu-decides/tu-decides-kme-print.svg',
   },
 ];
