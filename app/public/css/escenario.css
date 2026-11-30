@@ -15,14 +15,14 @@
 }
 .etiqueta--hecho { background: var(--kme-tinta); color: #fff; box-shadow: 2px 2px 0 var(--kme-acento); }
 
-/* El cartel: negro, con el título en blanco y el lema en amarillo. */
+/* El cartel: negro, con el lema en amarillo. Desde E0128 (D128) el título de la clase o del encuentro va
+   encima de la tarjeta, con su regla común (identidad.css); el cartel se queda con el lema, grande. */
 .reto-cartel, .reto-tarjeta__cartel {
   position: relative; padding: 1.1rem 1.25rem; background: #000; color: #fff;
   box-shadow: 5px 5px 0 var(--color-rosa-suave);
 }
-.reto-cartel h1 { margin: 0; color: #fff; font-weight: 900; letter-spacing: -.03em; overflow-wrap: anywhere; hyphens: auto; }
 .reto-cartel__lema, .reto-tarjeta__lema { color: #ffd000; }
-.reto-cartel__lema { font-weight: 800; }
+.reto-cartel__lema { margin: 0; font-size: var(--kme-t-seccion); font-weight: 900; letter-spacing: -.02em; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
 
 /* «Mi escenario»: la tarjeta de cada reto (desde D099, cada tema del setlist; su bloque, más abajo). */
 .reto-tarjeta { border: 1px solid var(--kme-tinta); background: #fff; }
@@ -133,8 +133,6 @@
 
 @media (max-width: 600px) {
   .final::before { left: 50%; }
-  .reto-cartel__lema { display: block; }
-  .reto-cartel__punto { display: none; }
   .final { flex-direction: column; text-align: center; }
   .final__kpopis, .final__acciones { justify-content: center; }
 }
@@ -265,8 +263,8 @@
 /* La página del encuentro. */
 .encuentro__cartel { margin-bottom: 1.4rem; }
 /* Con la letra al 200 % en el móvil, el cartel y la tarjeta usan las reglas comunes de las clases (más
-   arriba: menos relleno y el título que se parte antes que cortarse). */
-.encuentro__antetitulo { margin: 0 0 .3rem; color: #fff; font-size: var(--kme-t-etiqueta); font-weight: 900; letter-spacing: .14em; }
+   arriba: menos relleno y el lema que se parte antes que cortarse). El título y «ENCUENTRO DE FANS», encima
+   de la tarjeta desde E0128. */
 .encuentro__regla { font-weight: 700; }
 .encuentro__avisos > .aviso { margin: 0 0 1rem; }
 .encuentro__energia { margin-top: 1.2rem; }

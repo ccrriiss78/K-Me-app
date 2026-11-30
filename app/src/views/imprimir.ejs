@@ -11,12 +11,15 @@
       ejemplo orientativo y el PNG del diseño (public/js/kme-productos.js).
     Sin JavaScript, «Ver» vuelve a pintar la página con lo elegido; imprimir y descargar necesitan JavaScript
     (public/js/imprimir.js). Nada se compra ni se envía. Estilos en /css/imprimir.css. %>
-<section class="tarjeta imprimir" aria-labelledby="titulo-imprimir" data-imprimir>
+<%# El título, con las vueltas, encima de la tarjeta (E0128, D128). %>
+<header class="titulo-pantalla">
   <p class="imprimir__migas"><a class="enlace" href="/studio/avatares">← Mis avatares</a> <span aria-hidden="true">·</span> <a class="enlace" href="/studio/sellos">Mis sellos</a></p>
+  <p class="titulo-pantalla__antetitulo">Mi rincón fan</p>
+  <h1 id="titulo-imprimir">Imprimir y llevar contigo</h1>
+</header>
+<section class="tarjeta imprimir" aria-labelledby="titulo-imprimir" data-imprimir>
   <header class="studio-cabecera">
     <div>
-      <p class="studio-antetitulo">Mi rincón fan</p>
-      <h1 id="titulo-imprimir">Imprimir y llevar contigo</h1>
       <p class="studio-intro">Tus creaciones, en papel y en lo que te quieras llevar.</p>
     </div>
   </header>

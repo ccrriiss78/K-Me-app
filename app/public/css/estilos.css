@@ -542,9 +542,7 @@ h3 { font-size: var(--kme-t-tarjeta); }
 }
 .studio-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
 .studio-antetitulo { font-size: var(--kme-t-etiqueta); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 .6rem; }
-.studio-cabecera h1 { font-size: var(--kme-t-pagina); line-height: 1.1; letter-spacing: -.045em; margin: 0 0 .6rem; }
 .studio-intro { margin: 0; font-size: 1.05rem; }
-.studio-rayitas { display: inline-block; margin-left: .2em; color: var(--color-marca); font-style: italic; letter-spacing: -.14em; }
 .studio-etiqueta { border: 1px solid var(--studio-tinta); padding: .45rem .8rem; background: #f5bfd3; font-weight: 700; transform: rotate(3deg); }
 .studio-volver { display: inline-block; color: inherit; margin-bottom: 1.25rem; min-height: 36px; text-underline-offset: .2em; }
 .sello-studio .boton, .sellos-studio .boton { min-height: 44px; border: 1.5px solid #000; background: #000; color: #fff; font-weight: 750; }

@@ -1,6 +1,9 @@
 <%- include('_cabecera') %>
-<section class="tarjeta" aria-labelledby="titulo-error">
+<%# El título, encima de la tarjeta, como en las demás pantallas (E0128, D128). %>
+<header class="titulo-pantalla">
   <h1 id="titulo-error"><%= titulo %></h1>
+</header>
+<section class="tarjeta" aria-labelledby="titulo-error">
   <p><%= mensaje %></p>
   <p><a class="enlace" href="/">Volver al inicio</a></p>
 </section>

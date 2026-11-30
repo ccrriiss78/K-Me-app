@@ -3,9 +3,12 @@
     acierte o falle, la traducción y para qué sirve (lo decide el servidor, retoService.responder).
     Si falla, la pregunta sigue para volver a probar (regla a). Al acertar todas, el final. %>
 <% const r = locals.resultado; const final = locals.final; %>
-<section class="tarjeta escenario" aria-labelledby="titulo-pregunta">
+<%# El título, con la vuelta a la clase, encima de la tarjeta (E0128, D128). %>
+<header class="titulo-pantalla">
   <p class="escenario__miga"><a class="enlace" href="/escenario/<%= reto.id %>"><%= reto.titulo %> · <%= reto.lema %></a></p>
   <h1 id="titulo-pregunta">Pregunta <%= pregunta.numero %> de <%= reto.preguntas.length %></h1>
+</header>
+<section class="tarjeta escenario" aria-labelledby="titulo-pregunta">
   <% if (!final) { %>
     <p class="progreso">Aciertos: <%= estado.aciertos %> de <%= estado.total %></p>
   <% } %>

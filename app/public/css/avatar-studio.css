@@ -7,14 +7,18 @@
 
 .contenido:has(> .avatar-studio-pagina) { padding-inline: 0; }
 .avatar-studio-pagina { width: 100%; max-width: 1300px; }
+/* El título, encima del editor (E0128, D128), alineado con su contenido: el mismo ancho y el mismo relleno
+   que el editor (que, en pantallas estrechas, va de borde a borde). */
+.avatar-studio-pagina > .titulo-pantalla { max-width: 1300px; margin-inline: auto; padding-inline: 36px; }
+@media (max-width: 1050px) { .avatar-studio-pagina > .titulo-pantalla { padding-inline: 24px; } }
+@media (max-width: 760px) { .avatar-studio-pagina > .titulo-pantalla { padding-inline: 16px; } }
 .avatar-studio { border-radius: 24px; padding-bottom: 24px; display: block; height: auto; min-height: 0; }
 .avatar-studio [hidden] { display: none !important; }
 
-.volver-avatares { margin: 12px 0 0; }
-.volver-avatares a { font-weight: 700; }
-/* «← Volver a tu sello» (D115): solo si vienes de Sello Studio, justo encima de «← Mis avatares». */
-.avatar-studio .volver-sello { margin: 10px 0 0; position: static; float: none; clear: both; display: block; line-height: 1.5; }
-.volver-sello a { font-weight: 800; }
+/* «← Mis avatares» y, si vienes de Sello Studio (D115), «← Volver a tu sello» justo encima: desde E0128,
+   en el bloque del título, encima del editor (cada uno en su fila; identidad.css, «TÍTULOS DE PANTALLA»). */
+.volver-avatares a { color: var(--kme-tinta); font-weight: 700; }
+.volver-sello a { color: var(--kme-tinta); font-weight: 800; }
 
 .guardar-avatar {
   margin: 0 0 24px; padding: 16px 18px;
@@ -115,7 +119,6 @@
 .avatar-studio .site-header .marca img { height: 42px; width: auto; }
 .avatar-studio .site-header .nombre-marca { font-size: 1rem; }
 .avatar-studio .site-header .lema-principal { font-size: 1rem; }
-.avatar-studio .volver-avatares { margin: 7px 0 0; position: static; float: none; clear: both; display: block; line-height: 1.5; }
 .avatar-studio .editor-barra { clear: both; }
 .avatar-studio .photocard[data-lupa] { position: relative; }
 .avatar-studio .avatar-grande { position: relative; }
@@ -125,10 +128,9 @@
 .avatar-studio .photocard > .lupa__ayuda { padding: 5px 7px; background: var(--ui-panel); }
 .avatar-studio .photocard > .lupa__panel { max-width: 100%; min-width: 0; margin-top: 8px; }
 .avatar-studio .photocard .lupa__visor { max-width: 100%; }
-.avatar-studio .presentacion { display: flex; padding: 8px 0 10px; }
-.avatar-studio .titulo-estudio { width: auto; }
-.avatar-studio .titulo-estudio h1 { margin: 0; font-size: var(--kme-t-pagina); }
-.avatar-studio .titulo-estudio .eyebrow { margin: 0 0 3px; }
+/* La presentación de la muestra: en la app, el título va encima del editor (E0128) y la nota del taller
+   no se enseña, así que no ocupa sitio. */
+.avatar-studio .presentacion { display: none; }
 .avatar-studio .intro-derecha { display: none; }
 .avatar-studio .categorias .categoria--k { background: #fffaf7; color: #211e24; }
 .avatar-studio .categorias .categoria--k[aria-pressed="true"] { background: #fce6f0; color: #211e24; }
@@ -145,7 +147,7 @@
 .avatar-studio .editor-impresion .microtitulo { display: none; }
 .avatar-studio .editor-impresion .botones-impresion { grid-template-columns: repeat(3,minmax(0,1fr)); }
 @media (min-width: 961px) {
-  .avatar-studio .editor-barra { display: grid; grid-template-columns: minmax(280px,.65fr) minmax(0,1.35fr); align-items: center; gap: 16px; padding: 7px 0 13px; }
+  .avatar-studio .editor-barra { padding: 13px 0; }
   .avatar-studio .editor-barra .guardar-avatar { margin: 0; }
   .avatar-studio .guardar-avatar__fila { flex-wrap: nowrap; gap: 9px; }
   .avatar-studio .guardar-avatar__fila label { font-size: .85rem; }

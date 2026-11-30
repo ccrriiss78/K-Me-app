@@ -17,8 +17,10 @@
 .nav__alias { max-width: 18ch; overflow-wrap: anywhere; font-size: .85rem; }
 .contenido { min-width: 0; padding: clamp(1rem, 3vw, 2.5rem) 1rem; }
 .tarjeta { border-color: var(--kme-contorno); border-radius: 8px; }
-:is(.tarjeta > h1, .entrada-formulario > h1, .connect__titulo) { font-weight: 900; letter-spacing: -.045em; line-height: 1.15; }
-:is(.tarjeta > h1, .entrada-formulario > h1, .connect__titulo)::after {
+/* El título de «Entrar» y «Crear cuenta». Los de las pantallas interiores, con su regla común al final de
+   esta hoja («TÍTULOS DE PANTALLA», E0128). */
+.entrada-formulario > h1 { font-weight: 900; letter-spacing: -.045em; line-height: 1.15; }
+.entrada-formulario > h1::after {
   content: ''; display: block; width: 70px; height: 8px; margin-top: .55rem;
   background: var(--kme-acento); clip-path: polygon(3% 36%, 93% 0, 100% 31%, 87% 46%, 91% 66%, 16% 100%, 0 79%);
 }
@@ -45,13 +47,9 @@
   padding: clamp(1rem, 3vw, 2.5rem); box-shadow: 5px 5px 0 var(--color-rosa-suave);
 }
 .studio-volver { float: right; font-size: .88rem; font-weight: 800; margin-bottom: .6rem; }
-.studio-cabecera { clear: both; position: relative; align-items: end; margin-bottom: 2rem; padding-bottom: 1.2rem; }
-.studio-cabecera::after {
-  content: ''; position: absolute; bottom: 0; left: 0; width: 140px; height: 9px; background: var(--kme-acento);
-  clip-path: polygon(4% 27%, 84% 0, 100% 30%, 91% 53%, 96% 70%, 10% 100%, 0 77%);
-}
-/* El título de página, del tamaño común (D100: antes, hasta 4,7 rem); conserva su peso y su tracking. */
-.studio-cabecera h1 { font-size: var(--kme-t-pagina); font-weight: 950; letter-spacing: -.055em; line-height: 1.05; }
+/* Desde E0128 (D128) el título va encima de esta cabecera, con la raya fucsia común: la cabecera se queda
+   con su frase (y «Crear un sello» o «Hecho por ti»), sin una segunda raya. */
+.studio-cabecera { clear: both; position: relative; align-items: center; margin-bottom: 2rem; }
 .studio-antetitulo { font-size: var(--kme-t-etiqueta); letter-spacing: .1em; }
 .studio-intro { font-size: 1rem; font-weight: 650; }
 .studio-etiqueta { background: #fff; border: 0; border-bottom: 3px solid var(--kme-acento); transform: none; padding: .3rem 0; font-size: .85rem; }
@@ -156,7 +154,6 @@
 }
 .sellos-studio { background: transparent; border-color: transparent; box-shadow: none; }
 .sellos-studio .studio-cabecera { background: #fff; padding: 1rem 1rem 1.3rem; }
-.sellos-studio .studio-cabecera::after { left: 1rem; }
 .sellos-conteo { display: inline-block; background: #fff; padding: .3rem .6rem; }
 .sellos-lista__elemento { background: #fff; }
 .sellos-vacio { background: #fff; }
@@ -244,7 +241,6 @@
   .sello-editor__opciones { border-left: 0; border-top: 1px solid var(--kme-tinta); padding: 1rem 0 0; }
   .sello-editor__escenario { min-height: 0; padding: 8px 24px 16px; }
   .sello-editor__papel .sello { max-width: 220px; max-height: 320px; }
-  .studio-cabecera h1 { font-size: var(--kme-t-pagina); }
   .studio-cabecera { gap: .8rem; }
   .sello-categorias a { font-size: .85rem; }
   .sello-editor__acciones .boton { flex-basis: 100%; }
@@ -640,16 +636,19 @@
    páginas, con un icono y el material de cada sitio (los que se guardaron en D091):
    - Mi K-ME, blanco; Avatar Studio, tela con costura fucsia; Sello Studio, papel; Connect, pastilla
      blanca; Mi escenario, negro con el canto irisado de la entrada;
-   - la página en la que estás (aria-current), con la esquina doblada en fucsia;
+   - la página en la que estás (aria-current): desde E0128 (D128), las comillas del logo y un halo rosa
+     por fuera del botón (al final de este bloque), en vez de la esquina doblada en fucsia;
    - el icono es una máscara (public/img/menu/), así toma el color del texto.
-   El marcado no cambia: cada pestaña se reconoce por su href. Con el ratón suben un poco; con
-   «prefers-reduced-motion», quietas. El foco, el de toda la app. Va al final de la hoja para que
-   sustituya a las reglas del menú de antes (también las del móvil). */
-.menu { flex-wrap: wrap; align-items: center; gap: .45rem; }
+   Cada pestaña se reconoce por su href (desde E0128, dentro de su <span class="menu__pestana">). Con el
+   ratón suben un poco; con «prefers-reduced-motion», quietas. El foco, el de toda la app. Va al final de
+   la hoja para que sustituya a las reglas del menú de antes (también las del móvil). */
+/* Separación para que el halo y las comillas de la actual no lleguen a las vecinas (también entre filas). */
+.menu { flex-wrap: wrap; align-items: center; gap: .85rem .65rem; }
 /* Con el material, las pestañas son más anchas: hasta 1240 px (antes, 1150) el menú baja a su propia
    fila, a lo ancho, en vez de partirse dentro de la fila del logo. */
 @media (max-width: 1240px) {
-  .cabecera { flex-wrap: wrap; row-gap: .5rem; }
+  /* Con aire para el halo de la pestaña actual, que sobresale por arriba (E0128). */
+  .cabecera { flex-wrap: wrap; row-gap: 1.1rem; }
   .menu { order: 3; width: 100%; margin-right: 0; }
 }
 .menu a {
@@ -673,18 +672,37 @@
   content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 12px; border-radius: 0 7px 7px 0;
   border-left: 1px dashed rgb(255 255 255 / .65); background: url('/img/mi-kme-luz/lamina-irisada.webp') center / cover;
 }
-/* La página en la que estás: la esquina doblada en fucsia (una capa más sobre el material). */
-.menu a[aria-current="page"] { background: linear-gradient(135deg, transparent calc(100% - 14px), var(--kme-acento) calc(100% - 14px)), var(--material); color: var(--kme-tinta); padding-right: 1.15rem; }
+/* La página en la que estás: el botón, con su material de siempre (no el rosa de estilos.css); el indicador
+   va fuera, en su <span> (al final del bloque). */
+.menu a[aria-current="page"] { background: var(--material); color: var(--kme-tinta); }
 .menu a[href="/escenario"][aria-current="page"] { color: #fff; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .menu a:hover { transform: translateY(-1px); box-shadow: 0 3px 0 rgb(0 0 0 / .16), 0 6px 12px rgb(232 52 117 / .16); }
 }
+/* La pestaña de la página actual (E0128, D128): las comillas fucsias del logo a los lados (sus trazos tal
+   cual, recortados en public/img/menu/comilla-izquierda.svg y comilla-derecha.svg) y un halo rosa que
+   sobresale del botón, en degradado y con el borde suavizado. Se dibuja en el <span> de la pestaña y lo
+   gobierna aria-current: el botón conserva su material, su icono y sus adornos (::before y ::after).
+   Sin textos ni ticks, y quieto. El foco del teclado, con el anillo oscuro: distinto del halo rosa. */
+.menu__pestana { position: relative; display: inline-flex; }
+.menu__pestana:has(> a[aria-current="page"]) { padding-inline: 1.3rem; isolation: isolate; }
+.menu__pestana:has(> a[aria-current="page"])::before {
+  content: ""; position: absolute; inset: -9px -3px; z-index: -1; border-radius: 17px; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, rgb(245 191 211 / .92) 0%, rgb(245 191 211 / .68) 55%, rgb(253 236 239 / .25) 85%, rgb(253 236 239 / 0) 100%);
+  box-shadow: 0 0 16px rgb(232 52 117 / .27);
+}
+.menu__pestana:has(> a[aria-current="page"])::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: url('/img/menu/comilla-izquierda.svg') left .15rem center / .95rem auto no-repeat, url('/img/menu/comilla-derecha.svg') right .15rem center / .95rem auto no-repeat;
+}
+.menu__pestana:has(> a[aria-current="page"]) > a:focus-visible { outline-color: var(--kme-tinta); }
 @media (max-width: 600px) {
-  .menu { justify-content: center; gap: .4rem; }
+  .menu { justify-content: center; gap: .85rem .45rem; }
   .menu a { padding: .38rem .6rem; font-size: .8rem; gap: .3rem; }
   .menu a::before { width: 15px; height: 15px; }
   .menu a[href="/escenario"] { padding-right: 1.3rem; }
-  .menu a[aria-current="page"] { padding-right: .95rem; }
+  .menu__pestana:has(> a[aria-current="page"]) { padding-inline: 1.1rem; }
+  .menu__pestana:has(> a[aria-current="page"])::after { background-size: .8rem auto, .8rem auto; }
 }
 /* En el ordenador (y la tableta), primero el alias y después la imagen de perfil (D096). En el móvil,
    como estaba. Solo cambia el orden en pantalla: el alias no se enfoca, así que el orden del teclado
@@ -722,3 +740,41 @@
   .mi-kme__fans > span { background-image: url('/img/fans/mi-kme-fans-color.png'); background-position: center top; background-size: cover; }
 }
 /* fin franja */
+
+/* TÍTULOS DE PANTALLA (E0128, D128; encargo de la autora del 30/11, «Todos encima»). En todas las pantallas
+   interiores, el título va debajo de la navegación y antes del contenido o de la foto de cabecera, sobre el
+   fondo de la página (nunca sobre una foto, un cartel o una tarjeta), alineado a la izquierda con lo que
+   tiene debajo y con el mismo aire por encima y por debajo. Su bloque (<header class="titulo-pantalla">)
+   reúne, por este orden, los enlaces de vuelta, el antetítulo y el h1; en Mi K-ME el h1 va solo.
+   - Una sola regla para todos los h1 interiores: la letra, el tamaño, el color y la raya fucsia de Mi K-ME.
+     «Entrar» y «Crear cuenta» (.contenido--entrada) conservan su composición.
+   - Sin coordenadas ni alturas fijas: crece con el texto; con la letra grande, las palabras se parten. */
+:root { --kme-aire-titulo: clamp(1.25rem, 3vw, 2.5rem); }
+.contenido:not(.contenido--entrada) { padding-top: var(--kme-aire-titulo); }
+.contenido:not(.contenido--entrada) h1 {
+  margin: 0 0 var(--kme-aire-titulo); color: var(--kme-tinta); text-align: start;
+  font-size: var(--kme-t-pagina); font-weight: 900; letter-spacing: -.045em; line-height: 1.1; overflow-wrap: break-word;
+}
+.contenido:not(.contenido--entrada) h1::after {
+  content: ''; display: block; width: 70px; height: 8px; margin-top: .55rem;
+  background: var(--kme-acento); clip-path: polygon(3% 36%, 93% 0, 100% 31%, 87% 46%, 91% 66%, 16% 100%, 0 79%);
+}
+/* El bloque: cada parte en su fila (los enlaces de vuelta, el antetítulo, el título y, en Connect, su lema). */
+.contenido .titulo-pantalla { display: grid; justify-items: start; align-content: center; gap: .5rem; min-width: 0; margin: 0 0 var(--kme-aire-titulo); }
+.contenido .titulo-pantalla > * { margin: 0; }
+.contenido:not(.contenido--entrada) .titulo-pantalla > h1 { margin: 0; }
+/* Lo que va debajo empieza justo tras el aire del título, sin sumar su propio margen. */
+:is(.contenido .titulo-pantalla, .contenido:not(.contenido--entrada) h1) + * { margin-top: 0; }
+.titulo-pantalla__antetitulo { color: var(--kme-tinta); font-size: var(--kme-t-etiqueta); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+/* Encima de una tarjeta (Imprimir, las clases y los encuentros, los errores…): el título va fuera, con el
+   ancho de la tarjeta que tiene debajo, para empezar en su mismo borde izquierdo. */
+.contenido:has(> .titulo-pantalla) { flex-direction: column; align-items: center; justify-content: flex-start; }
+.contenido > .titulo-pantalla { width: 100%; max-width: 420px; }
+.titulo-pantalla:has(+ .tarjeta.escenario) { max-width: 760px; }
+.titulo-pantalla:has(+ .tarjeta.escenario.encuentro--sala) { max-width: 1180px; }
+.titulo-pantalla:has(+ .tarjeta.imprimir) { max-width: 1100px; }
+.titulo-pantalla:has(+ .sello-studio) { max-width: 1280px; }
+@media (max-width: 22em) {
+  .contenido:not(.contenido--entrada) h1 { overflow-wrap: anywhere; hyphens: auto; }
+}
+/* fin títulos */

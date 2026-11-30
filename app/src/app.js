@@ -9,6 +9,7 @@ import { crearMiddlewareSesion } from './middleware/sesion.js';
 import { tokenCsrf } from './middleware/csrf.js';
 import { cargarPerfil } from './middleware/perfil.js';
 import { cargarKpopis } from './middleware/kpopis.js';
+import { seccionDeRuta } from './services/navegacion.js';
 import { rutas } from './routes/index.js';
 
 const raiz = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -48,10 +49,12 @@ export function crearApp() {
   app.use(tokenCsrf);
   // Alias de quien tiene la sesión abierta, para la cabecera. Se llama aliasSesion (no alias)
   // para que no lo tape el alias escrito en el formulario de /entrar (T017).
-  // rutaActual: para marcar en el menú la página en la que estás.
+  // rutaActual: la página en la que estás. seccionActual: la pestaña del menú que la señala (una sola;
+  // E0128, D128), calculada en services/navegacion.js.
   app.use((req, res, next) => {
     res.locals.aliasSesion = req.session.alias ?? null;
     res.locals.rutaActual = req.path;
+    res.locals.seccionActual = seccionDeRuta(req.path, req.query);
     next();
   });
   // Imagen de perfil de quien tiene la sesión, para la cabecera y las listas (D044, D055).

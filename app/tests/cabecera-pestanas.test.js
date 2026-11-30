@@ -6,9 +6,11 @@
 // - El marcado del menú no cambia (otros tests lo exigen exacto): el icono y el material de cada pestaña
 //   salen de la hoja, por su href. Los iconos, archivos propios de una tinta en public/img/menu/.
 // - Materiales (los guardados de D091): Mi K-ME blanco, Avatar Studio tela con costura, Sello Studio
-//   papel, Connect pastilla blanca y Mi escenario negro con canto irisado. La página en la que estás,
-//   con la esquina doblada en fucsia. En pantallas estrechas, en varias filas.
-// - Con el ratón suben un poco; con «prefers-reduced-motion», quietas. El foco, el de siempre.
+//   papel, Connect pastilla blanca y Mi escenario negro con canto irisado. En pantallas estrechas, en
+//   varias filas. La página en la que estás: desde E0128 (D128), con las comillas del logo y un halo por
+//   fuera (tests/pestana-actual.test.js), sin la esquina doblada en fucsia de antes; el botón, con su material.
+// - Con el ratón suben un poco; con «prefers-reduced-motion», quietas. El foco, el de siempre; en la
+//   pestaña actual, el anillo es oscuro, para distinguirlo del halo rosa (E0128).
 // No necesitan base de datos.  Desde app/:  npm test
 
 import { test } from 'node:test';
@@ -42,7 +44,7 @@ test('Cada pestaña lleva su icono, un archivo local de una tinta, seguro y lige
   assert.match(b, /\.menu a::before \{[^}]*-webkit-mask: var\(--icono\) center \/ contain no-repeat;[^}]*mask: var\(--icono\) center \/ contain no-repeat;/);
 });
 
-test('Los materiales de cada pestaña y la esquina fucsia de la página actual', async () => {
+test('Los materiales de cada pestaña; la de la página actual conserva el suyo, sin la esquina fucsia de antes', async () => {
   const b = await bloque();
   assert.match(b, /\.menu a\[href="\/studio\/avatares"\] \{[^}]*--material: url\('\/img\/mi-kme-luz\/tela-algodon\.webp'\)/, 'Avatar Studio: tela');
   assert.match(b, /\.menu a\[href="\/studio\/avatares"\]::after \{[^}]*border: 1\.5px dashed var\(--kme-acento\);/, 'con costura fucsia');
@@ -50,7 +52,8 @@ test('Los materiales de cada pestaña y la esquina fucsia de la página actual',
   assert.match(b, /\.menu a\[href="\/connect"\] \{[^}]*border-radius: 999px;/, 'Connect: pastilla');
   assert.match(b, /\.menu a\[href="\/escenario"\] \{[^}]*--material: #181818; color: #fff;/, 'Mi escenario: negro, texto blanco');
   assert.match(b, /\.menu a\[href="\/escenario"\]::after \{[^}]*url\('\/img\/mi-kme-luz\/lamina-irisada\.webp'\)/, 'con el canto irisado');
-  assert.match(b, /\.menu a\[aria-current="page"\] \{[^}]*linear-gradient\(135deg, transparent calc\(100% - 14px\), var\(--kme-acento\) calc\(100% - 14px\)\), var\(--material\)/, 'la página actual: la esquina fucsia');
+  assert.match(b, /\.menu a\[aria-current="page"\] \{ background: var\(--material\); color: var\(--kme-tinta\); \}/, 'la página actual: su material de siempre (no el rosa de estilos.css)');
+  assert.doesNotMatch(b, /linear-gradient\(135deg, transparent calc\(100% - 14px\)/, 'sin la esquina fucsia (E0128: ahora, comillas y halo)');
   assert.match(b, /\.menu a\[href="\/escenario"\]\[aria-current="page"\] \{ color: #fff; \}/, 'en Mi escenario, el texto sigue blanco');
   assert.match(b, /\.menu \{[^}]*flex-wrap: wrap;/, 'en pantallas estrechas, varias filas');
 });
@@ -60,7 +63,10 @@ test('Las pestañas solo se mueven con el ratón y sin «prefers-reduced-motion�
   const fuera = b.replace(/@media \(hover: hover\) and \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\n\}/g, '');
   assert.doesNotMatch(fuera, /transform:\s*(?!none)/, 'quietas fuera de la consulta');
   assert.match(b, /@media \(hover: hover\) and \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\.menu a:hover \{[^}]*transform: translateY\(-1px\)/, 'con el ratón, suben un poco');
-  assert.doesNotMatch(b, /outline|animation|@keyframes/, 'sin tocar el foco y sin animaciones');
+  // El foco, el de toda la app; solo en la pestaña actual cambia el color del anillo (E0128).
+  const FOCO_ACTUAL = '.menu__pestana:has(> a[aria-current="page"]) > a:focus-visible { outline-color: var(--kme-tinta); }';
+  assert.ok(b.includes(FOCO_ACTUAL), 'en la pestaña actual, el anillo oscuro');
+  assert.doesNotMatch(b.replace(FOCO_ACTUAL, ''), /outline|animation|@keyframes/, 'nada más del foco y sin animaciones');
 });
 
 test('En el ordenador, el alias va antes de la imagen de perfil', async () => {

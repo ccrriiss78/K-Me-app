@@ -1,8 +1,12 @@
 <%- include('_cabecera') %>
 <section class="tarjeta sellos-studio" aria-labelledby="titulo-sellos">
+  <%# El título, encima de la tarjeta de cabecera (E0128, D128); la tarjeta se queda con la frase y «Crear». %>
+  <header class="titulo-pantalla">
+    <p class="titulo-pantalla__antetitulo">Mi rincón fan · Sello Studio</p>
+    <h1 id="titulo-sellos">Mis sellos</h1>
+  </header>
   <header class="studio-cabecera">
-    <div><p class="studio-antetitulo">Mi rincón fan · Sello Studio</p>
-      <h1 id="titulo-sellos">Mis sellos<span class="studio-rayitas" aria-hidden="true">//</span></h1>
+    <div>
       <p class="studio-intro">Pequeñas creaciones que hablan de ti.</p>
     </div>
     <% if (sellos.length < maximo) { %><a class="boton studio-crear" href="/studio/sellos/nuevo">Crear un sello <span aria-hidden="true">＋</span></a><% } %>

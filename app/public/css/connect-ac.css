@@ -47,7 +47,8 @@
 }
 
 /* 2. La cabecera y el iniciador */
-.connect--ac .connect__cabeza { margin-bottom: 0; padding-bottom: .25rem; border-bottom: 0; }
+/* El aire de debajo, el común de los títulos (identidad.css, «TÍTULOS DE PANTALLA», E0128). */
+.connect--ac .connect__cabeza { padding-bottom: 0; border-bottom: 0; }
 .connect--ac .connect__titulo { font-size: var(--kme-t-pagina); }
 .connect--ac .connect__subtitulo { margin: .35rem 0 0; font-size: 1.2rem; font-style: italic; font-weight: 650; color: #2b2530; }
 .iniciador {

@@ -11,14 +11,18 @@ const VISTAS = {
   'la muestra (kme-muestras.html)': readFileSync(new URL('../../editor-avatar/editor-avatar/kme-muestras.html', import.meta.url), 'utf8'),
 };
 
+// Desde E0128 (D128), el título del editor va encima del editor, con su bloque común («titulo-pantalla»):
+// «← Mis avatares» sigue en su propia línea, encima de «K-ME / AVATAR STUDIO» y del título.
 test('«← Mis avatares» va en su propia línea, encima del título, sin montarse sobre «K-ME / AVATAR STUDIO» (captura de la autora, E0115)', () => {
-  const css = readFileSync(new URL('../public/css/avatar-studio.css', import.meta.url), 'utf8');
-  const regla = /\.avatar-studio \.volver-avatares \{([^}]*)\}/.exec(css)?.[1] ?? '';
-  assert.match(regla, /position:\s*static/, 'en el flujo de la página, no flotando ni colocado encima');
-  assert.match(regla, /float:\s*none/);
-  assert.match(regla, /clear:\s*both/);
-  assert.match(regla, /display:\s*block/);
-  assert.match(VISTAS['la app (avatar-editor.ejs)'], /<p class="volver-avatares"><a href="\/studio\/avatares">← Mis avatares<\/a><\/p>/);
+  const css = readFileSync(new URL('../public/css/identidad.css', import.meta.url), 'utf8');
+  const regla = /\.titulo-pantalla \{([^}]*)\}/.exec(css)?.[1] ?? '';
+  assert.match(regla, /display:\s*grid/, 'cada parte del bloque del título, en su propia fila, en el flujo de la página');
+  assert.doesNotMatch(regla, /position:\s*(absolute|fixed)|float/, 'nada flotando ni colocado encima');
+  const app = VISTAS['la app (avatar-editor.ejs)'];
+  const bloque = /<header class="titulo-pantalla">([\s\S]*?)<\/header>/.exec(app)?.[1] ?? '';
+  const orden = ['<p class="volver-avatares"><a href="/studio/avatares">← Mis avatares</a></p>', 'K-ME / AVATAR STUDIO', '<h1>Hazlo <span>muy tú.</span></h1>'].map((t) => bloque.indexOf(t));
+  assert.ok(orden.every((i) => i >= 0), 'los tres, en el bloque del título');
+  assert.deepEqual([...orden].sort((a, b) => a - b), orden, 'en este orden: la vuelta, el antetítulo y el título');
 });
 
 test('El editor ya no dice «Vista al instante»; «DALE TU TOQUE» sigue', () => {

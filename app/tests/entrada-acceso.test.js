@@ -11,10 +11,12 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const leer = (ruta) => readFileSync(new URL(ruta, import.meta.url));
 const ENTRADA = '../public/img/entrada/';
+// El PNG original solo se guarda como fuente: fuera de public/, para que la app no lo sirva (E0128).
+const ORIGINAL = '../assets/entrada/fondo-concierto.png';
 const sinComentarios = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
 
 // Ancho y alto de un WebP (con trozo VP8X, VP8 con pérdida o VP8L sin pérdida).
@@ -28,8 +30,9 @@ function medidasWebp(b) {
   throw new Error(`WebP desconocido: ${trozo}`);
 }
 
-test('el fondo: el PNG original tal cual (fuente) y dos WebP para servir, sin ampliar y ligeros', () => {
-  const png = leer(`${ENTRADA}fondo-concierto.png`);
+test('el fondo: el PNG original tal cual (fuente, fuera de public/) y dos WebP para servir, sin ampliar y ligeros', () => {
+  assert.equal(existsSync(new URL(`${ENTRADA}fondo-concierto.png`, import.meta.url)), false, 'el original no está entre lo que se sirve');
+  const png = leer(ORIGINAL);
   assert.equal(crypto.createHash('sha256').update(png).digest('hex'), '93b85dc2ec91febf59fb5102d71229e0a47f164b26de3dad3fc5dd5b14b97562', 'el PNG de la entrega V2, sin recomprimir');
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1536, 1024]);
   const escritorio = leer(`${ENTRADA}fondo-concierto-desktop.webp`);
@@ -97,6 +100,12 @@ test('Entrar en K-ME (pantalla definitiva)', { skip: !hayConfiguracion() && 'fal
       assert.equal(res.status, 200, nombre);
       assert.equal(res.headers.get('content-type'), 'image/webp', nombre);
       assert.match(res.headers.get('cache-control') ?? '', /max-age=604800/, `${nombre}: caché de 7 días`);
+      await res.arrayBuffer();
+    }
+    // El original (en app/assets/) no se puede pedir desde el navegador.
+    for (const ruta of ['/img/entrada/fondo-concierto.png', '/assets/entrada/fondo-concierto.png']) {
+      const res = await fetch(base + ruta);
+      assert.equal(res.status, 404, `${ruta}: no se sirve`);
       await res.arrayBuffer();
     }
   });

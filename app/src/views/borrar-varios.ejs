@@ -6,8 +6,11 @@
   Se confirman exactamente los ids que se enseñan: si mientras tanto se crea otro, no se borra.
 -%>
 <% const cuantos = lista.length === 1 ? `1 ${singular}` : `${lista.length} ${plural}`; -%>
-<section class="tarjeta borrar-confirmar" aria-labelledby="titulo-borrar">
+<%# El título, encima de la tarjeta, como en las demás pantallas (E0128, D128). %>
+<header class="titulo-pantalla">
   <h1 id="titulo-borrar"><%= titulo %></h1>
+</header>
+<section class="tarjeta borrar-confirmar" aria-labelledby="titulo-borrar">
   <p>Se borrarán para siempre <strong><%= cuantos %></strong>:</p>
   <ul class="borrar-confirmar__lista">
     <% lista.forEach((e) => { %><li><%= e.nombre %></li><% }) %>

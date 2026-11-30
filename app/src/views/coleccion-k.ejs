@@ -5,12 +5,16 @@
 <section class="tarjeta coleccion-k" aria-labelledby="titulo-coleccion">
   <%# Si vienes del editor (T068), «Volver a tu avatar»; «volver» ya viene comprobado del controlador. %>
   <% const volver = locals.volver; %>
-  <p class="escenario__miga"><% if (volver) { %><a class="enlace" href="<%= volver %>">← Volver a tu avatar</a><% } else { %><a class="enlace" href="/studio/avatares">← K-ME Studio</a><% } %></p>
-  <header class="kme-cabecera coleccion-k__cabecera">
-    <p class="kme-antetitulo">ELIGE TU PRÓXIMO LOOK</p>
+  <%# El título, con la vuelta, encima de la hoja de colección (E0128, D128); la hoja, con su canto irisado,
+      se queda con la frase que presenta el catálogo. %>
+  <header class="titulo-pantalla">
+    <p class="escenario__miga"><% if (volver) { %><a class="enlace" href="<%= volver %>">← Volver a tu avatar</a><% } else { %><a class="enlace" href="/studio/avatares">← K-ME Studio</a><% } %></p>
+    <p class="titulo-pantalla__antetitulo">ELIGE TU PRÓXIMO LOOK</p>
     <h1 id="titulo-coleccion">Colección <span class="marca-k"><span class="marca-k__comilla" aria-hidden="true">«</span>K<span class="marca-k__comilla" aria-hidden="true">»</span></span></h1>
   </header>
-  <p>Piezas especiales que se canjean con Kpopis. Mira cómo quedan antes de canjear: la vista previa no gasta nada.</p>
+  <header class="kme-cabecera coleccion-k__cabecera">
+    <p>Piezas especiales que se canjean con Kpopis. Mira cómo quedan antes de canjear: la vista previa no gasta nada.</p>
+  </header>
   <p class="coleccion-k__saldo"><img src="<%= iconoKpopi %>" alt="" width="24" height="24"> Tienes <%= saldo %></p>
   <% if (mensaje) { %><p class="aviso aviso--ok" role="status"><%= mensaje %></p><% } %>
   <% if (error) { %><p class="aviso aviso--error" role="alert"><%= error %></p><% } %>

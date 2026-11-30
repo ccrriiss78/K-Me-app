@@ -1,9 +1,13 @@
 <%- include('_cabecera') %>
-<section class="tarjeta sello-studio" aria-labelledby="titulo-sello">
+<%# El título, con la vuelta a «Mis sellos», encima de la tarjeta del editor (E0128, D128). %>
+<header class="titulo-pantalla">
   <a class="studio-volver" href="/studio/sellos">← Mis sellos</a>
+  <p class="titulo-pantalla__antetitulo">Mi rincón fan</p>
+  <h1 id="titulo-sello">Sello Studio</h1>
+</header>
+<section class="tarjeta sello-studio" aria-labelledby="titulo-sello">
   <header class="studio-cabecera">
-    <div><p class="studio-antetitulo">Mi rincón fan</p><h1 id="titulo-sello">Sello Studio<span class="studio-rayitas" aria-hidden="true">//</span></h1>
-      <p class="studio-intro">Tu palabra. Tu forma de sentirla.</p></div>
+    <div><p class="studio-intro">Tu palabra. Tu forma de sentirla.</p></div>
     <span class="studio-etiqueta">Hecho por ti <span aria-hidden="true">✦</span></span>
   </header>
   <% if (guardado) { %><p class="aviso aviso--ok" role="status">Sello guardado.</p><% } %>

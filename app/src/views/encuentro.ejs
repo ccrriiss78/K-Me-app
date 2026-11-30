@@ -30,11 +30,15 @@
     : 'se recoge al llegar a la meta';
   const conv = locals.encuentro.conv ?? null; // la sala (D118), solo con actuaciones
 %>
-<section class="tarjeta escenario encuentro<%= e.alcanzada ? ' encuentro--encendido' : '' %><%= conv ? ' encuentro--sala' : '' %>" aria-labelledby="titulo-encuentro" data-encuentro="<%= ruta %>" data-estado="<%= JSON.stringify(estadoPublico) %>">
+<%# El título, con la vuelta, encima de la tarjeta (E0128, D128); el cartel negro se queda con el lema. %>
+<header class="titulo-pantalla">
   <p class="escenario__miga"><a class="enlace" href="/escenario">Mi escenario</a></p>
+  <p class="titulo-pantalla__antetitulo">ENCUENTRO DE FANS</p>
+  <h1 id="titulo-encuentro"><%= e.nombre %></h1>
+</header>
+<section class="tarjeta escenario encuentro<%= e.alcanzada ? ' encuentro--encendido' : '' %><%= conv ? ' encuentro--sala' : '' %>" aria-labelledby="titulo-encuentro" data-encuentro="<%= ruta %>" data-estado="<%= JSON.stringify(estadoPublico) %>">
   <div class="reto-cartel encuentro__cartel">
-    <p class="encuentro__antetitulo">ENCUENTRO DE FANS</p>
-    <h1 id="titulo-encuentro"><%= e.nombre %> <span class="reto-cartel__lema"><span class="reto-cartel__punto" aria-hidden="true">· </span><%= e.lema %></span></h1>
+    <p class="reto-cartel__lema"><%= e.lema %></p>
   </div>
   <%# Sin sala, la explicación de los apoyos va arriba, como siempre; con sala, junto a los apoyos. %>
   <% if (!conv) { %>

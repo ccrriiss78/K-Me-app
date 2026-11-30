@@ -18,10 +18,10 @@
   content: ''; position: absolute; inset: 0; z-index: -1;
   background: url('/img/mis-avatares/material-unificado.png') 50% 47% / cover no-repeat;
 }
+/* Desde E0128 (D128) el título y el antetítulo van encima de la foto (nunca sobre ella): la foto se queda
+   con el lema, centrado en alto en su zona despejada. */
+.mis-avatares__cabecera { display: flex; align-items: center; }
 .mis-avatares__cabecera-texto { max-width: 52%; }
-.mis-avatares__antetitulo { margin: 0 0 .75rem; font-size: var(--kme-t-etiqueta); font-weight: 800; letter-spacing: .15em; }
-.mis-avatares__cabecera h1 { margin: 0 0 .8rem; font-weight: 900; letter-spacing: -.045em; line-height: 1.05; }
-.mis-avatares__subrayado { background: linear-gradient(transparent 83%, #f3b7cd 83%); }
 .mis-avatares__lema { margin: 0; color: #4f414a; }
 
 .mis-avatares > .aviso { margin: 1rem 0 0; }
@@ -197,7 +197,6 @@ a.mis-avatares__gestionar { display: inline-flex; align-items: center; }
    columna; las palabras largas se parten. */
 @media (max-width: 22em) {
   .mis-avatares__cabecera { padding: 1.1rem .8rem; }
-  .mis-avatares__cabecera h1 { overflow-wrap: anywhere; hyphens: auto; }
   .mis-avatares__selector select { flex-basis: 100%; min-width: 0; }
   .mis-avatares__duplicar { grid-template-columns: minmax(0, 1fr); }
   .mis-avatares__escenario { min-height: 260px; padding: .5rem; }

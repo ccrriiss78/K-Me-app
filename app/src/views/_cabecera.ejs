@@ -24,13 +24,16 @@
       <img src="/img/logo-kme.svg" alt="K-ME" width="28" height="40">
     </a>
     <% if (aliasSesion) { %>
-      <%# Menú principal: aria-current marca la página en la que estás. %>
+      <%# Menú principal: aria-current marca la pestaña de la página en la que estás, y solo esa
+          (seccionActual, de services/navegacion.js; E0128, D128). Cada pestaña va en un <span>: ahí se
+          dibujan las comillas y el halo de la actual, sin tocar los adornos del botón. %>
+      <% const seccion = locals.seccionActual ?? null; %>
       <nav class="menu" aria-label="Principal">
-        <a href="/mi-kme"<% if (locals.rutaActual === '/mi-kme') { %> aria-current="page"<% } %>>Mi K-ME</a>
-        <a href="/studio/avatares"<% if ((locals.rutaActual || '').startsWith('/studio/avatares')) { %> aria-current="page"<% } %>>Avatar Studio</a>
-        <a href="/studio/sellos"<% if ((locals.rutaActual || '').startsWith('/studio/sellos')) { %> aria-current="page"<% } %>>Sello Studio</a>
-        <a href="/connect"<% if (locals.rutaActual === '/connect') { %> aria-current="page"<% } %>>Connect</a>
-        <a href="/escenario"<% if ((locals.rutaActual || '').startsWith('/escenario')) { %> aria-current="page"<% } %>>Mi escenario</a>
+        <span class="menu__pestana"><a href="/mi-kme"<% if (seccion === 'mi-kme') { %> aria-current="page"<% } %>>Mi K-ME</a></span>
+        <span class="menu__pestana"><a href="/studio/avatares"<% if (seccion === 'avatares') { %> aria-current="page"<% } %>>Avatar Studio</a></span>
+        <span class="menu__pestana"><a href="/studio/sellos"<% if (seccion === 'sellos') { %> aria-current="page"<% } %>>Sello Studio</a></span>
+        <span class="menu__pestana"><a href="/connect"<% if (seccion === 'connect') { %> aria-current="page"<% } %>>Connect</a></span>
+        <span class="menu__pestana"><a href="/escenario"<% if (seccion === 'escenario') { %> aria-current="page"<% } %>>Mi escenario</a></span>
       </nav>
       <nav class="nav" aria-label="Sesión">
         <%# Foto de perfil (D044; zona propia desde E0077, a petición de la autora): la cara del avatar

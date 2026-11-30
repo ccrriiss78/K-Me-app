@@ -273,6 +273,18 @@ Sin sesión (pulsa «Salir» si estás dentro), en http://localhost:3000/entrar.
 - [ ] **En el móvil (y con la letra al máximo):** todo en una columna (logo, título, campos, «Entrar», registro y el lema al final), sin salirse de lado. En el móvil no sale el bolso.
 - [ ] **El pie** ya no dice «K-ME · fase 1 · cuentas ficticias de prueba» en ninguna página.
 
+## 8m. La pestaña actual y los títulos (T080, desde E0128)
+
+Con tu cuenta, en el ordenador y en el móvil.
+
+- [ ] **La pestaña de la pantalla en la que estás:** a los lados, las comillas fucsias del logo, y alrededor, un halo rosa que sobresale del botón. El botón conserva su material: Mi K-ME blanco, Avatar Studio con tela y costura, Sello Studio con papel, Connect redondo y Mi escenario negro con su canto irisado. Ya no hay esquina fucsia doblada. Pruébalo en las cinco.
+- [ ] **Las pantallas de dentro marcan su pestaña:** el editor de avatar y Colección «K» marcan Avatar Studio; el editor del sello, Sello Studio; las clases y los encuentros, Mi escenario. «Imprimir y llevar contigo» marca Avatar Studio desde «Mis avatares» y Sello Studio desde «Mis sellos». Nunca hay dos marcadas.
+- [ ] **El halo y las comillas no tocan nada:** ni las otras pestañas ni la imagen de perfil, también con la ventana estrecha (el menú baja a su fila) y en el móvil.
+- [ ] **Con el teclado:** al llegar con Tab a la pestaña actual, sale un anillo oscuro alrededor del botón, distinto del halo rosa.
+- [ ] **Los títulos:** en Mi K-ME, Mis avatares, el editor de avatar, Mis sellos, el editor del sello, Colección «K», Imprimir, Connect, Mi escenario, una clase de HANGUL LIVE, una pregunta y los dos encuentros, el título va debajo de la navegación, a la izquierda, con la misma letra y la misma raya fucsia, y con el mismo aire arriba y abajo. Nunca encima de una foto, del cartel negro o dentro de una tarjeta.
+- [ ] **Lo que se queda debajo:** la foto de Mis avatares y la de Mi escenario, con su frase; el cartel negro de las clases, con su lema en amarillo; el editor de avatar, igual por dentro (paneles y tamaño del avatar).
+- [ ] **En el móvil y con la letra al máximo:** los títulos largos se parten sin salirse de lado.
+
 ## 9. Teclado y contraste (T030)
 
 - [ ] Recorre con Tab «Entrar», el editor y Connect: siempre se ve dónde estás (el foco).

@@ -44,7 +44,9 @@ function navegador() {
 async function entrar(c) { const n = navegador(); assert.equal((await n.enviar('/entrar', { usuario: c.usuario, password })).estado, 302); return n; }
 const texto = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ').replace(/&#34;|&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
 // Solo el encuentro (sin la cabecera de la app, que enseña el saldo de Kpopis).
-const delEncuentro = (html) => /<section class="tarjeta escenario encuentro[\s\S]*<\/section>/.exec(html)?.[0] ?? '';
+// La página del encuentro: desde E0128 (D128), su título va encima de la tarjeta, en su bloque
+// (<header class="titulo-pantalla">); se lee con ella.
+const delEncuentro = (html) => /<header class="titulo-pantalla">[\s\S]*?<\/header>\s*<section class="tarjeta escenario encuentro[\s\S]*<\/section>/.exec(html)?.[0] ?? '';
 const aportar = (nav, id, accion) => nav.enviar(`${pagina(id)}/aportar`, { accion });
 const cuantas = async (idEncuentro, ids) => (await consulta('SELECT count(*)::int AS n FROM encuentro_aportaciones WHERE id_encuentro = $1 AND id_usuario = ANY($2)', [idEncuentro, ids])).rows[0].n;
 const saldo = async (id) => (await consulta('SELECT COALESCE(SUM(cantidad),0)::int AS n FROM kpopis_movimientos WHERE id_usuario = $1', [id])).rows[0].n;

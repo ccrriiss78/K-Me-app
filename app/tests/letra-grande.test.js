@@ -35,15 +35,23 @@ test('2.1 Con la letra grande, el número va encima del título y el título tie
   assert.match(grande, /\.setlist__tema \.reto-tarjeta__titulo,\s*\.setlist__tema \.reto-tarjeta__lema\s*\{[^}]*grid-column:\s*1/);
 });
 
-test('2.2 La cabecera de Mi escenario no recorta: crece con su título, que puede partirse; con la letra grande, más sitio', () => {
+// Desde E0128 (D128) los títulos ya no van dentro de la foto de Mi escenario ni del cartel de las clases:
+// su regla es la común de identidad.css («TÍTULOS DE PANTALLA»), que con la letra grande los parte.
+const IDENTIDAD = leer('../public/css/identidad.css');
+const TITULOS = IDENTIDAD.slice(IDENTIDAD.indexOf('/* TÍTULOS DE PANTALLA'), IDENTIDAD.indexOf('/* fin títulos */'));
+const tituloSeParte = () => /\.contenido:not\(\.contenido--entrada\) h1[^{}]*\{[^}]*overflow-wrap:\s*anywhere/.test(bloqueMedia(TITULOS, 'max-width: 22em'));
+
+test('2.2 La cabecera de Mi escenario no recorta: crece con su contenido; el título (fuera de la foto) puede partirse; con la letra grande, más sitio', () => {
   assert.doesNotMatch(regla(AMBIENTE, '.escenario__cabecera') ?? '', /overflow\s*:/, 'sin overflow oculto');
-  assert.match(regla(AMBIENTE, '.escenario__cabecera h1') ?? '', /overflow-wrap:\s*anywhere/);
+  assert.ok(tituloSeParte(), 'el título, con la regla común, se parte con la letra grande');
   assert.match(regla(AMBIENTE, '.escenario__cabecera::after') ?? '', /border-radius/, 'el canto irisado sigue la esquina redonda sin recortar');
   assert.match(regla(bloqueMedia(AMBIENTE, 'max-width: 22em'), '.escenario__cabecera') ?? '', /padding/);
 });
 
 test('2.3 HANGUL LIVE: los títulos y las palabras largas (lecturas, traducciones, opciones) se parten antes que salirse; con la letra grande, menos relleno', () => {
-  for (const selector of ['.reto-cartel h1', '.expresion__lectura', '.expresion__traduccion', '.expresion__explicacion', '.opcion__lectura', '.escenario__subtitulo']) {
+  assert.ok(tituloSeParte(), 'el título de la clase, con la regla común, se parte con la letra grande');
+  assert.match(ESCENARIO, /\.reto-cartel__lema[^{}]*\{[^}]*overflow-wrap:\s*anywhere/, 'el lema, que se queda en el cartel, también');
+  for (const selector of ['.expresion__lectura', '.expresion__traduccion', '.expresion__explicacion', '.opcion__lectura', '.escenario__subtitulo']) {
     assert.ok(new RegExp(`${selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[^{}]*\\{[^}]*overflow-wrap:\\s*anywhere`).test(ESCENARIO), selector);
   }
   const grande = bloqueMedia(ESCENARIO.slice(0, ESCENARIO.indexOf('/* SETLIST DEL FAN')), 'max-width: 22em');

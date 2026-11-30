@@ -6,8 +6,8 @@
   --kme-iris: url('/img/mi-kme-luz/lamina-irisada.webp');
   --kme-sombra-papel: 0 8px 24px rgb(52 29 74 / .09);
 }
-.kme-antetitulo { margin: 0 0 .6rem; font-size: var(--kme-t-etiqueta); font-weight: 800; letter-spacing: .14em; }
-.kme-cabecera h1 { margin: 0; font-size: var(--kme-t-pagina); line-height: 1.15; letter-spacing: -.045em; font-weight: 900; }
+/* Los títulos y sus antetítulos ya no van en estas cabeceras: van encima, con su regla común
+   (identidad.css, «TÍTULOS DE PANTALLA», E0128). */
 .kme-entrada { margin: .7rem 0 0; font-size: 1.05rem; }
 .kme-cabecera { position: relative; }
 
@@ -32,9 +32,9 @@
   background: var(--kme-iris) center / cover; border-left: 1px dashed rgb(255 255 255 / .7);
   border-radius: 0 20px 6px 0;
 }
-.escenario__cabecera .kme-antetitulo { color: #ffc6de; }
-.escenario__cabecera h1 { color: #fff; overflow-wrap: anywhere; hyphens: auto; }
-.escenario__lema { margin: .6rem 0; font-weight: 750; font-style: italic; font-size: 1.2rem; }
+/* Desde E0128 el título va encima de la foto: la foto se queda con el lema y la entrada, centrados en alto. */
+.escenario__cabecera { display: flex; flex-direction: column; justify-content: center; }
+.escenario__lema { margin: 0 0 .6rem; font-weight: 750; font-style: italic; font-size: 1.2rem; }
 .escenario__cabecera .escenario__entrada { max-width: 49ch; margin-bottom: 0; color: #f6eef8; font-size: 1rem; }
 .escenario > .setlist {
   position: relative; margin: 1.8rem .7rem 0; padding: 2rem;

@@ -14,10 +14,13 @@
 -%>
 <% const enPerfil = (id) => Boolean(locals.perfilSesion && perfilSesion.idAvatar === String(id)); %>
 <section class="tarjeta mis-avatares" aria-labelledby="titulo-avatares" data-mis-avatares>
+  <%# El título, encima de la foto (E0128, D128: nunca sobre una foto); la foto se queda con el lema. %>
+  <header class="titulo-pantalla">
+    <p class="titulo-pantalla__antetitulo">AVATAR STUDIO · TU IDENTIDAD FAN</p>
+    <h1 id="titulo-avatares">Mis avatares</h1>
+  </header>
   <header class="mis-avatares__cabecera">
     <div class="mis-avatares__cabecera-texto">
-      <p class="mis-avatares__antetitulo">AVATAR STUDIO · TU IDENTIDAD FAN</p>
-      <h1 id="titulo-avatares">Mis <span class="mis-avatares__subrayado">avatares</span></h1>
       <p class="mis-avatares__lema">Tu estilo. Tus versiones. Muy tú.</p>
     </div>
   </header>

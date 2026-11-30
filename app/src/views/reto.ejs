@@ -1,14 +1,18 @@
 <%- include('_cabecera') %>
 <%# La miniclase (D062): primero las 3 expresiones, con su lectura, su traducción y su fuente;
     después, las preguntas. Los textos salen del catálogo (src/catalogos/hangul-live.js). %>
-<section class="tarjeta escenario" aria-labelledby="titulo-reto">
+<%# El título, con las vueltas, encima de la tarjeta (E0128, D128); el cartel negro se queda con el lema. %>
+<header class="titulo-pantalla">
   <p class="escenario__miga"><a class="enlace" href="/escenario">Mi escenario</a></p>
   <%# Para repasar: la clase anterior, si la hay (D086). %>
   <% if (locals.claseAnterior) { %>
     <p class="reto-atras"><a class="boton boton--enlace boton--secundario boton-atras" href="/escenario/<%= claseAnterior.id %>">← Clase anterior: <%= claseAnterior.titulo %></a></p>
   <% } %>
+  <h1 id="titulo-reto"><%= reto.titulo %></h1>
+</header>
+<section class="tarjeta escenario" aria-labelledby="titulo-reto">
   <div class="reto-cartel">
-    <h1 id="titulo-reto"><%= reto.titulo %> <span class="reto-cartel__lema"><span class="reto-cartel__punto" aria-hidden="true">· </span><%= reto.lema %></span></h1>
+    <p class="reto-cartel__lema"><%= reto.lema %></p>
   </div>
   <p class="escenario__entrada"><%= reto.entrada %></p>
 
