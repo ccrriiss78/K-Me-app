@@ -47,9 +47,16 @@ function antesDelTitulo(html) {
   return tarjeta[1];
 }
 
+// Cambiada con permiso de la autora (E0127, 30/11/2026): en «Entrar» el lema ya no va debajo del logo, sino
+// una sola vez al pie (pantalla definitiva, D127). Se comprueba igual que antes (una vez, «fan» e «idol» en
+// negrita, la clase de las rayitas fucsias), en su sitio nuevo, y que no va debajo del logo. «Crear cuenta»
+// sigue como estaba.
+const LEMA = /<p class="lema-marca[^"]*">Sin <strong>fan<\/strong> no hay <strong>idol<\/strong>\.<\/p>/;
+
 test('logo de las páginas de entrada', { skip: !hayConfiguracion() && 'Sin app/.env.local: prueba bloqueada, no fallida.' }, async (t) => {
   for (const ruta of ['/entrar', '/registro']) {
-    await t.test(`${ruta}: el logo va muy grande (al menos 180 px de alto) dentro de la tarjeta, antes del título, con el lema de la marca debajo`, async () => {
+    const lemaAlPie = ruta === '/entrar';
+    await t.test(`${ruta}: el logo va muy grande (al menos 180 px de alto) dentro de la tarjeta, antes del título, con el lema de la marca ${lemaAlPie ? 'al pie (no debajo del logo)' : 'debajo'}`, async () => {
       const { estado, html } = await pedir(ruta);
       assert.equal(estado, 200);
       const cabeza = antesDelTitulo(html);
@@ -58,12 +65,18 @@ test('logo de las páginas de entrada', { skip: !hayConfiguracion() && 'Sin app/
       assert.match(logo, /alt="K-ME"/, 'el logo tiene texto alternativo');
       const alto = Number(/\bheight="(\d+)"/.exec(logo)?.[1] ?? 0);
       assert.ok(alto >= 180, `el logo mide al menos 180 px de alto (mide ${alto})`);
-      assert.match(cabeza.slice(cabeza.indexOf(logo)),
-        /<p class="lema-marca">Sin <strong>fan<\/strong> no hay <strong>idol<\/strong>\.<\/p>/,
-        'el lema va debajo del logo, con fan e idol en negrita y la clase de las rayitas fucsias');
+      if (lemaAlPie) {
+        assert.doesNotMatch(cabeza, LEMA, 'el lema no va debajo del logo');
+        const pie = /<footer class="pie[^"]*">([\s\S]*?)<\/footer>/.exec(html)?.[1] ?? '';
+        assert.match(pie, LEMA, 'el lema va al pie, con fan e idol en negrita y la clase de las rayitas fucsias');
+      } else {
+        assert.match(cabeza.slice(cabeza.indexOf(logo)),
+          /<p class="lema-marca">Sin <strong>fan<\/strong> no hay <strong>idol<\/strong>\.<\/p>/,
+          'el lema va debajo del logo, con fan e idol en negrita y la clase de las rayitas fucsias');
+      }
     });
 
-    await t.test(`${ruta}: no hay barra de cabecera y el lema no se repite en el pie`, async () => {
+    await t.test(`${ruta}: no hay barra de cabecera y el lema no se repite`, async () => {
       const { html } = await pedir(ruta);
       assert.doesNotMatch(html, /<header class="cabecera"/, 'sin barra de cabecera');
       const texto = html.replace(/<[^>]+>/g, ''); // el texto de la página, sin etiquetas

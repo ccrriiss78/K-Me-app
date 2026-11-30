@@ -1,23 +1,36 @@
-<%- include('_cabecera', { paginaDeEntrada: true }) %>
-<%# Página de entrada (T014): en el ordenador, la marca a la izquierda y el formulario a la derecha;
-    en el móvil, la marca encima. %>
-<section class="tarjeta tarjeta--entrada" aria-labelledby="titulo-entrar">
+<%- include('_cabecera', { paginaDeEntrada: true, estilosExtra: ['/css/entrada.css'] }) %>
+<%# «ENTRAR EN K-ME», pantalla definitiva (E0127, D127; referencia V2 aprobada por la autora). Estilos en
+    /css/entrada.css, solo para esta página.
+    - El fondo: la foto del concierto, decorativa y aparte de los controles. Una sola variante según el
+      ancho: WebP de escritorio (desde 960 px) o el recorte vertical de móvil (también para el móvil en
+      horizontal: sin el bolso, que quedaría bajo el formulario); nunca el PNG original. Mientras carga, un
+      color de respaldo; el formulario se puede usar desde el principio.
+    - En el ordenador: el título en su fila; debajo, el logo a la izquierda y, a la derecha, el bloque que
+      va de «Usuario» a «Crear cuenta» (.entrada-campos), con el que se centra el logo. Los avisos van en
+      su propia fila, con el título, para no mover ese centrado. En el móvil, todo en una columna.
+    - El formulario es el de siempre (method, action, nombres, _csrf, validaciones) y nunca se rellena con
+      lo escrito antes: el dispositivo puede ser compartido (D022).
+    - El lema, una sola vez, al pie (_pie.ejs con { lemaAlPie: true }). %>
+<picture class="acceso__fondo" aria-hidden="true">
+  <source media="(min-width: 960px)" srcset="/img/entrada/fondo-concierto-desktop.webp" type="image/webp" width="1536" height="1024">
+  <img src="/img/entrada/fondo-concierto-mobile.webp" alt="" width="768" height="1024" decoding="async" fetchpriority="high">
+</picture>
+<% const haySalida = typeof salida !== 'undefined' && salida; %>
+<% const hayRegistro = typeof registro !== 'undefined' && registro; %>
+<section class="tarjeta tarjeta--entrada acceso" aria-labelledby="titulo-entrar">
   <div class="entrada-marca">
-    <img src="/img/logo-kme.svg" alt="K-ME" width="140" height="200">
-    <p class="lema-marca">Sin <strong>fan</strong> no hay <strong>idol</strong>.</p>
+    <img src="/img/logo-kme.svg" alt="K-ME" width="279" height="400">
   </div>
   <div class="entrada-formulario">
   <h1 id="titulo-entrar">Entrar en K-ME</h1>
-  <% if (typeof salida !== 'undefined' && salida) { %>
-    <p class="aviso aviso--ok" role="status">Has cerrado la sesión.</p>
+  <% if (haySalida || hayRegistro || error) { %>
+  <div class="acceso__avisos">
+    <% if (haySalida) { %><p class="aviso aviso--ok" role="status">Has cerrado la sesión.</p><% } %>
+    <% if (hayRegistro) { %><p class="aviso aviso--ok" role="status">Cuenta creada. Ya puedes entrar.</p><% } %>
+    <% if (error) { %><p class="aviso aviso--error" role="alert"><%= error %></p><% } %>
+  </div>
   <% } %>
-  <% if (typeof registro !== 'undefined' && registro) { %>
-    <p class="aviso aviso--ok" role="status">Cuenta creada. Ya puedes entrar.</p>
-  <% } %>
-  <% if (error) { %>
-    <p class="aviso aviso--error" role="alert"><%= error %></p>
-  <% } %>
-  <%# El formulario nunca se rellena con lo escrito antes: el dispositivo puede ser compartido (D022). %>
+  <div class="entrada-campos">
   <form method="post" action="/entrar" class="formulario">
     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
     <label for="usuario">Usuario</label>
@@ -32,7 +45,8 @@
     <p id="ayuda-mantener" class="nota nota--campo">Sin marcar, la sesión se cierra tras 24 h sin usar K-ME; marcada, tras 7 días. No la marques en un ordenador compartido.</p>
     <button type="submit" class="boton">Entrar</button>
   </form>
-  <p class="nota">¿No tienes cuenta? <a href="/registro">Crea una</a>.</p>
+  <p class="registro-acceso"><span>¿No tienes cuenta?</span> <a class="registro-acceso__crear" href="/registro">Crear cuenta</a></p>
+  </div><!-- fin campos -->
   </div>
 </section>
-<%- include('_pie', { paginaDeEntrada: true }) %>
+<%- include('_pie', { paginaDeEntrada: true, lemaAlPie: true }) %>

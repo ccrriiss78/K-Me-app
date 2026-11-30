@@ -32,6 +32,9 @@ export function crearApp() {
     },
   }));
   app.use(express.urlencoded({ extended: false, limit: '10kb' }));
+  // El fondo de «Entrar en K-ME» (E0127): fotos que casi nunca cambian. Una semana de caché; después, el
+  // navegador vuelve a preguntar (ETag) y solo la baja de nuevo si ha cambiado.
+  app.use('/img/entrada', express.static(path.join(raiz, 'public', 'img', 'entrada'), { index: false, maxAge: '7d' }));
   app.use(express.static(path.join(raiz, 'public'), { index: false }));
   // El editor de avatar (zona de ChatGPT) se sirve desde su propia carpeta, sin copiarlo, para que
   // Avatar Studio lo use dentro de la app (contrato v1). Solo estas cinco subcarpetas: nada de

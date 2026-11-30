@@ -261,6 +261,18 @@ Con una cuenta con tres avatares o más (y, para el último punto, una sin ningu
 - [ ] **Sin avatares:** «Todavía no tienes avatares» y «Crear un avatar».
 - [ ] **Un avatar nuevo (D125):** al pulsar «Crear un avatar», empieza con el moño, los auriculares de estrella, la camiseta con estrella y la falda negra, y los ojos «Dulces» en azul eléctrico con el guiño derecho. Cambia algo y pulsa «Restaurar base»: vuelve a ese mismo avatar.
 
+## 8l. «Entrar en K-ME» definitiva (T079, desde E0127)
+
+Sin sesión (pulsa «Salir» si estás dentro), en http://localhost:3000/entrar.
+
+- [ ] **En el ordenador:** la foto del concierto con su velo rosado; el logo grande a la izquierda, a la altura del bloque que va de «Usuario» a «Crear cuenta» (el título queda aparte, arriba); a la derecha, los campos con su brillo suave, «Mantener sesión abierta» y su ayuda (sobre un fondo oscuro), «Entrar» y la zona oscura con «Crear cuenta». Abajo, una sola vez, «Sin fan no hay idol.», debajo de las cabezas de los fans. La photocard con tu avatar y el peluche se ven enteros, sin nada encima. Compárala con la referencia aprobada.
+- [ ] **Ventana más estrecha o más baja:** el bloque se aparta un poco a la izquierda, sin tapar la photocard; si la ventana es baja, la página se desplaza y el lema queda al final, sin tapar nada.
+- [ ] **Con el teclado:** Tab pasa por Usuario, Contraseña, la casilla, «Entrar» y «Crear cuenta», y siempre se ve dónde estás.
+- [ ] **Un error:** entra con una contraseña mal: sale «Los datos introducidos no son válidos.» junto al título, el formulario se vacía y el logo no se mueve.
+- [ ] **Entrar de verdad** con tu cuenta, y «Crear cuenta» lleva al registro de siempre.
+- [ ] **En el móvil (y con la letra al máximo):** todo en una columna (logo, título, campos, «Entrar», registro y el lema al final), sin salirse de lado. En el móvil no sale el bolso.
+- [ ] **El pie** ya no dice «K-ME · fase 1 · cuentas ficticias de prueba» en ninguna página.
+
 ## 9. Teclado y contraste (T030)
 
 - [ ] Recorre con Tab «Entrar», el editor y Connect: siempre se ve dónde estás (el foco).

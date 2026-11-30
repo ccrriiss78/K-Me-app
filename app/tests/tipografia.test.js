@@ -103,7 +103,10 @@ test('3. Todos los títulos de página (h1) usan el tamaño común, en la app y 
       // Los h1 y los títulos que hacen de h1 (Connect); no sus adornos (::after) ni el acento («muy tú.»).
       const esTitulo = selector.split(',').some((s) => /(^|[\s>])h1$|connect__titulo$/.test(s.trim()));
       if (!esTitulo) continue;
-      for (const valor of declaracion(cuerpo, 'font-size')) assert.equal(valor, 'var(--kme-t-pagina)', `${hoja} · ${selector}`);
+      // Única excepción, con permiso de la autora (E0127, D127): «Entrar en K-ME» en el ordenador, a 56 px
+      // (3,5 rem) como en la referencia aprobada. Solo esa regla de entrada.css.
+      const esEntrada = hoja === 'entrada.css' && selector === '.acceso .entrada-formulario > h1';
+      for (const valor of declaracion(cuerpo, 'font-size')) assert.ok(valor === 'var(--kme-t-pagina)' || (esEntrada && valor === '3.5rem'), `${hoja} · ${selector}: ${valor}`);
     }
   }
   assert.equal(tamano(APP['estilos.css'], 'h1'), 'var(--kme-t-pagina)');

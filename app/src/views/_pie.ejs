@@ -1,7 +1,17 @@
   </main>
-  <footer class="pie">
-    <%# En las páginas de entrada el lema ya va debajo del logo: no se repite aquí. %>
-    <p>K-ME · fase 1 · cuentas ficticias de prueba.<% if (locals.paginaDeEntrada !== true) { %> <em>Sin fan no hay idol.</em><% } %></p>
+  <%# El lema de la marca al pie de la página.
+      - En «Entrar» (E0127), con { lemaAlPie: true }: el lema con sus rayitas fucsias, en su franja (entrada.css).
+      - En «Crear cuenta» ya va debajo del logo: el pie no lo repite.
+      - En las demás páginas, como siempre.
+      Sin el aviso de «cuentas ficticias de prueba», retirado por la autora (E0127). %>
+  <% if (locals.lemaAlPie === true) { %>
+  <footer class="pie pie--acceso">
+    <p class="lema-marca lema-marca--pie">Sin <strong>fan</strong> no hay <strong>idol</strong>.</p>
   </footer>
+  <% } else if (locals.paginaDeEntrada !== true) { %>
+  <footer class="pie">
+    <p><em>Sin fan no hay idol.</em></p>
+  </footer>
+  <% } %>
 </body>
 </html>
