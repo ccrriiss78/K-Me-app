@@ -2,7 +2,7 @@
 
 > **El hilo conductor de K-ME es personalizar un producto para que el fan tenga el protagonismo que merece dentro del mundo del K-pop.** La primera conversación exploraba un posible proyecto de máquina de vending; esa era una forma posible de materializar la idea. El propósito de dar protagonismo al fan es lo que conecta aquel origen con el proyecto actual.
 
-- **Revisión del archivo:** R0163.
+- **Revisión del archivo:** R0165.
 - **Carpeta actual del proyecto:** `C:\Users\<usuario>\Desktop\ACTIVA2026\k-me` (renombrada por la autora; véase E0006).
 - **Última actualización:** 2026-12-01 · Europe/Madrid.
 - **Responsable de las decisiones:** la autora del proyecto.
@@ -585,6 +585,8 @@ Actualización del editor: E0042 amplía el trabajo de E0015–E0031 con recurso
 | V188 | 2026-12-01 | Ejecutado por el asistente (E0150), con todo el trabajo del traspaso (los tres commits de ChatGPT y el cambio de Mis Kpopis), tests en paralelo como hace `npm test`. | **Antes de arreglar:** app 719 de 720 (`tipografia` 3: esperaba el estilo de la ayuda quitada) y, en otra pasada, 718 de 720 (la prueba 7 de `tu-decides` y su prueba madre: la página enseñaba los votos con uno de ellos en K-ME PRINT y la base de datos, antes y después, en EXCHANGE; lo causaba la prueba 6 de `tu-decides-un-voto`, que alternaba el voto de una cuenta). Comprobado aparte que la página pinta bien los porcentajes (tres votos: 34, 33 y 33). **Después de los dos cambios de tests (con permiso):** **app 720 de 720, dos veces seguidas**, sin omitidos; **editor 242 de 242**. Sin revisión de la autora (las T siguen pendientes). |
 | V189 | 2026-12-01 | Ejecutado por el asistente (E0151), en `develop`: tests antes que el código y Chrome sin ventana con tres cuentas ficticias (borradas): 25 Kpopis con un tesoro (como la captura de la autora), 40 con dos tesoros y ninguna. | **Antes** (1440, 1280, 1024, 880, 768 y 390 px, y 390 con la letra al 200 %): con dos tesoros, la tarjeta mide 517 px de alto y quedan 105 px en blanco encima del saldo y 93 debajo (en 880 px, 84 y 72); con uno, sin tesoros o en el móvil, no sobra sitio. Saldo, 32 px; frase, 13,6 px. **Tests:** la prueba de Kpopis de `mi-kme-personal` (cambiada con permiso: la frase, centrada) y una nueva de tamaños, en rojo por lo que comprueban. **Después:** moneda de 56 px; número de 30,4 px (390) a 39,7 px (1440); frase de 16 px, centrada y en dos líneas iguales. Con dos tesoros, 79 px arriba y 67 abajo, con el contenido centrado; con uno, la tarjeta de Kpopis mide 385 px y marca la fila; nada se sale de lado, tampoco al 200 %. Capturas revisadas a 1440 y 390 px. **App 721 de 721**, sin omitidos. Sin revisión de la autora. |
 | V190 | 2026-12-02 | Ejecutado por el asistente (E0152), en `develop`: tests antes que el código y Chrome sin ventana con cuatro cuentas ficticias (0, 1, 3 con una en el perfil y 20 avatares; borradas al terminar, con todo lo suyo). Sin cookies, tokens ni contraseñas en lo registrado. | **Recursos:** los 8 WebP y los 4 PNG originales coinciden con las huellas de la entrega (RECURSOS-WEB.json). **Tests:** nuevo `mis-avatares-funda` (7: recursos, originales, una variante por ancho, la funda, el avatar, el panel y la caché), en rojo por lo que comprueban; la prueba 1 de `mis-avatares`, cambiada con permiso (la foto de antes se guarda sin usar). **Chrome: 578 de 578** en los 4 estados a 1920, 1440, 1366 × 768, 1280, 1024, 768, 761, 760, 390 (letra normal y al 200 %) y 320 px:<br>- solo se descargan los 4 WebP de su ancho (y nunca la foto de antes); nada se sale de lado ni de las cápsulas de la barra; Avatar Studio, la pestaña actual; el lema del pie, una vez;<br>- borde y anilla de su ancho, sin clics y dentro de la pantalla; en el móvil, la anilla no pisa el título; título y lema en blanco;<br>- la tarjeta del avatar con su altura natural; con altura de sobra, el avatar a 480 px; en el portátil (1366 × 768), «Abrir avatar» y buena parte del avatar a la vista sin bajar;<br>- el panel: un solo título visible («Tu avatar»), «Abrir avatar» primero con el lápiz y los iconos de perfil e imprimir; dos columnas en el ordenador y una en el móvil;<br>- sin saltos al cargar (CLS ≤ 0,05);<br>- funciones: cambiar con la flecha sin recargar (con su «Abrir avatar»), «Usar en mi perfil» (vuelve a Mi K-ME, como siempre, y queda «En tu perfil»), renombrar con «Sin guardar», «Gestionar colección» como ventana (Escape la cierra y el foco vuelve), «Imprimir» con el avatar que se ve, foco visible con Tab y, sin JavaScript, «Ver» y la gestión en la página.<br>**Arreglado por lo que vio la validación:** el contador «1 de 3» se salía de su cápsula (un mínimo en % del desplegable); un salto al cargar a 1280 px («Ver» solo sin JavaScript, ahora en `<noscript>`); «Ver avatar» se partía; en el móvil, «Gestionar» y «Crear» iban en dos filas; la anilla rozaba la «A» del antetítulo (como en la maqueta); «Crear un avatar» salía subrayado sin avatares. Con un alias largo la cabecera de la app ocupa dos filas y baja la página (de antes, no de esta pantalla).<br>**App 728 de 728 y editor 242 de 242**, sin omitidos. Capturas en `privado/e0152-capturas/`. Sin revisión de la autora. |
+| V191 | 2026-12-02 | Ejecutado por el asistente (E0153), en `develop`: la prueba antes que el código y Chrome sin ventana con tres cuentas ficticias (borradas): 25 Kpopis y un tesoro, 40 y dos tesoros, y ninguno. | **Prueba:** la de reparto del alto de `mi-kme-personal`, cambiada con permiso (el aire, encima del saldo y debajo del botón; nunca debajo de lo último), en rojo por lo que comprueba. **Chrome** (1440, 1024, 880 y 390 px, y 390 con la letra al 200 %): el hueco del título a la moneda y el del botón a la línea de «Movimientos» son iguales en todos los casos: 84 y 84 px con dos tesoros (63 y 63 a 880 px), 22 y 22 donde no sobra sitio, 45 y 45 con la letra al 200 %; los movimientos, al final de la tarjeta; nada se sale de lado. Capturas revisadas a 1440 y 390 px. **App 728 de 728**, sin omitidos. Sin revisión de la autora. |
+| V192 | 2026-12-02 | Ejecutado por el asistente (E0154), en `develop`: la prueba antes que el código y Chrome sin ventana con una cuenta ficticia con avatar y sello en el perfil, Kpopis y dos tesoros (borrada), midiendo la primera vista sin bajar. | **Su captura:** 1887 × 912 píxeles con Windows al 125 %, unos 1510 × 730 útiles en la web. **Antes:** el avatar acababa en unos 780 px (cortado). **Prueba nueva** en `mi-kme-personal` (el título a 24 px, 980 px de ancho, menos aire en las tarjetas, el avatar según la altura en ventanas bajas y el hueco de la lupa sin tocar), en rojo por lo que comprueba. **Primer intento** (sin ajustar el avatar): enteros a 1366 × 768, 1440 × 900 y 1920 × 1080, pero aún cortados a 1510 × 730 (el avatar, de 320 × 410, acababa en 751) y a 1280 × 720. **Después:** a 1510 × 730 el avatar (296 × 379) acaba en 720 y el sello en 707; a 1280 × 720, 710 y 702; a 1024 × 768, 753 y 751; a 1366 × 768, 1440 × 900 y 1920 × 1080, el avatar como siempre (320 × 410) y entero. En todos: centrados en su tarjeta (0 px de desvío), el título a 24 px de la navegación y a 28 de las tarjetas, el contenido de 980 px (a 1510, 258 px de fondo a cada lado), sin desbordar y sin saltos al cargar (CLS 0). Capturas revisadas a 1510 × 730 y 1920 × 1080. **App 729 de 729**, sin omitidos. Sin revisión de la autora. |
 
 Las pruebas V005–V008 son resultados declarados por Claude y distinguidos de la comprobación documental V009. Los escenarios siguientes siguen pendientes para el producto completo:
 
@@ -4483,6 +4485,39 @@ Las respuestas se añaden en la sesión correspondiente, con ejemplos. No rellen
 - **Siguiente paso:** la autora revisa las capturas y aprueba el commit; después, T087 en su navegador.
 - **Revisión resultante:** R0163.
 
+### E0153 · 2026-12-02 · «Mis Kpopis»: el bloque del saldo, centrado entre el título y los movimientos
+
+- **Autoría y entorno:** autora y asistente (Claude Code, app de escritorio), en `develop`.
+- **Hechos:**
+  - **Commit de E0152,** aprobado por la autora: `67c98d1` (21 archivos), en `develop`, sin push.
+  - **Su petición** (con una captura de «Mis Kpopis», rodeando la moneda y el saldo, la frase y «Canjear Kpopis»): «centra lo que he rodeado en rojo con respecto al espacio que hay». El bloque tenía mucho aire encima y poco debajo, hasta la línea de «Movimientos»: el sobrante se repartía encima del saldo y debajo de los movimientos. Se le propone repartirlo encima del saldo y debajo del botón, con los movimientos al final de la tarjeta, y cambiar la prueba que pedía lo de antes. Su respuesta: «Sí, así».
+  - **Cambio** (`mi-kme-personal.css`): `margin-bottom: auto` y `padding-bottom: 1,4rem` en `.kpopis__canje`, en vez de en lo último; `padding-top: .6rem` en el saldo, para que los dos huecos fijos también sean iguales. **Prueba** cambiada con permiso: la de reparto del alto de `mi-kme-personal`.
+  - **Documentación:** TECH_SPEC v1.95, CLAUDE.md y la guía (8n).
+- **Decisiones confirmadas:** de la autora, en D129 (TECH_SPEC).
+- **Decidido por el asistente sin preguntar:** igualar también los huecos fijos (0,6 rem encima del saldo), para que el centrado sea exacto aunque no sobre sitio.
+- **Pruebas:** V191.
+- **Pendientes:** el commit de esta sesión, con su aprobación; las revisiones T081 y T087 en su navegador; pasar `develop` a `master` y subirlo, cuando lo decida.
+- **Siguiente paso:** la autora aprueba el commit.
+- **Revisión resultante:** R0164.
+
+### E0154 · 2026-12-02 · Mi K-ME en su portátil: avatar y sello enteros al cargar, más estrecha y el título más arriba
+
+- **Autoría y entorno:** autora y asistente (Claude Code, app de escritorio), en `develop`, seguida de E0153 (sin commit todavía).
+- **Hechos:**
+  - **Sus peticiones** (con una captura de Mi K-ME en su portátil): «al cargar esta pantalla el avatar y el sello están cortados; igual si hacemos más pequeño el espacio en blanco, reajustamos las tarjetas y las subimos (en consecuencia lo que tienen debajo también sube a la par) y el título también lo subimos un poco para dejar algo de aire entre las tarjetas y el título; como diseñador, reajústalo». Y después: «quita, si se puede, un poco del ancho, y así a ver si no cortan las imágenes del fondo; por supuesto, avatar y sello deben quedar centrados en su tarjeta».
+  - **Diagnóstico:** su captura (1887 × 912) es de Windows al 125 %: en la web, unos 1510 × 730. El hueco de «Ver detalles» sobre el avatar (3,6 rem) lo fija un test de ChatGPT (`interfaz-estable`, D132) y no se toca.
+  - **Cambios** (`mi-kme-personal.css`): el título a 24 px de la navegación (antes, el aire común más 32); el contenido de 980 px como mucho (antes, 1120); las tarjetas del perfil con menos relleno y menos aire bajo su título; y, como con eso no bastaba a 1510 × 730 (V192), en ventanas bajas (hasta 820 px de alto) el avatar se ajusta a la altura útil con su proporción, entre 260 y 320 px de ancho (en las altas, como siempre). Una prueba nueva en `tests/mi-kme-personal.test.js`.
+  - **Documentación:** TECH_SPEC v1.96, CLAUDE.md y la guía (8n).
+- **Decisiones confirmadas:** de la autora, en D129 (TECH_SPEC).
+- **Decidido por el asistente sin preguntar:**
+  - **980 px de ancho:** con él, a 1510 px quedan 258 px de fondo a cada lado y los fragmentos se ven enteros; los tesoros y la votación siguen cabiendo en sus filas.
+  - **Ajustar el avatar en ventanas bajas:** solo hasta 820 px de alto, como ya hace «Mis avatares» (D144). Así se ve entero al cargar, en vez de apretar más el aire. En D129 se pidió no reducirlo; aquí se reduce un 7 % solo en ventanas bajas, por esta petición.
+  - **Los 28 px entre el título y las tarjetas,** que se mantienen («dejar algo de aire»).
+- **Pruebas:** V192.
+- **Pendientes:** el commit de E0153 y E0154, con su aprobación; T081 y T087 en su navegador; pasar `develop` a `master` y subirlo, cuando lo decida.
+- **Siguiente paso:** la autora aprueba el commit.
+- **Revisión resultante:** R0165.
+
 <!-- AÑADIR AQUÍ LAS NUEVAS SESIONES, EN ORDEN DE REGISTRO. NO BORRAR E0001. -->
 
 ## 10. Plantilla para una nueva sesión
@@ -4765,5 +4800,9 @@ PROPUESTA PROCEDENTE DEL OTRO CHAT:
 | R0162 | 2026-12-01 | E0151 | `master` subida a GitHub (`14595ea`, 13 commits, revisados antes). Rama `develop` para el trabajo diario. «Mis Kpopis» con el saldo y la frase más grandes y la frase centrada (V189). TECH_SPEC v1.93. Sin commit. |
 
 | R0163 | 2026-12-02 | E0152 | Commit `11d4853` (E0151) en `develop`. «Mis avatares» en su funda de photocard (D144): ocho WebP por ancho, originales en `app/assets/`, panel «Tu avatar» con «Abrir avatar» primero y avatar a 480 px en tarjeta de altura natural. Test nuevo `mis-avatares-funda`; uno cambiado con permiso. V190. T087 pendiente. TECH_SPEC v1.94. CLAUDE.md con D130–D144. Sin commit. |
+
+| R0164 | 2026-12-02 | E0153 | Commit `67c98d1` (E0152) en `develop`. «Mis Kpopis»: el bloque del saldo, la frase y el botón, centrado entre el título y la línea de «Movimientos» (V191; una prueba cambiada con permiso). TECH_SPEC v1.95. Sin commit. |
+
+| R0165 | 2026-12-02 | E0154 | Mi K-ME en su portátil: el título a 24 px, el contenido de 980 px, menos aire en las tarjetas del perfil y, en ventanas bajas, el avatar ajustado a la altura: el avatar y el sello, enteros y centrados al cargar (V192). TECH_SPEC v1.96. Sin commit. |
 
 <!-- FIN DE LA BITÁCORA. Las revisiones posteriores deben conservar las entradas históricas. -->

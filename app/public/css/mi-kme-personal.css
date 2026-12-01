@@ -17,8 +17,9 @@
    foto no provoque desplazamiento. */
 .contenido:has(> .mi-kme--personal) {
   position: relative; isolation: isolate; overflow: clip;
-  /* Menos aire arriba, a petición de la autora: las creaciones se ven antes. */
-  padding-top: calc(var(--kme-aire-titulo) + 32px);
+  /* Menos aire arriba, a petición de la autora: las creaciones se ven antes. Desde E0154, el título a
+     24 px de la navegación: en su portátil (unos 730 px útiles de alto), el avatar se cortaba al cargar. */
+  padding-top: 24px;
   background: linear-gradient(180deg, #f6dfe6 0%, #b28b99 15%, #4c3541 35%, #30262d 50%, #272226 100%);
 }
 /* En el ordenador, la foto a todo el ancho, con su proporción (3:2) y sin estirarla; empieza 160 px por
@@ -66,9 +67,26 @@
 
 /* 3. Las tarjetas, blancas y opacas, redondeadas, con una sombra suave; delante del título, la barra
    fucsia. La imagen de perfil: cada imagen en su tarjeta; la sección solo es tarjeta con la bienvenida. */
+/* Desde E0154 (la autora), el contenido algo más estrecho (980 px en vez de 1120): las tarjetas ya no
+   tapan los fragmentos del fondo (auriculares, chaqueta, bolso, photocard). */
+.tarjeta.mi-kme.mi-kme--personal { max-width: 980px; }
 .mi-kme--personal :is(.perfil[data-perfil-tarjetas="0"], .perfil__tarjeta, .tesoros, .kpopis, .tu-decides) {
   background: #fff; border: 1px solid rgb(26 26 26 / .18); border-radius: 18px;
   box-shadow: 0 10px 26px rgb(39 34 38 / .22);
+}
+/* Menos aire dentro de las tarjetas del perfil (E0154): el avatar y el sello, enteros al cargar en un
+   portátil. El hueco de «Ver detalles» (3,6 rem, encima del avatar) no cambia. */
+.mi-kme--personal .perfil__tarjeta { padding: 1rem 1.25rem 1.1rem; }
+.mi-kme--personal .perfil__tarjeta > h3 { margin-bottom: .6rem; }
+/* En ventanas bajas (como su portátil: unos 730 px útiles), el avatar se ajusta a la altura que queda bajo
+   la cabecera, con su proporción (encuadre de cuerpo entero, 350 × 450 = .7778), entre 260 y 320 px de
+   ancho, para verse entero al cargar. Con altura de sobra, como siempre (E0154). Hasta 1240 px la
+   navegación va en su propia fila y la cabecera es más alta: el resto se calcula con más margen. */
+@media (min-width: 1241px) and (max-height: 820px) {
+  .mi-kme--personal .perfil__imagen[data-perfil="avatar"] > span > svg { width: min(100%, max(260px, min(320px, calc((100vh - 350px) * .7778)))); }
+}
+@media (min-width: 880px) and (max-width: 1240px) and (max-height: 820px) {
+  .mi-kme--personal .perfil__imagen[data-perfil="avatar"] > span > svg { width: min(100%, max(260px, min(320px, calc((100vh - 410px) * .7778)))); }
 }
 /* En la tableta y el móvil, la votación sigue siendo una tarjeta: sobre la foto, sin ella no se lee. */
 @media (max-width: 760px) {
@@ -140,21 +158,23 @@
 /* Mis Kpopis: la moneda con el saldo, la frase «Se ganan en…» (desde E0151) y «Canjear Kpopis», en el
    centro de la tarjeta; el título y los movimientos, a la izquierda, como en las demás.
    Reparto del alto (la autora, 2026-12-01): en el ordenador la tarjeta mide lo mismo que «Mis tesoros».
-   La tarjeta es una columna; el aire que sobra se reparte encima del saldo y debajo de lo último, así el
-   contenido queda centrado bajo el título. En el móvil no sobra alto y todo va seguido, como antes.
+   La tarjeta es una columna. Desde E0153 (la autora, con una captura): el aire que sobra se reparte a partes
+   iguales encima del saldo y debajo de «Canjear Kpopis», así ese bloque queda centrado entre el título y
+   la línea de «Movimientos», que va al final de la tarjeta. Los dos huecos fijos también son iguales
+   (0,8 rem del título más 0,6 rem del saldo, arriba; 1,4 rem, abajo). En el móvil no sobra alto y todo
+   va seguido, como antes.
    Tamaños (la autora, E0151: «hay demasiado espacio en blanco»; con dos tesoros sobraban unos 200 px): el
    saldo es lo principal de la tarjeta, de 1,9 a 2,5 rem según el ancho, con la moneda de 56 px (en la
    vista); si no cabe en una línea (letra al 200 %), se parte. La frase, a tamaño de texto y en un ancho
    cómodo de leer. */
 .mi-kme--personal .kpopis { display: flex; flex-direction: column; }
-.mi-kme--personal .kpopis > :last-child { margin-bottom: auto; }
 .mi-kme--personal .kpopis__saldo {
-  justify-content: center; flex-wrap: wrap; gap: .25em .4em; margin-top: auto; margin-bottom: .9rem;
+  justify-content: center; flex-wrap: wrap; gap: .25em .4em; margin-top: auto; margin-bottom: .9rem; padding-top: .6rem;
   font-size: clamp(1.9rem, 1.4rem + 1.2vw, 2.5rem); line-height: 1.1;
 }
 .mi-kme--personal .kpopis__saldo strong { font-weight: 900; letter-spacing: -.02em; }
 .mi-kme--personal .kpopis > .nota { max-width: 34ch; margin: 0 auto .4rem; text-align: center; text-wrap: balance; font-size: var(--kme-t-texto); line-height: 1.5; }
-.mi-kme--personal .kpopis__canje { display: flex; flex-direction: column; align-items: flex-start; margin: .6rem 0 1.4rem; }
+.mi-kme--personal .kpopis__canje { display: flex; flex-direction: column; align-items: flex-start; margin: .6rem 0 auto; padding-bottom: 1.4rem; }
 .mi-kme--personal .kpopis__canjear { align-self: center; }
 .mi-kme--personal .kpopis__subtitulo { margin-top: 0; padding-top: 1rem; border-top: 1px solid rgb(26 26 26 / .12); }
 

@@ -114,6 +114,24 @@ test('El título, en el flujo y con su raya: 28 px hasta las tarjetas (24 en el 
   assert.ok(titulo.filter((r) => r.media === null).every((r) => !/text-shadow/.test(r.cuerpo)), 'desde 1440 px, como en H');
 });
 
+// La autora (E0154, con una captura de su portátil: unos 1510 × 730 px útiles con Windows al 125 %): al
+// cargar, el avatar y el sello se cortaban. Más arriba el título (con aire hasta las tarjetas), menos aire
+// dentro de las tarjetas del perfil y el contenido algo más estrecho, para que las tarjetas no tapen los
+// fragmentos del fondo; el avatar y el sello, centrados en su tarjeta. Sin tocar el hueco de la lupa.
+test('Mi K-ME más arriba y más estrecha: el título a 24 px de la navegación, 980 px de ancho y menos aire en las tarjetas del perfil', async () => {
+  const lista = reglas(await hoja());
+  assert.ok(de(lista, /^\.contenido:has\(> \.mi-kme--personal\)$/).some((r) => r.media === null && /padding-top: 24px;/.test(r.cuerpo)), 'el título, a 24 px de la navegación en el ordenador');
+  assert.ok(de(lista, /^\.tarjeta\.mi-kme\.mi-kme--personal$/).some((r) => r.media === null && /max-width: 980px;/.test(r.cuerpo)), 'el contenido, de 980 px como mucho');
+  assert.ok(de(lista, /\.mi-kme--personal \.perfil__tarjeta$/).some((r) => /padding: 1rem 1\.25rem 1\.1rem;/.test(r.cuerpo)), 'menos aire dentro de las tarjetas');
+  assert.ok(de(lista, /\.mi-kme--personal \.perfil__tarjeta > h3$/).some((r) => /margin-bottom: \.6rem;/.test(r.cuerpo)), 'y bajo su título');
+  assert.ok(de(lista, /\.mi-kme--personal \.perfil__imagen\[data-perfil="avatar"\] > span$/).some((r) => /padding-top: 3\.6rem/.test(r.cuerpo)), 'el hueco de la lupa, como estaba');
+  // En ventanas bajas (como su portátil), el avatar se ajusta a la altura útil, con su proporción (el
+  // encuadre de cuerpo entero, 350 × 450); en las altas, como siempre (320 px de ancho).
+  const avatarBajo = de(lista, /\.mi-kme--personal \.perfil__imagen\[data-perfil="avatar"\] > span > svg$/).filter((r) => /max-height: \d+px/.test(r.media ?? ''));
+  assert.ok(avatarBajo.length >= 1, 'una regla para las ventanas bajas');
+  for (const r of avatarBajo) assert.match(r.cuerpo, /width: min\(100%, max\(260px, min\(320px, calc\(\(100vh - \d+px\) \* \.7778\)\)\)\);/, `${r.media}: según la altura, sin bajar de 260 px`);
+});
+
 // Desde E0151 (la autora, con permiso para cambiar esta prueba): también la frase «Se ganan en…» va
 // centrada; el título y la lista de movimientos siguen a la izquierda (una lista se lee mejor así).
 test('Mis Kpopis: centrados la moneda con el saldo, la frase y «Canjear Kpopis»; el título y los movimientos, a la izquierda', async () => {
@@ -149,11 +167,15 @@ test('Mis Kpopis: el saldo y la frase, más grandes para aprovechar la tarjeta',
 // Ahora la tarjeta es una columna: el título arriba y el resto (saldo, nota, botón y movimientos) en el
 // centro del alto que sobra; los movimientos, separados por una línea fina. Sin alturas fijas: en el
 // móvil, donde no sobra alto, todo queda seguido como antes.
-test('Mis Kpopis reparte el alto de la tarjeta: título arriba y el contenido centrado en el resto', async () => {
+// Desde E0153 (la autora, con una captura y permiso para cambiar esta prueba): el bloque del saldo, la frase
+// y «Canjear Kpopis» va centrado en el hueco entre el título y la línea de «Movimientos» (el mismo aire
+// encima y debajo), y los movimientos, al final de la tarjeta.
+test('Mis Kpopis reparte el alto de la tarjeta: el saldo, la frase y el botón, centrados entre el título y los movimientos', async () => {
   const lista = reglas(await hoja());
   assert.ok(de(lista, /\.mi-kme--personal \.kpopis$/).some((r) => r.media === null && /display: flex;/.test(r.cuerpo) && /flex-direction: column;/.test(r.cuerpo)), 'la tarjeta, en columna');
-  assert.ok(de(lista, /\.mi-kme--personal \.kpopis__saldo$/).some((r) => /margin-top: auto;/.test(r.cuerpo)), 'el aire que sobra, también encima del saldo');
-  assert.ok(de(lista, /\.mi-kme--personal \.kpopis > :last-child$/).some((r) => /margin-bottom: auto;/.test(r.cuerpo)), 'y debajo de lo último');
+  assert.ok(de(lista, /\.mi-kme--personal \.kpopis__saldo$/).some((r) => /margin-top: auto;/.test(r.cuerpo)), 'el aire que sobra, encima del saldo');
+  assert.ok(de(lista, /\.mi-kme--personal \.kpopis__canje$/).some((r) => /margin: [^;]* auto;|margin-bottom: auto;/.test(r.cuerpo)), 'y la misma cantidad debajo del botón');
+  assert.ok(!de(lista, /\.mi-kme--personal \.kpopis > :last-child$/).some((r) => /margin-bottom: auto;/.test(r.cuerpo)), 'los movimientos, al final de la tarjeta (sin aire debajo)');
   assert.ok(de(lista, /\.mi-kme--personal \.kpopis__subtitulo$/).some((r) => /border-top: 1px solid/.test(r.cuerpo)), 'los movimientos, separados con una línea fina');
   for (const r of lista.filter((x) => /\.mi-kme--personal \.kpopis/.test(x.selector))) {
     assert.doesNotMatch(r.cuerpo, /(^|[\s;])(min-)?height:/, `${r.selector}: sin alturas fijas`);
