@@ -435,7 +435,6 @@
   .kpopis__canjear:hover { transform: translateY(-1px); }
   .kpopis__canjear:active { transform: translateY(1px); }
 }
-.kpopis__ayuda { margin: .35rem 0 0; font-size: .85rem; color: #3d3740; }
 /* fin canjear */
 
 @media (max-width: 600px) {

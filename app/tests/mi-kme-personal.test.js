@@ -8,7 +8,8 @@
 //   franja de fans. Sus archivos se quedan en el proyecto, sin usar, con sus huellas.
 // - El título, en el flujo, con su raya: 28 px hasta las tarjetas en el ordenador y 24 en el móvil, y
 //   aire arriba para la foto (excepción de Mi K-ME a D128).
-// - Mis Kpopis: centrados la moneda con el saldo y «Canjear Kpopis»; lo demás, a la izquierda.
+// - Mis Kpopis: centrados la moneda con el saldo y «Canjear Kpopis»; lo demás, a la izquierda. Desde
+//   2026-12-01, el contenido reparte el alto de la tarjeta (centrado bajo el título).
 // - Sin imagen de perfil: la bienvenida, con «Crear mi primer avatar» o, si la cuenta ya tiene avatares,
 //   «Elegir mi avatar». Lo decide el servidor con los avatares de la cuenta de la sesión.
 // - El pie oscuro, solo en Mi K-ME.
@@ -121,6 +122,22 @@ test('Mis Kpopis: centrados la moneda con el saldo y «Canjear Kpopis»; el tít
   for (const r of lista.filter((x) => /kpopis/.test(x.selector))) {
     if (/kpopis__saldo$|kpopis__canjear$/.test(r.selector)) continue;
     assert.doesNotMatch(r.cuerpo, /text-align: center|justify-content: center|align-items: center/, `${r.selector}: a la izquierda`);
+  }
+});
+
+// La autora (2026-12-01), al quitar la ayuda repetida: «reparte mejor el espacio». En el ordenador la
+// tarjeta es tan alta como «Mis tesoros» y el contenido se quedaba arriba con un hueco blanco debajo.
+// Ahora la tarjeta es una columna: el título arriba y el resto (saldo, nota, botón y movimientos) en el
+// centro del alto que sobra; los movimientos, separados por una línea fina. Sin alturas fijas: en el
+// móvil, donde no sobra alto, todo queda seguido como antes.
+test('Mis Kpopis reparte el alto de la tarjeta: título arriba y el contenido centrado en el resto', async () => {
+  const lista = reglas(await hoja());
+  assert.ok(de(lista, /\.mi-kme--personal \.kpopis$/).some((r) => r.media === null && /display: flex;/.test(r.cuerpo) && /flex-direction: column;/.test(r.cuerpo)), 'la tarjeta, en columna');
+  assert.ok(de(lista, /\.mi-kme--personal \.kpopis__saldo$/).some((r) => /margin-top: auto;/.test(r.cuerpo)), 'el aire que sobra, también encima del saldo');
+  assert.ok(de(lista, /\.mi-kme--personal \.kpopis > :last-child$/).some((r) => /margin-bottom: auto;/.test(r.cuerpo)), 'y debajo de lo último');
+  assert.ok(de(lista, /\.mi-kme--personal \.kpopis__subtitulo$/).some((r) => /border-top: 1px solid/.test(r.cuerpo)), 'los movimientos, separados con una línea fina');
+  for (const r of lista.filter((x) => /\.mi-kme--personal \.kpopis/.test(x.selector))) {
+    assert.doesNotMatch(r.cuerpo, /(^|[\s;])(min-)?height:/, `${r.selector}: sin alturas fijas`);
   }
 });
 

@@ -77,10 +77,10 @@
     <p class="nota">Se ganan en <a class="enlace" href="/connect/hangul">Hangul Live</a> y se canjean en <a class="enlace" href="/studio/coleccion-k">Colección «K»</a>.</p>
     <%# «Canjear Kpopis» (D093, E0109): lleva al catálogo de siempre, donde se canjea con sus precios y
         reglas (D074). Es un enlace, porque lleva a otra página, con aspecto de botón dorado, como la
-        moneda; la ayuda va unida a él (aria-describedby). Sale también con 0 Kpopis: se puede mirar. %>
+        moneda. Sale también con 0 Kpopis: se puede mirar. Sin ayuda debajo desde 2026-12-01 (la autora):
+        repetía la nota de arriba. %>
     <div class="kpopis__canje">
-      <a class="kpopis__canjear" href="/studio/coleccion-k" aria-describedby="ayuda-canjear"><img src="<%= recompensas.iconoKpopi %>" alt="" width="22" height="22">Canjear Kpopis</a>
-      <p class="kpopis__ayuda" id="ayuda-canjear">Ropa y accesorios de Colección «K».</p>
+      <a class="kpopis__canjear" href="/studio/coleccion-k"><img src="<%= recompensas.iconoKpopi %>" alt="" width="22" height="22">Canjear Kpopis</a>
     </div>
     <% if (recompensas.movimientos.length === 0) { %>
       <p>Todavía no tienes movimientos.</p>

@@ -2,7 +2,7 @@
 
 > **El hilo conductor de K-ME es personalizar un producto para que el fan tenga el protagonismo que merece dentro del mundo del K-pop.** La primera conversación exploraba un posible proyecto de máquina de vending; esa era una forma posible de materializar la idea. El propósito de dar protagonismo al fan es lo que conecta aquel origen con el proyecto actual.
 
-- **Revisión del archivo:** R0153.
+- **Revisión del archivo:** R0160.
 - **Carpeta actual del proyecto:** `C:\Users\<usuario>\Desktop\ACTIVA2026\k-me` (renombrada por la autora; véase E0006).
 - **Última actualización:** 2026-12-01 · Europe/Madrid.
 - **Responsable de las decisiones:** la autora del proyecto.
@@ -575,6 +575,12 @@ Actualización del editor: E0042 amplía el trabajo de E0015–E0031 con recurso
 | V179 | 2026-12-01 | Ejecutado por ChatGPT (E0139). | Dos tests nuevos fallan por ausencia de etiquetas y pasan después. Suite completa npm test -- --test-concurrency=1: **709/709**, 0 fallos y 0 omitidas; ningún test existente modificado. **533 comprobaciones en diecinueve vistas** con datos ficticios y recursos reales: Tu mensaje visible, contexto subordinado, Reacciones una vez por mensaje, comillas originales, títulos no interactivos, color y foco de controles sin cambio de tamaño o posición; móvil y letra al 200 %. Capturas inspeccionadas. Sin cambios en editor, no se repite; reproducción de YouTube pendiente T085. |
 | V180 | 2026-12-01 | Ejecutado por ChatGPT (E0140). | Tests en rojo antes de cada ampliación visual y de catálogo; después pasan. Nueva prueba con PostgreSQL guarda los tipos nuevos en ambos muros y verifica recuentos, tope y conservación de reacciones ajenas. Final completa npm test -- --test-concurrency=1: **719/719**, 0 fallos y 0 omitidas. **743 comprobaciones en 23 vistas** con datos ficticios: selector, 59 opciones comunes, ocho rápidas en sala, grupos, caritas completas, foco, móvil, texto al 200 % y Connect real. Capturas inspeccionadas. Una ejecución intermedia 711/713 falla en la comprobación intermitente de porcentajes de votación ya registrada; no se altera esa función ni sus pruebas. Dos expectativas de catálogo adaptadas con permiso. Editor sin cambios, no se repite. Reproducción real pendiente T085. |
 | V181 | 2026-12-01 | Ejecutado por ChatGPT (E0141). | Comprobaciones de navegador escritas antes del cambio y fallo inicial por ausencia de botón/diálogo Fans. Después, **835 comprobaciones en 25 vistas** con datos ficticios: apertura, cierre visible, Escape, clic fuera, foco, exclusión de Detalles, renovaciones sin duplicados, muchos fans y cierre sticky, móvil 390 × 844 y letra al 200 %. Capturas inspeccionadas. npm inicial 717/719 por la comprobación intermitente de porcentajes de votación; no se modifica. Suite completa final mediante Node en serie explícita: **719/719**, 0 fallos y 0 omitidas. Ninguna prueba existente modificada en esta sesión. Editor sin cambios, no ejecutado. Reproducción real pendiente T085. |
+| V182 | 2026-12-01 | Ejecutado por ChatGPT (E0143). | Exploración visual externa de Avatar Studio: cuatro fondos originales generados con el editor de imágenes y montados sobre la vista/recursos actuales. **48 comprobaciones en cinco vistas** (A–D escritorio y D móvil): un avatar, cinco pestañas con Avatar Studio activa, tipografía real, acciones presentes, iconos, límites del selector, ausencia de desbordamiento y lema único; título claro sobre fondos oscuros. Comparativa y capturas inspeccionadas. No se modifica la app ni el editor y no se repiten sus tests. Las maquetas no acreditan una implementación funcional ni rendimiento de producción. Ningún diseño elegido aún. |
+| V183 | 2026-12-01 | Ejecutado por ChatGPT (E0144). | Propuesta externa E: fondo original de vestuario y luces rosa/carbón, marco de funda PVC transparente con anilla y estrella. Pantalla de escritorio inspeccionada y 11 comprobaciones del montaje correctas. Avatar, logo, pestañas y controles originales conservados. No acredita móvil, rendimiento ni implementación funcional; tests de app/editor no repetidos. |
+| V184 | 2026-12-01 | Ejecutado por ChatGPT (E0145). | Diagnóstico de salida: auth.test.js, 9/9 correctas con cuentas ficticias; POST /salir cierra sesión y devuelve /entrar?salida=1. Comprobación HTTP adicional del destino: 200, contiene Entrar en K-ME y no el mensaje 404. Primer intento bloqueado por EACCES del entorno; repetición con acceso local permitida y correcta. No reproduce aún el recorrido de la autora; no se cambia código ni tests. |
+| V185 | 2026-12-01 | Ejecutado por ChatGPT (E0146). | Maqueta F de Avatar Studio: 12 comprobaciones correctas en escritorio y captura inspeccionada; avatar original único, cinco pestañas, tipografía/acciones/iconos originales, sin desbordamiento, selector dentro de su soporte, lema único, exterior degradado, marco fino y título blanco. No se ejecutan tests de app/editor ni se valida móvil, implementación funcional o rendimiento. |
+| V186 | 2026-12-01 | Ejecutado por ChatGPT (E0147). | Maqueta G: 12 comprobaciones de escritorio correctas e imagen inspeccionada; originales y disposición conservados, sin desbordamiento, lema único y funda transparente sin interceptar controles. Sintaxis del servidor/renderizador correcta. No acredita móvil, funcionamiento de la app ni rendimiento; tests de app/editor no repetidos. |
+| V187 | 2026-12-01 | Ejecutado por ChatGPT (E0148). | Maqueta H, 13 comprobaciones correctas de escritorio y captura inspeccionada: vestuario exterior, fondo interior limpio, funda sin interceptar controles, avatar/logo/pestañas/acciones originales, tipografía, selector, lema único y sin desbordamiento. No acredita móvil, funcionamiento ni rendimiento de producción; tests de app/editor no repetidos. |
 
 Las pruebas V005–V008 son resultados declarados por Claude y distinguidos de la comprobación documental V009. Los escenarios siguientes siguen pendientes para el producto completo:
 
@@ -596,6 +602,7 @@ Estados permitidos: pendiente, en curso, bloqueado, terminado o descartado. Solo
 | ID | Trabajo | Estado | Criterio para cerrarlo |
 | --- | --- | --- | --- |
 | T085 | La autora revisa la sala y Connect con el catálogo compartido, títulos, selector y grupos de reacciones; también energía, Fans centrado con cierres claros, Detalles, paleta y reproducción real. | Pendiente | D133–D143 y V174–V181: app 719/719 en serie explícita y 835 comprobaciones con datos ficticios. El editor no cambia (última ejecución E0133: 242/242). Los 25 archivos previos quedaron en 8bd9fc9, sin push. E0142: la autora aprueba el commit local de los 18 archivos de E0139–E0141; falta revisión personal de reproducción real. Sin autorización de push. |
+| T086 | La autora elige la versión final de Avatar Studio; después se preparan los recursos definitivos y su implementación. | Pendiente | E0143–E0144 y E0146–E0148: propuestas A–H externas. Debe reconocerse una funda para photocards. La última indicación sitúa ropa y accesorios en el fondo exterior; dentro de la funda, solo ambiente carbón/rosa sin objetos, con tarjetas/secciones encima. H muestra esa distribución, pendiente de aprobación visual final; ninguna aplicada. TECH_SPEC permanece v1.91. |
 | T082 | La autora revisa Mi escenario V8, abre los dos encuentros, entra desde Connect a Hangul, sale de una pregunta a medias y continúa con su progreso. También comprueba los enlaces para conseguir Kpopis y el móvil. Después decide el commit con la lista exacta de E0130. | Pendiente | E0130, D130, V171: app 684/684 y editor 242/242; vistas revisadas en Chrome con datos ficticios. Falta su revisión en sesión real y aprobación del commit. |
 | T083 | La autora revisa el lema unificado de los pies en Mi K-ME, Avatar Studio y las demás pantallas, con móvil, y confirma que Crear cuenta no lo repite debajo. | Pendiente | E0131, D131 y V172: comprobado con tests y vistas en Chrome, pendiente de su revisión personal. |
 | T084 | La autora comprueba que las cinco pestañas no desplazan a sus vecinas, el halo no invade otros botones y el avatar/sello no bajan al entrar o recargar Mi K-ME; también revisa el contenido subido en escritorio/móvil. | Pendiente | E0132, D132, V173: medido sin saltos con vistas y JS reales, app 691/691 y editor 242/242; falta su revisión en la app. |
@@ -4332,6 +4339,74 @@ Las respuestas se añaden en la sesión correspondiente, con ejemplos. No rellen
 - **Siguiente paso:** ejecutar el commit aprobado, comprobar su lista de archivos y comunicar el hash y estado final.
 - **Revisión resultante:** R0153.
 
+### E0143 · 2026-12-01 · Cuatro propuestas visuales para Avatar Studio
+
+- **Autoría y entorno:** autora y ChatGPT/Codex. Se comprueba que el commit autorizado en E0142 se realizó: 4eb07b1, con los dieciocho archivos aprobados. Al empezar solo figuran las ocho carpetas históricas sin seguimiento; se conservan.
+- **Objetivo:** explorar un fondo atractivo y coherente con la identidad de K-ME, que acompañe la creación de identidad personal sin competir con el avatar ni repetir siempre el concierto. La autora pide imágenes de varias propuestas, paleta/tipografía de la app, detalles en botones y buena organización.
+- **Base leída:** git status, R0153/E0142, normas de CLAUDE.md, TECH_SPEC v1.91, vista avatares.ejs, estilos y controles actuales, Avatar Studio y sus recursos. Se usa la skill imagegen para las fotografías originales.
+- **Direcciones propuestas, sin aprobación:** A Taller de looks, clara y táctil; B Vestidor de gira, carbón y rosa; C Editorial de moda, tejidos negros/fucsias y fondo claro. La autora propone después un marco de photocard con tonalidades de concierto y elementos de ropa K-pop; se añade D Tu photocard fan con esa metáfora.
+- **Trabajo realizado:** cuatro fondos originales generados mediante el editor/generador integrado, sin vía CLI/API. Se guardan los prompts y PNG en la entrega externa avatar-studio-propuestas-01dic. Se renderizan las cuatro pantallas completas y D en móvil usando la vista real, un SVG original de avatar, logo, cinco pestañas, materiales, comillas, tipografía y lema actuales. Se conserva un solo avatar grande a la izquierda y las acciones a la derecha; las maquetas compactan la cabecera decorativa y añaden iconos existentes. Comparativa en COMPARATIVA.png y comparativa.html.
+- **Work:** la autora pide usar Work y el editor de imágenes. Se comprueba que no hay acción disponible para trasladar el hilo a Work y se comunica esa limitación; se utiliza el editor/generador de imágenes de la sesión. No se crea otra conversación ni se publica nada.
+- **Validación:** V182: 48 comprobaciones en cinco vistas con datos ficticios. Se corrigen en las maquetas la tinta de títulos sobre fondos oscuros, la representación del icono de impresión y la reserva de espacio del selector. No se ejecutan tests de app/editor porque no se cambia su código. Los PNG siguen siendo originales de exploración, sin preparación final WebP ni medición de carga.
+- **Decisiones pendientes:** T086. Las cuatro composiciones son propuestas; no se incorporan a TECH_SPEC ni se aplica ninguna a la app. El marco D se explora por petición de la autora, sin asumir que ya lo ha elegido.
+- **Archivos del proyecto modificados:** únicamente esta bitácora para registrar la exploración. Todos los fondos, CSS/servidor de maqueta, prompts, capturas y comparativa se mantienen en la carpeta externa. Sin commit ni push.
+- **Siguiente paso:** la autora elige una dirección o pide una mezcla; entonces se prepararán los recursos definitivos y las indicaciones de implementación.
+- **Revisión resultante:** R0154.
+
+### E0144 · 2026-12-01 · Propuesta literal de funda de photocard para Avatar Studio
+
+- **Autoría y objetivo:** autora y ChatGPT; la autora pide ver también su idea de marco de photocard, tonalidades de concierto y prendas/accesorios K-pop.
+- **Base y protección:** R0154/E0143 y git status. Se conserva la bitácora pendiente propia y las ocho carpetas históricas sin seguimiento. No se toca código ni recursos de app/editor.
+- **Trabajo realizado:** dos imágenes originales con el editor integrado: fondo de vestuario negro/fucsia y marco PVC transparente con anilla/estrella. Se guardan separadas, junto con sus prompts, en la carpeta externa avatar-studio-propuestas-01dic. Se monta E-pantalla.png con la vista, el avatar SVG, el logo, cinco pestañas y controles originales. Se ajusta el marco para que no tape títulos ni acciones y se vean sus accesorios completos; se mantienen prendas en los márgenes y un solo avatar grande.
+- **Validación:** V183, 11 comprobaciones de escritorio correctas e inspección de la captura. No se ejecutan tests de app/editor porque no se cambia su código. No se valida móvil ni se preparan aún formatos de producción.
+- **Estado:** propuesta E sin aprobación, T086 ampliado; TECH_SPEC v1.91 se conserva. Solo esta bitácora cambia en el proyecto; recursos y maqueta externos. Sin commit ni push.
+- **Revisión resultante:** R0155.
+
+### E0145 · 2026-12-01 · Diagnóstico de página no encontrada después de Salir
+
+- **Petición:** la autora muestra una captura de No encontrado después de pulsar Salir y pregunta la causa.
+- **Revisión:** git status conserva solo la bitácora propia pendiente y ocho carpetas históricas sin seguimiento. Se revisan las normas, rutas, formulario de cabecera, controlador de acceso, CSRF, error y las pruebas existentes.
+- **Hallazgos comprobados:** el formulario usa POST /salir con CSRF; el controlador elimina la sesión y redirige a /entrar?salida=1, ruta existente. V184: auth.test.js pasa 9/9; la petición adicional al destino devuelve 200 y la pantalla de entrada. El primer intento fue bloqueado por permisos de red local del entorno y se repitió correctamente con permiso de ejecución.
+- **Límite y siguiente paso:** la captura por sí sola no muestra qué URL provocó el 404. Se solicita a la autora puerto/ruta, sin datos de acceso, para distinguir la dirección y el servidor donde ocurre. La causa sigue sin confirmar; no se presenta el caso como resuelto ni se modifica la lógica de acceso. TECH_SPEC sigue v1.91.
+- **Archivos:** solo esta bitácora; sin cambios de código/tests, sin commit ni push.
+- **Revisión resultante:** R0156.
+
+### E0146 · 2026-12-01 · Marco fino y vestuario en el interior de Avatar Studio
+
+- **Petición:** la autora acepta la idea de photocard de E, pero considera poco bonito el marco. Pide exterior en los tonos carbón/rosa de su segunda captura y más ropa y accesorios dentro; solicita una prueba visual.
+- **Base y protección:** R0156, git status, normas y sección de Avatar Studio de TECH_SPEC v1.91. Se conserva la bitácora propia pendiente y las ocho carpetas históricas sin seguimiento. La autora también comunica que Salir ya no da error; la causa de E0145 sigue sin confirmarse y no se cambia código de acceso.
+- **Propuesta F:** se genera un fondo original a partir de E y la referencia cromática, con chaqueta, falda, cinturón, auriculares, lazo/estrella, bolso y bota en los márgenes. En la maqueta externa se sustituye el marco PVC por un borde fino rosa satinado con pestaña de funda; exterior con degradados carbón/rosa. Un solo avatar y acciones a su derecha, logo/pestañas/tipografía y dibujos originales. F-pantalla.png y PROMPT-PROPUESTA-F.txt en la carpeta externa avatar-studio-propuestas-01dic.
+- **Validación:** V185: 12 comprobaciones correctas en escritorio e inspección de la captura completa. No se repiten tests de app/editor porque no se cambia su código. Móvil, optimización de imágenes y carga de producción no comprobados en esta propuesta.
+- **Estado y archivos:** T086 pendiente de aprobación de F. Solo cambia esta bitácora dentro del proyecto; maqueta, CSS, fondo, prompt y capturas externos. TECH_SPEC sigue v1.91. Sin commit ni push.
+- **Revisión resultante:** R0157.
+
+### E0147 · 2026-12-01 · Recuperar una funda de photocard reconocible y más cuidada
+
+- **Petición:** la autora aclara que la primera funda E era mejor por parecer un accesorio real para guardar photocards; F parece solo un marco. Pide un diseño más bonito, conservando esa identidad.
+- **Trabajo:** sobre R0157 y tras git status se conserva todo lo pendiente. Con el editor de imágenes integrado se transforma el recurso E en una funda de PVC más lisa, con costura sellada fina, ribete rosa, abertura de bolsillo y anilla/estrella; se mantiene la transparencia. Se monta G-pantalla.png con el interior de ropa/accesorios y exterior carbón/rosa de F, un avatar SVG y controles originales. Recurso marco-G-funda.png, prompt y maqueta en avatar-studio-propuestas-01dic, fuera del repositorio.
+- **Validación V186:** 12 comprobaciones correctas de escritorio, sintaxis de servidor/renderizador e inspección de la captura. Sin tests de app/editor, móvil ni rendimiento de producción; no cambia su código.
+- **Estado:** propuesta G pendiente de elección en T086. Solo cambia la bitácora dentro del proyecto; TECH_SPEC v1.91 se conserva. Sin commit ni push.
+- **Revisión resultante:** R0158.
+
+### E0148 · 2026-12-01 · Vestuario fuera y fondo limpio dentro de la funda
+
+- **Indicación de la autora:** la imagen de ropa/accesorios debe ser el fondo de la pantalla; dentro de la funda, el mismo tipo de tonalidad y luces, sin ropa ni accesorios, con tarjetas y secciones encima.
+- **Base y protección:** R0158 y git status. Se conservan la bitácora propia pendiente y las ocho carpetas históricas sin seguimiento; no se cambia código/recursos de app/editor.
+- **Maqueta H:** se usa la imagen de vestuario de F como fondo exterior. Mediante el editor integrado se genera fondo-H-limpio.png eliminando todos los objetos y conservando luz/textura/tonalidad. Se mantiene la funda G, un avatar grande y las acciones a la derecha; las cinco pestañas, logo y dibujos originales. H-pantalla.png, prompt y archivos de maqueta quedan en avatar-studio-propuestas-01dic, fuera del repositorio.
+- **Validación V187:** 13 comprobaciones de escritorio correctas e inspección de la captura completa. Se comprueba la separación de imágenes exterior/interior, la funda sin interceptar controles, los originales y ausencia de desbordamiento. No se repiten tests de app/editor ni se valida móvil, funcionalidad o rendimiento de producción.
+- **Estado:** propuesta H pendiente de aprobación visual en T086; TECH_SPEC v1.91 sin cambios. Solo se modifica esta bitácora dentro del proyecto; sin commit ni push.
+- **Revisión resultante:** R0159.
+
+### E0149 · 2026-12-01 · Traspaso de estado y commits para que retome Claude
+
+- **Petición:** la autora pide comunicar a Claude los commits y el trabajo realizado durante su ausencia por límite de uso. ChatGPT termina su intervención y prepara un texto de traspaso para que ella lo pegue a Claude; no se envía por una herramienta externa.
+- **Estado verificado:** rama prueba/mi-kme-tu-luz-recursos, HEAD 4eb07b1. Sobre la base 53c531b hay tres commits: 1c19469 (45 archivos), 8bd9fc9 (25) y 4eb07b1 (18). Se inspeccionan sus listas. No se ha hecho push durante el traspaso; las referencias remotas locales no se actualizan con fetch en esta sesión.
+- **Pendientes reales:** solo BITACORA_KME.md tiene modificaciones versionadas sin commit (E0143–E0149); las ocho carpetas históricas sin seguimiento se conservan. No queda código de app/editor pendiente de estas sesiones. CLAUDE.md no ha sido editado por ChatGPT y su resumen necesita recoger D130–D143.
+- **Contenido del traspaso:** portada Mi escenario y Hangul desde Connect, navegación/pie estables, sala Luces y sus ventanas, catálogo de 59 dibujos compartido, validaciones históricas y límites, diagnóstico no reproducido de Salir y propuestas externas A–H de Avatar Studio. H es la última maqueta, no una pantalla aplicada ni una aprobación final. Se comprueba que la captura y sus tres recursos existen en la carpeta externa.
+- **Validación y límites:** revisión documental/Git, sin cambios de código ni repetición de suites. Se trasladan V171–V187 con sus resultados y alcance reales. Se distingue la revisión manual todavía pendiente de los tests y montajes con datos ficticios.
+- **Cierre:** se libera la edición para que Claude retome según D056 y las instrucciones de la autora. Sin preparar índice, commit, fusión ni push nuevos.
+- **Revisión resultante:** R0160.
+
 <!-- AÑADIR AQUÍ LAS NUEVAS SESIONES, EN ORDEN DE REGISTRO. NO BORRAR E0001. -->
 
 ## 10. Plantilla para una nueva sesión
@@ -4595,5 +4670,18 @@ PROPUESTA PROCEDENTE DEL OTRO CHAT:
 | R0151 | 2026-12-01 | E0140 | Iconitos fucsias en Elegir iconos; prioridad según la actuación y catálogo de 59 dibujos común a mensajes/reacciones en ambos muros. D140–D142, V180, T085 actualizado. IDs antiguos conservados y dos expectativas adaptadas con permiso. App 719/719 y 743 comprobaciones. TECH_SPEC v1.90; 16 archivos pendientes, sin commit ni push. |
 | R0152 | 2026-12-01 | E0141 | Fans centrado con cierre visible, Escape, clic fuera y vuelta del foco; Detalles se cierra al abrirlo y tiene sus propios cierres. D143, V181 y T085 actualizado. App 719/719 en serie explícita y 835 comprobaciones en 25 vistas. TECH_SPEC v1.91; 18 archivos pendientes, sin commit ni push. |
 | R0153 | 2026-12-01 | E0142 | La autora aprueba el commit local de la lista exacta de 18 archivos de iconos, etiquetas y Fans. Se registra la autorización y se prepara la incorporación; el resultado se comunica tras ejecutar los hooks. V181 se conserva y T085 sigue pendiente de revisión personal. Sin push. |
+| R0154 | 2026-12-01 | E0143 | Cuatro propuestas externas de Avatar Studio; D recoge la idea de marco de photocard y ropa K-pop sobre tonos de concierto. V182, 48 comprobaciones en cinco vistas; T086 pendiente de elección. Se confirma 4eb07b1. Sin cambios en la app/editor; TECH_SPEC v1.91 se conserva. |
+
+| R0155 | 2026-12-01 | E0144 | Propuesta externa E de Avatar Studio: funda PVC de photocard con anilla/estrella, vestuario K-pop y tonos de concierto. V183: 11 comprobaciones de escritorio. T086 pendiente; sin aplicar a la app, sin commit ni push. |
+
+| R0156 | 2026-12-01 | E0145 | Diagnóstico de 404 tras Salir: V184, auth 9/9 y destino de entrada 200. No reproducido el recorrido de la autora; pendiente conocer puerto/ruta. Sin cambio de código, commit ni push. |
+
+| R0157 | 2026-12-01 | E0146 | Propuesta externa F: marco rosa satinado, exterior carbón/rosa y más vestuario/accesorios dentro. V185, 12 comprobaciones de escritorio; T086 pendiente. Salir no vuelve a fallar según la autora. Sin cambio de app/editor, commit ni push. |
+
+| R0158 | 2026-12-01 | E0147 | G recupera la funda de PVC de E, con acabado más liso y el interior/exterior de F. V186: 12 comprobaciones de escritorio. T086 pendiente; sin aplicar a la app, commit ni push. |
+
+| R0159 | 2026-12-01 | E0148 | Maqueta H: vestuario en el fondo exterior, dentro de la funda solo ambiente limpio y tarjetas. V187: 13 comprobaciones de escritorio. T086 pendiente; sin aplicar a la app, commit ni push. |
+
+| R0160 | 2026-12-01 | E0149 | Traspaso para Claude: tres commits sobre 53c531b, HEAD 4eb07b1; solo bitácora pendiente y ocho entregas antiguas sin seguimiento. Avatar Studio H sigue como propuesta externa. Sin commit, fusión ni push nuevos. |
 
 <!-- FIN DE LA BITÁCORA. Las revisiones posteriores deben conservar las entradas históricas. -->

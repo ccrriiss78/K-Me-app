@@ -5,7 +5,9 @@
 // accesibilidad. No uses la expresión «piezas especiales». Conserva el saldo, los movimientos y el
 // enlace para ganar Kpopis en Mi escenario. No recuperes los cuatro accesos generales… Reutiliza el
 // sistema de canje existente. No cambies precios ni disponibilidad de los artículos».
-// - Es un enlace (lleva a otra página) con aspecto de botón; la ayuda, unida a él (aria-describedby).
+// - Es un enlace (lleva a otra página) con aspecto de botón.
+// - Cambio aprobado por la autora (2026-12-01): se quita la ayuda «Ropa y accesorios de Colección «K».»,
+//   porque repetía la nota de arriba («…se canjean en Colección «K»»). Ya no hay aria-describedby.
 // - Dorado: los dos amarillos de la moneda Kpopi (public/img/kpopi.svg), con texto negro.
 // - Se mueve solo con ratón y sin «prefers-reduced-motion»; el foco, el de toda la app.
 // Las comprobaciones de la página necesitan app/.env.local; la de la hoja, no.  Desde app/:  npm test
@@ -55,17 +57,16 @@ test('«Canjear Kpopis» en «Mis Kpopis»: lleva a Colección «K», con su ayu
   const token = /name="_csrf" value="([a-f0-9]+)"/.exec((await pedir('/entrar')).html)[1];
   assert.equal((await pedir('/entrar', { _csrf: token, usuario: A.usuario, password })).estado, 302);
   const kpopis = (html) => /<section class="kpopis" id="mis-kpopis"[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
-  const BOTON = '<a class="kpopis__canjear" href="/studio/coleccion-k" aria-describedby="ayuda-canjear"><img src="/img/kpopi.svg" alt="" width="22" height="22">Canjear Kpopis</a>';
-  const AYUDA = '<p class="kpopis__ayuda" id="ayuda-canjear">Ropa y accesorios de Colección «K».</p>';
+  const BOTON = '<a class="kpopis__canjear" href="/studio/coleccion-k"><img src="/img/kpopi.svg" alt="" width="22" height="22">Canjear Kpopis</a>';
 
   function comprobar(html, { conMovimientos }) {
     const s = kpopis(html);
     assert.ok(s, 'la sección Mis Kpopis');
     assert.ok(s.includes(BOTON), 'el botón, con el icono de la moneda (decorativo) y su texto');
-    assert.ok(s.includes(AYUDA), 'la ayuda, debajo');
+    assert.doesNotMatch(s, /Ropa y accesorios|kpopis__ayuda|ayuda-canjear/, 'sin la ayuda repetida (2026-12-01)');
     assert.equal(html.split('Canjear Kpopis').length - 1, 1, 'un solo botón');
-    // El orden: el saldo, «Se ganan en Hangul Live…», el botón, su ayuda y los movimientos.
-    const marcas = ['class="kpopis__saldo"', 'href="/connect/hangul">Hangul Live</a>', 'class="kpopis__canjear"', 'class="kpopis__ayuda"', conMovimientos ? 'class="kpopis__movimientos"' : 'Todavía no tienes movimientos.'];
+    // El orden: el saldo, «Se ganan en Hangul Live…», el botón y los movimientos.
+    const marcas = ['class="kpopis__saldo"', 'href="/connect/hangul">Hangul Live</a>', 'class="kpopis__canjear"', conMovimientos ? 'class="kpopis__movimientos"' : 'Todavía no tienes movimientos.'];
     const posiciones = marcas.map((m) => s.indexOf(m));
     assert.ok(posiciones.every((p) => p >= 0), `falta algo: ${marcas.filter((m, i) => posiciones[i] < 0).join(', ')}`);
     assert.deepEqual([...posiciones].sort((a, b) => a - b), posiciones, `en orden: ${marcas.join(', ')}`);
@@ -109,7 +110,5 @@ test('Estilos de «Canjear Kpopis»: dorado de la moneda con texto negro, se mue
   const fuera = bloque.replace(/@media \(hover: hover\) and \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\n\}/g, '');
   assert.doesNotMatch(fuera, /transform:\s*(?!none)/, 'quieto fuera de la consulta');
   assert.match(bloque, /@media \(hover: hover\) and \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\.kpopis__canjear:hover \{[^}]*transform: translateY\(-1px\)/, 'con ratón, sube un poco');
-  const ayuda = /\n\.kpopis__ayuda \{([^}]*)\}/.exec(bloque)?.[1] ?? '';
-  assert.match(ayuda, /font-size: \.85rem;/, 'discreta');
-  assert.match(ayuda, /color: #3d3740;/, 'y legible (gris oscuro)');
+  assert.doesNotMatch(css, /\.kpopis__ayuda/, 'sin estilos de la ayuda quitada (2026-12-01)');
 });
