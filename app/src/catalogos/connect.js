@@ -32,7 +32,7 @@ export const EMOCIONES = [
 // Tope por persona, publicación y tipo, para que nadie inunde el muro. Se puede cambiar aquí.
 export const MAX_REACCIONES_POR_TIPO = 10;
 
-export const REACCIONES = [
+const REACCIONES_BASE = [
   { id: 'corazon', texto: 'Corazón', icono: '/img/connect/reacciones/corazon.svg' },
   { id: 'aplauso', texto: 'Aplauso', icono: '/img/connect/reacciones/aplauso.svg' },
   { id: 'lightstick', texto: 'Lightstick', icono: '/img/connect/reacciones/lightstick.svg' },
@@ -120,9 +120,20 @@ const ICONOS_NUEVOS = [
 
 export const ICONOS_MENSAJE = [
   ...EMOCIONES.map((e) => ({ id: `cara-${e.id}`, grupo: 'emociones', texto: e.texto, icono: e.icono })),
-  ...REACCIONES.map((r) => ({ id: `reaccion-${r.id}`, grupo: 'reacciones', texto: r.texto, icono: r.icono })),
+  ...REACCIONES_BASE.map((r) => ({ id: `reaccion-${r.id}`, grupo: 'reacciones', texto: r.texto, icono: r.icono })),
   ...ICONOS_KPOP.map(([id, texto, icono]) => ({ id: `kpop-${id}`, grupo: 'kpop', texto, icono })),
   ...ICONOS_NUEVOS.map(([grupo, id, texto, archivo]) => ({ id, grupo, texto, icono: `/img/connect/mensaje/${archivo}.svg` })),
+];
+
+// Los mismos dibujos para componer y reaccionar en ambos muros. Los quince tipos
+// antiguos conservan sus ids de base de datos; los demás usan el id del mensaje.
+export const REACCIONES = [
+  ...REACCIONES_BASE.map(r => ({ ...r, idMensaje: `reaccion-${r.id}`, grupoTexto: 'Apoyo fan' })),
+  ...ICONOS_MENSAJE.filter(i => i.grupo !== 'reacciones').map(i => ({
+    id: i.id, idMensaje: i.id, texto: i.texto, icono: i.icono,
+    grupoTexto: GRUPOS_ICONOS.find(g => g.id === i.grupo).texto,
+    imagen: i.grupo === 'emociones',
+  })),
 ];
 
 export const buscarIconoMensaje = (id) => ICONOS_MENSAJE.find((i) => i.id === id) ?? null;

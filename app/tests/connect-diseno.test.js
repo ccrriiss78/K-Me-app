@@ -135,7 +135,8 @@ test('Mensaje con iconos: la lista cerrada tiene emociones, reacciones y univers
   const ids = ICONOS_MENSAJE.map((i) => i.id);
   assert.equal(new Set(ids).size, ids.length, 'sin ids repetidos');
   for (const e of EMOCIONES) assert.ok(ids.includes(`cara-${e.id}`), `emoción ${e.id}`);
-  for (const r of REACCIONES) assert.ok(ids.includes(`reaccion-${r.id}`), `reacción ${r.id}`);
+  // Catálogo compartido: los tipos antiguos conservan su correspondencia; los nuevos usan el id del mensaje.
+  for (const r of REACCIONES) assert.ok(ids.includes(r.idMensaje), `reacción ${r.id}`);
   const kpop = ICONOS_MENSAJE.filter((i) => i.grupo === 'kpop');
   assert.ok(kpop.length >= 7, 'al menos 7 iconos del universo K-pop');
   for (const id of ['kpop-corazon-dedos', 'kpop-microfono', 'kpop-photocard', 'kpop-album', 'kpop-entrada', 'kpop-pancarta', 'kpop-camara']) {

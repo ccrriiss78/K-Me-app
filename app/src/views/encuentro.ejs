@@ -165,7 +165,8 @@
                         <% for (const i of m.iconos) { %><li><img src="<%= i.icono %>" alt="<%= i.texto %>" width="28" height="28"></li><% } %>
                       </ul>
                       <% if (m.actuacion) { %><p class="mensaje-encuentro__acciones-ver"><a class="enlace mensaje-encuentro__ver" href="<%= ruta %>?actuacion=<%= m.actuacion.id %>#reproductor" data-ver-actuacion="<%= m.actuacion.id %>">Ver esta actuación</a></p><% } %>
-                      <%- include('_reacciones', { p: m, accionReacciones: `${ruta}/mensajes/${m.id}/reacciones`, etiquetaReacciones: `Reacciones al mensaje de ${m.alias}` }) %>
+                      <p class="sala__titulo-accion sala__titulo-accion--reacciones">Reacciones</p>
+                      <%- include('_reacciones', { p: m, accionReacciones: `${ruta}/mensajes/${m.id}/reacciones`, etiquetaReacciones: `Reacciones al mensaje de ${m.alias}`, accesosReacciones: conv.reaccionesDestacadas, ordenReacciones: conv.ordenReacciones }) %>
                       <%# Como en Connect: «Tus reacciones» (quitar) y, si es tuyo, «Borrar». El script de Connect
                           añade «Tus reacciones» aquí al dar la primera, sin recargar. %>
                       <div class="publicacion__acciones">
@@ -204,7 +205,7 @@
       <form method="post" action="<%= ruta %>/mensajes" class="compositor-encuentro" data-compositor-encuentro>
         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
         <input type="hidden" name="actuacion" value="<%= conv.elegida.id %>" data-destino>
-        <p class="compositor-encuentro__destino">Tu mensaje será sobre: <strong data-destino-nombre><%= conv.elegida.nombre %></strong></p>
+        <p class="compositor-encuentro__destino"><span class="sala__titulo-accion">Tu mensaje</span> <span class="compositor-encuentro__referencia">será sobre: <strong data-destino-nombre><%= conv.elegida.nombre %></strong></span></p>
         <%# Si cambias de actuación con un mensaje a medias, sigue siendo sobre la de antes y aquí se pregunta. %>
         <div class="compositor-encuentro__pregunta" data-destino-pregunta hidden>
           <p data-destino-texto></p>

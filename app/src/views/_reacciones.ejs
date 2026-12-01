@@ -1,11 +1,19 @@
-<% const accesos = new Set(['corazon', 'aplauso', 'lightstick', 'minicorazon', 'fuego']);
-   const adicionales = p.reacciones.filter(r => !accesos.has(r.id));
-   const totalExtra = adicionales.reduce((n,r) => n + r.total, 0); %>
+<% const accesos = new Set(locals.accesosReacciones || ['corazon', 'aplauso', 'lightstick', 'minicorazon', 'fuego']);
+   const orden = new Map((locals.ordenReacciones || []).map((id, n) => [id, n]));
+   const reacciones = orden.size ? [...p.reacciones].sort((a, b) => (orden.get(a.id) ?? Infinity) - (orden.get(b.id) ?? Infinity)) : p.reacciones;
+   const adicionales = reacciones.filter(r => !accesos.has(r.id));
+   const totalExtra = adicionales.reduce((n,r) => n + r.total, 0);
+   const gruposAdicionales = new Map();
+   for (const r of adicionales) {
+     const nombre = r.grupoTexto || 'Apoyo fan';
+     if (!gruposAdicionales.has(nombre)) gruposAdicionales.set(nombre, []);
+     gruposAdicionales.get(nombre).push(r);
+   } %>
 <%# Desde D118 la usa también la conversación de «Luces que nos unen», con su dirección y su nombre
     (accionReacciones y etiquetaReacciones); sin ellos, los de Connect, como siempre. %>
 <form method="post" action="<%= locals.accionReacciones || `/connect/publicaciones/${p.id}/reacciones` %>" class="reacciones" aria-label="<%= locals.etiquetaReacciones || `Reacciones a la publicación de ${p.alias}` %>">
   <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-  <% p.reacciones.filter(r => accesos.has(r.id)).forEach(r => { %>
+  <% reacciones.filter(r => accesos.has(r.id)).forEach(r => { %>
     <%- include('_reaccion', { r, conNombre: false }) %>
   <% }) %>
   <% if (adicionales.length) { %>
@@ -14,7 +22,10 @@
     <div class="reacciones-mas__panel">
       <p class="reacciones-mas__titulo">¿Qué te hace sentir?</p>
       <div class="reacciones-mas__opciones">
-        <% adicionales.forEach(r => { %><%- include('_reaccion', { r, conNombre: true }) %><% }) %>
+        <% for (const [nombre, grupo] of gruposAdicionales) { %>
+          <p class="reacciones-mas__grupo"><%= nombre %></p>
+          <% grupo.forEach(r => { %><%- include('_reaccion', { r, conNombre: true }) %><% }) %>
+        <% } %>
       </div>
     </div>
   </details>

@@ -17,8 +17,9 @@ import * as Reacciones from '../models/reaccionesModel.js';
 import { ENCUENTROS, buscarEncuentro } from '../catalogos/encuentros.js';
 import { buscarActuacion, actuacionElegida, nombreActuacion } from '../catalogos/actuaciones.js';
 import {
-  buscarIconoMensaje, MAX_ICONOS_MENSAJE, buscarReaccion, MAX_REACCIONES_POR_TIPO, ICONOS_MENSAJE, GRUPOS_ICONOS,
+  buscarIconoMensaje, MAX_ICONOS_MENSAJE, buscarReaccion, MAX_REACCIONES_POR_TIPO,
 } from '../catalogos/connect.js';
+import { catalogoIconosActuacion } from '../catalogos/encuentro-iconos.js';
 import { construirReacciones, miniDiseno, haceCuanto } from './connectService.js';
 import { datosVideo } from './videoEncuentro.js';
 import { buscarGrupos } from '../../public/js/encuentro-buscar.js';
@@ -74,8 +75,8 @@ export async function verConversacion({ idUsuario, encuentro, actuacion, vista, 
     elegida: paraVer(elegida),
     vista: todo ? 'todo' : 'actuacion',
     hayMas: filas.length > EN_MURO, enMuro: EN_MURO,
-    // Para el compositor: los iconos de Connect, por grupos (la paleta de connect-publicar.js los lee).
-    iconos: ICONOS_MENSAJE, gruposIconos: GRUPOS_ICONOS, maxIconos: MAX_ICONOS_MENSAJE,
+    // Mismos iconos y tipos de Connect, organizados para compartir una actuación.
+    ...catalogoIconosActuacion(), maxIconos: MAX_ICONOS_MENSAJE,
     mensajes: visibles.map((f, n) => {
       const a = buscarActuacion(f.id_actuacion, encuentro.actuaciones);
       const { reacciones, totalMias } = construirReacciones(f.totales, f.mias);

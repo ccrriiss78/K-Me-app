@@ -164,6 +164,7 @@
 .reacciones { align-items: flex-start; }
 .reaccion { min-height: 44px; border-color: var(--kme-contorno); }
 .reaccion--mia { border-color: var(--connect-reaccion-mia); }
+.reaccion__imagen { display: block; width: var(--connect-reaccion-icono); height: var(--connect-reaccion-icono); object-fit: contain; }
 .reacciones-mas { min-width: 0; max-width: 100%; }
 .reacciones-mas[open] { flex-basis: 100%; }
 .reacciones-mas > summary {
@@ -179,7 +180,8 @@
 .reacciones-mas [hidden] { display: none !important; }
 .reacciones-mas__panel { margin-top: .6rem; padding: .8rem; background: #fff; border: 1px solid var(--kme-tinta); border-radius: 8px; box-shadow: 3px 3px 0 var(--color-rosa-suave); }
 .reacciones-mas__titulo { margin: 0 0 .7rem; font-weight: 850; font-size: .9rem; }
-.reacciones-mas__opciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+.reacciones-mas__opciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; max-height: min(24rem, 55vh); overflow-y: auto; overscroll-behavior: contain; padding: 3px; }
+.reacciones-mas__grupo { grid-column: 1 / -1; margin: .5rem 0 .1rem; font-size: .85rem; font-weight: 800; }
 .reacciones-mas__opciones .reaccion { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: .4rem; text-align: left; border-radius: 6px; padding: .5rem; }
 .reaccion__nombre { min-width: 0; overflow-wrap: anywhere; font-size: .8rem; line-height: 1.25; }
 /* Foto de perfil (D044, D055; T039; zona propia desde E0077). El tamaño y el sitio se cambian aquí,

@@ -15,6 +15,7 @@
 import { iniciarAutocompletado } from './encuentro-autocompletar.js';
 import { prepararCompositorCompacto } from './encuentro-compositor.js';
 import { prepararApoyosEmergentes } from './encuentro-apoyos.js';
+import { prepararPanelesEnergia } from './encuentro-paneles.js';
 import { decidirDestino } from './encuentro-destino.js';
 
 const raiz = document.querySelector('[data-encuentro]');
@@ -40,6 +41,7 @@ function iniciar() {
   if (!marco || !form || !destinoCampo || !enlaces.length) return;
   prepararCompositorCompacto(form);
   prepararApoyosEmergentes(raiz);
+  prepararPanelesEnergia(raiz);
 
   let actual = enlaces.find((a) => a.getAttribute('aria-current') === 'true')?.dataset.actuacion ?? enlaces[0].dataset.actuacion;
   let enviando = false;

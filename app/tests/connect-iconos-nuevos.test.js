@@ -33,7 +33,7 @@ test('Catálogo: los grupos de antes y, detrás, Gestos, Celebrar, Planes y Sím
   assert.equal(Object.values(NUEVOS).flat().length, 21);
   // Los de antes siguen todos, con sus ids.
   const ids = ICONOS_MENSAJE.map((i) => i.id);
-  for (const id of [...EMOCIONES.map((e) => `cara-${e.id}`), ...REACCIONES.map((r) => `reaccion-${r.id}`), ...KPOP]) assert.ok(ids.includes(id), id);
+  for (const id of [...EMOCIONES.map((e) => `cara-${e.id}`), ...REACCIONES.map((r) => r.idMensaje), ...KPOP]) assert.ok(ids.includes(id), id);
   assert.equal(new Set(ids).size, ids.length, 'sin ids repetidos');
 });
 
