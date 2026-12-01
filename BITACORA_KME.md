@@ -2,7 +2,7 @@
 
 > **El hilo conductor de K-ME es personalizar un producto para que el fan tenga el protagonismo que merece dentro del mundo del K-pop.** La primera conversación exploraba un posible proyecto de máquina de vending; esa era una forma posible de materializar la idea. El propósito de dar protagonismo al fan es lo que conecta aquel origen con el proyecto actual.
 
-- **Revisión del archivo:** R0161.
+- **Revisión del archivo:** R0162.
 - **Carpeta actual del proyecto:** `C:\Users\<usuario>\Desktop\ACTIVA2026\k-me` (renombrada por la autora; véase E0006).
 - **Última actualización:** 2026-12-01 · Europe/Madrid.
 - **Responsable de las decisiones:** la autora del proyecto.
@@ -582,6 +582,7 @@ Actualización del editor: E0042 amplía el trabajo de E0015–E0031 con recurso
 | V186 | 2026-12-01 | Ejecutado por ChatGPT (E0147). | Maqueta G: 12 comprobaciones de escritorio correctas e imagen inspeccionada; originales y disposición conservados, sin desbordamiento, lema único y funda transparente sin interceptar controles. Sintaxis del servidor/renderizador correcta. No acredita móvil, funcionamiento de la app ni rendimiento; tests de app/editor no repetidos. |
 | V187 | 2026-12-01 | Ejecutado por ChatGPT (E0148). | Maqueta H, 13 comprobaciones correctas de escritorio y captura inspeccionada: vestuario exterior, fondo interior limpio, funda sin interceptar controles, avatar/logo/pestañas/acciones originales, tipografía, selector, lema único y sin desbordamiento. No acredita móvil, funcionamiento ni rendimiento de producción; tests de app/editor no repetidos. |
 | V188 | 2026-12-01 | Ejecutado por el asistente (E0150), con todo el trabajo del traspaso (los tres commits de ChatGPT y el cambio de Mis Kpopis), tests en paralelo como hace `npm test`. | **Antes de arreglar:** app 719 de 720 (`tipografia` 3: esperaba el estilo de la ayuda quitada) y, en otra pasada, 718 de 720 (la prueba 7 de `tu-decides` y su prueba madre: la página enseñaba los votos con uno de ellos en K-ME PRINT y la base de datos, antes y después, en EXCHANGE; lo causaba la prueba 6 de `tu-decides-un-voto`, que alternaba el voto de una cuenta). Comprobado aparte que la página pinta bien los porcentajes (tres votos: 34, 33 y 33). **Después de los dos cambios de tests (con permiso):** **app 720 de 720, dos veces seguidas**, sin omitidos; **editor 242 de 242**. Sin revisión de la autora (las T siguen pendientes). |
+| V189 | 2026-12-01 | Ejecutado por el asistente (E0151), en `develop`: tests antes que el código y Chrome sin ventana con tres cuentas ficticias (borradas): 25 Kpopis con un tesoro (como la captura de la autora), 40 con dos tesoros y ninguna. | **Antes** (1440, 1280, 1024, 880, 768 y 390 px, y 390 con la letra al 200 %): con dos tesoros, la tarjeta mide 517 px de alto y quedan 105 px en blanco encima del saldo y 93 debajo (en 880 px, 84 y 72); con uno, sin tesoros o en el móvil, no sobra sitio. Saldo, 32 px; frase, 13,6 px. **Tests:** la prueba de Kpopis de `mi-kme-personal` (cambiada con permiso: la frase, centrada) y una nueva de tamaños, en rojo por lo que comprueban. **Después:** moneda de 56 px; número de 30,4 px (390) a 39,7 px (1440); frase de 16 px, centrada y en dos líneas iguales. Con dos tesoros, 79 px arriba y 67 abajo, con el contenido centrado; con uno, la tarjeta de Kpopis mide 385 px y marca la fila; nada se sale de lado, tampoco al 200 %. Capturas revisadas a 1440 y 390 px. **App 721 de 721**, sin omitidos. Sin revisión de la autora. |
 
 Las pruebas V005–V008 son resultados declarados por Claude y distinguidos de la comprobación documental V009. Los escenarios siguientes siguen pendientes para el producto completo:
 
@@ -4434,6 +4435,22 @@ Las respuestas se añaden en la sesión correspondiente, con ejemplos. No rellen
 - **Siguiente paso:** poner `master` al día y subirla; después, CLAUDE.md con D130–D143.
 - **Revisión resultante:** R0161.
 
+### E0151 · 2026-12-01 · Subida a GitHub, rama `develop` y «Mis Kpopis» más grande
+
+- **Autoría y entorno:** autora y asistente (Claude Code, app de escritorio).
+- **Hechos:**
+  - **La subida de E0150:** `master` avanzó hasta la rama de trabajo, sin mezclar ni reescribir, y se subió: GitHub pasó de `5500a45` a `14595ea` (13 commits), comprobado con `git ls-remote`. Antes, revisión de lo que se subía: correos de autor solo noreply; ningún archivo sensible, token, clave, contraseña, correo ni ruta con el usuario de Windows; los archivos grandes, los PNG originales (1,5 a 2,4 MB) y la muestra del editor (10 MB).
+  - **La rama `develop`:** la autora pregunta si debería trabajar en otra rama para no arriesgar lo hecho. Se le explica: `master`, lo que funciona y está en GitHub (la versión del jueves); `develop`, el trabajo diario, que pasa a `master` solo cuando está probado y revisado. Su respuesta: «sí, crea rama develop y trabajas allí». Creada desde `master` (`14595ea`); `develop` no se sube salvo que lo pida.
+  - **«Mis Kpopis» más grande** (su captura, rodeando el saldo y la frase: «hay demasiado espacio en blanco en la tarjeta; como buen diseñador establece el tamaño correcto para optimizar los espacios y centra los elementos»). Medido en Chrome antes (V189): con dos tesoros, la tarjeta medía 517 px de alto con unos 200 px en blanco; el saldo, 32 px; la frase, 13,6 px. Cambiado: la moneda, de 56 px; el número, de 1,9 a 2,5 rem según el ancho (se parte si no cabe); la frase, centrada, a tamaño de texto y en dos líneas iguales. Su respuesta sobre el test que pedía las explicaciones a la izquierda: «Sí; movimientos a la izquierda».
+  - **Archivos:** `mi-kme.ejs` (la moneda), `mi-kme-personal.css`, `tests/mi-kme-personal.test.js` (una prueba cambiada con permiso y otra nueva), TECH_SPEC v1.93, CLAUDE.md y la guía (paso 8n).
+- **Decisiones confirmadas:** de la autora, en D129 (TECH_SPEC): «Mis Kpopis» con el saldo y la frase más grandes y la frase centrada; y trabajar en `develop`.
+- **Decidido por el asistente sin preguntar:** los tamaños (moneda de 56 px; número `clamp(1.9rem, 1.4rem + 1.2vw, 2.5rem)`; frase a `--kme-t-texto`, `max-width: 34ch` y `text-wrap: balance`). Con un tesoro, la tarjeta de Kpopis pasa a marcar el alto de la fila (unos 50 px más) y sobra algo de sitio bajo el tesoro: se acepta, porque es el hueco de los siguientes tesoros.
+- **Pruebas:** V189.
+- **Pendientes:** el encargo de ChatGPT del rediseño de «Mis avatares» (lo siguiente, en `develop`); CLAUDE.md con D130–D143; las revisiones de la autora (T080–T086); el commit de esta sesión, con su aprobación.
+- **Aprendizaje:** medir el hueco antes de elegir tamaños: el blanco solo aparecía con dos o más tesoros, y un tamaño pensado para ese caso tenía que seguir viéndose bien con uno, sin ninguno y en el móvil.
+- **Siguiente paso:** la autora aprueba el commit; después, el plan de «Mis avatares».
+- **Revisión resultante:** R0162.
+
 <!-- AÑADIR AQUÍ LAS NUEVAS SESIONES, EN ORDEN DE REGISTRO. NO BORRAR E0001. -->
 
 ## 10. Plantilla para una nueva sesión
@@ -4712,5 +4729,7 @@ PROPUESTA PROCEDENTE DEL OTRO CHAT:
 | R0160 | 2026-12-01 | E0149 | Traspaso para Claude: tres commits sobre 53c531b, HEAD 4eb07b1; solo bitácora pendiente y ocho entregas antiguas sin seguimiento. Avatar Studio H sigue como propuesta externa. Sin commit, fusión ni push nuevos. |
 
 | R0161 | 2026-12-01 | E0150 | Claude retoma. Anotado el cambio de Mis Kpopis de ChatGPT (sin la ayuda repetida y con el alto repartido); commit `5c725bf` con su trabajo tal cual. Con permiso, `tipografia` y la prueba 6 de `tu-decides-un-voto` (diez envíos iguales). TECH_SPEC v1.92, con la laguna del historial anotada. V188. Las notas siguen siendo públicas; subida aprobada: `master` al día. |
+
+| R0162 | 2026-12-01 | E0151 | `master` subida a GitHub (`14595ea`, 13 commits, revisados antes). Rama `develop` para el trabajo diario. «Mis Kpopis» con el saldo y la frase más grandes y la frase centrada (V189). TECH_SPEC v1.93. Sin commit. |
 
 <!-- FIN DE LA BITÁCORA. Las revisiones posteriores deben conservar las entradas históricas. -->

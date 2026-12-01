@@ -70,10 +70,11 @@
       izquierda y tesoros a la derecha; en el móvil, uno debajo del otro, en este mismo orden. %>
   <%# Mis Kpopis (D063): el saldo y sus movimientos. Se ganan en Mi escenario y se canjean en
       Colección «K» (D074). Desde D129, la moneda con el saldo y «Canjear Kpopis» van centrados (en la
-      hoja); el título, las explicaciones y los movimientos, a la izquierda. %>
+      hoja); desde E0151, también la frase, y el saldo y la frase, más grandes (la moneda, de 56 px); el
+      título y los movimientos, a la izquierda. %>
   <section class="kpopis" id="mis-kpopis" aria-labelledby="titulo-kpopis">
     <h2 id="titulo-kpopis">Mis Kpopis</h2>
-    <p class="kpopis__saldo"><img src="<%= recompensas.iconoKpopi %>" alt="" width="32" height="32"><strong><%= recompensas.saldo %></strong></p>
+    <p class="kpopis__saldo"><img src="<%= recompensas.iconoKpopi %>" alt="" width="56" height="56"><strong><%= recompensas.saldo %></strong></p>
     <p class="nota">Se ganan en <a class="enlace" href="/connect/hangul">Hangul Live</a> y se canjean en <a class="enlace" href="/studio/coleccion-k">Colección «K»</a>.</p>
     <%# «Canjear Kpopis» (D093, E0109): lleva al catálogo de siempre, donde se canjea con sus precios y
         reglas (D074). Es un enlace, porque lleva a otra página, con aspecto de botón dorado, como la

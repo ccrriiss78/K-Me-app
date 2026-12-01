@@ -114,15 +114,34 @@ test('El título, en el flujo y con su raya: 28 px hasta las tarjetas (24 en el 
   assert.ok(titulo.filter((r) => r.media === null).every((r) => !/text-shadow/.test(r.cuerpo)), 'desde 1440 px, como en H');
 });
 
-test('Mis Kpopis: centrados la moneda con el saldo y «Canjear Kpopis»; el título, las explicaciones y los movimientos, a la izquierda', async () => {
+// Desde E0151 (la autora, con permiso para cambiar esta prueba): también la frase «Se ganan en…» va
+// centrada; el título y la lista de movimientos siguen a la izquierda (una lista se lee mejor así).
+test('Mis Kpopis: centrados la moneda con el saldo, la frase y «Canjear Kpopis»; el título y los movimientos, a la izquierda', async () => {
   const lista = reglas(await hoja());
   assert.ok(de(lista, /\.mi-kme--personal \.kpopis__saldo$/).some((r) => /justify-content: center;/.test(r.cuerpo)), 'la moneda y el saldo, en el centro');
-  assert.ok(de(lista, /\.mi-kme--personal \.kpopis__canje$/).some((r) => /display: flex;/.test(r.cuerpo) && /flex-direction: column;/.test(r.cuerpo) && /align-items: flex-start;/.test(r.cuerpo)), 'el botón y su ayuda, en columna');
+  assert.ok(de(lista, /\.mi-kme--personal \.kpopis > \.nota$/).some((r) => /text-align: center;/.test(r.cuerpo)), 'la frase, en el centro');
+  assert.ok(de(lista, /\.mi-kme--personal \.kpopis__canje$/).some((r) => /display: flex;/.test(r.cuerpo) && /flex-direction: column;/.test(r.cuerpo)), 'el botón, en su columna');
   assert.ok(de(lista, /\.mi-kme--personal \.kpopis__canjear$/).some((r) => /align-self: center;/.test(r.cuerpo)), '«Canjear Kpopis», en el centro');
   for (const r of lista.filter((x) => /kpopis/.test(x.selector))) {
-    if (/kpopis__saldo$|kpopis__canjear$/.test(r.selector)) continue;
+    if (/kpopis__saldo$|kpopis__canjear$|kpopis > \.nota$/.test(r.selector)) continue;
     assert.doesNotMatch(r.cuerpo, /text-align: center|justify-content: center|align-items: center/, `${r.selector}: a la izquierda`);
   }
+});
+
+// La autora (E0151, con una captura): en el ordenador, con dos tesoros, la tarjeta tenía unos 200 px en
+// blanco (medido en Chrome) y el saldo (32 px) y la frase (13,6 px) se veían pequeños. Más grandes, para
+// aprovechar el sitio: la moneda, de 56 px; el saldo, de 1,9 a 2,5 rem según el ancho (y se parte en dos
+// líneas si no cabe, con la letra al 200 %); la frase, a tamaño de texto, en un ancho cómodo de leer.
+test('Mis Kpopis: el saldo y la frase, más grandes para aprovechar la tarjeta', async () => {
+  const lista = reglas(await hoja());
+  const saldo = de(lista, /\.mi-kme--personal \.kpopis__saldo$/).map((r) => r.cuerpo).join(';');
+  assert.match(saldo, /font-size: clamp\(1\.9rem, [^;]+, 2\.5rem\);/, 'el saldo, de 1,9 a 2,5 rem');
+  assert.match(saldo, /flex-wrap: wrap;/, 'si no cabe, en dos líneas');
+  const nota = de(lista, /\.mi-kme--personal \.kpopis > \.nota$/).map((r) => r.cuerpo).join(';');
+  assert.match(nota, /font-size: var\(--kme-t-texto\);/, 'la frase, a tamaño de texto (antes, de ayuda)');
+  assert.match(nota, /max-width: \d+ch;/, 'en un ancho cómodo de leer');
+  const vista = await readFile(VISTA, 'utf8');
+  assert.match(vista, /<p class="kpopis__saldo"><img src="<%= recompensas\.iconoKpopi %>" alt="" width="56" height="56">/, 'la moneda, de 56 px (decorativa)');
 });
 
 // La autora (2026-12-01), al quitar la ayuda repetida: «reparte mejor el espacio». En el ordenador la

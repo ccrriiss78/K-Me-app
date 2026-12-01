@@ -137,14 +137,23 @@
 .mi-kme--personal .perfil__empezar::after { content: "↗" / ""; font-weight: 900; }
 .mi-kme--personal .perfil__ayuda { font-size: var(--kme-t-ayuda); color: #3d3740; }
 
-/* Mis Kpopis: la moneda con el saldo y «Canjear Kpopis», en el centro de la tarjeta; el título, las
-   explicaciones y los movimientos, a la izquierda, como en las demás.
+/* Mis Kpopis: la moneda con el saldo, la frase «Se ganan en…» (desde E0151) y «Canjear Kpopis», en el
+   centro de la tarjeta; el título y los movimientos, a la izquierda, como en las demás.
    Reparto del alto (la autora, 2026-12-01): en el ordenador la tarjeta mide lo mismo que «Mis tesoros».
    La tarjeta es una columna; el aire que sobra se reparte encima del saldo y debajo de lo último, así el
-   contenido queda centrado bajo el título. En el móvil no sobra alto y todo va seguido, como antes. */
+   contenido queda centrado bajo el título. En el móvil no sobra alto y todo va seguido, como antes.
+   Tamaños (la autora, E0151: «hay demasiado espacio en blanco»; con dos tesoros sobraban unos 200 px): el
+   saldo es lo principal de la tarjeta, de 1,9 a 2,5 rem según el ancho, con la moneda de 56 px (en la
+   vista); si no cabe en una línea (letra al 200 %), se parte. La frase, a tamaño de texto y en un ancho
+   cómodo de leer. */
 .mi-kme--personal .kpopis { display: flex; flex-direction: column; }
 .mi-kme--personal .kpopis > :last-child { margin-bottom: auto; }
-.mi-kme--personal .kpopis__saldo { justify-content: center; margin-top: auto; margin-bottom: .75rem; }
+.mi-kme--personal .kpopis__saldo {
+  justify-content: center; flex-wrap: wrap; gap: .25em .4em; margin-top: auto; margin-bottom: .9rem;
+  font-size: clamp(1.9rem, 1.4rem + 1.2vw, 2.5rem); line-height: 1.1;
+}
+.mi-kme--personal .kpopis__saldo strong { font-weight: 900; letter-spacing: -.02em; }
+.mi-kme--personal .kpopis > .nota { max-width: 34ch; margin: 0 auto .4rem; text-align: center; text-wrap: balance; font-size: var(--kme-t-texto); line-height: 1.5; }
 .mi-kme--personal .kpopis__canje { display: flex; flex-direction: column; align-items: flex-start; margin: .6rem 0 1.4rem; }
 .mi-kme--personal .kpopis__canjear { align-self: center; }
 .mi-kme--personal .kpopis__subtitulo { margin-top: 0; padding-top: 1rem; border-top: 1px solid rgb(26 26 26 / .12); }
