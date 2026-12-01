@@ -7,36 +7,35 @@
     2. la imagen de perfil: el avatar (con su lupa) y el sello juntos, cada uno en su tarjeta (sin
        tarjetas vacías);
     3. Mis Kpopis y Mis tesoros (en ese orden desde E0108);
-    4. «TÚ DECIDES», que son propuestas futuras. %>
+    4. «TÚ DECIDES», que son propuestas futuras.
+    Desde D129 (E0129), la versión definitiva H, con su hoja /css/mi-kme-personal.css (la carga el
+    controlador): la fotografía de fans de fondo, decorativa y solo en la hoja, y sin la franja ni los
+    adornos de la propuesta D «Tu luz», que se guardan sin usar. %>
 <% const principal = perfil.avatar ? 'avatar' : perfil.sello ? 'sello' : 'ninguno'; %>
 <% const tarjetas = [perfil.avatar, perfil.sello].filter(Boolean).length; %>
-<%# Propuesta D «Tu luz, tu historia» (E0104, prueba): la clase mi-kme--luz y la hoja /css/mi-kme-luz.css
-    (que carga el controlador). Los adornos van aparte, en .luz-adornos: ocultos a los lectores de
-    pantalla y sin recibir pulsaciones. %>
-<section class="tarjeta mi-kme mi-kme--luz" aria-labelledby="titulo-mi-kme">
+<section class="tarjeta mi-kme mi-kme--personal" aria-labelledby="titulo-mi-kme">
   <h1 id="titulo-mi-kme">Mi K-ME</h1>
   <div class="mi-kme__espacio" data-perfil-principal="<%= principal %>">
-  <div class="luz-adornos" aria-hidden="true">
-    <span class="luz-adornos__tira"></span>
-    <span class="luz-adornos__cinta"></span>
-    <span class="luz-adornos__papel"></span>
-    <span class="luz-adornos__cinta luz-adornos__cinta--derecha"></span>
-    <span class="luz-adornos__destello">✦</span>
-    <span class="luz-adornos__entrada"><span class="luz-adornos__entrada-titulo">K-ME LIVE</span><span class="luz-adornos__entrada-texto">RECUERDO</span></span>
-  </div>
-  <!-- fin adornos -->
-  <%# La franja de fans (D095, E0110): público de concierto entre la identidad y las tarjetas, que la
-      pisan un poco por abajo. Para dar protagonismo a los fans. Decorativa (aria-hidden): la foto va en
-      la hoja (identidad.css, «La franja de fans»). %>
-  <div class="mi-kme__fans" aria-hidden="true"><span></span></div>
   <%# Imagen de perfil (D044, D055): el avatar, el sello o los dos, cada uno en su tarjeta y juntos
-      arriba (D090). Sin imagen, la invitación con su título. Con imagen, el título de la sección solo lo
-      leen los lectores de pantalla (cada tarjeta lleva el suyo), y sigue siendo el destino del enlace de
-      la cabecera (#titulo-perfil). Los SVG los dibuja el servidor a partir de recetas validadas. %>
+      arriba (D090). Sin imagen, la bienvenida aprobada (I, D129) con su título. Con imagen, el título de
+      la sección solo lo leen los lectores de pantalla (cada tarjeta lleva el suyo), y sigue siendo el
+      destino del enlace de la cabecera (#titulo-perfil). Los SVG los dibuja el servidor a partir de
+      recetas validadas. %>
   <section class="perfil" aria-labelledby="titulo-perfil" data-perfil-tarjetas="<%= tarjetas %>">
     <% if (principal === 'ninguno') { %>
-      <h2 id="titulo-perfil">Tu imagen de perfil</h2>
-      <p>Todavía no has elegido tu imagen de perfil. Puedes usar uno de tus avatares, uno de tus sellos o los dos: pulsa «Usar en mi perfil» en Avatar Studio o en Sello Studio.</p>
+      <%# La bienvenida (D129): una sola acción, según tenga ya avatares guardados la cuenta (lo decide el
+          servidor, bienvenida.conAvatares). Son enlaces, porque llevan a otra página; sin JavaScript,
+          igual. La ayuda va unida al enlace (aria-describedby). %>
+      <h2 id="titulo-perfil">Tu espacio empieza contigo</h2>
+      <% if (locals.bienvenida?.conAvatares) { %>
+        <p>Elige uno de tus avatares para tu perfil.</p>
+        <a class="perfil__empezar" href="/studio/avatares" aria-describedby="ayuda-empezar">Elegir mi avatar</a>
+        <p class="perfil__ayuda" id="ayuda-empezar">Pulsa «Usar en mi perfil» en el avatar que elijas.</p>
+      <% } else { %>
+        <p>Crea tu primer avatar y dale tu estilo.</p>
+        <a class="perfil__empezar" href="/studio/avatares/nuevo" aria-describedby="ayuda-empezar">Crear mi primer avatar</a>
+        <p class="perfil__ayuda" id="ayuda-empezar">Al guardarlo, podrás elegir «Usar en mi perfil».</p>
+      <% } %>
     <% } else { %>
       <h2 id="titulo-perfil" class="solo-lectores">Tu imagen de perfil</h2>
     <% } %>
@@ -68,10 +67,10 @@
   </section>
   <div class="mi-kme__mio">
   <%# Primero Mis Kpopis y después Mis tesoros (la autora, E0108): en el ordenador, Kpopis a la
-      izquierda y tesoros a la derecha, con la entrada «K-ME LIVE · RECUERDO» en su esquina; en el
-      móvil, uno debajo del otro, en este mismo orden. %>
+      izquierda y tesoros a la derecha; en el móvil, uno debajo del otro, en este mismo orden. %>
   <%# Mis Kpopis (D063): el saldo y sus movimientos. Se ganan en Mi escenario y se canjean en
-      Colección «K» (D074). %>
+      Colección «K» (D074). Desde D129, la moneda con el saldo y «Canjear Kpopis» van centrados (en la
+      hoja); el título, las explicaciones y los movimientos, a la izquierda. %>
   <section class="kpopis" id="mis-kpopis" aria-labelledby="titulo-kpopis">
     <h2 id="titulo-kpopis">Mis Kpopis</h2>
     <p class="kpopis__saldo"><img src="<%= recompensas.iconoKpopi %>" alt="" width="32" height="32"><strong><%= recompensas.saldo %></strong></p>

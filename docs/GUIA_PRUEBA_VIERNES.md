@@ -284,6 +284,22 @@ Con tu cuenta, en el ordenador y en el móvil.
 - [ ] **Los títulos:** en Mi K-ME, Mis avatares, el editor de avatar, Mis sellos, el editor del sello, Colección «K», Imprimir, Connect, Mi escenario, una clase de HANGUL LIVE, una pregunta y los dos encuentros, el título va debajo de la navegación, a la izquierda, con la misma letra y la misma raya fucsia, y con el mismo aire arriba y abajo. Nunca encima de una foto, del cartel negro o dentro de una tarjeta.
 - [ ] **Lo que se queda debajo:** la foto de Mis avatares y la de Mi escenario, con su frase; el cartel negro de las clases, con su lema en amarillo; el editor de avatar, igual por dentro (paneles y tamaño del avatar).
 - [ ] **En el móvil y con la letra al máximo:** los títulos largos se parten sin salirse de lado.
+- [ ] **Excepción en Mi K-ME (desde E0129):** el título lleva más aire encima, para que se vea la foto, y 28 px hasta las tarjetas (24 en el móvil).
+
+## 8n. «Mi K-ME» definitiva y la votación (T081, desde E0129)
+
+Con tu cuenta, en el ordenador y en el móvil. Abre la app con `localhost`.
+
+- [ ] **Como en H:** la foto de fans (auriculares y denim a la izquierda; bolso, photocard y Rizo a la derecha), suavizada, que se funde hacia el carbón; sin la franja de concierto, los adornos ni el lila. Tarjetas blancas; el pie oscuro, con «Sin fan no hay idol.» una sola vez. En el móvil, el bolso, la photocard y Rizo arriba a la derecha, y el título libre a la izquierda.
+- [ ] **El título «Mi K-ME»:** alineado con el borde de las tarjetas, con su raya rosa, cerca de ellas. Con la ventana más estrecha (por debajo de 1440 px), un halo rosa claro alrededor de las letras, para que se lean sobre la chaqueta.
+- [ ] **Tus datos, los reales:** tu avatar y tu sello de perfil (no los de la captura), tus Kpopis y tus tesoros. El avatar, del mismo tamaño que antes, con «Ver detalles».
+- [ ] **Sin imagen de perfil y sin avatares:** «Tu espacio empieza contigo», «Crear mi primer avatar», que abre el editor nuevo, y la ayuda debajo. (Prueba con una cuenta nueva).
+- [ ] **Sin imagen de perfil pero con avatares guardados:** «Elegir mi avatar», que lleva a Mis avatares; no se elige ninguno solo. Pulsa «Usar en mi perfil» en uno y vuelve: sale tu avatar.
+- [ ] **Solo avatar, solo sello y los dos:** su tarjeta, sin la bienvenida ni una tarjeta vacía; con los dos, el avatar a la izquierda y el sello a la derecha.
+- [ ] **Mis Kpopis:** la moneda con el saldo y «Canjear Kpopis», en el centro de la tarjeta; el título, «Se ganan en…», «Ropa y accesorios…» y los movimientos, a la izquierda.
+- [ ] **La votación:** la ayuda «Elige qué funcionalidad quieres primero. Puedes cambiar tu voto cuando quieras.». Elige una tarjeta: sale «Sin guardar: pulsa «Guardar mi voto».». Pulsa «Guardar mi voto»: «¡Voto guardado!» y «Resultados de todos los fans: N votos.». Vuelve a guardar la misma: los porcentajes no cambian (salvo que otra de tus cuentas vote entre medias). Cambia de propuesta y guarda: solo se mueve tu voto. Recarga: sigue marcada la tuya.
+- [ ] **«Atrás»:** elige otra tarjeta sin guardar, ve a Connect y vuelve con «Atrás»: la marcada vuelve a ser la de tu voto guardado.
+- [ ] **Recuerda:** en tu base de datos ya votan dos de tus cuentas, una por EXCHANGE y otra por MY STAGE. Con esos dos votos, cada propuesta tiene el 50 %: son los resultados de todos los fans.
 
 ## 9. Teclado y contraste (T030)
 

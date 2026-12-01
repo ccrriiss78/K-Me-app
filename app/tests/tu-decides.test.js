@@ -119,7 +119,7 @@ test('K-ME · TÚ DECIDES', { skip: !hayConfiguracion() && 'falta app/.env.local
     assert.equal(r.estado, 200);
     const b = bloque(r.html), leido = texto(b);
     assert.ok(b, 'el bloque está en «Mi K-ME»');
-    for (const frase of ['K-ME · TÚ DECIDES', '¿Qué viene después?', 'No solo formas parte de K-ME. También puedes decidir en qué se convierte', 'K-ME EXCHANGE', 'MY STAGE', 'K-ME PRINT', '¡Esta es mi favorita!']) assert.ok(leido.includes(frase), frase);
+    for (const frase of ['K-ME · TÚ DECIDES', '¿Qué viene después?', 'No solo formas parte de K-ME. También puedes decidir en qué se convierte', 'K-ME EXCHANGE', 'MY STAGE', 'K-ME PRINT', 'Guardar mi voto']) assert.ok(leido.includes(frase), frase); // el botón, desde D129 (con permiso de la autora)
     assert.equal((leido.match(/Propuesta futura/g) ?? []).length, 3, 'las tres, marcadas como futuras');
     assert.match(b, /<form method="post" action="\/tu-decides"[\s\S]*name="_csrf"/);
     assert.equal(elegida(r.html), null);
@@ -186,11 +186,14 @@ test('K-ME · TÚ DECIDES', { skip: !hayConfiguracion() && 'falta app/.env.local
 
   await t.test('7. los porcentajes son los de todos los votos reales, sin nombres de nadie', async () => {
     assert.equal((await navC.enviar('/tu-decides', { propuesta: 'kme-print' })).estado, 302);
-    const esperados = porcentajes(await recuento());
+    // Otras pruebas votan a la vez (en paralelo): vale el recuento de justo antes o el de justo después de
+    // pedir la página (E0129, con permiso de la autora; antes, solo el de antes, y fallaba a veces).
+    const antes = porcentajes(await recuento());
     const b = bloque((await navC.pedir('/mi-kme')).html);
-    for (const p of PROPUESTAS) {
-      assert.match(b, new RegExp(`data-porcentaje="${p.id}"[^>]*>[\\s\\S]*?${esperados[p.id]} %`), `${p.id}: ${esperados[p.id]} %`);
-    }
+    const despues = porcentajes(await recuento());
+    const enPagina = Object.fromEntries([...b.matchAll(/data-porcentaje="([\w-]+)"[\s\S]*?(\d+) %/g)].map((m) => [m[1], Number(m[2])]));
+    assert.deepEqual(Object.keys(enPagina).sort(), PROPUESTAS.map((p) => p.id).sort(), 'un porcentaje por propuesta');
+    assert.ok([antes, despues].some((e) => PROPUESTAS.every((p) => enPagina[p.id] === e[p.id])), `la página (${JSON.stringify(enPagina)}) enseña los porcentajes de todos los votos reales (${JSON.stringify([antes, despues])})`);
     for (const otro of [A.alias, B.alias]) assert.ok(!b.includes(otro), 'no se ve quién vota');
   });
 

@@ -1,0 +1,143 @@
+/* «Mi K-ME» definitiva (D129, E0129): la versión H con perfil y el estado vacío I «Tu espacio empieza
+   contigo», aprobados por la autora (entrega entrega-claude-mi-kme-definitiva-H, fuera del proyecto).
+   La carga solo «Mi K-ME» (miKmeController, en estilosExtra), y sustituye a la hoja de la propuesta D
+   «Tu luz», que se guarda sin usar. Todo va dentro de .mi-kme--personal o de su .contenido.
+   Capas, separadas:
+   1. El fondo: la fotografía de fans de la entrega (decorativa: solo aquí, como fondo de CSS), suavizada,
+      que se desvanece y sigue con un degradado hasta el carbón. Solo se descarga una de las dos: la del
+      móvil hasta 600 px y la del ordenador desde 601 px. Mientras llega, el degradado.
+   2. El título, con el aire de esta pantalla (excepción a D128): más arriba, para que se vea la foto, y
+      28 px hasta las tarjetas (24 en el móvil).
+   3. Las tarjetas blancas (como en la propuesta D), la luz detrás del avatar y del sello, y los controles.
+   4. La bienvenida (I), Mis Kpopis con lo suyo centrado y el pie oscuro.
+   Logo, títulos, botones, avatar, sello, saldos, tesoros y votación son de la app: la foto no los pinta. */
+
+/* 1. El fondo. La foto va en ::before, por detrás del contenido (capa -1) y sin recibir pulsaciones; el
+   degradado es el fondo de la página (y su respaldo mientras carga la foto). overflow: clip, para que la
+   foto no provoque desplazamiento. */
+.contenido:has(> .mi-kme--personal) {
+  position: relative; isolation: isolate; overflow: clip;
+  /* Aire encima del título (como en H: unos 120 px bajo la barra a 1440 px). */
+  padding-top: calc(var(--kme-aire-titulo) + 80px);
+  background: linear-gradient(180deg, #f6dfe6 0%, #b28b99 15%, #4c3541 35%, #30262d 50%, #272226 100%);
+}
+/* En el ordenador, la foto a todo el ancho, con su proporción (3:2) y sin estirarla; empieza 160 px por
+   encima del contenido (el encuadre de H) y se desvanece en su último cuarto. Por debajo, el degradado:
+   en una página larga, la foto nunca se estira. */
+.contenido:has(> .mi-kme--personal)::before {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -160px; aspect-ratio: 3 / 2;
+  pointer-events: none;
+  background: no-repeat center top / 100% auto;
+  filter: contrast(.88) saturate(.92);
+  mask-image: linear-gradient(180deg, #000 0 75%, transparent 100%);
+}
+@media (min-width: 601px) {
+  .contenido:has(> .mi-kme--personal)::before { background-image: url('/img/mi-kme-personal/mi-kme-fondo-desktop.webp'); }
+}
+/* En el móvil, su propia foto, arriba y a la derecha (el bolso, la photocard y Rizo), sin el
+   desplazamiento del ordenador, en una capa de 550 px; el título queda libre a la izquierda. */
+@media (max-width: 600px) {
+  .contenido:has(> .mi-kme--personal) {
+    padding-top: calc(var(--kme-aire-titulo) + 160px);
+    background: linear-gradient(180deg, #edc9d6 0, #bd8d9f 260px, #513a47 520px, #2d252b 900px, #272226 100%);
+  }
+  .contenido:has(> .mi-kme--personal)::before {
+    top: 0; aspect-ratio: auto; height: 550px;
+    background-image: url('/img/mi-kme-personal/mi-kme-fondo-movil.webp');
+    background-size: auto 440px;
+    background-position: right top;
+    mask-image: linear-gradient(180deg, #000 0 64%, transparent 100%);
+  }
+}
+
+/* 2. El título: el común (D128: letra, tamaño, raya y alineación), en el flujo, con otro aire debajo.
+   Desde 1440 px va sobre el rosa de la foto, como en H. Por debajo, el margen es más estrecho y el título
+   cae sobre la chaqueta vaquera (y, con la letra grande en el móvil, sobre el bolso): un halo rosa claro
+   (el del principio del degradado) separa las letras del fondo oscuro (contraste AA), sin tocar la foto. */
+.contenido:not(.contenido--entrada) > .mi-kme--personal > h1 { margin-bottom: 28px; }
+@media (max-width: 1439px) {
+  .contenido:not(.contenido--entrada) > .mi-kme--personal > h1 {
+    text-shadow: 0 0 1px #f6dfe6, 0 0 2px #f6dfe6, 0 0 3px #f6dfe6, 0 0 6px #f6dfe6, 0 0 14px rgb(246 223 230 / .75);
+  }
+}
+@media (max-width: 600px) {
+  .contenido:not(.contenido--entrada) > .mi-kme--personal > h1 { margin-bottom: 24px; }
+}
+
+/* 3. Las tarjetas, blancas y opacas, redondeadas, con una sombra suave; delante del título, la barra
+   fucsia. La imagen de perfil: cada imagen en su tarjeta; la sección solo es tarjeta con la bienvenida. */
+.mi-kme--personal :is(.perfil[data-perfil-tarjetas="0"], .perfil__tarjeta, .tesoros, .kpopis, .tu-decides) {
+  background: #fff; border: 1px solid rgb(26 26 26 / .18); border-radius: 18px;
+  box-shadow: 0 10px 26px rgb(39 34 38 / .22);
+}
+/* En la tableta y el móvil, la votación sigue siendo una tarjeta: sobre la foto, sin ella no se lee. */
+@media (max-width: 760px) {
+  .mi-kme--personal .tu-decides { padding: .9rem .85rem 1rem; }
+}
+.mi-kme--personal :is(.tesoros, .kpopis) > h2::before,
+.mi-kme--personal .perfil__tarjeta > h3::before {
+  content: ""; display: inline-block; width: 4px; height: 1.05em; margin-right: .5rem;
+  border-radius: 2px; background: var(--kme-acento); vertical-align: -.14em;
+}
+/* La luz detrás del avatar: fija, blanca en el centro y rosa suave hacia fuera (H). El dibujo no cambia. */
+.mi-kme--personal .perfil__imagen[data-perfil="avatar"] > span {
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 50% 42%, #fff 0 18%, #fff8fb 42%, #fdecef 100%);
+}
+/* Detrás del sello, un resplandor rosa. */
+.mi-kme--personal .perfil .perfil__imagen[data-perfil="sello"] {
+  padding-top: 1rem; border-radius: 16px;
+  background: radial-gradient(ellipse 60% 42% at 50% 36%, rgb(255 214 236 / .85), rgb(255 255 255 / 0) 72%);
+}
+
+/* Los controles de siempre, con su aspecto de la propuesta D: «Guardar mi voto» y la acción de la
+   bienvenida, negros con el filo fucsia; «Quitar…», pequeño y con poca presencia. Son los mismos botones
+   y enlaces, con sus textos, destinos y formularios. Con el ratón se elevan un poco; al pulsar, se
+   hunden; con «prefers-reduced-motion», quietos. El contorno del foco es el de toda la app
+   (identidad.css). La lista común va en :where(), que no suma peso. */
+.mi-kme--personal :where(.perfil__imagen .boton, .tu-decides__formulario > .boton, .perfil__empezar) {
+  --material: #fff;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 44px; padding: .65rem 1rem; border: 1px solid #333; border-radius: 9px;
+  background: var(--material); color: #111; text-decoration: none;
+  box-shadow: 0 3px 0 rgb(44 32 54 / .15), 0 5px 9px rgb(44 32 54 / .1);
+}
+/* identidad.css cambia el fondo de .boton con el ratón y el foco; aquí el material se queda. */
+.mi-kme--personal :where(.perfil__imagen .boton, .tu-decides__formulario > .boton, .perfil__empezar):is(:hover, :focus-visible, :active) { background: var(--material); }
+.mi-kme--personal :is(.tu-decides__formulario > .boton, .perfil__empezar) {
+  --material: #191919; color: #fff; border-color: #191919; border-bottom: 3px solid var(--kme-acento);
+}
+.mi-kme--personal .perfil__imagen form { width: auto; justify-self: center; }
+.mi-kme--personal .perfil__imagen .boton {
+  width: auto; min-height: 34px; padding: .25rem .85rem; border-color: rgb(26 26 26 / .4);
+  box-shadow: 0 2px 0 rgb(0 0 0 / .13); color: #3d3740; font-size: var(--kme-t-etiqueta); font-weight: 700;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .mi-kme--personal :where(.perfil__imagen .boton, .tu-decides__formulario > .boton, .perfil__empezar):not(:disabled):hover {
+    transform: translateY(-1px) scale(1.025);
+    box-shadow: 0 0 0 2px rgb(232 52 117 / .2), 0 4px 12px rgb(232 52 117 / .15);
+  }
+}
+.mi-kme--personal :where(.perfil__imagen .boton, .tu-decides__formulario > .boton, .perfil__empezar):not(:disabled):active { box-shadow: 0 1px 1px rgb(0 0 0 / .13); }
+@media (prefers-reduced-motion: no-preference) {
+  .mi-kme--personal :where(.perfil__imagen .boton, .tu-decides__formulario > .boton, .perfil__empezar):not(:disabled):active { transform: translateY(1px); }
+}
+/* Mientras se envía el voto, el botón queda deshabilitado: atenuado y quieto. */
+.mi-kme--personal .tu-decides__formulario > .boton:disabled { opacity: .55; cursor: default; transform: none; box-shadow: none; }
+
+/* 4. La bienvenida (I): el título, la frase, una sola acción (con su flecha, decorativa) y su ayuda. */
+.mi-kme--personal .perfil[data-perfil-tarjetas="0"] { padding: 1.5rem 1.25rem; }
+.mi-kme--personal .perfil[data-perfil-tarjetas="0"] > h2 { margin: 0; letter-spacing: -.02em; }
+.mi-kme--personal .perfil[data-perfil-tarjetas="0"] > p { margin: 0; }
+.mi-kme--personal .perfil__empezar { justify-self: start; margin-top: 1rem; padding-inline: 1.4rem; font-weight: 900; }
+.mi-kme--personal .perfil__empezar::after { content: "↗" / ""; font-weight: 900; }
+.mi-kme--personal .perfil__ayuda { font-size: var(--kme-t-ayuda); color: #3d3740; }
+
+/* Mis Kpopis: la moneda con el saldo y «Canjear Kpopis», en el centro de la tarjeta; el título, las
+   explicaciones (también la ayuda del botón) y los movimientos, a la izquierda, como en las demás. */
+.mi-kme--personal .kpopis__saldo { justify-content: center; }
+.mi-kme--personal .kpopis__canje { display: flex; flex-direction: column; align-items: flex-start; }
+.mi-kme--personal .kpopis__canjear { align-self: center; }
+
+/* El pie, oscuro como el final del fondo, solo en esta pantalla; el lema, el de siempre (una vez). */
+.contenido:has(> .mi-kme--personal) + .pie { background: #272226; color: #fff4f8; }

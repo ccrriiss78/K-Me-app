@@ -505,6 +505,12 @@
 .tu-decides__cifra { min-width: 3.2rem; text-align: right; font-weight: 900; font-variant-numeric: tabular-nums; }
 .tu-decides .boton { margin-top: .9rem; }
 .tu-decides__total { margin: .5rem 0 0; font-size: .82rem; color: var(--color-texto-suave); }
+/* D129 (E0129): la ayuda, junto a las propuestas (es el nombre del grupo de tarjetas); la confirmación,
+   junto al botón; y, si la tarjeta marcada no es la del voto guardado, «Sin guardar…», que se distingue
+   de la confirmación: borde de rayas en tinta y fondo blanco, en vez del rosa. */
+.tu-decides__ayuda { margin: 0 0 .65rem; padding: 0; font-size: .95rem; font-weight: 700; color: var(--kme-tinta); }
+.tu-decides__formulario > .tu-decides__aviso { margin: .9rem 0 0; }
+.tu-decides__aviso--sin-guardar { border: 1px dashed var(--kme-tinta); border-left: 4px dashed var(--kme-tinta); background: #fff; font-weight: 700; }
 @media (max-width: 760px) {
   .tu-decides { padding: .9rem .85rem 1rem; }
   .tu-decides__tarjetas { gap: .55rem; }

@@ -79,7 +79,8 @@ test('Fuera de las tarjetas, los carteles y el editor: el título va antes, con 
 });
 
 test('Mi K-ME y Connect: el título, como estaba, primero y sobre el fondo de la página', () => {
-  assert.match(vista('mi-kme'), /<section class="tarjeta mi-kme mi-kme--luz" aria-labelledby="titulo-mi-kme">\s*<h1 id="titulo-mi-kme">Mi K-ME<\/h1>/);
+  // La clase de la pantalla, desde D129 (con permiso de la autora): mi-kme--personal.
+  assert.match(vista('mi-kme'), /<section class="tarjeta mi-kme mi-kme--personal" aria-labelledby="titulo-mi-kme">\s*<h1 id="titulo-mi-kme">Mi K-ME<\/h1>/);
   assert.match(vista('connect'), /<header class="connect__cabeza titulo-pantalla">\s*<h1 class="connect__titulo">Connect<\/h1>\s*<p class="connect__subtitulo">Aquí el fan tiene voz<\/p>/);
 });
 

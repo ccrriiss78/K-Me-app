@@ -9,6 +9,9 @@
 //   tests/mi-kme-luz-recursos.test.js).
 // - En el móvil, sin los adornos.
 // - La cabecera no cambia (el logo y la imagen de perfil, con sus tamaños; tests/mi-kme-espacio.test.js).
+// Desde D129 (E0129), «Mi K-ME» definitiva (H) sustituye a esta prueba: la página ya no carga la hoja ni
+// pinta los adornos (tests/mi-kme-personal.test.js). La hoja se guarda sin usar, con sus fotos y los
+// materiales (sus pruebas siguen); las pruebas 1 a 3 cambiaron con permiso de la autora.
 // Necesitan una base de datos real configurada en app/.env.local. Desde app/:  npm test
 
 import { test, before, after } from 'node:test';
@@ -68,26 +71,24 @@ test('La propuesta D en «Mi K-ME»', { skip: !hayConfiguracion() && 'falta app/
   const token = /name="_csrf" value="([a-f0-9]+)"/.exec((await pedir('/entrar')).html)[1];
   assert.equal((await pedir('/entrar', { _csrf: token, usuario: A.usuario, password })).estado, 302);
 
-  await t.test('1. «Mi K-ME» carga la hoja de la propuesta D, y las demás páginas no', async () => {
+  await t.test('1. desde D129, ninguna página carga la hoja de la propuesta D: «Mi K-ME» lleva la suya', async () => {
     const mi = (await pedir('/mi-kme')).html;
-    assert.match(mi, /<link rel="stylesheet" href="\/css\/mi-kme-luz\.css">/);
-    assert.match(mi, /<section class="tarjeta mi-kme mi-kme--luz"/);
+    assert.doesNotMatch(mi, /mi-kme-luz\.css/);
+    assert.match(mi, /<link rel="stylesheet" href="\/css\/mi-kme-personal\.css">/);
+    assert.match(mi, /<section class="tarjeta mi-kme mi-kme--personal"/);
     for (const ruta of ['/connect', '/escenario']) assert.doesNotMatch((await pedir(ruta)).html, /mi-kme-luz\.css/, ruta);
   });
 
-  await t.test('2. los adornos van aparte, ocultos a los lectores de pantalla: el collage y la entrada de recuerdo', async () => {
+  await t.test('2. desde D129, sin los adornos de la propuesta D en la página', async () => {
     const mi = (await pedir('/mi-kme')).html;
-    const adornos = /<div class="luz-adornos" aria-hidden="true">[\s\S]*?<\/div>\s*<!-- fin adornos -->/.exec(mi)?.[0] ?? '';
-    assert.ok(adornos, 'el contenedor de adornos');
-    for (const pieza of ['luz-adornos__tira', 'luz-adornos__cinta', 'luz-adornos__papel', 'luz-adornos__entrada', 'luz-adornos__destello']) assert.match(adornos, new RegExp(`class="${pieza}"`), pieza);
-    assert.doesNotMatch(adornos, /<(a|button|input|img)\b/, 'ningún control ni imagen');
+    assert.doesNotMatch(mi, /luz-adornos|<!-- fin adornos -->/);
   });
 
   await t.test('3. la cabecera sigue con el logo original y la zona de la imagen de perfil; los controles, con sus textos', async () => {
     const mi = (await pedir('/mi-kme')).html;
     assert.match(mi, /<a class="marca" href="\/">\s*<img src="\/img\/logo-kme\.svg" alt="K-ME"/);
     assert.match(mi, /class="perfil-cabecera/);
-    assert.match(mi, /<button type="submit" class="boton">¡Esta es mi favorita!<\/button>/);
+    assert.match(mi, /<button type="submit" class="boton">Guardar mi voto<\/button>/);
     assert.match(mi, /<script src="\/js\/tu-decides\.js" defer><\/script>/, 'la votación, sin recargar');
   });
 });

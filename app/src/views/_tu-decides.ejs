@@ -1,22 +1,25 @@
 <%# «K-ME · TÚ DECIDES» (D080, E0093): los fans votan la propuesta futura que quieren primero.
     Formulario normal, que funciona sin JavaScript: se elige una tarjeta (un radio dentro de su
     etiqueta) y se pulsa el único botón. Después de votar, cada tarjeta enseña su porcentaje.
-    Recibe tuDecides (servicio tuDecidesService.verTuDecides) y csrfToken. %>
+    Recibe tuDecides (servicio tuDecidesService.verTuDecides) y csrfToken.
+    Desde D129 (E0129), para que se entienda: elegir una tarjeta prepara el voto y «Guardar mi voto» lo
+    guarda (un voto por cuenta, que se cambia); los porcentajes son los resultados de todos los fans.
+    - autocomplete="off": al recargar, el navegador no recupera una tarjeta elegida sin guardar.
+    - data-voto-guardado: el voto guardado; con él, public/js/tu-decides.js avisa si la tarjeta marcada
+      no es la guardada y, al volver a la página (también con «Atrás»), vuelve a marcar la guardada. %>
 <section class="tu-decides" id="tu-decides" aria-labelledby="titulo-tu-decides">
   <p class="tu-decides__marca">K-ME · TÚ DECIDES</p>
   <h2 id="titulo-tu-decides">¿Qué viene después?</h2>
   <p class="tu-decides__texto">«No solo formas parte de K-ME. También puedes decidir en qué se convierte».</p>
-  <% if (tuDecides.guardado) { %>
-    <p class="tu-decides__aviso" role="status">¡Voto guardado! Puedes cambiarlo cuando quieras.</p>
-  <% } %>
   <%# Desde D120: a quien votó una propuesta retirada (FAN EVENTS), por qué ya no está; puede elegir otra. %>
   <% if (locals.tuDecides.votoRetirado) { %>
     <p class="tu-decides__retirada">Votaste por <%= tuDecides.votoRetirado.titulo %>, que ya no está en la votación. <%= tuDecides.votoRetirado.motivo %> Si quieres, elige otra propuesta.</p>
   <% } %>
-  <form method="post" action="/tu-decides" class="tu-decides__formulario">
+  <form method="post" action="/tu-decides" class="tu-decides__formulario" autocomplete="off" data-voto-guardado="<%= tuDecides.miVoto ?? '' %>">
     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
     <fieldset>
-      <legend class="solo-lectores">Elige la propuesta futura que quieres primero</legend>
+      <%# La ayuda, junto a las propuestas, es también el nombre del grupo de tarjetas. %>
+      <legend class="tu-decides__ayuda">Elige qué funcionalidad quieres primero. Puedes cambiar tu voto cuando quieras.</legend>
       <div class="tu-decides__tarjetas">
         <% tuDecides.propuestas.forEach((p) => { %>
           <label class="tu-decides__tarjeta">
@@ -41,11 +44,16 @@
         <% }) %>
       </div>
     </fieldset>
-    <button type="submit" class="boton">¡Esta es mi favorita!</button>
+    <%# La confirmación, junto al botón: se ve al guardar (y el lector de pantalla la lee). Si después se
+        elige otra tarjeta, el script la cambia por «Sin guardar…». %>
+    <% if (tuDecides.guardado) { %>
+      <p class="tu-decides__aviso" role="status">¡Voto guardado!</p>
+    <% } %>
+    <button type="submit" class="boton">Guardar mi voto</button>
     <% if (tuDecides.conResultados) { %>
-      <p class="tu-decides__total">Resultados con <%= tuDecides.total %> <%= tuDecides.total === 1 ? 'voto' : 'votos' %> de fans. Nadie ve quién vota qué.</p>
+      <p class="tu-decides__total">Resultados de todos los fans: <%= tuDecides.total %> <%= tuDecides.total === 1 ? 'voto' : 'votos' %>. Nadie ve quién vota qué.</p>
     <% } else { %>
-      <p class="tu-decides__total">Cuando votes, verás cómo va la votación.</p>
+      <p class="tu-decides__total">Cuando votes, verás los resultados de todos los fans.</p>
     <% } %>
   </form>
 </section>

@@ -80,7 +80,9 @@ const principal = (html) => /<main[\s\S]*?<\/main>/.exec(html)?.[0] ?? '';
 const sinIds = (html) => html.replace(/avatar-svg-\d+/g, 'avatar-svg');
 // Las piernas solo se dibujan con el cuerpo entero: en la cabecera va solo la cara.
 const PIERNAS = /data-capa="piernas"/;
-const SIN_PERFIL = 'Todavía no has elegido tu imagen de perfil.';
+// Sin imagen de perfil, Mi K-ME invita a elegirla: desde D129 (E0129, con permiso de la autora), con la
+// bienvenida aprobada.
+const SIN_PERFIL = 'Tu espacio empieza contigo';
 // El formulario «Usar en mi perfil» de una tarjeta de «Mis avatares» o de «Mis sellos».
 const botonUsar = (campo, id) => new RegExp(
   `<form[^>]*action="/perfil/${campo}"[^>]*>(?:(?!</form>)[\\s\\S])*name="${campo}" value="${id}"(?:(?!</form>)[\\s\\S])*Usar en mi perfil`,

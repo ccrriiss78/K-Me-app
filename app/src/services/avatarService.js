@@ -110,6 +110,12 @@ export async function verAvatares(idUsuario) {
   return Avatar.listar(idUsuario);
 }
 
+// Si la cuenta de la sesión ya tiene avatares guardados (D129): la bienvenida de «Mi K-ME» ofrece
+// elegir uno en vez de crear el primero. Solo mira la cuenta que se le pasa, nunca otra.
+export async function tieneAvatares(idUsuario) {
+  return Avatar.hayAlguno(idUsuario);
+}
+
 export async function abrir({ idUsuario, idAvatar }) {
   const fila = await Avatar.buscar({ idUsuario, idAvatar: leerId(idAvatar) });
   if (!fila) throw errorAvatar('NO_EXISTE');

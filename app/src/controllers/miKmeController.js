@@ -3,6 +3,7 @@
 // (D044): el avatar y el sello elegidos, que ya ha leído el middleware cargarPerfil.
 
 import { buscarPorId } from '../models/usuarioModel.js';
+import { tieneAvatares } from '../services/avatarService.js';
 import { imagenesMiKme } from '../services/perfilService.js';
 import { misRecompensas } from '../services/recompensaService.js';
 import { verTuDecides } from '../services/tuDecidesService.js';
@@ -15,13 +16,21 @@ export async function mostrarMiKme(req, res, next) {
       return req.session.destroy(() => res.redirect('/entrar'));
     }
     const perfil = imagenesMiKme(res.locals.perfilSesion, cuenta.alias);
+    // Sin imagen de perfil, la bienvenida «Tu espacio empieza contigo» (D129): si la cuenta ya tiene
+    // avatares, invita a elegir uno; si no, a crear el primero. Se pregunta a la base de datos por la
+    // cuenta de la sesión (que no haya imagen de perfil no quiere decir que no haya avatares). No se
+    // elige nada solo: el fan pulsa «Usar en mi perfil».
+    const bienvenida = !perfil.avatar && !perfil.sello
+      ? { conAvatares: await tieneAvatares(req.session.usuarioId) }
+      : null;
     // «Mis Kpopis» y «Mis tesoros» (D063, D064).
     const recompensas = await misRecompensas(req.session.usuarioId);
     // «K-ME · TÚ DECIDES» (D080): el voto de la cuenta y, si ya votó, los resultados. «?voto=guardado»
     // llega de la redirección tras votar y enseña la confirmación.
     const tuDecides = { ...(await verTuDecides(req.session.usuarioId)), guardado: req.query.voto === 'guardado' };
-    // La propuesta D «Tu luz, tu historia» (E0104, prueba): su hoja, solo en «Mi K-ME».
-    res.render('mi-kme', { titulo: 'Mi K-ME', estilosExtra: ['/css/mi-kme-luz.css'], cuenta, perfil, recompensas, tuDecides });
+    // «Mi K-ME» definitiva (H, D129): su hoja, solo en esta página. Sustituye a la de la propuesta D «Tu
+    // luz, tu historia» (E0104, mi-kme-luz.css), que se guarda sin usar.
+    res.render('mi-kme', { titulo: 'Mi K-ME', estilosExtra: ['/css/mi-kme-personal.css'], cuenta, perfil, bienvenida, recompensas, tuDecides });
   } catch (err) {
     next(err);
   }

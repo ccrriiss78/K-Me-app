@@ -107,7 +107,8 @@ test('TÚ DECIDES sin FAN EVENTS', { skip: !hayConfiguracion() && 'falta app/.en
 
   await t.test('los resultados cuentan solo los votos activos', async () => {
     const { rows: [f] } = await consulta(`SELECT count(*)::int AS n FROM votos_tu_decides WHERE propuesta IN ('exchange', 'my-stage', 'kme-print')`);
-    const total = Number(/Resultados con (\d+) votos?/.exec(texto(bloque((await nav.pedir('/mi-kme')).html)))?.[1]);
+    // Desde D129 (con permiso de la autora): «Resultados de todos los fans: N votos.».
+    const total = Number(/Resultados de todos los fans: (\d+) votos?/.exec(texto(bloque((await nav.pedir('/mi-kme')).html)))?.[1]);
     assert.equal(total, f.n, 'el total, sin los retirados');
   });
 

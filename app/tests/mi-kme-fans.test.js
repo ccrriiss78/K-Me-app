@@ -7,6 +7,8 @@
 // - La foto, de momento: un recorte de la foto en blanco y negro que ya teníamos (collage-publico-bn-
 //   original.png, de la entrega de ChatGPT de T056), el público de A2. Para «muchos fans» en el
 //   ordenador hace falta una foto apaisada nueva (T059): se cambiará solo el archivo.
+// Desde D129 (E0129), «Mi K-ME» definitiva (H) ya no pinta la franja (la autora: retirar la franja vieja,
+// sin borrar sus recursos). Sus estilos y sus fotos se guardan sin usar; la prueba 1 cambió con su permiso.
 // No necesitan base de datos: leen la vista, la hoja y la imagen.  Desde app/:  npm test
 
 import { test } from 'node:test';
@@ -28,10 +30,10 @@ function medidasWebp(b) {
   throw new Error('WebP desconocido: ' + tipo);
 }
 
-test('La franja va entre la identidad y las tarjetas, decorativa, dentro de «Mi espacio» y después de los adornos', async () => {
+test('Desde D129, «Mi K-ME» ya no pinta la franja: el título da paso directamente a lo propio', async () => {
   const vista = await readFile(VISTA, 'utf8');
-  assert.match(vista, /<!-- fin adornos -->\s*(<%#[\s\S]*?%>\s*)?<div class="mi-kme__fans" aria-hidden="true"><span><\/span><\/div>\s*(<%#[\s\S]*?%>\s*)?<section class="perfil"/, 'después de los adornos y antes de la imagen de perfil');
-  assert.equal((vista.match(/class="mi-kme__fans"/g) ?? []).length, 1, 'una sola franja');
+  assert.doesNotMatch(vista, /mi-kme__fans/, 'sin la franja');
+  assert.match(vista, /<div class="mi-kme__espacio" data-perfil-principal="<%= principal %>">\s*(<%#[\s\S]*?%>\s*)?<section class="perfil"/, 'la imagen de perfil, lo primero de «Mi espacio»');
 });
 
 test('Estilos de la franja: grande en el ordenador, más baja en el móvil, las tarjetas la pisan, sin la tira pequeña y sin movimiento', async () => {

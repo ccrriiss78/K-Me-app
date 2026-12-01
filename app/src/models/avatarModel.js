@@ -14,6 +14,12 @@ export async function listar(idUsuario) {
   return rows;
 }
 
+// ¿Tiene la cuenta algún avatar guardado? (D129: la bienvenida de «Mi K-ME» sin imagen de perfil).
+export async function hayAlguno(idUsuario) {
+  const { rows } = await consulta('SELECT EXISTS (SELECT 1 FROM avatares WHERE id_usuario = $1) AS hay', [idUsuario]);
+  return rows[0].hay;
+}
+
 export async function buscar({ idUsuario, idAvatar }) {
   const { rows } = await consulta(
     'SELECT id, nombre, composicion, version FROM avatares WHERE id = $1 AND id_usuario = $2',

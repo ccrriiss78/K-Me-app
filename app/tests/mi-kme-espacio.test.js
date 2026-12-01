@@ -138,8 +138,10 @@ test('«Mi K-ME» como «Mi espacio»: primero lo propio y después «TÚ DECIDE
   await t.test('1. sin imagen de perfil: la invitación en su sitio, y después tesoros, Kpopis y «TÚ DECIDES»', async () => {
     const html = (await pedir('/mi-kme')).html;
     assert.match(html, /<div class="mi-kme__espacio" data-perfil-principal="ninguno">/);
-    // Sin imagen, el título se ve: la invitación lleva su nombre, como antes.
-    assert.match(perfil(html), /<h2 id="titulo-perfil">Tu imagen de perfil<\/h2>\s*<p>Todavía no has elegido tu imagen de perfil/);
+    // Sin imagen, el título se ve. Desde D129 (E0129, cambiado con permiso de la autora), la bienvenida
+    // aprobada «Tu espacio empieza contigo»; esta cuenta ya tiene un avatar guardado, así que invita a
+    // elegirlo (los dos casos, en tests/mi-kme-personal.test.js).
+    assert.match(perfil(html), /<h2 id="titulo-perfil">Tu espacio empieza contigo<\/h2>\s*<p>Elige uno de tus avatares para tu perfil\.<\/p>/);
     assert.doesNotMatch(perfil(html), /data-perfil="/);
     // «Mis Kpopis» dice dónde se ganan y dónde se gastan (desde D074 se canjean; la autora, E0102).
     const kpopis = /<section class="kpopis"[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
