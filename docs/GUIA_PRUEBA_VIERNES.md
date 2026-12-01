@@ -301,6 +301,19 @@ Con tu cuenta, en el ordenador y en el móvil. Abre la app con `localhost`.
 - [ ] **«Atrás»:** elige otra tarjeta sin guardar, ve a Connect y vuelve con «Atrás»: la marcada vuelve a ser la de tu voto guardado.
 - [ ] **Recuerda:** en tu base de datos ya votan dos de tus cuentas, una por EXCHANGE y otra por MY STAGE. Con esos dos votos, cada propuesta tiene el 50 %: son los resultados de todos los fans.
 
+## 8o. «Mis avatares» en su funda de photocard (T087, desde E0152)
+
+Con tu cuenta, en el ordenador (también en un portátil) y en el móvil, con la letra normal y al máximo.
+
+- [ ] **Como en la referencia:** fuera, el vestuario (chaqueta, auriculares, lazos, bolso) más suave; la funda de PVC con el borde fino y la anilla pequeña con su estrella; dentro, solo el fondo limpio. Ninguna prenda dentro de la funda.
+- [ ] **El título** «Mis avatares», en blanco, con su antetítulo rosa y el lema debajo; la anilla no pisa ningún texto.
+- [ ] **La barra:** elegir el avatar, las flechas y «2 de 3» enteros en su cápsula; «Gestionar colección» y «Crear un avatar» en la otra. Con un avatar, sin selector; con veinte, el aviso del máximo en vez de «Crear».
+- [ ] **El avatar:** grande, entero y a la izquierda, en una tarjeta que termina tras su nombre (sin hueco blanco debajo). En un portátil, al entrar se ven «Abrir avatar» y buena parte del avatar sin bajar.
+- [ ] **El panel «Tu avatar»:** «Abrir avatar» lo primero, con el lápiz, y abre el editor de siempre; después el nombre y sus ideas, «Guardar nombre», «Usar en mi perfil» (o «En tu perfil»), «Imprimir y llevar contigo», «Duplicar» y «Borrar» plegado. Sin títulos repetidos.
+- [ ] **Todo sigue funcionando:** cambiar de avatar sin recargar, renombrar (con «Sin guardar» antes de guardar), el perfil, imprimir, duplicar, borrar y «Gestionar colección» (Escape la cierra).
+- [ ] **Sin avatares:** la misma funda, con «Crear un avatar».
+- [ ] **En el móvil:** una columna; «Gestionar» y «Crear» en una fila; nada se sale de lado.
+
 ## 9. Teclado y contraste (T030)
 
 - [ ] Recorre con Tab «Entrar», el editor y Connect: siempre se ve dónde estás (el foco).

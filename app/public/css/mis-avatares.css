@@ -1,28 +1,63 @@
 /* «MIS AVATARES» (diseño aprobado por la autora el 30/11; E0123). La carga avatarController (estilosExtra).
-   - Cabecera con la fotografía «material-unificado» (una sola escena, copiada tal cual): el texto va sobre su
-     zona despejada, a la izquierda. En el móvil, la foto se aparta y se aclara (decoración simplificada).
-   - UN avatar grande sobre fondo blanco limpio y, al lado (debajo en el móvil), su nombre y sus acciones.
+   - Desde D144 (E0152; referencia «I» de la entrega de ChatGPT aceptada por la autora): la página va dentro
+     de una funda de guardar photocards. Fuera, el vestuario K-pop con un velo que baja su contraste; la funda,
+     de PVC transparente con el borde fino y sellado y una anilla pequeña con estrella; dentro, solo el fondo
+     limpio carbón/burdeos/rosa. Sin la cabecera con fotografía de antes (la foto se guarda, sin usar).
+   - UN avatar grande en una tarjeta de altura natural y, al lado (debajo en el móvil), «Tu avatar»: «Abrir
+     avatar» primero, el nombre y las acciones, con los iconos de siempre.
    - «Gestionar colección», un <dialog>: sin JavaScript, en la página; con JavaScript, ventana modal (:modal).
-   La familia, la escala de letra, la tinta y el fucsia son los de la app; el foco, el de toda la app. */
+   Los recursos, ocho WebP tal cual en /img/mis-avatares/ambiente-photocard/: cuatro para el ordenador (desde
+   761 px) y cuatro para el móvil (hasta 760 px), cada uno en su consulta, para que solo se descarguen los del
+   ancho. Los PNG originales, en app/assets/mis-avatares/ (no se sirven). La decoración no recibe clics ni
+   tapa textos. La familia, la escala de letra, la tinta y el fucsia son los de la app; el foco, el de siempre. */
 
-.tarjeta.mis-avatares { min-width: 0; max-width: 1280px; padding: 0; border: 0; background: transparent; }
+/* --- Fuera: el vestuario, con un velo (y el carbón mientras carga) --- */
+.contenido:has(> .mis-avatares) { padding: 0 1rem; background: #30252b no-repeat; }
+@media (min-width: 761px) {
+  .contenido:has(> .mis-avatares) {
+    background-image: linear-gradient(rgb(27 16 27 / .14), rgb(27 16 27 / .28)), url('/img/mis-avatares/ambiente-photocard/exterior-desktop.webp');
+    background-size: cover, cover; background-position: center, center top;
+  }
+}
+
+/* --- La funda: la página entera, con el fondo limpio dentro, el borde de PVC y la anilla --- */
+.tarjeta.mis-avatares {
+  position: relative; isolation: isolate; box-sizing: border-box; width: min(1370px, 100% - 280px); max-width: none; min-width: 0;
+  margin: 58px auto 28px; padding: 24px 28px 30px; border: 0; border-radius: 24px;
+  background: #30252b no-repeat center top / cover;
+}
+@media (min-width: 761px) {
+  .tarjeta.mis-avatares { background-image: url('/img/mis-avatares/ambiente-photocard/interior-desktop.webp'); }
+}
+/* El borde: nueve cortes (border-image), con el centro transparente y un ancho fijo: no engorda aunque la
+   página sea alta. Por encima del borde de la funda, nunca del contenido (que deja su relleno). */
+.tarjeta.mis-avatares::before {
+  content: ''; position: absolute; inset: -9px; z-index: 4; pointer-events: none;
+  border: 18px solid transparent; opacity: .8;
+}
+@media (min-width: 761px) {
+  .tarjeta.mis-avatares::before { border-image: url('/img/mis-avatares/ambiente-photocard/funda-borde-desktop.webp') 46 / 18px / 0 stretch; }
+}
+/* La anilla con su estrella, pequeña, arriba a la izquierda, entera (contain). */
+.tarjeta.mis-avatares::after {
+  content: ''; position: absolute; z-index: 5; pointer-events: none; opacity: .9;
+  top: -54px; left: -36px; width: 94px; height: 154px;
+}
+@media (min-width: 761px) {
+  .tarjeta.mis-avatares::after { background: url('/img/mis-avatares/ambiente-photocard/funda-anilla-desktop.webp') center / contain no-repeat; }
+}
+@media (min-width: 761px) and (max-width: 1150px) {
+  .tarjeta.mis-avatares { width: calc(100% - 120px); }
+}
 /* Lo que el script esconde (o enseña) con «hidden» se esconde aunque su clase le dé un «display». */
 .mis-avatares [hidden] { display: none; }
 
-/* --- Cabecera con la fotografía --- */
-.mis-avatares__cabecera {
-  position: relative; isolation: isolate; overflow: hidden; min-height: 183px; padding: 1.75rem 2rem;
-  border: 1px solid #d9cfd5; border-bottom: 3px solid var(--kme-acento); border-radius: 6px; background: #fff;
-}
-.mis-avatares__cabecera::before {
-  content: ''; position: absolute; inset: 0; z-index: -1;
-  background: url('/img/mis-avatares/material-unificado.png') 50% 47% / cover no-repeat;
-}
-/* Desde E0128 (D128) el título y el antetítulo van encima de la foto (nunca sobre ella): la foto se queda
-   con el lema, centrado en alto en su zona despejada. */
-.mis-avatares__cabecera { display: flex; align-items: center; }
-.mis-avatares__cabecera-texto { max-width: 52%; }
-.mis-avatares__lema { margin: 0; color: #4f414a; }
+/* --- El título y el lema, sobre el fondo oscuro de la funda (excepción de esta pantalla a D128) --- */
+.contenido > .mis-avatares > .titulo-pantalla { margin-bottom: .55rem; }
+.contenido > .mis-avatares > .titulo-pantalla h1 { color: #fff; }
+.contenido > .mis-avatares > .titulo-pantalla .titulo-pantalla__antetitulo { color: #f5bfd3; }
+.mis-avatares__cabecera { margin: 0 0 18px; }
+.mis-avatares__lema { margin: 0; color: #fff; }
 
 .mis-avatares > .aviso { margin: 1rem 0 0; }
 
@@ -32,11 +67,16 @@
   border: 1px solid #d6cbd2; border-radius: 8px; background: #fff;
 }
 .mis-avatares__vacio p { margin: 0; font-weight: 700; }
+.mis-avatares__vacio .boton { display: inline-flex; align-items: center; gap: .35rem; text-decoration: none; }
 
 /* --- La barra: elegir el avatar, gestionar y crear --- */
-.mis-avatares__barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .8rem 1.2rem; margin: 1.3rem 0 1.1rem; }
+.mis-avatares__barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 16px; }
 .mis-avatares__selector { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; min-width: 0; }
-.mis-avatares__selector label { font-weight: 800; }
+/* D144: el selector y las herramientas, cada uno en su cápsula clara sobre el fondo oscuro. */
+.mis-avatares__selector, .mis-avatares__herramientas {
+  padding: .5rem .7rem; border-radius: 10px; background: rgb(250 246 248 / .95); box-shadow: 0 8px 20px rgb(0 0 0 / .22);
+}
+.mis-avatares__selector label { font-weight: 800; white-space: nowrap; }
 .mis-avatares__selector select {
   min-width: min(100%, 13rem); max-width: 18rem; min-height: 44px; padding: .45rem 2rem .45rem .75rem;
   font: inherit; color: var(--kme-tinta); border: 1px solid #8f8089; border-radius: 6px; background-color: #fff;
@@ -60,15 +100,12 @@ a.mis-avatares__gestionar { display: inline-flex; align-items: center; }
 .mis-avatares__limite { margin: 0; max-width: 22rem; }
 
 /* --- El avatar que se ve y, al lado, su nombre y sus acciones --- */
-.mis-avatares__espacio { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(min(100%, 330px), .85fr); gap: 1.5rem; align-items: stretch; }
+/* D144: cada tarjeta con su altura natural (la del avatar termina tras su nombre, sin estirarse). */
+.mis-avatares__espacio { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(min(100%, 330px), .85fr); gap: 22px; align-items: start; }
 .mis-avatares__espacio[aria-busy="true"] { cursor: progress; }
 .mis-avatares__visor {
-  position: relative; min-width: 0; padding: 1.1rem 1.4rem .8rem; border: 1px solid #d6cbd2; border-radius: 8px;
-  background: #fff; box-shadow: 4px 5px 0 #e6dde3;
-}
-/* La cinta de papel sobre el visor: adorno. */
-.mis-avatares__visor::before {
-  content: ''; position: absolute; top: -8px; left: 38%; right: 38%; height: 14px; background: #f1c4d5; transform: rotate(-2deg);
+  position: relative; min-width: 0; padding: 1.1rem 1.4rem .8rem; border: 1px solid #d6cbd2; border-radius: 14px;
+  background: #fff; box-shadow: 0 10px 24px rgb(0 0 0 / .27);
 }
 .mis-avatares__visor-cabeza { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; }
 .mis-avatares__etiqueta { margin: 0; font-size: var(--kme-t-etiqueta); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #a0144f; }
@@ -76,17 +113,25 @@ a.mis-avatares__gestionar { display: inline-flex; align-items: center; }
 .mis-avatares__pastilla { padding: .15rem .5rem; border: 1px solid #e1d4dc; border-radius: 3px; background: #f8f2f5; color: #5b4854; font-size: var(--kme-t-etiqueta); }
 .mis-avatares__pastilla--perfil { border-color: var(--kme-tinta); background: var(--kme-tinta); color: #fff; }
 /* El dibujo: entero, centrado y proporcionado, con aire para el pelo y los accesorios; fondo limpio. */
+/* D144: con altura de sobra, unos 480 px (un 20 % más que antes); en portátiles, según la altura útil (abajo). */
 .mis-avatares__escenario {
-  display: flex; align-items: center; justify-content: center; min-height: 455px; padding: 1rem;
-  border: 1px solid #eee6eb; border-radius: 4px; background: #fff;
+  display: flex; align-items: center; justify-content: center; min-height: 492px; padding: 4px;
+  border: 1px solid #eee6eb; border-radius: 8px; background: #fbf8f9;
 }
-.mis-avatares__escenario > svg { display: block; width: auto; height: min(430px, 62vh); max-width: 100%; }
-.mis-avatares__visor-pie { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; padding: .9rem .1rem 0; }
+.mis-avatares__escenario > svg { display: block; width: auto; height: 480px; max-width: 100%; }
+@media (min-width: 761px) and (max-height: 850px) {
+  .tarjeta.mis-avatares { margin-top: 32px; }
+  .mis-avatares__escenario { min-height: max(332px, min(452px, calc(100vh - 363px))); }
+  .mis-avatares__escenario > svg { height: max(320px, min(440px, calc(100vh - 375px))); }
+}
+.mis-avatares__visor-pie { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; padding: 12px .1rem 0; }
 .mis-avatares__nombre { margin: 0; font-size: var(--kme-t-tarjeta); font-weight: 800; overflow-wrap: anywhere; }
 .mis-avatares__visor-pie .nota { margin: 0; }
 
-.mis-avatares__detalles { min-width: 0; padding: 1.3rem 1.45rem; border: 1px solid #d6cbd2; border-radius: 7px; background: #fff; }
-.mis-avatares__titulo { margin: .4rem 0 1rem; font-size: var(--kme-t-seccion); font-weight: 900; letter-spacing: -.02em; }
+.mis-avatares__detalles { min-width: 0; padding: 20px; border: 1px solid #d6cbd2; border-radius: 14px; background: #fff; box-shadow: 0 10px 24px rgb(0 0 0 / .27); }
+.mis-avatares__titulo { margin: 0 0 14px; font-size: var(--kme-t-seccion); font-weight: 900; letter-spacing: -.02em; }
+/* «Abrir avatar», lo primero del panel, a todo el ancho. */
+.mis-avatares__detalles > .mis-avatares__accion--principal { margin: 0 0 16px; min-height: 46px; }
 
 /* El nombre y sus ideas */
 .mis-avatares__nombre-form { display: grid; gap: .5rem; padding-bottom: 1.1rem; border-bottom: 1px solid #e6dde3; }
@@ -111,10 +156,17 @@ a.mis-avatares__gestionar { display: inline-flex; align-items: center; }
 .mis-avatares__nombre-form--pendiente .mis-avatares__estado-nombre { color: #8a1538; font-weight: 700; }
 
 /* Las acciones: primero las habituales; borrar, aparte y plegado. */
-.mis-avatares__etiqueta--acciones { margin: 1.1rem 0 .5rem; color: #5b4853; }
-.mis-avatares__acciones { display: grid; gap: .6rem; }
-.mis-avatares__accion { display: flex; align-items: center; justify-content: center; width: 100%; margin: 0; text-align: center; text-decoration: none; }
+.mis-avatares__acciones { display: grid; gap: 9px; margin-top: 16px; }
+.mis-avatares__accion { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; margin: 0; text-align: center; text-decoration: none; }
 .mis-avatares__accion--principal { box-shadow: 3px 3px 0 var(--kme-acento); }
+/* Los iconos de siempre (D144): el lápiz de Connect para abrir, el de Mi K-ME para el perfil (los dos, del
+   color del texto) y el de K-ME PRINT para imprimir (con sus colores). Decorativos: el texto dice la acción. */
+.mis-avatares__accion--principal::before,
+.mis-avatares__accion-form .mis-avatares__accion::before,
+.mis-avatares__accion[href^="/studio/imprimir"]::before { content: ''; flex: none; width: 18px; height: 18px; }
+.mis-avatares__accion--principal::before { background: currentColor; mask: url('/img/connect/mensaje/lapiz.svg') center / contain no-repeat; }
+.mis-avatares__accion-form .mis-avatares__accion::before { background: currentColor; mask: url('/img/menu/mi-kme.svg') center / contain no-repeat; }
+.mis-avatares__accion[href^="/studio/imprimir"]::before { background: url('/img/tu-decides/tu-decides-kme-print.svg') center / contain no-repeat; }
 .mis-avatares__accion-form { margin: 0; }
 .mis-avatares__acciones .perfil-marca { justify-content: center; min-height: 44px; }
 .mis-avatares__duplicar { display: grid; grid-template-columns: minmax(7rem, auto) minmax(0, 1fr); align-items: center; gap: .8rem; margin-top: .2rem; }
@@ -126,8 +178,8 @@ a.mis-avatares__gestionar { display: inline-flex; align-items: center; }
 .mis-avatares__borrar p { margin: .4rem 0; }
 .mis-avatares__ayuda { margin: 1rem 0 0; padding-top: .8rem; border-top: 1px solid #eee5eb; }
 
-.mis-avatares__pie { margin: 1.1rem 0 1.5rem; }
-.mis-avatares__pie .nota { margin: 0; }
+.mis-avatares__pie { margin: 15px 0 0; }
+.mis-avatares__pie .nota { margin: 0; color: #fff4f8; }
 
 /* --- «Gestionar colección» --- */
 /* Sin JavaScript: abierto, en la página (sin la posición absoluta que le da el navegador). */
@@ -170,25 +222,42 @@ a.mis-avatares__gestionar { display: inline-flex; align-items: center; }
 
 /* En el ordenador, el selector, las flechas y la posición, en una sola línea (como en el diseño). */
 @media (min-width: 761px) {
-  .mis-avatares__selector { flex-wrap: nowrap; }
+  /* Sin encogerse por debajo de lo que mide (si no, el contador «1 de 3» se salía de su cápsula): si no
+     cabe al lado de las herramientas, estas bajan a otra fila. */
+  .mis-avatares__selector { flex-wrap: nowrap; flex-shrink: 0; }
+  /* Un mínimo en rem (no en %): con %, el ancho de la cápsula se calculaba sin él y el desplegable la
+     desbordaba. */
+  .mis-avatares__selector select { min-width: 13rem; }
 }
 
 /* --- Móvil --- */
 @media (max-width: 760px) {
-  .mis-avatares__cabecera { min-height: 0; padding: 1.4rem 1.2rem; }
-  .mis-avatares__cabecera::before { background-position: 92% center; opacity: .16; }
-  .mis-avatares__cabecera-texto { max-width: none; }
+  /* D144: la decoración, más sencilla; el sitio, para el contenido. El vestuario, a lo ancho y arriba. */
+  .contenido:has(> .mis-avatares) {
+    padding: 0;
+    background-image: linear-gradient(rgb(27 16 27 / .14), rgb(27 16 27 / .28)), url('/img/mis-avatares/ambiente-photocard/exterior-mobile.webp');
+    background-size: cover, 100% auto; background-position: center, center top;
+  }
+  /* Arriba, 46 px: el texto empieza debajo de la anilla, que nunca lo tapa (en la maqueta rozaba la «A»). */
+  .tarjeta.mis-avatares { width: calc(100% - 30px); margin: 38px auto 22px; padding: 46px 10px 22px; background-image: url('/img/mis-avatares/ambiente-photocard/interior-mobile.webp'); }
+  .tarjeta.mis-avatares::before { inset: -4px; border-width: 9px; border-image: url('/img/mis-avatares/ambiente-photocard/funda-borde-mobile.webp') 23 / 9px / 0 stretch; }
+  .tarjeta.mis-avatares::after { top: -40px; left: 6px; width: 50px; height: 82px; background: url('/img/mis-avatares/ambiente-photocard/funda-anilla-mobile.webp') center / contain no-repeat; }
   /* En columna y en una sola línea: así cada fila toma el ancho de la pantalla (con «wrap», el de la más
      ancha, y se salía con la letra grande). */
   .mis-avatares__barra { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
-  .mis-avatares__selector label { width: 100%; }
-  .mis-avatares__selector select { flex: 1 1 10rem; max-width: none; }
-  .mis-avatares__herramientas { justify-content: space-between; }
+  /* El selector, compacto: «Ver avatar» lo siguen leyendo los lectores de pantalla. */
+  .mis-avatares__selector { flex-wrap: nowrap; gap: 6px; }
+  .mis-avatares__selector label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .mis-avatares__selector select { flex: 1 1 0; min-width: 0; max-width: none; padding-left: .4rem; }
+  .mis-avatares__flecha { min-width: 36px; }
+  /* Gestionar y Crear, en la misma fila (como en la referencia); si no caben, se parten. */
+  .mis-avatares__herramientas { justify-content: space-between; gap: 8px; }
+  .mis-avatares__herramientas > * { flex: 1 1 auto; justify-content: center; text-align: center; font-size: .875rem; padding: 8px; }
   .mis-avatares__espacio { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
   .mis-avatares__visor { padding: .8rem; }
-  .mis-avatares__escenario { min-height: 340px; }
-  .mis-avatares__escenario > svg { height: min(330px, 55vh); }
-  .mis-avatares__detalles { padding: 1.1rem; }
+  .mis-avatares__escenario { min-height: 348px; }
+  .mis-avatares__escenario > svg { height: min(335px, 55vh); }
+  .mis-avatares__detalles { padding: 16px; }
   .gestion-coleccion { padding: 1.2rem; }
   .gestion-coleccion__botones { flex-direction: column; }
   .gestion-coleccion__botones .boton { width: 100%; }
@@ -196,7 +265,7 @@ a.mis-avatares__gestionar { display: inline-flex; align-items: center; }
 /* Con la letra al 200 % en el móvil: el selector y las flechas, cada uno en su fila; el duplicar, en una
    columna; las palabras largas se parten. */
 @media (max-width: 22em) {
-  .mis-avatares__cabecera { padding: 1.1rem .8rem; }
+  .mis-avatares__selector { flex-wrap: wrap; }
   .mis-avatares__selector select { flex-basis: 100%; min-width: 0; }
   .mis-avatares__duplicar { grid-template-columns: minmax(0, 1fr); }
   .mis-avatares__escenario { min-height: 260px; padding: .5rem; }

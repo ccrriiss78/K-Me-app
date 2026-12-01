@@ -40,6 +40,8 @@ export function crearApp() {
   app.use('/img/mi-kme-personal', express.static(path.join(raiz, 'public', 'img', 'mi-kme-personal'), { index: false, maxAge: '7d' }));
   app.use('/img/mi-escenario', express.static(path.join(raiz, 'public', 'img', 'mi-escenario'), { index: false, maxAge: '7d' }));
   app.use('/img/encuentro-sala', express.static(path.join(raiz, 'public', 'img', 'encuentro-sala'), { index: false, maxAge: '7d' }));
+  // La funda de photocard de «Mis avatares» (E0152, D144), con la misma regla.
+  app.use('/img/mis-avatares/ambiente-photocard', express.static(path.join(raiz, 'public', 'img', 'mis-avatares', 'ambiente-photocard'), { index: false, maxAge: '7d' }));
   app.use(express.static(path.join(raiz, 'public'), { index: false }));
   // El editor de avatar (zona de ChatGPT) se sirve desde su propia carpeta, sin copiarlo, para que
   // Avatar Studio lo use dentro de la app (contrato v1). Solo estas cinco subcarpetas: nada de

@@ -1,7 +1,10 @@
 <%- include('_cabecera') %>
 <%#
-  «MIS AVATARES» (Avatar Studio). Diseño aprobado por la autora el 30/11 (E0123): la fotografía en la cabecera,
-  UN avatar grande cada vez y, a su lado, su nombre y sus acciones. Desde D056 la mantiene Claude.
+  «MIS AVATARES» (Avatar Studio). Diseño aprobado por la autora el 30/11 (E0123): UN avatar grande cada vez y, a
+  su lado, su nombre y sus acciones. Desde D056 la mantiene Claude. Desde D144 (E0152), la página va dentro de
+  una funda de photocard (todo en public/css/mis-avatares.css: el vestuario fuera, la funda con su borde y su
+  anilla, y el fondo limpio dentro), sin la cabecera con fotografía; a la derecha, «Tu avatar», con «Abrir
+  avatar» primero.
   - El avatar que se ve lo elige el servidor (?avatar=<id>, solo los de la cuenta). Sin JavaScript, el selector
     es un formulario GET con «Ver» y las flechas son enlaces; con JavaScript (public/js/mis-avatares.js), se
     cambia sin recargar, trayendo esta misma página (zonas «paso» y «espacio»).
@@ -14,7 +17,7 @@
 -%>
 <% const enPerfil = (id) => Boolean(locals.perfilSesion && perfilSesion.idAvatar === String(id)); %>
 <section class="tarjeta mis-avatares" aria-labelledby="titulo-avatares" data-mis-avatares>
-  <%# El título, encima de la foto (E0128, D128: nunca sobre una foto); la foto se queda con el lema. %>
+  <%# El título, arriba y a la izquierda (E0128, D128); desde D144, dentro de la funda, y debajo el lema. %>
   <header class="titulo-pantalla">
     <p class="titulo-pantalla__antetitulo">AVATAR STUDIO · TU IDENTIDAD FAN</p>
     <h1 id="titulo-avatares">Mis avatares</h1>
@@ -44,7 +47,9 @@
           <select id="ver-avatar" name="avatar" data-ver-avatar>
             <% for (const a of avatares) { %><option value="<%= a.id %>"<% if (a.id === elegido.id) { %> selected<% } %>><%= a.nombre %></option><% } %>
           </select>
-          <button type="submit" class="boton boton--pequeno boton--secundario" data-ver-sin-js>Ver</button>
+          <%# «Ver», solo sin JavaScript (con él, el avatar cambia al elegirlo): dentro de <noscript> no llega a
+              pintarse con JavaScript, y la barra no salta al cargar (E0152). %>
+          <noscript><button type="submit" class="boton boton--pequeno boton--secundario" data-ver-sin-js>Ver</button></noscript>
           <span class="mis-avatares__paso" data-zona="paso">
             <% if (anterior) { %><a class="mis-avatares__flecha" href="/studio/avatares?avatar=<%= anterior.id %>" data-paso="anterior"><span aria-hidden="true">←</span><span class="solo-lectores">Avatar anterior: <%= anterior.nombre %></span></a><% } else { %><span class="mis-avatares__flecha" aria-disabled="true" data-paso="anterior"><span aria-hidden="true">←</span><span class="solo-lectores">No hay avatar anterior</span></span><% } %>
             <% if (siguiente) { %><a class="mis-avatares__flecha" href="/studio/avatares?avatar=<%= siguiente.id %>" data-paso="siguiente"><span aria-hidden="true">→</span><span class="solo-lectores">Avatar siguiente: <%= siguiente.nombre %></span></a><% } else { %><span class="mis-avatares__flecha" aria-disabled="true" data-paso="siguiente"><span aria-hidden="true">→</span><span class="solo-lectores">No hay avatar siguiente</span></span><% } %>
@@ -81,8 +86,9 @@
       </section>
 
       <section class="mis-avatares__detalles" aria-labelledby="titulo-nombre-acciones">
-        <p class="mis-avatares__etiqueta">Tu versión fan</p>
-        <h2 class="mis-avatares__titulo" id="titulo-nombre-acciones">Nombre y acciones</h2>
+        <%# D144: un solo título visible y, lo primero, «Abrir avatar» (el editor de siempre), fácil de encontrar. %>
+        <h2 class="mis-avatares__titulo" id="titulo-nombre-acciones">Tu avatar</h2>
+        <a class="boton mis-avatares__accion mis-avatares__accion--principal" href="/studio/avatares/<%= elegido.id %>" data-accion-avatar>Abrir avatar</a>
         <%# El nombre: SOLO el nombre, con la versión que se ve (nunca la receta). Las ideas rellenan el campo;
             se guarda con el botón. %>
         <form method="post" action="/studio/avatares/<%= elegido.id %>/nombre" class="mis-avatares__nombre-form" data-form-nombre>
@@ -101,9 +107,7 @@
           </div>
         </form>
 
-        <p class="mis-avatares__etiqueta mis-avatares__etiqueta--acciones">Con este avatar</p>
-        <div class="mis-avatares__acciones">
-          <a class="boton mis-avatares__accion mis-avatares__accion--principal" href="/studio/avatares/<%= elegido.id %>" data-accion-avatar>Abrir avatar</a>
+        <div class="mis-avatares__acciones" role="group" aria-label="Acciones del avatar">
           <%# Imagen de perfil (D044). %>
           <% if (enPerfil(elegido.id)) { %>
             <p class="perfil-marca mis-avatares__accion">En tu perfil</p>

@@ -1,5 +1,7 @@
 // «MIS AVATARES» CON EL DISEÑO APROBADO (encargo de la autora del 30/11; E0123):
-// - Cabecera con la fotografía «material-unificado» (copiada tal cual) y los textos de Avatar Studio.
+// - Cabecera con la fotografía «material-unificado» (copiada tal cual) y los textos de Avatar Studio. Desde
+//   D144 (E0152), la pantalla va en su funda de photocard (tests/mis-avatares-funda.test.js) y la foto se
+//   guarda sin usar: la prueba 1 cambió con permiso de la autora.
 // - UN solo avatar grande cada vez, elegido con el selector (por su nombre) o con «anterior» y «siguiente»
 //   (?avatar=<id>, solo los de la cuenta), con su posición («2 de 3»). Con uno solo, sin selector ni flechas;
 //   sin ninguno, el estado vacío. Cada acción lleva el id del que se ve, y ninguno más.
@@ -65,12 +67,12 @@ after(async () => {
   } finally { await new Promise((ok) => servidor.close(ok)); await cerrarPool(); }
 });
 
-test('la fotografía de la cabecera es la aprobada, copiada tal cual (sin recortes ni otra escena)', () => {
+test('la fotografía de la cabecera de E0123 se guarda tal cual, sin usar desde D144 (la funda la sustituye)', () => {
   const foto = leer('../public/img/mis-avatares/material-unificado.png');
   assert.equal(crypto.createHash('sha256').update(foto).digest('hex'), '032c819f23d8a9084c0e1f3f6f40dd29877c5c770de7bad3dde56a09b377c4a5');
   assert.deepEqual([foto.readUInt32BE(16), foto.readUInt32BE(20)], [1536, 1024]);
-  const css = String(leer('../public/css/mis-avatares.css'));
-  assert.match(css, /url\('\/img\/mis-avatares\/material-unificado\.png'\)/, 'como fondo de la cabecera, en la hoja de la página');
+  const css = String(leer('../public/css/mis-avatares.css')).replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.doesNotMatch(css, /material-unificado/, 'la hoja ya no la usa');
   assert.doesNotMatch(css, /h-avatar-|propuestas|\.codex/, 'nunca las capturas de la maqueta');
 });
 
