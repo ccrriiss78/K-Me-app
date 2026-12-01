@@ -23,10 +23,10 @@
   <% if (locals.ayudaKpopis) { %>
     <div class="coleccion-k__ganar">
       <p class="coleccion-k__ganar-titulo">¿Te faltan Kpopis?</p>
-      <% if (ayudaKpopis.clases > 0) { %><p>Completa una clase nueva de Mi escenario: la primera vez te da <%= ayudaKpopis.kpopisClase %>.</p><% } %>
+      <% if (ayudaKpopis.clases > 0) { %><p>Completa una clase nueva de Hangul Live: la primera vez te da <%= ayudaKpopis.kpopisClase %>.</p><% } %>
       <% if (ayudaKpopis.repasos > 0) { %><p>Un repaso completado puede darte <%= ayudaKpopis.kpopisRepaso %>, una vez al día por clase.</p><% } %>
       <% if (!ayudaKpopis.clases && !ayudaKpopis.repasos) { %><p>Hoy ya has cobrado todos los repasos. Mañana podrás volver a ganar Kpopis repasando.</p><% } %>
-      <a class="enlace" href="/escenario">Ir a Mi escenario</a>
+      <a class="enlace" href="/connect/hangul">Ir a Hangul Live</a>
     </div>
   <% } %>
   <%# La lupa (D094, como la de «Mi K-ME»): una ayuda para toda la lista y, en cada artículo, «Ver

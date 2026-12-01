@@ -47,12 +47,12 @@
         <% if (locals.claseSiguiente) { %>
           <%- include('_boton-k', { href: `/escenario/${claseSiguiente.id}`, texto: `Siguiente clase: ${claseSiguiente.titulo}` }) %>
         <% } else { %>
-          <%- include('_boton-k', { href: '/escenario', texto: 'Terminar la clase' }) %>
+          <%- include('_boton-k', { href: '/connect/hangul', texto: 'Terminar la clase' }) %>
         <% } %>
         <p class="final__acciones">
           <% if (tesoro) { %><a class="boton boton--enlace" href="/mi-kme#mis-tesoros">Ver Mis tesoros</a><% } %>
           <% if (locals.claseAnterior) { %><a class="boton boton--enlace boton--secundario boton-atras" href="/escenario/<%= claseAnterior.id %>">← Clase anterior: <%= claseAnterior.titulo %></a><% } %>
-          <% if (locals.claseSiguiente) { %><a class="boton boton--enlace boton--secundario" href="/escenario">Volver a Mi escenario</a><% } %>
+          <% if (locals.claseSiguiente) { %><a class="boton boton--enlace boton--secundario" href="/connect/hangul">Volver a Hangul Live</a><% } %>
         </p>
       </div>
     </div>
@@ -74,7 +74,7 @@
       sale «En curso» y sigue en la pregunta pendiente. En el final no hace falta: ya lleva sus salidas. %>
   <% if (!final) { %>
     <div class="reto-salir">
-      <a class="boton boton--enlace boton--secundario reto-salir__boton" href="/escenario">Salir a Mi escenario</a>
+      <a class="boton boton--enlace boton--secundario reto-salir__boton" href="/connect/hangul">Salir a Hangul Live</a>
       <p class="reto-salir__nota">Tus aciertos se guardan: al volver, sigues donde lo dejaste.</p>
     </div>
   <% } %>

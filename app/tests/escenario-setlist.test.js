@@ -112,13 +112,13 @@ test('Las demás clases no parecen deshabilitadas: el setlist no atenúa, no apa
   assert.doesNotMatch(setlist, /opacity:\s*0?\.\d|grayscale|saturate\(0|not-allowed|pointer-events:\s*none[^}]*\.boton/, 'nada de atenuar ni bloquear las demás clases');
 });
 
-test('Setlist del fan en «Mi escenario»', { skip: !hayConfiguracion() && 'falta app/.env.local' }, async (t) => {
+test('Setlist del fan en «Hangul Live»', { skip: !hayConfiguracion() && 'falta app/.env.local' }, async (t) => {
   const navA = await entrarComo(A);
   const navB = await entrarComo(B);
   const navC = await entrarComo(C);
 
   await t.test('las clases son los temas de un setlist: una lista ordenada con su número 01, 02 y 03', async () => {
-    const html = (await navB.pedir('/escenario')).html;
+    const html = (await navB.pedir('/connect/hangul')).html;
     const lista = /<ol class="setlist"[\s\S]*?<\/ol>/.exec(html)?.[0] ?? '';
     assert.ok(lista, 'las clases, en una lista ordenada (<ol class="setlist">)');
     assert.deepEqual([...lista.matchAll(/data-reto="([\w-]+)"/g)].map((m) => m[1]), RETOS.map((r) => r.id));
@@ -126,7 +126,7 @@ test('Setlist del fan en «Mi escenario»', { skip: !hayConfiguracion() && 'falt
   });
 
   await t.test('una cuenta nueva no tiene nada en curso: las tres clases, disponibles con «Empezar», sin candados ni bloqueos', async () => {
-    const html = (await navB.pedir('/escenario')).html;
+    const html = (await navB.pedir('/connect/hangul')).html;
     for (const reto of RETOS) {
       const li = tarjeta(html, reto.id);
       assert.ok(li, `falta la tarjeta de ${reto.id}`);
@@ -143,7 +143,7 @@ test('Setlist del fan en «Mi escenario»', { skip: !hayConfiguracion() && 'falt
     await tocadaHace(A.id, 'hangul-live-001', 60);
     await navA.enviar('/escenario/hangul-live-002/preguntas/1', { respuesta: 'sarang' });
     await navA.enviar('/escenario/hangul-live-002/preguntas/2', { respuesta: 'haengbok' });
-    const html = (await navA.pedir('/escenario')).html;
+    const html = (await navA.pedir('/connect/hangul')).html;
     const [l1, l2, l3] = RETOS.map((r) => tarjeta(html, r.id));
     // La 002, la última que tocaste: en curso.
     assert.ok(enCurso(l2), 'la 002 lleva el borde de la clase en curso');
@@ -163,7 +163,7 @@ test('Setlist del fan en «Mi escenario»', { skip: !hayConfiguracion() && 'falt
 
   await t.test('si vuelves a la otra clase a medias, pasa a ser la clase en curso', async () => {
     await navA.enviar('/escenario/hangul-live-001/preguntas/2', { respuesta: 'gomawoyo' });
-    const html = (await navA.pedir('/escenario')).html;
+    const html = (await navA.pedir('/connect/hangul')).html;
     assert.ok(enCurso(tarjeta(html, 'hangul-live-001')), 'ahora la 001 está en curso');
     assert.ok(texto(tarjeta(html, 'hangul-live-001')).includes('2 de 3 preguntas acertadas'));
     assert.ok(!enCurso(tarjeta(html, 'hangul-live-002')), 'y la 002 ya no destaca');
@@ -171,14 +171,14 @@ test('Setlist del fan en «Mi escenario»', { skip: !hayConfiguracion() && 'falt
 
   await t.test('una clase terminada no está en curso: «Completado el…» y «Repetir»; sin nada a medias, no se destaca ninguna', async () => {
     for (const [n, r] of [[1, 'annyeonghaseyo'], [2, 'gomawoyo'], [3, 'paiting']]) await navC.enviar(`/escenario/hangul-live-001/preguntas/${n}`, { respuesta: r });
-    const html = (await navC.pedir('/escenario')).html;
+    const html = (await navC.pedir('/connect/hangul')).html;
     const l1 = tarjeta(html, 'hangul-live-001');
     assert.ok(texto(l1).includes('Completado el') && boton(l1, 'Repetir'), 'la 001, completada, con «Repetir»');
     assert.doesNotMatch(html, /setlist__tema--en-curso|etiqueta--en-curso/, 'sin clases a medias, ninguna destaca');
   });
 
   await t.test('otra cuenta no ve tu clase en curso: para ella, nada está en curso', async () => {
-    const html = (await navB.pedir('/escenario')).html;
+    const html = (await navB.pedir('/connect/hangul')).html;
     assert.doesNotMatch(html, /setlist__tema--en-curso|etiqueta--en-curso|preguntas acertadas/);
     assert.equal((texto(html).match(/Sin empezar/g) ?? []).length, 3);
   });

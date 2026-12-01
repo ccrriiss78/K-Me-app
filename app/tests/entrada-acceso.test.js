@@ -152,6 +152,6 @@ test('Entrar en K-ME (pantalla definitiva)', { skip: !hayConfiguracion() && 'fal
       assert.doesNotMatch(texto((await pedir(ruta)).html), /cuentas ficticias|fase 1/, `${ruta}: sin el aviso de pruebas`);
     }
     const otra = (await pedir('/esta-pagina-no-existe')).html;
-    assert.match(otra, /<footer class="pie">\s*<p><em>Sin fan no hay idol\.<\/em><\/p>\s*<\/footer>/, 'las demás páginas conservan el lema del pie');
+    assert.match(otra, /<footer class="pie pie--marca">\s*<p class="lema-marca lema-marca--pie">Sin <strong>fan<\/strong> no hay <strong>idol<\/strong>\.<\/p>\s*<\/footer>/, 'las demás páginas comparten el lema de marca');
   });
 });

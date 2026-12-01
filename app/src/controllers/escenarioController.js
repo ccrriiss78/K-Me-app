@@ -6,7 +6,6 @@
 
 import * as retos from '../services/retoService.js';
 import { saldoDeSesion } from '../services/recompensaService.js';
-import { resumenes as resumenesEncuentros } from '../services/encuentroService.js';
 
 const ESTILOS = ['/css/escenario.css'];
 
@@ -26,11 +25,15 @@ function responderError(err, req, res, next) {
   return next(err);
 }
 
-export async function mostrarEscenario(req, res, next) {
+export function mostrarEscenario(req, res) {
+  // La portada solo abre las salas: no necesita consultar progreso ni energía.
+  res.render('escenario', { titulo: 'Mi escenario', estilosExtra: ['/css/escenario-portada.css'] });
+}
+
+export async function mostrarHangul(req, res, next) {
   try {
-    // Las clases (el setlist) y, aparte, las entradas de los encuentros colectivos (E0115) con su energía.
-    const [tarjetas, encuentros] = await Promise.all([retos.verEscenario(req.session.usuarioId), resumenesEncuentros()]);
-    res.render('escenario', { titulo: 'Mi escenario', estilosExtra: ESTILOS, tarjetas, encuentros });
+    const tarjetas = await retos.verEscenario(req.session.usuarioId);
+    res.render('hangul', { titulo: 'Hangul Live', estilosExtra: [...ESTILOS, '/css/hangul-lista.css'], tarjetas });
   } catch (err) {
     next(err);
   }

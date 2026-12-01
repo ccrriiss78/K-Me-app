@@ -9,7 +9,7 @@
 //   papel, Connect pastilla blanca y Mi escenario negro con canto irisado. En pantallas estrechas, en
 //   varias filas. La página en la que estás: desde E0128 (D128), con las comillas del logo y un halo por
 //   fuera (tests/pestana-actual.test.js), sin la esquina doblada en fucsia de antes; el botón, con su material.
-// - Con el ratón suben un poco; con «prefers-reduced-motion», quietas. El foco, el de siempre; en la
+// - Con el ratón cambia solo la sombra: las pestañas permanecen quietas. El foco, el de siempre; en la
 //   pestaña actual, el anillo es oscuro, para distinguirlo del halo rosa (E0128).
 // No necesitan base de datos.  Desde app/:  npm test
 
@@ -58,11 +58,12 @@ test('Los materiales de cada pestaña; la de la página actual conserva el suyo,
   assert.match(b, /\.menu \{[^}]*flex-wrap: wrap;/, 'en pantallas estrechas, varias filas');
 });
 
-test('Las pestañas solo se mueven con el ratón y sin «prefers-reduced-motion»; el foco, el de siempre', async () => {
+test('Las pestañas permanecen quietas también con el ratón; el foco, el de siempre', async () => {
   const b = await bloque();
   const fuera = b.replace(/@media \(hover: hover\) and \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\n\}/g, '');
   assert.doesNotMatch(fuera, /transform:\s*(?!none)/, 'quietas fuera de la consulta');
-  assert.match(b, /@media \(hover: hover\) and \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\.menu a:hover \{[^}]*transform: translateY\(-1px\)/, 'con el ratón, suben un poco');
+  assert.doesNotMatch(b, /transform:/, 'el ratón no cambia la posición de las pestañas');
+  assert.match(b, /\.menu a:hover \{[^}]*box-shadow:/, 'el ratón conserva una señal visual sin movimiento');
   // El foco, el de toda la app; solo en la pestaña actual cambia el color del anillo (E0128).
   const FOCO_ACTUAL = '.menu__pestana:has(> a[aria-current="page"]) > a:focus-visible { outline-color: var(--kme-tinta); }';
   assert.ok(b.includes(FOCO_ACTUAL), 'en la pestaña actual, el anillo oscuro');

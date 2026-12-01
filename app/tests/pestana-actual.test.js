@@ -39,8 +39,8 @@ test('Cada ruta interior señala una sola sección (y las de fuera, ninguna)', (
     ['/studio/imprimir', {}, 'avatares'], ['/studio/imprimir', { avatar: '2' }, 'avatares'],
     ['/studio/imprimir', { sello: '3' }, 'sellos'], ['/studio/imprimir', { sello: '3', avatar: '' }, 'sellos'],
     ['/studio/imprimir', { sello: '3', avatar: '2' }, 'avatares'], ['/studio/imprimir', { sello: ['3', '4'] }, 'avatares'],
-    ['/connect', {}, 'connect'], ['/connect', { tipo: 'reto' }, 'connect'],
-    ['/escenario', {}, 'escenario'], ['/escenario/hangul-live-001', {}, 'escenario'], ['/escenario/hangul-live-001/preguntas/2', {}, 'escenario'],
+    ['/connect', {}, 'connect'], ['/connect/hangul', {}, 'connect'], ['/connect', { tipo: 'reto' }, 'connect'],
+    ['/escenario', {}, 'escenario'], ['/escenario/hangul-live-001', {}, 'connect'], ['/escenario/hangul-live-001/preguntas/2', {}, 'connect'],
     ['/escenario/encuentros/primer-encore-001', {}, 'escenario'],
     ['/', {}, null], ['/entrar', {}, null], ['/registro', {}, null], ['/studio', {}, null], ['/studio/avataresx', {}, null],
     ['/mi-kmex', {}, null], ['/connectx', {}, null], ['/no-existe', {}, null], [undefined, undefined, null],
@@ -84,7 +84,8 @@ test('El indicador: comillas y halo por fuera del botón, gobernados por aria-cu
   assert.doesNotMatch(css, /linear-gradient\(135deg, transparent calc\(100% - 14px\)/, 'sin la esquina fucsia de antes');
   const ACTUAL = '.menu__pestana:has(> a[aria-current="page"])';
   const regla = (sufijo) => new RegExp(`${(ACTUAL + sufijo).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} \\{([^}]*)\\}`).exec(bloque)?.[1] ?? '';
-  assert.match(regla(''), /padding-inline:/, 'sitio para las comillas a los lados');
+  assert.doesNotMatch(regla(''), /padding|margin|width|height/, 'activar la pestaña no cambia su espacio');
+  assert.match(bloque, /\.menu__pestana \{[^}]*padding-inline:/, 'el sitio de las comillas se reserva siempre');
   const halo = regla('::before');
   assert.match(halo, /inset: -[\d.]+(px|rem) -[\d.]+(px|rem);/, 'el halo sobresale del contorno');
   assert.match(halo, /radial-gradient\(/, 'en degradado');
@@ -150,7 +151,7 @@ test('En las páginas de verdad, cada pantalla señala su pestaña, y solo una',
     ['/studio/sellos', '/studio/sellos'], ['/studio/sellos/nuevo', '/studio/sellos'],
     ['/studio/imprimir', '/studio/avatares'],
     ['/connect', '/connect'], ['/connect?tipo=reto', '/connect'],
-    ['/escenario', '/escenario'], ['/escenario/hangul-live-001', '/escenario'], ['/escenario/encuentros/primer-encore-001', '/escenario'],
+    ['/escenario', '/escenario'], ['/escenario/hangul-live-001', '/connect'], ['/escenario/encuentros/primer-encore-001', '/escenario'],
   ]) {
     const r = await pedir(ruta);
     assert.equal(r.estado, 200, ruta);

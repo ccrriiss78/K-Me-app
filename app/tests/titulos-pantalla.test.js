@@ -18,7 +18,7 @@ const vista = (nombre) => leer(`../src/views/${nombre}.ejs`).replace(/<%#[\s\S]*
 const TITULO = /<header class="titulo-pantalla">([\s\S]*?)<\/header>/;
 
 test('Cada pantalla interior tiene un solo título (h1)', () => {
-  for (const nombre of ['mi-kme', 'avatares', 'avatar-editor', 'sellos', 'sello-editor', 'coleccion-k', 'imprimir', 'connect', 'escenario', 'reto', 'reto-pregunta', 'encuentro', 'error', 'borrar-varios']) {
+  for (const nombre of ['mi-kme', 'avatares', 'avatar-editor', 'sellos', 'sello-editor', 'coleccion-k', 'imprimir', 'connect', 'escenario', 'hangul', 'reto', 'reto-pregunta', 'encuentro', 'error', 'borrar-varios']) {
     assert.equal((vista(nombre).match(/<h1[\s>]/g) ?? []).length, 1, nombre);
   }
 });
@@ -26,7 +26,7 @@ test('Cada pantalla interior tiene un solo título (h1)', () => {
 test('Fuera de las fotos: en Mis avatares y Mi escenario, el título va antes de la foto de cabecera', () => {
   for (const [nombre, foto, h1] of [
     ['avatares', '<header class="mis-avatares__cabecera">', '<h1 id="titulo-avatares">Mis avatares</h1>'],
-    ['escenario', '<header class="kme-cabecera escenario__cabecera">', '<h1 id="titulo-escenario">Mi escenario</h1>'],
+    ['escenario', '<picture>', '<h1 id="titulo-escenario">Mi escenario</h1>'],
   ]) {
     const html = vista(nombre);
     const titulo = TITULO.exec(html);
@@ -38,14 +38,14 @@ test('Fuera de las fotos: en Mis avatares y Mi escenario, el título va antes de
   }
   // Los textos que se quedan en la foto.
   assert.match(vista('avatares'), /<header class="mis-avatares__cabecera">[\s\S]*?Tu estilo\. Tus versiones\. Muy tú\.[\s\S]*?<\/header>/);
-  assert.match(vista('escenario'), /<header class="kme-cabecera escenario__cabecera">[\s\S]*?Tu voz\. Nuestra luz\.[\s\S]*?<\/header>/);
+  assert.match(vista('escenario'), /<picture>[\s\S]*?acceso-escenario__foto[\s\S]*?<\/picture>/);
 });
 
 test('Fuera de las tarjetas, los carteles y el editor: el título va antes, con sus enlaces de vuelta encima', () => {
   for (const [nombre, despues, dentro] of [
     ['imprimir', '<section class="tarjeta imprimir"', ['<a class="enlace" href="/studio/avatares">← Mis avatares</a>', '<h1 id="titulo-imprimir">Imprimir y llevar contigo</h1>']],
     ['sello-editor', '<section class="tarjeta sello-studio"', ['<a class="studio-volver" href="/studio/sellos">← Mis sellos</a>', '<h1 id="titulo-sello">Sello Studio</h1>']],
-    ['reto', '<section class="tarjeta escenario"', ['<a class="enlace" href="/escenario">Mi escenario</a>', '<h1 id="titulo-reto"><%= reto.titulo %></h1>']],
+    ['reto', '<section class="tarjeta escenario"', ['<a class="enlace" href="/connect/hangul">Hangul Live</a>', '<h1 id="titulo-reto"><%= reto.titulo %></h1>']],
     ['reto-pregunta', '<section class="tarjeta escenario"', ['<h1 id="titulo-pregunta">']],
     ['encuentro', '<section class="tarjeta escenario encuentro', ['<a class="enlace" href="/escenario">Mi escenario</a>', 'ENCUENTRO DE FANS', '<h1 id="titulo-encuentro"><%= e.nombre %></h1>']],
     ['error', '<section class="tarjeta"', ['<h1 id="titulo-error"><%= titulo %></h1>']],

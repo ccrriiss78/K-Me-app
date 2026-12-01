@@ -23,7 +23,7 @@ const B = { usuario: `test_${sufijo}_c5b`, alias: `fan_${sufijo}_c5b` }; // otra
 const C = { usuario: `test_${sufijo}_c5c`, alias: `fan_${sufijo}_c5c` }; // la ayuda según lo que puede ganar hoy
 const PIN = 'collage-k-pin-mi-luz', PULSERA = 'collage-k-pulsera-primera-fila';
 const AYUDA_REPASO = 'Un repaso completado puede darte 5 Kpopis, una vez al día por clase.';
-const AYUDA_CLASE = 'Completa una clase nueva de Mi escenario: la primera vez te da 20 Kpopis.';
+const AYUDA_CLASE = 'Completa una clase nueva de Hangul Live: la primera vez te da 20 Kpopis.';
 
 function hayConfiguracion() {
   return ['PGHOST', 'PGDATABASE', 'PGUSER', 'PGPASSWORD', 'SESSION_SECRET']
@@ -114,7 +114,7 @@ test('Canjes de 5 Kpopis', { skip: !hayConfiguracion() && 'falta app/.env.local'
     const leido = texto((await navC.pedir('/studio/coleccion-k')).html);
     assert.ok(leido.includes(AYUDA_CLASE), 'la clase nueva');
     assert.ok(!leido.includes(AYUDA_REPASO), 'sin clases completadas, no hay repaso que prometer');
-    assert.match((await navC.pedir('/studio/coleccion-k')).html, /<a class="enlace" href="\/escenario">Ir a Mi escenario<\/a>/);
+    assert.match((await navC.pedir('/studio/coleccion-k')).html, /<a class="enlace" href="\/connect\/hangul">Ir a Hangul Live<\/a>/);
   });
 
   await t.test('con una clase hecha y su repaso de hoy sin cobrar, promete el repaso; cobrado, ya no', async () => {

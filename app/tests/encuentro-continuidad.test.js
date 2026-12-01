@@ -99,18 +99,16 @@ test('El script renueva «Tu participación» (en la zona de tus apoyos) cuando 
 test('Continuidad de los encuentros', { skip: !hayConfiguracion() && 'falta app/.env.local' }, async (t) => {
   const navA = await entrar(A), navB = await entrar(B);
 
-  await t.test('Mi escenario: después del setlist, «Encuentros de fans» con las dos entradas (nombre, energía y acceso), Primer Encore primero', async () => {
+  await t.test('Mi escenario presenta dos accesos: música primero y Primer Encore después; sin duplicar la energía', async () => {
     const html = (await navA.pedir('/escenario')).html;
-    const setlist = html.indexOf('<ol class="setlist">'), grupo = html.indexOf('Encuentros de fans');
-    assert.ok(setlist > 0 && grupo > setlist, '«Encuentros de fans», después del setlist');
-    const entradas = [...html.matchAll(/<section class="entrada-encuentro"[\s\S]*?<\/section>/g)].map((m) => m[0]);
+    assert.doesNotMatch(html, /class="setlist"|Nuestra energía fandom/);
+    const entradas = [...html.matchAll(/<section class="acceso-escenario acceso-escenario--[^"]+"[\s\S]*?<\/section>/g)].map((m) => m[0]);
     assert.equal(entradas.length, 2);
-    for (const [n, id, nombre] of [[0, PRIMER, 'PRIMER ENCORE'], [1, LUCES, 'Luces que nos unen']]) {
+    for (const [n, id, nombre] of [[0, LUCES, 'Luces que nos unen'], [1, PRIMER, 'Primer Encore']]) {
       assert.ok(texto(entradas[n]).includes(nombre), nombre);
-      assert.ok(texto(entradas[n]).includes('Nuestra energía fandom'), `${nombre}: su energía`);
-      assert.match(entradas[n], new RegExp(`<a class="boton entrada-encuentro__entrar" href="${pagina(id)}">Entrar al encuentro</a>`));
+      assert.match(entradas[n], new RegExp(`href="${pagina(id)}"`));
     }
-    assert.doesNotMatch(texto(entradas[1]), /lightstick|premio|tesoro|Kpopi/i, 'el segundo no anuncia premio');
+    assert.doesNotMatch(texto(entradas[0]), /premio|tesoro|Kpopi/i, 'la música no anuncia premio');
   });
 
   await t.test('«Luces que nos unen»: su página, el objetivo colectivo sin premio y el acceso a Primer Encore (y al revés)', async () => {

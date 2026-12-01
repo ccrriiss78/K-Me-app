@@ -6,6 +6,8 @@
 // (La autora, 30/11: «Avatar Studio; Imprimir, según».)
 
 // ¿Es la ruta esa dirección o una de dentro? (/studio/sellos y /studio/sellos/3, pero no /studio/sellosx.)
+import { RETOS } from '../catalogos/hangul-live.js';
+
 const dentroDe = (ruta, base) => ruta === base || ruta.startsWith(`${base}/`);
 // Un valor de la consulta que sea un texto con algo (no vacío ni repetido).
 const conValor = (valor) => typeof valor === 'string' && valor !== '';
@@ -18,6 +20,8 @@ export function seccionDeRuta(ruta = '', consulta = {}) {
   if (dentroDe(ruta, '/studio/sellos')) return 'sellos';
   if (dentroDe(ruta, '/studio/imprimir')) return conValor(q.sello) && !conValor(q.avatar) ? 'sellos' : 'avatares';
   if (dentroDe(ruta, '/connect')) return 'connect';
+  // Las direcciones guardadas de las clases no cambian al mover su entrada a Connect.
+  if (RETOS.some((reto) => dentroDe(ruta, `/escenario/${reto.id}`))) return 'connect';
   if (dentroDe(ruta, '/escenario')) return 'escenario';
   return null;
 }

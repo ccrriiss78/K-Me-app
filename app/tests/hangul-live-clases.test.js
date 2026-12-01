@@ -125,8 +125,8 @@ test('HANGUL LIVE 002 y 003 en la app', { skip: !hayConfiguracion() && 'falta ap
     return r;
   }
 
-  await t.test('1. «Mi escenario» presenta las tres clases en orden; las nuevas, con 20 Kpopis y sin tesoro', async () => {
-    const html = (await navA.pedir('/escenario')).html;
+  await t.test('1. «Hangul Live» presenta las tres clases en orden; las nuevas, con 20 Kpopis y sin tesoro', async () => {
+    const html = (await navA.pedir('/connect/hangul')).html;
     assert.deepEqual([...html.matchAll(/data-reto="([\w-]+)"/g)].map((m) => m[1]), RETOS.map((r) => r.id));
     for (const id of Object.keys(NUEVAS)) {
       const tarjeta = new RegExp(`data-reto="${id}"[\\s\\S]*?</li>`).exec(html)[0];
@@ -185,10 +185,10 @@ test('HANGUL LIVE 002 y 003 en la app', { skip: !hayConfiguracion() && 'falta ap
     assert.equal(await saldo(A.id), 30);
   });
 
-  await t.test('6. la 003 da sus propios 20 Kpopis, y su «K» termina la clase y vuelve a «Mi escenario»', async () => {
+  await t.test('6. la 003 da sus propios 20 Kpopis, y su «K» termina la clase y vuelve a «Hangul Live»', async () => {
     const r = await completar(navA, 'hangul-live-003');
     assert.ok(texto(r.html).includes('¡HANGUL LIVE 003 completado! Has ganado 20 Kpopis.'));
-    assert.match(r.html, botonK('/escenario', 'Terminar la clase'));
+    assert.match(r.html, botonK('/connect/hangul', 'Terminar la clase'));
     assert.match(r.html, claseAnterior('/escenario/hangul-live-002', 'HANGUL LIVE 002'));
     assert.equal(await saldo(A.id), 50);
   });
@@ -202,7 +202,7 @@ test('HANGUL LIVE 002 y 003 en la app', { skip: !hayConfiguracion() && 'falta ap
   });
 
   await t.test('8. otra cuenta no ve tu progreso ni tus Kpopis: para ella, las clases están sin empezar', async () => {
-    const html = (await navB.pedir('/escenario')).html;
+    const html = (await navB.pedir('/connect/hangul')).html;
     assert.equal((texto(html).match(/Sin empezar/g) ?? []).length, 3);
     assert.equal(await saldo(B.id), 0);
   });

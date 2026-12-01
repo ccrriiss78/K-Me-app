@@ -17,8 +17,8 @@
    foto no provoque desplazamiento. */
 .contenido:has(> .mi-kme--personal) {
   position: relative; isolation: isolate; overflow: clip;
-  /* Aire encima del título (como en H: unos 120 px bajo la barra a 1440 px). */
-  padding-top: calc(var(--kme-aire-titulo) + 80px);
+  /* Menos aire arriba, a petición de la autora: las creaciones se ven antes. */
+  padding-top: calc(var(--kme-aire-titulo) + 32px);
   background: linear-gradient(180deg, #f6dfe6 0%, #b28b99 15%, #4c3541 35%, #30262d 50%, #272226 100%);
 }
 /* En el ordenador, la foto a todo el ancho, con su proporción (3:2) y sin estirarla; empieza 160 px por
@@ -38,7 +38,7 @@
    desplazamiento del ordenador, en una capa de 550 px; el título queda libre a la izquierda. */
 @media (max-width: 600px) {
   .contenido:has(> .mi-kme--personal) {
-    padding-top: calc(var(--kme-aire-titulo) + 160px);
+    padding-top: calc(var(--kme-aire-titulo) + 64px);
     background: linear-gradient(180deg, #edc9d6 0, #bd8d9f 260px, #513a47 520px, #2d252b 900px, #272226 100%);
   }
   .contenido:has(> .mi-kme--personal)::before {
@@ -81,9 +81,13 @@
 }
 /* La luz detrás del avatar: fija, blanca en el centro y rosa suave hacia fuera (H). El dibujo no cambia. */
 .mi-kme--personal .perfil__imagen[data-perfil="avatar"] > span {
+  position: relative; padding-top: 3.6rem;
   border-radius: 16px;
   background: radial-gradient(ellipse at 50% 42%, #fff 0 18%, #fff8fb 42%, #fdecef 100%);
 }
+/* El espacio existe desde el primer pintado; preparar la lupa no mueve el dibujo ni el sello vecino.
+   La ayuda sigue invisible e inaccesible sin JS, pero ocupa su espacio real también si el texto envuelve. */
+.mi-kme--personal .perfil__imagen[data-perfil="avatar"] { position: relative; }
 /* Detrás del sello, un resplandor rosa. */
 .mi-kme--personal .perfil .perfil__imagen[data-perfil="sello"] {
   padding-top: 1rem; border-radius: 16px;

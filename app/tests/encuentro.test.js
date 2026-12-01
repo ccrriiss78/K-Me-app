@@ -115,13 +115,15 @@ test('Encuentro «PRIMER ENCORE»', { skip: !hayConfiguracion() && 'falta app/.e
     assert.equal((await navA.pedir('/escenario/encuentros/no-existe')).estado, 404);
   });
 
-  await t.test('Mi escenario tiene su entrada, aparte del setlist: nombre, energía compartida y «Entrar al encuentro»', async () => {
+  await t.test('Mi escenario abre Primer Encore y la energía compartida permanece en el encuentro', async () => {
     const html = (await navA.pedir('/escenario')).html;
-    const entrada = /<section class="entrada-encuentro"[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
+    const entrada = /<section class="acceso-escenario acceso-escenario--encore"[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
     assert.ok(entrada, 'falta la entrada del encuentro');
-    for (const frase of ['PRIMER ENCORE', 'Sin fan no hay idol', 'Nuestra energía fandom']) assert.ok(texto(entrada).includes(frase), frase);
-    assert.match(entrada, new RegExp(`<a class="boton entrada-encuentro__entrar" href="${PAGINA}">Entrar al encuentro</a>`));
-    assert.match(html, /<ol class="setlist">/, 'el setlist sigue');
+    assert.ok(texto(entrada).includes('Primer Encore'));
+    assert.match(entrada, new RegExp(`href="${PAGINA}"`));
+    assert.ok(texto(entrada).includes('Entrar al encuentro'));
+    assert.doesNotMatch(html, /class="setlist"|Nuestra energía fandom/);
+    assert.ok(texto((await navA.pedir(PAGINA)).html).includes('Nuestra energía fandom'), 'la energía sigue en la sala');
   });
 
   await t.test('la página: la barra, la regla con la meta, las tres acciones, «Fans que han aportado» y «Actualizar»', async () => {

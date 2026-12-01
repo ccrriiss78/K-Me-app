@@ -18,7 +18,7 @@ import { elegirAvatarPerfil, elegirSelloPerfil } from '../controllers/perfilCont
 import { votar as votarTuDecides } from '../controllers/tuDecidesController.js';
 import { mostrarCatalogo as mostrarCatalogoCanje, canjear as canjearPieza } from '../controllers/canjeController.js';
 import {
-  mostrarEscenario, mostrarReto, mostrarPregunta, responderPregunta,
+  mostrarEscenario, mostrarHangul, mostrarReto, mostrarPregunta, responderPregunta,
 } from '../controllers/escenarioController.js';
 import {
   mostrarEncuentro, estadoEncuentro, aportarEncuentro, recogerPremio,
@@ -51,6 +51,7 @@ rutas.post('/tu-decides', requiereSesion, comprobarCsrf, votarTuDecides);
 
 // Connect mínimo (D038): el muro de los fans. Todo privado; cada POST, con CSRF.
 rutas.get('/connect', requiereSesion, mostrarMuro);
+rutas.get('/connect/hangul', requiereSesion, mostrarHangul);
 rutas.post('/connect/publicaciones', requiereSesion, comprobarCsrf, publicar);
 rutas.post('/connect/publicaciones/:id/reacciones', requiereSesion, comprobarCsrf, reaccionar);
 rutas.post('/connect/publicaciones/:id/reacciones/quitar', requiereSesion, comprobarCsrf, quitarReacciones);

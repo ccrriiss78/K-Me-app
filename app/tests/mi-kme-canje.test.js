@@ -64,8 +64,8 @@ test('«Canjear Kpopis» en «Mis Kpopis»: lleva a Colección «K», con su ayu
     assert.ok(s.includes(BOTON), 'el botón, con el icono de la moneda (decorativo) y su texto');
     assert.ok(s.includes(AYUDA), 'la ayuda, debajo');
     assert.equal(html.split('Canjear Kpopis').length - 1, 1, 'un solo botón');
-    // El orden: el saldo, «Se ganan en Mi escenario…», el botón, su ayuda y los movimientos.
-    const marcas = ['class="kpopis__saldo"', 'href="/escenario">Mi escenario</a>', 'class="kpopis__canjear"', 'class="kpopis__ayuda"', conMovimientos ? 'class="kpopis__movimientos"' : 'Todavía no tienes movimientos.'];
+    // El orden: el saldo, «Se ganan en Hangul Live…», el botón, su ayuda y los movimientos.
+    const marcas = ['class="kpopis__saldo"', 'href="/connect/hangul">Hangul Live</a>', 'class="kpopis__canjear"', 'class="kpopis__ayuda"', conMovimientos ? 'class="kpopis__movimientos"' : 'Todavía no tienes movimientos.'];
     const posiciones = marcas.map((m) => s.indexOf(m));
     assert.ok(posiciones.every((p) => p >= 0), `falta algo: ${marcas.filter((m, i) => posiciones[i] < 0).join(', ')}`);
     assert.deepEqual([...posiciones].sort((a, b) => a - b), posiciones, `en orden: ${marcas.join(', ')}`);

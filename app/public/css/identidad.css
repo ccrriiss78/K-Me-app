@@ -584,6 +584,9 @@
    - El marco fucsia, dentro del avatar, señala la zona ampliada. No recibe pulsaciones.
    Sin transiciones ni animaciones: la zona solo se mueve cuando la mueve el fan. */
 :is(.perfil__imagen, .coleccion-k, .connect) :is(.lupa__abrir, .lupa__ayuda, .lupa__panel, .lupa__marco)[hidden] { display: none !important; }
+/* Solo la ayuda del perfil reserva su espacio sin verse ni entrar en el árbol accesible.
+   El botón, el panel y el marco ocultos siguen sin ocupar sitio. */
+.mi-kme--personal .perfil__imagen .lupa__ayuda[hidden] { display: block !important; visibility: hidden; }
 .mi-kme .perfil__imagen[data-lupa] { position: relative; }
 .mi-kme .perfil__imagen[data-lupa] > span { position: relative; padding-top: 3.6rem; }
 .mi-kme .perfil__imagen[data-lupa="activa"] > span { cursor: crosshair; }
@@ -646,10 +649,10 @@
      por fuera del botón (al final de este bloque), en vez de la esquina doblada en fucsia;
    - el icono es una máscara (public/img/menu/), así toma el color del texto.
    Cada pestaña se reconoce por su href (desde E0128, dentro de su <span class="menu__pestana">). Con el
-   ratón suben un poco; con «prefers-reduced-motion», quietas. El foco, el de toda la app. Va al final de
+   ratón cambia solo la sombra, sin desplazar el botón. El foco, el de toda la app. Va al final de
    la hoja para que sustituya a las reglas del menú de antes (también las del móvil). */
 /* Separación para que el halo y las comillas de la actual no lleguen a las vecinas (también entre filas). */
-.menu { flex-wrap: wrap; align-items: center; gap: .85rem .65rem; }
+.menu { flex-wrap: wrap; align-items: center; gap: .85rem 0; }
 /* Con el material, las pestañas son más anchas: hasta 1240 px (antes, 1150) el menú baja a su propia
    fila, a lo ancho, en vez de partirse dentro de la fila del logo. */
 @media (max-width: 1240px) {
@@ -659,7 +662,7 @@
 }
 .menu a {
   --material: #fff;
-  position: relative; display: inline-flex; align-items: center; gap: .42rem; padding: .45rem .75rem;
+  position: relative; display: inline-flex; align-items: center; gap: .35rem; padding: .45rem .65rem;
   border: 1.5px solid #2a2a2a; border-radius: 9px; background: var(--material); color: var(--kme-tinta);
   font-weight: 800; white-space: nowrap; box-shadow: 0 2px 0 rgb(0 0 0 / .14), 0 4px 9px rgb(0 0 0 / .07);
 }
@@ -683,32 +686,32 @@
 .menu a[aria-current="page"] { background: var(--material); color: var(--kme-tinta); }
 .menu a[href="/escenario"][aria-current="page"] { color: #fff; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .menu a:hover { transform: translateY(-1px); box-shadow: 0 3px 0 rgb(0 0 0 / .16), 0 6px 12px rgb(232 52 117 / .16); }
+  .menu a:hover { box-shadow: 0 3px 0 rgb(0 0 0 / .16), 0 6px 12px rgb(232 52 117 / .16); }
 }
 /* La pestaña de la página actual (E0128, D128): las comillas fucsias del logo a los lados (sus trazos tal
    cual, recortados en public/img/menu/comilla-izquierda.svg y comilla-derecha.svg) y un halo rosa que
    sobresale del botón, en degradado y con el borde suavizado. Se dibuja en el <span> de la pestaña y lo
    gobierna aria-current: el botón conserva su material, su icono y sus adornos (::before y ::after).
    Sin textos ni ticks, y quieto. El foco del teclado, con el anillo oscuro: distinto del halo rosa. */
-.menu__pestana { position: relative; display: inline-flex; }
-.menu__pestana:has(> a[aria-current="page"]) { padding-inline: 1.3rem; isolation: isolate; }
+.menu__pestana { position: relative; display: inline-flex; padding-inline: .65rem; }
+.menu__pestana:has(> a[aria-current="page"]) { isolation: isolate; }
 .menu__pestana:has(> a[aria-current="page"])::before {
-  content: ""; position: absolute; inset: -9px -3px; z-index: -1; border-radius: 17px; pointer-events: none;
+  content: ""; position: absolute; inset: -6px -1px; z-index: -1; border-radius: 17px; pointer-events: none;
   background: radial-gradient(ellipse at 50% 50%, rgb(245 191 211 / .92) 0%, rgb(245 191 211 / .68) 55%, rgb(253 236 239 / .25) 85%, rgb(253 236 239 / 0) 100%);
-  box-shadow: 0 0 16px rgb(232 52 117 / .27);
+  box-shadow: 0 0 4px rgb(232 52 117 / .27);
 }
 .menu__pestana:has(> a[aria-current="page"])::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
+  content: ""; position: absolute; inset: 0 -.65rem; pointer-events: none;
   background: url('/img/menu/comilla-izquierda.svg') left .15rem center / .95rem auto no-repeat, url('/img/menu/comilla-derecha.svg') right .15rem center / .95rem auto no-repeat;
 }
 .menu__pestana:has(> a[aria-current="page"]) > a:focus-visible { outline-color: var(--kme-tinta); }
 @media (max-width: 600px) {
-  .menu { justify-content: center; gap: .85rem .45rem; }
-  .menu a { padding: .38rem .6rem; font-size: .8rem; gap: .3rem; }
+  .menu { justify-content: center; gap: .85rem 0; }
+  .menu a { padding: .38rem .45rem; font-size: .8rem; gap: .3rem; }
   .menu a::before { width: 15px; height: 15px; }
   .menu a[href="/escenario"] { padding-right: 1.3rem; }
-  .menu__pestana:has(> a[aria-current="page"]) { padding-inline: 1.1rem; }
-  .menu__pestana:has(> a[aria-current="page"])::after { background-size: .8rem auto, .8rem auto; }
+  .menu__pestana { padding-inline: .55rem; }
+  .menu__pestana:has(> a[aria-current="page"])::after { inset: 0 -.55rem; background-size: .8rem auto, .8rem auto; }
 }
 /* En el ordenador (y la tableta), primero el alias y después la imagen de perfil (D096). En el móvil,
    como estaba. Solo cambia el orden en pantalla: el alias no se enfoca, así que el orden del teclado

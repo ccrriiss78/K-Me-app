@@ -49,6 +49,8 @@
 }
 
 * { box-sizing: border-box; }
+/* Evita que la cabecera se desplace al pasar de una página corta a otra con scroll. */
+html { scrollbar-gutter: stable; }
 
 body {
   margin: 0;
@@ -222,6 +224,22 @@ h3 { font-size: var(--kme-t-tarjeta); }
 .enlace { color: var(--color-marca-oscuro); }
 
 .pie { padding: 1rem; text-align: center; color: var(--color-texto-suave); font-size: 0.85rem; }
+/* Pie común, con el tratamiento de marca aprobado en Entrar y Mi escenario.
+   Crear cuenta ya lleva su lema junto al logo y no repite este pie. */
+.pie--marca { background: #272226; padding: .6rem 1rem 1.1rem; }
+.pie--marca .lema-marca--pie {
+  --alto-logo: 18.75rem;
+  display: block; width: min(880px, 100%); margin: 0 auto; padding: .75rem 1.25rem;
+  color: #fff; font-size: 1.75rem; line-height: 1.4; font-weight: 650; text-align: center; white-space: normal;
+  text-shadow: 0 2px 6px rgb(0 0 0 / .73);
+  background: linear-gradient(90deg, rgb(23 18 26 / 0), rgb(23 18 26 / .79) 24%, rgb(23 18 26 / .79) 76%, rgb(23 18 26 / 0));
+}
+@media (min-width: 960px) {
+  .pie--marca .lema-marca--pie { width: min(880px, 64vw); }
+}
+@media (max-width: 959px) {
+  .pie--marca .lema-marca--pie { font-size: 1.5rem; padding-inline: .5rem; }
+}
 
 .boton--pequeno { margin-top: 0; padding: 0.4rem 0.8rem; font-size: 0.9rem; }
 .boton--peligro { background: var(--color-error-texto); }

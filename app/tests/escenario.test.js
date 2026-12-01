@@ -179,7 +179,7 @@ test('Mi escenario: HANGUL LIVE 001, Kpopis y Mis tesoros', { skip: !hayConfigur
 
   await t.test('sin sesión, Mi escenario y la miniclase llevan a «Entrar» y responder no cuenta', async () => {
     const anonimo = navegador();
-    for (const ruta of ['/escenario', RUTA, pregunta(1)]) {
+    for (const ruta of ['/escenario', '/connect/hangul', RUTA, pregunta(1)]) {
       const r = await anonimo.pedir(ruta);
       assert.equal(r.estado, 302, ruta);
       assert.equal(r.destino, '/entrar', ruta);
@@ -189,10 +189,10 @@ test('Mi escenario: HANGUL LIVE 001, Kpopis y Mis tesoros', { skip: !hayConfigur
     assert.equal(r.destino, '/entrar');
   });
 
-  await t.test('el menú lleva a «Mi escenario», que presenta HANGUL LIVE 001 (y, desde D086, la 002 y la 003), sin empezar y con su recompensa; la cabecera enseña 0 Kpopis', async () => {
-    const r = await navB.pedir('/escenario');
+  await t.test('Connect lleva a Hangul Live, que presenta HANGUL LIVE 001 (y, desde D086, la 002 y la 003), sin empezar y con su recompensa; la cabecera enseña 0 Kpopis', async () => {
+    const r = await navB.pedir('/connect/hangul');
     assert.equal(r.estado, 200);
-    assert.match(r.html, /<a href="\/escenario" aria-current="page">Mi escenario<\/a>/);
+    assert.match(r.html, /<a href="\/connect" aria-current="page">Connect<\/a>/);
     assert.deepEqual([...r.html.matchAll(/data-reto="([\w-]+)"/g)].map((m) => m[1]), ['hangul-live-001', 'hangul-live-002', 'hangul-live-003'], 'las tres clases, y nada de pantallas que aparentan funcionar');
     const leido = texto(r.html);
     for (const frase of ['HANGUL LIVE 001', 'Tu voz. Nuestra luz', 'Sin empezar', '20 Kpopis', 'Luz Hangul 001']) {
@@ -271,7 +271,7 @@ test('Mi escenario: HANGUL LIVE 001, Kpopis y Mis tesoros', { skip: !hayConfigur
     assert.match(miniclase.html, new RegExp(`<a[^>]*href="${pregunta(2)}"[^>]*>Seguir con las preguntas</a>`));
     // Desde el setlist (D099, con permiso de la autora en E0114): la etiqueta «En curso» y el progreso,
     // aparte, en la tarjeta de esa clase.
-    const tarjeta001 = /<li[^>]*data-reto="hangul-live-001"[\s\S]*?<\/li>/.exec((await navA.pedir('/escenario')).html)[0];
+    const tarjeta001 = /<li[^>]*data-reto="hangul-live-001"[\s\S]*?<\/li>/.exec((await navA.pedir('/connect/hangul')).html)[0];
     assert.match(tarjeta001, />En curso</);
     assert.ok(texto(tarjeta001).includes('1 de 3 preguntas acertadas'));
   });
@@ -321,7 +321,7 @@ test('Mi escenario: HANGUL LIVE 001, Kpopis y Mis tesoros', { skip: !hayConfigur
     for (const frase of ['Mis Kpopis', '20 Kpopis', '+20 Kpopis', 'HANGUL LIVE 001 completado', hoy]) {
       assert.ok(misKpopis.includes(frase), `Mis Kpopis: falta «${frase}»`);
     }
-    const escenario = texto((await navA.pedir('/escenario')).html);
+    const escenario = texto((await navA.pedir('/connect/hangul')).html);
     assert.ok(escenario.includes(`Completado el ${hoy}`));
     assert.ok(escenario.includes('Repetir'));
   });
@@ -363,7 +363,7 @@ test('Mi escenario: HANGUL LIVE 001, Kpopis y Mis tesoros', { skip: !hayConfigur
   });
 
   await t.test('otra cuenta no ve tu progreso, tus Kpopis ni tus tesoros', async () => {
-    const escenario = await navB.pedir('/escenario');
+    const escenario = await navB.pedir('/connect/hangul');
     const leido = texto(escenario.html);
     assert.ok(leido.includes('Sin empezar'));
     assert.ok(!leido.includes('Completado'));

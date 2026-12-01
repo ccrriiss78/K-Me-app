@@ -29,6 +29,8 @@
   .contenido:has(> .connect--ac)::before { background-image: url('/img/mi-kme-luz/fondo-concierto-movil.webp'); }
 }
 .connect--ac { position: relative; max-width: 860px; margin-inline: auto; }
+.connect__hangul { margin: 0 0 1.25rem; }
+.connect__hangul .boton { max-width: 100%; white-space: normal; }
 .connect__adornos { position: absolute; inset: 0; pointer-events: none; }
 .connect__adornos > * { display: none; position: absolute; }
 /* El recorte de concierto (la foto de muchos fans, T059) con su cinta, en el margen izquierdo, junto al

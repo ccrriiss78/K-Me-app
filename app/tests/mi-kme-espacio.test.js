@@ -145,7 +145,7 @@ test('«Mi K-ME» como «Mi espacio»: primero lo propio y después «TÚ DECIDE
     assert.doesNotMatch(perfil(html), /data-perfil="/);
     // «Mis Kpopis» dice dónde se ganan y dónde se gastan (desde D074 se canjean; la autora, E0102).
     const kpopis = /<section class="kpopis"[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
-    assert.match(kpopis, /Se ganan en <a class="enlace" href="\/escenario">Mi escenario<\/a> y se canjean en <a class="enlace" href="\/studio\/coleccion-k">Colección «K»<\/a>\./);
+    assert.match(kpopis, /Se ganan en <a class="enlace" href="\/connect\/hangul">Hangul Live<\/a> y se canjean en <a class="enlace" href="\/studio\/coleccion-k">Colección «K»<\/a>\./);
     assert.doesNotMatch(kpopis, /Todavía no se pueden gastar/);
     await comprobarOrden(html, { avatar: false, sello: false });
   });

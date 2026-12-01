@@ -1,0 +1,12 @@
+/* La lista de clases, accesible desde Connect; conserva el setlist y su progreso. */
+.contenido > .titulo-pantalla.hangul-titulo:has(+ .hangul-lista) { width: 100%; max-width: 1080px; }
+.hangul-titulo > p:last-child { margin-bottom: 0; }
+.hangul-lista.tarjeta.escenario { width: 100%; max-width: 1080px; padding: 24px; }
+.hangul-lista > .escenario__subtitulo { margin-top: 0; }
+.hangul-lista.escenario > .setlist { margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.hangul-lista.escenario > .setlist::before { display: none; }
+@media (max-width: 600px) {
+  .hangul-lista.tarjeta.escenario { padding: 16px; }
+  .hangul-lista.escenario .setlist__tema { grid-template-columns: minmax(0, 1fr); }
+  .hangul-lista.escenario .setlist__tema .reto-tarjeta__cartel { border-right: 0; border-radius: 8px 8px 0 0; }
+}

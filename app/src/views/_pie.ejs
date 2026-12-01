@@ -2,15 +2,15 @@
   <%# El lema de la marca al pie de la página.
       - En «Entrar» (E0127), con { lemaAlPie: true }: el lema con sus rayitas fucsias, en su franja (entrada.css).
       - En «Crear cuenta» ya va debajo del logo: el pie no lo repite.
-      - En las demás páginas, como siempre.
+      - En las demás páginas, el mismo tratamiento de marca: comillas, texto grande y franja degradada.
       Sin el aviso de «cuentas ficticias de prueba», retirado por la autora (E0127). %>
   <% if (locals.lemaAlPie === true) { %>
   <footer class="pie pie--acceso">
     <p class="lema-marca lema-marca--pie">Sin <strong>fan</strong> no hay <strong>idol</strong>.</p>
   </footer>
   <% } else if (locals.paginaDeEntrada !== true) { %>
-  <footer class="pie">
-    <p><em>Sin fan no hay idol.</em></p>
+  <footer class="pie pie--marca">
+    <p class="lema-marca lema-marca--pie">Sin <strong>fan</strong> no hay <strong>idol</strong>.</p>
   </footer>
   <% } %>
 </body>
