@@ -204,14 +204,16 @@ test('Un voto por cuenta, también al repetirlo: los escenarios del encargo', { 
     assert.equal(elegida((await navB.pedir('/mi-kme')).html), 'my-stage');
   });
 
-  await t.test('6. diez envíos a la vez de la misma cuenta, iguales o distintos: sigue habiendo un solo voto suyo', async () => {
+  // Los diez envíos son iguales (envíos repetidos, como pide el encargo). Hasta E0150 alternaban dos
+  // propuestas: el voto iba y venía en milisegundos y, como los archivos de tests se ejecutan a la vez, a
+  // veces confundía la prueba 7 de tu-decides.test.js (cambiado con permiso de la autora).
+  await t.test('6. diez envíos iguales a la vez de la misma cuenta: sigue habiendo un solo voto suyo', async () => {
     const _csrf = await navA.token();
-    const respuestas = await Promise.all(Array.from({ length: 10 }, (_, i) => navA.votarJs(i % 2 ? 'kme-print' : 'exchange', _csrf)));
+    const respuestas = await Promise.all(Array.from({ length: 10 }, () => navA.votarJs('kme-print', _csrf)));
     assert.ok(respuestas.every((r) => r.estado === 200));
     const filas = await votosDe(A.id);
-    assert.equal(filas.length, 1, 'una fila');
-    assert.ok(['kme-print', 'exchange'].includes(filas[0]));
-    assert.equal(elegida((await navA.pedir('/mi-kme')).html), filas[0], 'la página marca el que quedó guardado');
+    assert.deepEqual(filas, ['kme-print'], 'una fila, la de la propuesta enviada');
+    assert.equal(elegida((await navA.pedir('/mi-kme')).html), 'kme-print', 'la página marca el que quedó guardado');
     assert.equal(totalDe(await recuento(ids())), 2, 'entre las dos cuentas, dos votos');
   });
 

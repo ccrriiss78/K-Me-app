@@ -116,13 +116,15 @@ test('3. Los papeles de la escala se reconocen entre pantallas: secciones, tarje
   const papeles = {
     'var(--kme-t-seccion)': [['identidad.css', '.perfil > h2'], ['identidad.css', '.tesoros > h2'], ['identidad.css', '.tu-decides h2'], ['connect-ac.css', '.connect--ac .muro__titulo'], ['connect-ac.css', '.compositor__titulo'], ['escenario.css', '.escenario__subtitulo'], ['kme-muestras.css', '.panel-editor>h2']],
     'var(--kme-t-tarjeta)': [['identidad.css', '.perfil__tarjeta > h3'], ['identidad.css', '.tesoro__nombre'], ['identidad.css', '.tu-decides__titulo'], ['escenario.css', '.reto-tarjeta__titulo'], ['escenario.css', '.final__titulo'], ['estilos.css', '.sellos-lista__nombre']],
-    'var(--kme-t-ayuda)': [['identidad.css', '.kpopis__ayuda'], ['connect-ac.css', '.compositor__ayuda'], ['identidad.css', '.lupa__ayuda']],
+    // La ayuda de «Canjear Kpopis» se quitó el 1/12 (la autora: repetía la nota de arriba); en su lugar,
+    // la de la bienvenida de Mi K-ME (D129). Cambiado con permiso de la autora (E0150).
+    'var(--kme-t-ayuda)': [['mi-kme-personal.css', '.mi-kme--personal .perfil__ayuda'], ['connect-ac.css', '.compositor__ayuda'], ['identidad.css', '.lupa__ayuda']],
     'var(--kme-t-etiqueta)': [['escenario.css', '.etiqueta'], ['identidad.css', '.tesoro__clase'], ['estilos.css', '.mensaje-publicado__tipo'], ['kme-muestras.css', '.eyebrow']],
     'var(--kme-t-boton)': [['identidad.css', '.boton']],
   };
   for (const [valor, lista] of Object.entries(papeles)) {
-    // El valor de la escala escrito tal cual también vale (la ayuda de «Canjear Kpopis» lo lleva así,
-    // porque su test, de E0109, lo exige: «.85rem»).
+    // El valor de la escala escrito tal cual también vale (lo llevaba así la ayuda de «Canjear Kpopis»,
+    // quitada el 1/12: «.85rem»).
     const literal = variable(APP['estilos.css'], /var\((--[\w-]+)\)/.exec(valor)[1]);
     for (const [hoja, selector] of lista) {
       const css = hoja === 'kme-muestras.css' ? EDITOR : APP[hoja];

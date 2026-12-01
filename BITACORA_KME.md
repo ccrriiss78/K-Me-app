@@ -2,7 +2,7 @@
 
 > **El hilo conductor de K-ME es personalizar un producto para que el fan tenga el protagonismo que merece dentro del mundo del K-pop.** La primera conversación exploraba un posible proyecto de máquina de vending; esa era una forma posible de materializar la idea. El propósito de dar protagonismo al fan es lo que conecta aquel origen con el proyecto actual.
 
-- **Revisión del archivo:** R0160.
+- **Revisión del archivo:** R0161.
 - **Carpeta actual del proyecto:** `C:\Users\<usuario>\Desktop\ACTIVA2026\k-me` (renombrada por la autora; véase E0006).
 - **Última actualización:** 2026-12-01 · Europe/Madrid.
 - **Responsable de las decisiones:** la autora del proyecto.
@@ -581,6 +581,7 @@ Actualización del editor: E0042 amplía el trabajo de E0015–E0031 con recurso
 | V185 | 2026-12-01 | Ejecutado por ChatGPT (E0146). | Maqueta F de Avatar Studio: 12 comprobaciones correctas en escritorio y captura inspeccionada; avatar original único, cinco pestañas, tipografía/acciones/iconos originales, sin desbordamiento, selector dentro de su soporte, lema único, exterior degradado, marco fino y título blanco. No se ejecutan tests de app/editor ni se valida móvil, implementación funcional o rendimiento. |
 | V186 | 2026-12-01 | Ejecutado por ChatGPT (E0147). | Maqueta G: 12 comprobaciones de escritorio correctas e imagen inspeccionada; originales y disposición conservados, sin desbordamiento, lema único y funda transparente sin interceptar controles. Sintaxis del servidor/renderizador correcta. No acredita móvil, funcionamiento de la app ni rendimiento; tests de app/editor no repetidos. |
 | V187 | 2026-12-01 | Ejecutado por ChatGPT (E0148). | Maqueta H, 13 comprobaciones correctas de escritorio y captura inspeccionada: vestuario exterior, fondo interior limpio, funda sin interceptar controles, avatar/logo/pestañas/acciones originales, tipografía, selector, lema único y sin desbordamiento. No acredita móvil, funcionamiento ni rendimiento de producción; tests de app/editor no repetidos. |
+| V188 | 2026-12-01 | Ejecutado por el asistente (E0150), con todo el trabajo del traspaso (los tres commits de ChatGPT y el cambio de Mis Kpopis), tests en paralelo como hace `npm test`. | **Antes de arreglar:** app 719 de 720 (`tipografia` 3: esperaba el estilo de la ayuda quitada) y, en otra pasada, 718 de 720 (la prueba 7 de `tu-decides` y su prueba madre: la página enseñaba los votos con uno de ellos en K-ME PRINT y la base de datos, antes y después, en EXCHANGE; lo causaba la prueba 6 de `tu-decides-un-voto`, que alternaba el voto de una cuenta). Comprobado aparte que la página pinta bien los porcentajes (tres votos: 34, 33 y 33). **Después de los dos cambios de tests (con permiso):** **app 720 de 720, dos veces seguidas**, sin omitidos; **editor 242 de 242**. Sin revisión de la autora (las T siguen pendientes). |
 
 Las pruebas V005–V008 son resultados declarados por Claude y distinguidos de la comprobación documental V009. Los escenarios siguientes siguen pendientes para el producto completo:
 
@@ -4407,6 +4408,32 @@ Las respuestas se añaden en la sesión correspondiente, con ejemplos. No rellen
 - **Cierre:** se libera la edición para que Claude retome según D056 y las instrucciones de la autora. Sin preparar índice, commit, fusión ni push nuevos.
 - **Revisión resultante:** R0160.
 
+### E0150 · 2026-12-01 · Claude retoma: «Mis Kpopis» sin anotar, dos commits y la subida a GitHub
+
+- **Autoría y entorno:** autora y asistente (Claude Code, app de escritorio), al volver del límite de uso.
+- **Objetivo:** la autora pide subir a GitHub lo pendiente y avisa (mensaje de ChatGPT) de que el cambio de «Mis Kpopis» dejó cinco archivos sin commit, además de la bitácora, y sin sesión anotada.
+- **Base leída:** R0160 (E0130–E0149 de ChatGPT, en el traspaso temporal), `git log` y `git status`: tres commits nuevos sobre `53c531b` (`1c19469`, `8bd9fc9` y `4eb07b1`) y seis archivos sin commit. Diferencias revisadas una a una.
+- **El cambio de «Mis Kpopis»** (lo hizo ChatGPT después de E0149, que decía que no quedaba código pendiente; decisión de la autora del 1/12): sin la ayuda «Ropa y accesorios de Colección «K».» bajo «Canjear Kpopis», porque repetía la nota de arriba (fuera el estilo `.kpopis__ayuda` y el `aria-describedby`), y la tarjeta reparte el alto (en columna; el aire, encima del saldo y debajo de lo último; una línea fina sobre los movimientos; sin alturas fijas). Tests `mi-kme-canje` y `mi-kme-personal` adaptados por ChatGPT.
+- **Lo que encontró la batería completa** (V188):
+  - `tipografia` (prueba 3) seguía usando `.kpopis__ayuda` como ejemplo del tamaño de ayuda: con permiso de la autora, ahora usa la ayuda de la bienvenida de Mi K-ME (`.mi-kme--personal .perfil__ayuda`).
+  - La prueba 6 de `tu-decides-un-voto` (E0129) alternaba dos propuestas en diez envíos a la vez: el voto iba y venía en milisegundos y a veces confundía la prueba 7 de `tu-decides` (los archivos de tests se ejecutan a la vez). Con permiso, los diez envíos son iguales (envíos repetidos, como pedía el encargo de D129).
+- **Commits** (aprobados por la autora, sin push hasta su orden):
+  - `5c725bf`: el trabajo de ChatGPT tal cual (los cinco archivos de «Mis Kpopis» y la bitácora con E0143–E0149), sin la línea de coautoría del asistente.
+  - El de esta sesión: los dos tests, esta bitácora, TECH_SPEC (v1.92) y CLAUDE.md.
+- **Documentación:** TECH_SPEC v1.92 (el cambio de Mis Kpopis en D129). Además, el historial de TECH_SPEC se quedaba en la 1.83 aunque el estado decía 1.91: una fila «1.84–1.91» remite a la bitácora (E0133–E0142), sin inventar el detalle. CLAUDE.md, solo lo de Mis Kpopis.
+- **Las notas en GitHub:** la autora pregunta si conviene que sean públicas (de cara a empresas). Se le explica que ya lo son desde E0066 y que los commits pendientes las llevan; que `CLAUDE.md` y `AGENTS.md` se suelen subir; y que el README es lo que leen las empresas, con un apartado sobre su papel. Decide seguir subiéndolas.
+- **La subida:** la autora pregunta si subir la rama o poner `master` al día. Recomendación aceptada: `master` avanza hasta la rama (sin mezclar ni reescribir: `origin/master`, `5500a45`, está debajo) y se sube `master`.
+- **Decisiones confirmadas:** ninguna D nueva; la de Mis Kpopis es de la autora (anotada en D129 de TECH_SPEC).
+- **Decidido por el asistente sin preguntar:** cómo anotar la laguna del historial de TECH_SPEC (una fila que remite a la bitácora); el nombre de la sesión no anotada (dentro de E0150, porque E0149 ya existía).
+- **Pruebas:** V188.
+- **Problemas y pendientes:**
+  - **CLAUDE.md** no recoge todavía D130–D143 (lo dijo ChatGPT en E0149): queda para el asistente.
+  - **README:** la propuesta de un apartado sobre su papel y el trabajo con IA, si la autora quiere.
+  - **Revisiones de la autora:** T080, T081 y las de ChatGPT (T082–T086).
+- **Aprendizaje:** al recibir trabajo hecho por otra herramienta, pasar la batería completa antes de subir: dos fallos que la otra herramienta no vio (había ejecutado los tests en serie y no el de tipografía) aparecieron al ejecutarlo todo junto.
+- **Siguiente paso:** poner `master` al día y subirla; después, CLAUDE.md con D130–D143.
+- **Revisión resultante:** R0161.
+
 <!-- AÑADIR AQUÍ LAS NUEVAS SESIONES, EN ORDEN DE REGISTRO. NO BORRAR E0001. -->
 
 ## 10. Plantilla para una nueva sesión
@@ -4683,5 +4710,7 @@ PROPUESTA PROCEDENTE DEL OTRO CHAT:
 | R0159 | 2026-12-01 | E0148 | Maqueta H: vestuario en el fondo exterior, dentro de la funda solo ambiente limpio y tarjetas. V187: 13 comprobaciones de escritorio. T086 pendiente; sin aplicar a la app, commit ni push. |
 
 | R0160 | 2026-12-01 | E0149 | Traspaso para Claude: tres commits sobre 53c531b, HEAD 4eb07b1; solo bitácora pendiente y ocho entregas antiguas sin seguimiento. Avatar Studio H sigue como propuesta externa. Sin commit, fusión ni push nuevos. |
+
+| R0161 | 2026-12-01 | E0150 | Claude retoma. Anotado el cambio de Mis Kpopis de ChatGPT (sin la ayuda repetida y con el alto repartido); commit `5c725bf` con su trabajo tal cual. Con permiso, `tipografia` y la prueba 6 de `tu-decides-un-voto` (diez envíos iguales). TECH_SPEC v1.92, con la laguna del historial anotada. V188. Las notas siguen siendo públicas; subida aprobada: `master` al día. |
 
 <!-- FIN DE LA BITÁCORA. Las revisiones posteriores deben conservar las entradas históricas. -->
