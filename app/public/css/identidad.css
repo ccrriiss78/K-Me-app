@@ -7,7 +7,9 @@
   --kme-contorno: #6e737b;
   --kme-radio-control: 6px;
 }
-.cabecera { border-bottom-color: var(--kme-tinta); padding-inline: max(1rem, calc((100vw - 1280px) / 2)); }
+/* También en escritorio: al ampliar la letra, los grupos bajan antes de ensanchar la página.
+   No se recortan controles ni se impide el desplazamiento de los visores interiores. */
+.cabecera { flex-wrap: wrap; border-bottom-color: var(--kme-tinta); padding-inline: max(1rem, calc((100vw - 1280px) / 2)); }
 /* El logo, más visible (la autora, D085): 80 px de alto (64 en el móvil). Su dibujo ocupa toda la
    imagen, sin margen, así que es también el tamaño que se ve. */
 .marca img { height: 80px; }

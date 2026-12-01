@@ -1,0 +1,231 @@
+/* Luces que nos unen · sala A aprobada, 01/12/2026.
+   Fotografía ficticia de público, focos originales de Mi escenario y tarjetas claras.
+   Solo se carga en encuentros con conversación. No cambia Primer Encore. */
+body:has(.encuentro--sala) { background: #272226; }
+.contenido:has(> .escenario.encuentro--sala) {
+  position: relative; isolation: isolate; overflow: clip; padding-bottom: 60px;
+  background: linear-gradient(180deg, #392a31, #272226 1350px);
+}
+.contenido:has(> .encuentro--sala)::before {
+  content: ''; position: absolute; z-index: -1; inset: 0 0 auto; height: 1180px;
+  background-position: center top; background-size: max(100%, 1440px) auto; background-repeat: no-repeat;
+  mask-image: linear-gradient(180deg, #000 0 76%, transparent 100%); pointer-events: none;
+}
+.contenido:has(> .encuentro--sala)::after {
+  content: ''; position: absolute; z-index: -1; inset: 0 0 auto; height: clamp(310px, 46vw, 680px);
+  pointer-events: none; mask-image: linear-gradient(180deg, #000 0 42%, transparent 100%); opacity: .88;
+}
+@media (min-width: 601px) {
+  .contenido:has(> .encuentro--sala)::before { background-image: url('/img/encuentro-sala/fondo-concierto-desktop.webp'); }
+  .contenido:has(> .encuentro--sala)::after {
+    background: linear-gradient(180deg, transparent 0 38px, rgb(39 34 38 / .65) 115px, rgb(39 34 38 / .35) 270px, transparent 420px),
+      url('/img/mi-escenario/fondo-focos-desktop.webp') center top / 100% auto no-repeat;
+  }
+}
+@media (max-width: 600px) {
+  .contenido:has(> .encuentro--sala)::before { background-image: url('/img/encuentro-sala/fondo-concierto-mobile.webp'); }
+  .contenido:has(> .encuentro--sala)::after {
+    height: 310px;
+    background: linear-gradient(180deg, transparent 0 20px, rgb(39 34 38 / .55) 90px, transparent 280px),
+      url('/img/mi-escenario/fondo-focos-mobile.webp') center top / 100% auto no-repeat;
+  }
+}
+.contenido > .titulo-pantalla:has(+ .encuentro--sala) { max-width: 1180px; }
+.contenido > .titulo-pantalla:has(+ .encuentro--sala) :is(h1, .enlace) { color: #fff; }
+.contenido > .titulo-pantalla:has(+ .encuentro--sala) .titulo-pantalla__antetitulo { color: #f5bfd3; }
+.tarjeta.escenario.encuentro--sala {
+  max-width: 1180px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+.encuentro--sala .encuentro__cartel { padding: 0; margin: -16px 0 22px; background: transparent; box-shadow: none; }
+.encuentro--sala .encuentro__cartel::before, .encuentro--sala .encuentro__cartel::after { display: none; }
+.encuentro--sala .reto-cartel__lema { color: #fcebf2; font-size: 1.0625rem; font-weight: 650; }
+.encuentro--sala .sala { gap: 20px; margin: 0 0 28px; }
+.encuentro--sala :is(.sala__elegir, .encuentro__video, .sala__compositor, .sala__conversacion,
+  .encuentro__energia, .encuentro__apoyo, .encuentro__fans, .encuentro__otros) {
+  min-width: 0; padding: 22px; border: 1px solid #d5cbd0; border-radius: 18px; background: #fff;
+  box-shadow: 0 10px 24px rgb(18 13 18 / .2);
+}
+.encuentro--sala .sala__elegir { position: relative; z-index: 5; padding: 20px; }
+.encuentro--sala .buscar-grupo { margin: 0; }
+.encuentro--sala .buscar-grupo__campo { position: relative; min-width: 0; }
+.encuentro--sala .buscar-grupo__campo > label { display: block; margin: 0 0 7px; font-size: 1.0625rem; font-weight: 800; }
+.encuentro--sala .buscar-grupo__fila { display: flex; align-items: center; gap: 12px; }
+.encuentro--sala .buscar-grupo__fila input {
+  flex: 1; min-width: 0; width: 100%; min-height: 50px; padding: .65rem .9rem;
+  border: 1px solid #6e737b; border-radius: var(--kme-radio-control); background: #fff; color: #1a1a1a; font-size: 1rem;
+}
+.encuentro--sala .buscar-grupo__fila input::placeholder { color: #675b64; opacity: 1; }
+.encuentro--sala .buscar-grupo__fila input:focus-visible { outline: 2px solid var(--kme-acento); outline-offset: 2px; }
+.encuentro--sala .buscar-grupo__todos { min-height: 50px; margin: 0; white-space: normal; }
+.encuentro--sala .buscar-grupo__todos span { margin-left: .8rem; }
+.encuentro--sala [data-autocompletado] .buscar-grupo { display: flex; align-items: end; gap: 18px; }
+.encuentro--sala [data-autocompletado] .buscar-grupo__campo { flex: 1; }
+.encuentro--sala [data-autocompletado] .grupos-sugerencias {
+  position: absolute; z-index: 10; top: calc(100% + 10px); left: 0; right: 0; overflow: hidden;
+  border: 1px solid #cdbdc5; border-radius: 12px; background: #fff; box-shadow: 0 12px 30px #1c111b40;
+}
+.encuentro--sala .grupos-sugerencias__pista {
+  margin: 0; padding: 13px 15px 9px; color: #6b4357; font-size: .8rem; font-weight: 800;
+  letter-spacing: .08em; text-transform: uppercase;
+}
+.encuentro--sala [data-autocompletado] .actuaciones {
+  display: block; max-height: min(20rem, 50vh); overflow-y: auto; overscroll-behavior: contain;
+  list-style: none; padding: 0 6px 6px; margin: 0;
+}
+.encuentro--sala [data-autocompletado] .actuaciones__item { margin: 0; padding: 0; }
+.encuentro--sala [data-autocompletado] .actuacion {
+  display: flex; flex-direction: row; align-items: center; justify-content: space-between;
+  width: 100%; min-height: 49px; margin: 0; padding: 9px 10px; border: 0; border-radius: 6px;
+  color: #1a1a1a; background: #fff; box-shadow: none; white-space: normal; overflow-wrap: anywhere;
+}
+.encuentro--sala [data-autocompletado] .actuaciones__item + .actuaciones__item { border-top: 1px solid #f1e8ed; }
+.encuentro--sala [data-autocompletado] .actuacion__grupo { font-size: 1rem; }
+.encuentro--sala [data-autocompletado] .actuacion__titulo { display: none; }
+.encuentro--sala [data-autocompletado] .actuacion[aria-current="true"]::after { content: '✓'; color: #af164e; font-size: 1.2rem; }
+.encuentro--sala [data-autocompletado] :is(.actuaciones__item[data-activa] .actuacion, .actuacion:hover) { background: #fde8f0; }
+.encuentro--sala .grupos-sugerencias__vacio { padding: 9px 15px 20px; margin: 0; color: #51464e; }
+.encuentro--sala .sala .escenario__subtitulo { margin: 0 0 14px; font-size: 1.375rem; }
+.encuentro--sala .sala .encuentro__video { padding: 20px; }
+.encuentro--sala .sala .encuentro__video-titulo { font-size: 1.25rem; }
+.encuentro--sala .sala .video-encuentro { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 0; border-radius: 10px; background: #111; }
+.encuentro--sala .encuentro__enlaces-video { margin-bottom: 0; }
+.encuentro--sala .encuentro__enlaces-video .enlace { font-size: .8125rem; min-height: 28px; }
+.encuentro--sala .compositor-encuentro__destino { font-size: .875rem; }
+.encuentro--sala .sala__conversacion { position: static; }
+.encuentro--sala .mensaje-encuentro { border-color: #ded3da; box-shadow: none; }
+.encuentro--sala .mensaje-encuentro__perfil { width: 36px; }
+.encuentro--sala .mensaje-encuentro__inicial { width: 34px; height: 34px; font-size: .9375rem; background: #fdecef; color: #8a1538; }
+.encuentro--sala .mensaje-encuentro__cabeza time { font-size: .8rem; }
+.encuentro--sala :is(.mensaje-encuentro__sobre, .conversacion__que, .mensaje-encuentro__ver) { font-size: .8125rem; }
+.encuentro--sala .mensaje-encuentro__ver { min-height: 26px; }
+.encuentro--sala .filtro-muro { font-size: .8125rem; padding-inline: 12px; min-height: 36px; }
+.encuentro--sala .compositor-encuentro__publicar { box-shadow: 0 3px 0 #e83475; }
+.encuentro--sala .encuentro__actualizar { color: #fff; }
+.encuentro--sala .encuentro__actualizar .encuentro__ayuda { color: #e9dbe3; }
+.encuentro--sala :is(.encuentro__texto, .encuentro__regla) { color: #f8edf3; }
+.encuentro--sala .encuentro__energia { margin-top: 0; }
+.encuentro--sala :is(.encuentro__apoyo, .encuentro__fans, .encuentro__otros) { margin-top: 20px; }
+.encuentro--sala .participacion { box-shadow: none; }
+/* Detalles de concierto: dos acentos pequeños; quedan fuera del reproductor y sus controles. */
+.encuentro--sala .encuentro__actualizar > .boton { gap: .5rem; }
+.encuentro--sala .encuentro__actualizar > .boton::before {
+  content: ''; display: inline-block; flex: none; width: 18px; height: 18px; background: currentColor;
+  mask: url('/img/interfaz/actualizar.svg') center / contain no-repeat;
+}
+.encuentro--sala .sala .encuentro__video, .encuentro--sala .sala__conversacion { position: relative; top: auto; }
+.encuentro--sala .sala .encuentro__video::after, .encuentro--sala .sala__conversacion::after {
+  content: ''; position: absolute; top: 17px; right: 17px; width: 26px; height: 26px;
+  background: var(--kme-acento); opacity: .7; pointer-events: none;
+  mask: var(--detalle-concierto) center / contain no-repeat;
+}
+.encuentro--sala .sala .encuentro__video::after { --detalle-concierto: url('/img/connect/mensaje/auriculares.svg'); }
+.encuentro--sala .sala__conversacion::after { --detalle-concierto: url('/img/connect/reacciones/lightstick.svg'); }
+.encuentro--sala .sala .encuentro__video > h2, .encuentro--sala .sala__conversacion > h2 { padding-right: 36px; }
+/* fin detalles de concierto */
+.apoyos-dialogo {
+  box-sizing: border-box; width: min(760px, calc(100% - 2rem)); max-width: none;
+  max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain;
+  margin: auto; padding: 20px; border: 1px solid #cdbdc5; border-radius: 18px;
+  background: #fff; color: #1a1a1a; box-shadow: 0 16px 48px #1c111b66;
+}
+.apoyos-dialogo::backdrop { background: #211b22b8; }
+.apoyos-dialogo__cabecera { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.apoyos-dialogo__cabecera button { min-height: 44px; }
+.encuentro--sala .apoyos-dialogo .encuentro__apoyo {
+  margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none;
+}
+.encuentro--sala .sala__conversacion > .sala__compositor {
+  position: relative; z-index: 2; flex: none; min-width: 0; margin-top: 12px; padding: 14px 0 0;
+  border: 0; border-top: 1px solid #ded3da; border-radius: 0; box-shadow: none; background: transparent;
+}
+.encuentro--sala .sala__compositor .compositor-encuentro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.encuentro--sala .sala__compositor :is(.compositor-encuentro__destino, .compositor-encuentro__pregunta, .compositor-encuentro__estado) { grid-column: 1 / -1; margin: 0; }
+.encuentro--sala .sala__compositor [data-mensaje] { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.encuentro--sala .compositor-iconos__resumen { order: -1; min-width: 0; }
+.encuentro--sala .compositor-iconos__resumen .mensaje__contador { margin: 0; font-size: .8rem; text-align: left; }
+.encuentro--sala .compositor-iconos__resumen .mensaje-iconos--borrador { margin: 0 0 6px; gap: 4px; }
+.encuentro--sala .compositor-iconos__resumen .mensaje__elegido { padding: .2rem; }
+.encuentro--sala .compositor-iconos > summary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+  padding: .45rem .7rem; border: 1px solid #1a1a1a; border-radius: var(--kme-radio-control);
+  background: #fff; font-size: .875rem; font-weight: 800; cursor: pointer; list-style: none; overflow-wrap: anywhere;
+}
+.encuentro--sala .compositor-iconos > summary::-webkit-details-marker { display: none; }
+.encuentro--sala .compositor-iconos > summary::after { content: '⌄'; }
+.encuentro--sala .compositor-iconos[open] > summary { background: #fde8f0; }
+.encuentro--sala [data-compositor-compacto] .compositor-iconos .mensaje__paleta {
+  position: absolute; z-index: 10; bottom: calc(100% + 8px); left: 0; right: 0;
+  max-height: min(22rem, 50vh); overflow-y: auto; overscroll-behavior: contain;
+  padding: 14px; border: 1px solid #cdbdc5; border-radius: 12px; background: #fff;
+  box-shadow: 0 10px 24px #1c111b40;
+}
+.encuentro--sala .sala__compositor .compositor-encuentro__publicar { align-self: end; margin: 0; min-height: 44px; padding: .45rem .85rem; }
+.encuentro--sala .encuentro__energia--compacta {
+  position: relative; z-index: 4; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center; align-items: center; gap: 6px 12px; margin: 0; padding: 18px 20px;
+}
+.encuentro--sala .sala .encuentro__energia--compacta h2 { grid-column: 1 / -1; margin: 0 4.3rem 0 0; font-size: 1rem; }
+.encuentro--sala .encuentro__energia--compacta .energia { grid-column: 1 / -1; height: 10px; }
+.encuentro--sala .encuentro__energia--compacta .energia__datos { margin: 0; font-size: .8rem; }
+.encuentro--sala .energia__dar-apoyo { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: .8125rem; font-weight: 800; }
+.encuentro--sala .energia__acciones { display: flex; align-items: center; justify-self: end; gap: 12px; }
+.encuentro--sala .energia__fans-panel { position: relative; }
+.encuentro--sala .energia__fans-panel > summary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px;
+  padding: .3rem .6rem; border: 1px solid #6e737b; border-radius: var(--kme-radio-control);
+  background: #fff; font-size: .8125rem; font-weight: 800; cursor: pointer; list-style: none;
+}
+.encuentro--sala .energia__fans-panel > summary::-webkit-details-marker { display: none; }
+.encuentro--sala .energia__fans-panel[open] > summary { background: #fde8f0; }
+.encuentro--sala .energia__fans-icono {
+  display: inline-block; flex: none; width: 18px; height: 18px; background: currentColor;
+  mask: url('/img/interfaz/fans.svg') center / contain no-repeat;
+}
+.encuentro--sala .energia__fans-contenido {
+  position: absolute; z-index: 20; top: calc(100% + 8px); right: 0; width: min(22rem, 75vw);
+  max-height: min(26rem, 60vh); overflow-y: auto; overscroll-behavior: contain;
+  padding: 16px; border: 1px solid #cdbdc5; border-radius: 12px; background: #fff; box-shadow: 0 10px 24px #1c111b40;
+}
+.encuentro--sala .energia__fans-contenido .encuentro__fans { margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.encuentro--sala .energia__fans-contenido .escenario__subtitulo { margin: 0 0 10px; font-size: 1rem; }
+.encuentro--sala .energia__fans-contenido .encuentro__fans-nota { font-size: .8125rem; }
+.encuentro--sala .energia__fans-contenido .fans-encuentro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.encuentro--sala .energia__fans-contenido .fan-encuentro { min-width: 0; width: auto; padding: 10px; }
+.encuentro--sala .energia__detalles { position: absolute; top: 17px; right: 20px; }
+.encuentro--sala .energia__detalles > summary { min-height: 24px; cursor: pointer; font-size: .8rem; color: #51464e; }
+.encuentro--sala .energia__detalle-contenido {
+  position: absolute; z-index: 10; top: calc(100% + 8px); right: 0; width: min(20rem, 75vw);
+  padding: 15px; border: 1px solid #cdbdc5; border-radius: 12px; background: #fff; box-shadow: 0 10px 24px #1c111b40;
+}
+.encuentro--sala .energia__detalle-contenido p { margin: 0 0 8px; font-size: .875rem; }
+.encuentro--sala .energia__detalle-contenido p:last-child { margin-bottom: 0; }
+@media (max-width: 959px) {
+  .encuentro--sala .sala__conversacion .conversacion__lista { max-height: 320px; overflow-y: auto; }
+}
+@media (min-width: 960px) {
+  .encuentro--sala .sala {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-areas: 'elegir energia' 'ver conversacion'; align-items: stretch; column-gap: 20px;
+  }
+  .encuentro--sala [data-autocompletado] .buscar-grupo__campo { flex: 1; }
+  .encuentro--sala .buscar-grupo__todos { margin-left: auto; }
+  .encuentro--sala .sala__conversacion { align-self: stretch; display: flex; flex-direction: column; min-height: 0; }
+  .encuentro--sala .sala__conversacion .conversacion__lista {
+    flex: 1 1 0; height: 0; min-height: 0; max-height: none; overflow-y: auto;
+    scrollbar-width: thin; scrollbar-color: #b9a7b0 #f7f1f4;
+  }
+  .encuentro--sala .encuentro__energia--compacta { grid-area: energia; }
+}
+@media (max-width: 700px) {
+  .contenido:has(> .encuentro--sala)::before { height: 780px; background-size: auto 780px; }
+  .encuentro--sala :is(.sala__elegir, .sala .encuentro__video, .sala__compositor, .sala__conversacion) { padding: 16px; }
+  .encuentro--sala .sala .escenario__subtitulo { font-size: 1.25rem; }
+  .encuentro--sala .sala__conversacion .conversacion__lista { max-height: 320px; }
+  .encuentro--sala .reto-cartel__lema { font-size: 1rem; }
+}
+@media (max-width: 600px) {
+  .encuentro--sala [data-autocompletado] .buscar-grupo { align-items: stretch; flex-direction: column; gap: 12px; }
+  .encuentro--sala .buscar-grupo__todos { align-self: flex-start; min-height: 44px; max-width: 100%; font-size: .875rem; padding: .45rem .8rem; }
+  .encuentro--sala .buscar-grupo__campo > label { font-size: 1rem; }
+  .encuentro--sala .buscar-grupo__fila { flex-wrap: wrap; }
+}

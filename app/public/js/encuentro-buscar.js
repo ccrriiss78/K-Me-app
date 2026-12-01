@@ -17,3 +17,17 @@ export function buscarGrupos(actuaciones, busqueda) {
   if (!buscado) return [];
   return actuaciones.filter((a) => [a.grupo, ...(a.alias ?? [])].some((nombre) => normalizar(nombre).includes(buscado)));
 }
+
+// Primeras sugerencias equilibradas; «Ver todos» y las búsquedas conservan el catálogo completo.
+export function sugerenciasDeGrupos(actuaciones, busqueda, { todos = false } = {}) {
+  if (todos) return [...actuaciones];
+  if (String(busqueda ?? '').trim()) return buscarGrupos(actuaciones, busqueda);
+  const iniciales = new Set(['BTS', 'Stray Kids', 'ENHYPEN', 'BLACKPINK', 'TWICE', 'aespa']);
+  return actuaciones.filter(a => iniciales.has(a.grupo));
+}
+
+export function moverSugerencia(actual, paso, total) {
+  if (!total) return -1;
+  if (actual < 0) return paso < 0 ? total - 1 : 0;
+  return (actual + paso + total) % total;
+}

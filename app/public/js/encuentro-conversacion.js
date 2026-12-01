@@ -12,7 +12,9 @@
 // Este script no habla con el reproductor ni mide nada: solo cambia la dirección del marco cuando eliges.
 // El servidor lo comprueba todo. Sin HTML del navegador: los textos van como texto.
 
-import { buscarGrupos } from './encuentro-buscar.js';
+import { iniciarAutocompletado } from './encuentro-autocompletar.js';
+import { prepararCompositorCompacto } from './encuentro-compositor.js';
+import { prepararApoyosEmergentes } from './encuentro-apoyos.js';
 import { decidirDestino } from './encuentro-destino.js';
 
 const raiz = document.querySelector('[data-encuentro]');
@@ -28,8 +30,6 @@ function iniciar() {
   const enlaceVer = sala.querySelector('[data-enlaces-video] a');
   const estadoSala = sala.querySelector('[data-sala-estado]');
   const buscador = sala.querySelector('[data-buscar-grupo]');
-  const campoBuscar = buscador?.querySelector('input[type="search"]');
-  const resultado = buscador?.querySelector('[data-buscar-resultado]');
   const form = sala.querySelector('[data-compositor-encuentro]');
   const destinoCampo = form?.querySelector('[data-destino]');
   const destinoNombre = form?.querySelector('[data-destino-nombre]');
@@ -38,9 +38,12 @@ function iniciar() {
   const preguntaBoton = pregunta?.querySelector('[data-destino-cambiar]');
   const estadoCompositor = form?.querySelector('[data-compositor-estado]');
   if (!marco || !form || !destinoCampo || !enlaces.length) return;
+  prepararCompositorCompacto(form);
+  prepararApoyosEmergentes(raiz);
 
   let actual = enlaces.find((a) => a.getAttribute('aria-current') === 'true')?.dataset.actuacion ?? enlaces[0].dataset.actuacion;
   let enviando = false;
+  let autocompletado = null;
   const nombreDe = (id) => porId.get(id)?.dataset.nombre ?? '';
   const conIconos = () => [...form.querySelectorAll('select[name="iconos"]')].some((s) => s.value);
   const pocoMovimiento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -111,6 +114,7 @@ function iniciar() {
       anunciar(`Has elegido ${enlace.dataset.nombre}. Pulsa reproducir en el vídeo cuando quieras.`);
       if (vista() === 'actuacion') renovarMuro();
     }
+    autocompletado?.actualizarElegida(id);
     if (llevarAlVideo) {
       document.getElementById('reproductor')?.scrollIntoView({ block: 'start', behavior: pocoMovimiento() ? 'auto' : 'smooth' });
       encabezadoVideo?.focus({ preventScroll: true });
@@ -140,21 +144,8 @@ function iniciar() {
     }
   });
 
-  // --- Buscar grupo, al escribir ---
-  const grupos = enlaces.map((a) => ({ id: a.dataset.actuacion, grupo: a.dataset.grupo, alias: (a.dataset.alias || '').split('|').filter(Boolean) }));
-  function filtrar() {
-    const texto = campoBuscar.value;
-    const encontrados = new Set(buscarGrupos(grupos, texto).map((g) => g.id));
-    for (const a of enlaces) a.closest('li').hidden = !encontrados.has(a.dataset.actuacion);
-    resultado.textContent = !texto.trim() ? ''
-      : encontrados.size ? `${encontrados.size} ${encontrados.size === 1 ? 'actuación' : 'actuaciones'}`
-      : `Ningún grupo coincide con «${texto.trim()}».`;
-  }
-  if (campoBuscar && resultado) {
-    campoBuscar.addEventListener('input', filtrar);
-    buscador.addEventListener('submit', (evento) => { evento.preventDefault(); filtrar(); });
-    filtrar();
-  }
+  // --- Buscar grupo: sugerencias accesibles sobre la misma búsqueda local ---
+  autocompletado = iniciarAutocompletado({ buscador, enlaces, elegir });
 
   // --- Publicar y borrar, por detrás ---
   async function enviar(formulario) {
@@ -176,7 +167,10 @@ function iniciar() {
   form.addEventListener('submit', async (evento) => {
     evento.preventDefault();
     if (enviando) return;
-    if (!conIconos()) { decir(estadoCompositor, 'Elige entre 1 y 5 iconos de la lista.', 'error'); return; }
+    if (!conIconos()) {
+      form.querySelector('[data-selector-iconos]')?.setAttribute('open', '');
+      decir(estadoCompositor, 'Elige entre 1 y 5 iconos de la lista.', 'error'); return;
+    }
     enviando = true;
     const sobre = nombreDe(destinoCampo.value);
     try {
@@ -184,6 +178,7 @@ function iniciar() {
       // Vacía el mensaje (la paleta de Connect se vuelve a pintar) y vuelve a lo que estás viendo.
       form.querySelectorAll('select[name="iconos"]').forEach((s) => { s.value = ''; });
       form.dispatchEvent(new CustomEvent('kme:restaurado'));
+      form.querySelector('[data-selector-iconos]')?.removeAttribute('open');
       ponerDestino(actual);
       preguntarDestino(false);
       decir(estadoCompositor, `Tu mensaje sobre ${sobre} ya está en la conversación.`);

@@ -111,7 +111,7 @@ test('Continuidad de los encuentros', { skip: !hayConfiguracion() && 'falta app/
     assert.doesNotMatch(texto(entradas[0]), /premio|tesoro|Kpopi/i, 'la música no anuncia premio');
   });
 
-  await t.test('«Luces que nos unen»: su página, el objetivo colectivo sin premio y el acceso a Primer Encore (y al revés)', async () => {
+  await t.test('«Luces que nos unen»: objetivo colectivo sin premio; Primer Encore se descubre desde la portada, sin repetir su acceso aquí', async () => {
     const r = await navA.pedir(pagina(LUCES));
     assert.equal(r.estado, 200);
     const zona = delEncuentro(r.html), leido = texto(zona);
@@ -125,7 +125,9 @@ test('Continuidad de los encuentros', { skip: !hayConfiguracion() && 'falta app/
     assert.ok(apoyos.includes('Tu apoyo'), 'las zonas de los apoyos, encontradas');
     assert.doesNotMatch(apoyos, /lightstick|premio|tesoro/i, 'sin anunciar premio');
     assert.doesNotMatch(leido, /premio|tesoro/i);
-    assert.match(zona, new RegExp(`<a class="enlace" href="${pagina(PRIMER)}">PRIMER ENCORE</a>`), 'desde aquí, el otro encuentro');
+    // D136: la autora autoriza retirar solo esta expectativa de acceso repetido.
+    assert.doesNotMatch(zona, new RegExp(`href="${pagina(PRIMER)}"`), 'Primer Encore permanece en la portada');
+    assert.match(r.html, /href="\/escenario">Mi escenario<\/a>/, 'la vuelta a la portada sigue arriba');
     assert.match(delEncuentro((await navA.pedir(pagina(PRIMER))).html), new RegExp(`<a class="enlace" href="${pagina(LUCES)}">Luces que nos unen</a>`), 'y desde Primer Encore, este');
     assert.ok(texto(zona).includes('Quienes han dado algún apoyo'), 'la lista es de quienes aportaron, no de quien está conectado');
   });

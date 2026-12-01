@@ -62,7 +62,7 @@ async function pintar(req, res, { estado = 200, error = null } = {}) {
   });
   if (encuentro.video) permitirMarcoYouTube(res); // solo esta página, y solo al reproductor de YouTube
   res.status(estado).render('encuentro', {
-    titulo: encuentro.nombre, estilosExtra: ESTILOS, encuentro, aviso: error ? '' : avisoDe(req.query, encuentro), error,
+    titulo: encuentro.nombre, estilosExtra: encuentro.conv ? [...ESTILOS, '/css/encuentro-sala.css'] : ESTILOS, encuentro, aviso: error ? '' : avisoDe(req.query, encuentro), error,
     estadoPublico: encuentros.publico(encuentro), // para el script: lo mismo que «/estado»
   });
 }
