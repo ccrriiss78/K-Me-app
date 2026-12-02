@@ -70,6 +70,8 @@
     </div>
 
     <div class="mis-avatares__espacio" data-zona="espacio">
+      <%# E0163: la columna del avatar, con el conteo debajo de su tarjeta (centrado con ella). %>
+      <div class="mis-avatares__columna">
       <section class="mis-avatares__visor" aria-labelledby="nombre-visible">
         <div class="mis-avatares__visor-cabeza">
           <p class="mis-avatares__etiqueta">Avatar seleccionado</p>
@@ -81,9 +83,14 @@
         <div class="mis-avatares__escenario" role="img" aria-label="Tu avatar «<%= elegido.nombre %>», de cuerpo entero"><%- elegido.dibujo %></div>
         <div class="mis-avatares__visor-pie">
           <h2 class="mis-avatares__nombre" id="nombre-visible"><%= elegido.nombre %></h2>
-          <p class="nota">Tu creación<% if (avatares.length > 1) { %> · <span data-posicion><%= posicion %> de <%= avatares.length %></span><% } %></p>
+          <%# La posición, solo para los lectores de pantalla (E0163): a la vista, el conteo de debajo. %>
+          <p class="nota">Tu creación<% if (avatares.length > 1) { %><span class="solo-lectores"> · <span data-posicion><%= posicion %> de <%= avatares.length %></span></span><% } %></p>
         </div>
       </section>
+      <footer class="mis-avatares__pie">
+        <p class="nota"><%= avatares.length %> de <%= maximo %> avatares · Guardados en tu cuenta</p>
+      </footer>
+      </div>
 
       <section class="mis-avatares__detalles" aria-labelledby="titulo-nombre-acciones">
         <%# D144: un solo título visible y, lo primero, «Abrir avatar» (el editor de siempre), fácil de encontrar. %>
@@ -139,10 +146,6 @@
         <p class="nota mis-avatares__ayuda">El nombre acompaña a esta creación. Tu alias de perfil se mantiene.</p>
       </section>
     </div><!-- fin espacio -->
-
-    <footer class="mis-avatares__pie">
-      <p class="nota"><%= avatares.length %> de <%= maximo %> avatares · Guardados en tu cuenta</p>
-    </footer>
 
     <%# Borrar varios o todos (D058), organizado en un diálogo (E0123): elegir NO borra; se pide confirmación
         con los nombres (borrar-varios.ejs). Sin JavaScript se ve abierto aquí; con JavaScript, se abre como

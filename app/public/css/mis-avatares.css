@@ -178,7 +178,9 @@ a.mis-avatares__gestionar { display: inline-flex; align-items: center; }
 .mis-avatares__borrar p { margin: .4rem 0; }
 .mis-avatares__ayuda { margin: 1rem 0 0; padding-top: .8rem; border-top: 1px solid #eee5eb; }
 
-.mis-avatares__pie { margin: 15px 0 0; }
+/* El conteo (E0163): debajo de la tarjeta del avatar, centrado con ella y con aire. */
+.mis-avatares__columna { min-width: 0; }
+.mis-avatares__pie { margin: 18px 0 0; text-align: center; }
 .mis-avatares__pie .nota { margin: 0; color: #fff4f8; }
 
 /* --- «Gestionar colección» --- */
