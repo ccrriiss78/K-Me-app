@@ -93,7 +93,9 @@ test('4. La tarjeta: textos y acciones centrados, la casilla a la izquierda; cab
   const lista = reglas(await leer('public/css/mis-sellos.css'));
   assert.match(regla(lista, '.sellos-studio .sellos-lista__nombre'), /text-align: center;/);
   assert.match(regla(lista, '.sellos-studio .borrar-varios__casilla'), /justify-content: center;/);
-  assert.match(regla(lista, '.sellos-studio .borrar-varios__casilla input'), /position: absolute;/, 'la casilla, a la izquierda y sin tapar el texto');
+  // Cambiada con permiso de la autora (E0162): la casilla, pegada a su texto (antes, suelta a la izquierda).
+  assert.doesNotMatch(regla(lista, '.sellos-studio .borrar-varios__casilla input'), /position: absolute;/, 'la casilla, al lado de su texto');
+  assert.match(regla(lista, '.sellos-studio .borrar-varios__casilla'), /gap: \.5rem;/);
   assert.match(regla(lista, '.sellos-studio .studio-cabecera'), /padding: \.6rem 1\.1rem;/, 'la franja de la frase, más baja');
   assert.match(regla(lista, '.sellos-studio .studio-crear'), /margin: 0;/);
   const borrar = regla(lista, '.sellos-studio .borrar-varios .boton--peligro');

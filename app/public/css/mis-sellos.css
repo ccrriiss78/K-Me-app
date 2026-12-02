@@ -6,7 +6,8 @@
       (7 días de caché, app.js); el color de respaldo, por si las imágenes no cargan. Decorativo y sin clics.
       Bajo la última fila se reserva una franja para que la funda no quede tapada.
    2. El título en blanco; la cabecera de la frase, más compacta; el contador y el borrado, más juntos.
-   3. Las tarjetas, blancas: textos y acciones centrados; la casilla de «Elegir para borrar», a la izquierda.
+   3. Las tarjetas, blancas: textos y acciones centrados; la casilla de «Elegir para borrar», justo delante de su texto
+      (E0162, la autora).
    4. «Borrar todos», secundario de peligro (claro y granate), para no competir con «Crear un sello».
    5. «Imprimir y llevar contigo», el mismo botón secundario que en «Mis avatares», con su icono entero.
    El ambiente anterior (el lavanda de ambiente-kme.css y el collage de identidad.css) ya no se aplica. */
@@ -61,9 +62,9 @@ body:has(.sellos-studio) { background: #30252b; }
 .sellos-studio .sello-card__papel .sello { max-width: 200px; }
 .sellos-studio .sello-card__numero { border-radius: 0 0 6px 0; }
 .sellos-studio .borrar-varios__casilla {
-  position: relative; display: flex; justify-content: center; width: 100%; box-sizing: border-box; padding: 0 2.6rem; text-align: center;
+  display: flex; justify-content: center; align-items: center; gap: .5rem; width: 100%; box-sizing: border-box; padding: 0 .7rem; text-align: center;
 }
-.sellos-studio .borrar-varios__casilla input { position: absolute; left: .7rem; top: calc(50% - 10px); margin: 0; }
+.sellos-studio .borrar-varios__casilla input { flex: none; margin: 0; }
 .sellos-studio .sellos-lista__nombre { text-align: center; }
 .sellos-studio .sello-card__editar { position: relative; justify-content: center; }
 .sellos-studio .sello-card__editar > span[aria-hidden] { position: absolute; right: 0; }
