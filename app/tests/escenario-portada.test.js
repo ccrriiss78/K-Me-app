@@ -57,8 +57,7 @@ test('Los WebP son los recursos aprobados para escritorio y móvil, sin regenera
     'fondo-focos-mobile.webp': '38d7ca4d3dcbfb726e871be4f29d66906880de197fd658eeda92736f6811c578',
     'publico-desktop.webp': '2ce4ced8d33a6efdac51025eaa5b518f6249753d0d11d7af6e95c9b38fa7921e',
     'publico-mobile.webp': 'cf06cbce01745072d1294c6c795f2c5e81f72c2e71c17b895a4fc0166326db3c',
-    'musica-desktop.webp': 'd1cb111aaa8e4b02aa76fe2a6b41ee8c7b7fd8dd9f6cd8e78ada5352890f6da9',
-    'musica-mobile.webp': '2bd8c7d5464827dbf27e1484787dac42190505ece167a4244a48098fc917be34',
+    // Desde E0164 (con permiso de la autora), la foto de música es la del corazón: su huella está en escenario-luces-emblema.
   };
   for (const [nombre, sha] of Object.entries(recursos)) {
     const b = await readFile(new URL(`../public/img/mi-escenario/${nombre}`, import.meta.url));

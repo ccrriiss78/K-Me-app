@@ -25,13 +25,14 @@
   mask-image: linear-gradient(180deg, #000 0 70%, transparent 100%);
 }
 @media (min-width: 761px) {
-  .contenido:has(> .connect--ac)::before { background-image: url('/img/connect/ambiente/connect-fondo-desktop.webp'); }
+  .contenido:has(> .connect--ac)::before { background-image: url('/img/connect/ambiente/connect-encuentro-desktop.webp'); }
 }
-/* En el móvil, la foto vertical a 780 px de alto (con su proporción), algo apagada para que el muro mande. */
+/* En el móvil, el recorte vertical del abrazo a 780 px de alto (con su proporción). La foto ya trae su velo
+   rosa humo: sin apagarla más (D156). */
 @media (max-width: 760px) {
   .contenido:has(> .connect--ac)::before {
-    aspect-ratio: auto; height: 780px; opacity: .6;
-    background-image: url('/img/connect/ambiente/connect-fondo-mobile.webp'); background-size: auto 780px; background-position: 25% top;
+    aspect-ratio: auto; height: 780px;
+    background-image: url('/img/connect/ambiente/connect-encuentro-mobile.webp'); background-size: auto 780px; background-position: 60% top;
   }
 }
 .contenido:has(> .connect--ac) + .pie { background: #272226; color: #fff4f8; }
@@ -46,7 +47,15 @@
    anchos (1024 px, el móvil) caen sobre las luces claras de la foto; con él, el blanco llega a AA en todos
    (medido en Chrome, V195). Decorativo y sin clics. La cabecera no crea su propia capa: así el velo
    (z-index -1) va en la capa de la foto, detrás de todo el contenido, y nunca tapa la franja de debajo. */
-.connect--ac .connect__cabeza { position: relative; }
+/* El emblema de K-ME Connect (la clase común .emblema-connect, identidad.css) a la derecha de «Connect», a
+   18 px, y el lema en la fila de debajo, a todo el ancho (D156). En el marcado, el emblema va después del
+   lema; `order` lo pone junto al título. El título no se encoge: si con la letra muy grande no caben los
+   dos, el emblema baja a su fila en vez de partir la palabra. */
+.connect--ac .connect__cabeza { position: relative; display: flex; flex-wrap: wrap; align-items: center; column-gap: 18px; }
+.connect--ac .connect__cabeza .emblema-connect { order: 1; }
+@media (max-width: 480px) {
+  .connect--ac .connect__cabeza { column-gap: 14px; }
+}
 .connect--ac .connect__cabeza::before {
   content: ""; position: absolute; z-index: -1; inset: -6rem -8rem -5rem -12rem; pointer-events: none;
   background: radial-gradient(ellipse 20rem 8rem at 21rem 50%, rgb(39 21 29 / .6) 0%, rgb(39 21 29 / .45) 50%, rgb(39 21 29 / .18) 80%, transparent 100%);
@@ -85,8 +94,8 @@
 /* 2. La cabecera y el iniciador */
 /* El aire de debajo, el común de los títulos (identidad.css, «TÍTULOS DE PANTALLA», E0128). */
 .connect--ac .connect__cabeza { padding-bottom: 0; border-bottom: 0; }
-.connect--ac .connect__titulo { font-size: var(--kme-t-pagina); }
-.connect--ac .connect__subtitulo { margin: .35rem 0 0; font-size: 1.2rem; font-weight: 800; }
+.connect--ac .connect__titulo { flex: 0 0 auto; max-width: 100%; font-size: var(--kme-t-pagina); }
+.connect--ac .connect__subtitulo { order: 2; flex-basis: 100%; margin: .35rem 0 0; font-size: 1.2rem; font-weight: 800; }
 .iniciador {
   display: flex; align-items: center; gap: .9rem; margin: 1.25rem 0 1.5rem; padding: .7rem .85rem;
   background: #fff; border: 1.5px solid #1a1a1a; border-radius: 16px; box-shadow: 0 6px 20px rgb(33 19 28 / .2);

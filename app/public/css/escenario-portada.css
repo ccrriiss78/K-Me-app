@@ -18,8 +18,10 @@ body:has(.portada-escenario) { background: #272226; }
   filter: blur(1.6px) brightness(.88) saturate(.82);
 }
 .portada-escenario { width: 100%; max-width: 1120px; }
-.portada-escenario .titulo-pantalla { margin-bottom: 28px; }
-.contenido .portada-escenario h1 { color: #fff; margin: 0; }
+/* El título y, a su derecha, el emblema de K-ME Connect (.emblema-connect, identidad.css). El título no se
+   encoge: si con la letra muy grande no caben los dos, el emblema baja a su fila. */
+.portada-escenario .titulo-pantalla { margin-bottom: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.contenido .portada-escenario h1 { flex: 0 0 auto; max-width: 100%; color: #fff; margin: 0; }
 .portada-escenario__opciones {
   display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: 24px; align-items: stretch;
@@ -28,7 +30,7 @@ body:has(.portada-escenario) { background: #272226; }
   min-width: 0; background: #fff; border: 1px solid #d5cbd0; border-radius: 18px;
   overflow: hidden; box-shadow: 0 12px 30px #120d123b; display: flex; flex-direction: column;
 }
-.acceso-escenario__foto { display: block; width: 100%; height: 230px; object-fit: cover; object-position: 68% 60%; }
+.acceso-escenario__foto { display: block; width: 100%; height: 230px; object-fit: cover; object-position: 55% 45%; }
 .acceso-escenario__texto { padding: 28px 30px 30px; flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
 .acceso-escenario__tipo { margin: 0 0 10px; color: #a52a58; font-size: var(--kme-t-etiqueta); font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
 .acceso-escenario h2 { margin: 0 0 12px; font-size: clamp(1.65rem, 2.1vw, 2rem); font-weight: 900; letter-spacing: -.035em; line-height: 1.15; }
@@ -77,12 +79,13 @@ body:has(.portada-escenario) { background: #272226; }
   .contenido:has(> .portada-escenario)::before { aspect-ratio: auto; height: 780px; background-size: auto 780px; }
 }
 @media (max-width: 600px) {
+  .acceso-escenario__foto { object-position: 50% 30%; }
   .contenido:has(> .portada-escenario)::before { background-image: url('/img/mi-escenario/fondo-focos-mobile.webp'); }
   .contenido:has(> .portada-escenario)::after { height: 170px; background-image: url('/img/mi-escenario/publico-mobile.webp'); filter: blur(1px) brightness(.88) saturate(.82); }
 }
 @media (max-width: 480px) {
   .contenido:has(> .portada-escenario) { padding-top: 28px; padding-bottom: 42px; }
-  .portada-escenario .titulo-pantalla { margin-bottom: 24px; }
+  .portada-escenario .titulo-pantalla { margin-bottom: 24px; gap: 14px; }
   .acceso-escenario__foto { height: 174px; }
   .acceso-escenario__texto { padding: 24px; }
   .acceso-escenario h2 { font-size: 27px; }

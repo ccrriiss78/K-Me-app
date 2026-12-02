@@ -24,12 +24,17 @@ const VISTA = new URL('src/views/connect.ejs', APP);
 const CARPETA = new URL('public/img/connect/ambiente/', APP);
 const ORIGINALES = new URL('assets/connect/', APP);
 const RUTA = '/img/connect/ambiente/';
-// Los dos recursos de la entrega (RECURSOS-WEB.json): medidas, peso y huella.
+// Desde E0165 (D156, con permiso de la autora): la foto del encuentro de fans (photocards, conversación y
+// abrazos). Los dos WebP salen de su PNG (el del móvil, la mitad derecha: el abrazo); medidas, peso y huella.
 const RECURSOS = {
-  'connect-fondo-desktop.webp': { w: 1536, h: 1024, bytes: 29830, sha256: '3753b02e41a86d159edbf69044252ff098e95b29a89c9bd2ba96165d4a72862c' },
-  'connect-fondo-mobile.webp': { w: 720, h: 960, bytes: 14244, sha256: 'd3126d0fb931ed89fa8f005f632f8a161d7a1aa91c99397292ebb134d7f02d27' },
+  'connect-encuentro-desktop.webp': { w: 1536, h: 1024, bytes: 44704, sha256: 'e7c69fa63f430e35f1294ff4017e77e78532af76aaa09c0ad8e8bd214ce42f50' },
+  'connect-encuentro-mobile.webp': { w: 720, h: 960, bytes: 19076, sha256: 'ba4c66da71e0ec87d56cd8fab8a2733d3f887a38337920404c8b460ae15353e2' },
 };
-const FUENTES = { 'connect-fondo-original.png': 'fb091fdfe94d794b128f5d0d95970429db9436a81f66718e80d10e2474d96aa2' };
+// La fuente nueva y la de D146, que se conserva como original sin uso.
+const FUENTES = {
+  'connect-encuentro-original.png': 'ff565ee16c613985d344150252295e497cf2d69307c8be4fde5b69af9d4eb011',
+  'connect-fondo-original.png': 'fb091fdfe94d794b128f5d0d95970429db9436a81f66718e80d10e2474d96aa2',
+};
 
 const huella = (b) => crypto.createHash('sha256').update(b).digest('hex');
 function medidasWebp(b) {
@@ -74,8 +79,8 @@ test('3. El fondo: rosa ahumado, granate y carbón hasta #272226, con una sola f
   const CAPA = '.contenido:has(> .connect--ac)::before';
   // Una sola regla con cada foto, y cada una solo en su ancho (consultas excluyentes: se descarga una).
   const conFoto = (nombre) => lista.filter((r) => r.cuerpo.includes(nombre));
-  assert.deepEqual(conFoto('connect-fondo-desktop.webp').map((r) => [r.media, r.selector]), [['@media (min-width: 761px)', CAPA]], 'la del ordenador, desde 761 px');
-  assert.deepEqual(conFoto('connect-fondo-mobile.webp').map((r) => [r.media, r.selector]), [['@media (max-width: 760px)', CAPA]], 'la del móvil, hasta 760 px');
+  assert.deepEqual(conFoto('connect-encuentro-desktop.webp').map((r) => [r.media, r.selector]), [['@media (min-width: 761px)', CAPA]], 'la del ordenador, desde 761 px');
+  assert.deepEqual(conFoto('connect-encuentro-mobile.webp').map((r) => [r.media, r.selector]), [['@media (max-width: 760px)', CAPA]], 'la del móvil, hasta 760 px');
   for (const nombre of Object.keys(RECURSOS)) assert.match(conFoto(nombre)[0].cuerpo, new RegExp(`url\\('${RUTA}${nombre}'\\)`), nombre);
   // La capa: detrás de todo, sin clics, sin estirar la foto a la altura del muro (proporción de la imagen).
   const capa = regla(lista, CAPA);
@@ -87,7 +92,7 @@ test('3. El fondo: rosa ahumado, granate y carbón hasta #272226, con una sola f
   assert.match(regla(lista, '.contenido:has(> .connect--ac)'), /background:[^;]*#272226/, 'termina en #272226');
   assert.match(regla(lista, '.contenido:has(> .connect--ac) + .pie'), /background: #272226;/, 'el pie sigue el carbón');
   // Nada incrustado ni el PNG; y fuera el ambiente anterior de esta pantalla.
-  assert.doesNotMatch(css, /data:|base64|\.png'|connect-fondo-original/, 'ni incrustado ni el original');
+  assert.doesNotMatch(css, /data:|base64|\.png'|connect-(fondo|encuentro)-original|connect-fondo-(desktop|mobile)/, 'ni incrustado, ni los originales, ni las fotos de antes');
   assert.doesNotMatch(sinComentarios(css), /#e6dcf6|franja-fans|mi-kme-luz|papel-fibras|connect__adornos|connect__recorte|connect__cinta/, 'sin el lavanda, los círculos ni el recorte con cinta');
   assert.doesNotMatch(sinComentarios(css), /rgb\(88 56 140|rgb\(40 20 60|#ece3f8|#ddd0f1|#f6e8f8|#f3edfb/, 'sin sombras violetas ni soportes lilas');
   // ambiente-kme.css (que se carga después) no repone el tratamiento anterior.

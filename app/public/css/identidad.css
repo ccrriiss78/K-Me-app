@@ -790,3 +790,18 @@
   .contenido:not(.contenido--entrada) h1 { overflow-wrap: anywhere; hyphens: auto; }
 }
 /* fin títulos */
+
+/* EL EMBLEMA DE K-ME CONNECT junto al título (D155 en Mi escenario, D156 en Connect). El SVG original
+   (img/logo-connect.svg, byte a byte) sobre su propia base circular blanca: la base es el span; el dibujo
+   va dentro tal cual, sin contorno ni filtros. Solo adorno (aria-hidden, sin enlace). Cada pantalla lo
+   coloca en la fila de su título, en su propia hoja. */
+.emblema-connect {
+  flex: none; width: 72px; height: 72px; display: grid; place-items: center;
+  border-radius: 50%; background: #fff; box-shadow: 0 6px 16px #120d1240;
+}
+.emblema-connect img { display: block; width: 50px; height: auto; }
+@media (max-width: 480px) {
+  .emblema-connect { width: 52px; height: 52px; }
+  .emblema-connect img { width: 36px; }
+}
+/* fin emblema */
