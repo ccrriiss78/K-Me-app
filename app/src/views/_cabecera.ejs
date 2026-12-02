@@ -42,8 +42,8 @@
             partir de recetas validadas, nunca algo enviado por el navegador. %>
         <% if (locals.perfilSesion && perfilSesion.cabecera) { %>
         <a class="perfil-cabecera" href="/mi-kme#titulo-perfil" data-perfil-cabecera="<%= perfilSesion.cabecera.tipo %>" aria-label="Tu imagen de perfil, en Mi K-ME"><% if (perfilSesion.cabecera.tipo === 'avatar') { %><%- perfilSesion.cabecera.svg %><% } else { %><%- include('_sello', { dibujo: perfilSesion.cabecera.dibujo, ancho: perfilSesion.cabecera.ancho, clase: 'sello--cabecera' }) %><% } %></a>
-        <%# E0163: con avatar y sello, el sello también, detrás del avatar. %>
-        <% if (perfilSesion.cabeceraSello) { %><a class="perfil-cabecera perfil-cabecera--insignia" href="/mi-kme#titulo-perfil" data-perfil-cabecera="sello" aria-label="Tu sello de perfil, en Mi K-ME"><%- include('_sello', { dibujo: perfilSesion.cabeceraSello.dibujo, ancho: perfilSesion.cabeceraSello.ancho, clase: 'sello--cabecera' }) %></a><% } %>
+        <%# E0163: con avatar y sello, el sello también, al lado del avatar. %>
+        <% if (perfilSesion.cabeceraSello) { %><a class="perfil-cabecera perfil-cabecera--segunda" href="/mi-kme#titulo-perfil" data-perfil-cabecera="sello" aria-label="Tu sello de perfil, en Mi K-ME"><%- include('_sello', { dibujo: perfilSesion.cabeceraSello.dibujo, ancho: perfilSesion.cabeceraSello.ancho, clase: 'sello--cabecera' }) %></a><% } %>
         <% } else { %>
         <a class="perfil-cabecera perfil-cabecera--vacia" href="/mi-kme#titulo-perfil" data-perfil-cabecera="vacia" aria-label="Elige tu imagen de perfil" title="Elige tu imagen de perfil"><span aria-hidden="true"><%= aliasSesion.charAt(0).toUpperCase() %></span></a>
         <% } %>

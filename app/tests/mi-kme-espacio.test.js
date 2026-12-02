@@ -53,17 +53,18 @@ after(async () => {
   }
 });
 
-test('Cabecera: el logo, a 80 px de alto en el ordenador y a 64 en el móvil, y la imagen de perfil con su misma altura', async () => {
+// Cambiada con permiso de la autora (E0163, «sí al logo y cambio también del tamaño de los perfiles»): 88 y 72 px.
+test('Cabecera: el logo, a 88 px de alto en el ordenador y a 72 en el móvil, y la imagen de perfil con su misma altura', async () => {
   if (!hayConfiguracion()) return;
   const css = await (await fetch(base + '/css/identidad.css')).text();
   const movil = /@media \(max-width: 600px\) \{([\s\S]*?)\n\}/.exec(css)?.[1] ?? '';
   const fuera = css.replace(movil, '');
-  assert.match(fuera, /\.marca img \{ height: 80px; \}/, 'ordenador: 80 px');
-  assert.match(movil, /\.marca img \{ height: 64px; \}/, 'móvil: 64 px');
-  assert.match(fuera, /\.perfil-cabecera\[data-perfil-cabecera="avatar"\], \.perfil-cabecera--vacia \{\s*width: 56px; height: 80px;/, 'la imagen de perfil, tan alta como el logo');
-  assert.match(movil, /\.perfil-cabecera\[data-perfil-cabecera="avatar"\], \.perfil-cabecera--vacia \{ width: 45px; height: 64px;/);
-  assert.match(fuera, /\.perfil-cabecera\[data-perfil-cabecera="sello"\] svg \{ width: 56px; height: 80px; \}/, 'el sello, entero y a la misma altura');
-  assert.match(movil, /\.perfil-cabecera\[data-perfil-cabecera="sello"\] svg \{ width: 45px; height: 64px; \}/);
+  assert.match(fuera, /\.marca img \{ height: 88px; \}/, 'ordenador: 88 px');
+  assert.match(movil, /\.marca img \{ height: 72px; \}/, 'móvil: 72 px');
+  assert.match(fuera, /\.perfil-cabecera\[data-perfil-cabecera="avatar"\], \.perfil-cabecera--vacia \{\s*width: 62px; height: 88px;/, 'la imagen de perfil, tan alta como el logo');
+  assert.match(movil, /\.perfil-cabecera\[data-perfil-cabecera="avatar"\], \.perfil-cabecera--vacia \{ width: 50px; height: 72px;/);
+  assert.match(fuera, /\.perfil-cabecera\[data-perfil-cabecera="sello"\] svg \{ width: 62px; height: 88px; \}/, 'el sello, entero y a la misma altura');
+  assert.match(movil, /\.perfil-cabecera\[data-perfil-cabecera="sello"\] svg \{ width: 50px; height: 72px; \}/);
 });
 
 test('Distribución (D090, D091): avatar y sello juntos, tesoros y Kpopis en fila, y sin los estilos de los cuatro accesos', async () => {

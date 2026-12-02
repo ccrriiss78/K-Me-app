@@ -116,15 +116,15 @@
    la cabecera, con su proporción (encuadre de cuerpo entero, 350 × 450 = .7778), entre 260 y 320 px de
    ancho, para verse entero al cargar. Con altura de sobra, como siempre (E0154). Hasta 1240 px la
    navegación va en su propia fila y la cabecera es más alta: el resto se calcula con más margen. Desde
-   D153 (E0161), lo que queda encima incluye el saludo (25 px más: 375 y 433), y el sello, que se centra
+   D153 (E0161), lo que queda encima incluye el saludo (25 px más: 375 y 433; desde E0163, con la cabecera 8 px más alta, 383 y 441), y el sello, que se centra
    en su hueco, también se ajusta a la altura (con la proporción del logo, .7), entre 200 y 240 px de ancho. */
 @media (min-width: 1241px) and (max-height: 820px) {
-  .mi-kme--personal .perfil__imagen[data-perfil="avatar"] > span > svg { width: min(100%, max(260px, min(320px, calc((100vh - 375px) * .7778)))); }
-  .mi-kme--personal .perfil .sello--perfil { width: min(100%, max(200px, min(240px, calc((100vh - 395px) * .7)))); }
+  .mi-kme--personal .perfil__imagen[data-perfil="avatar"] > span > svg { width: min(100%, max(260px, min(320px, calc((100vh - 383px) * .7778)))); }
+  .mi-kme--personal .perfil .sello--perfil { width: min(100%, max(200px, min(240px, calc((100vh - 403px) * .7)))); }
 }
 @media (min-width: 880px) and (max-width: 1240px) and (max-height: 820px) {
-  .mi-kme--personal .perfil__imagen[data-perfil="avatar"] > span > svg { width: min(100%, max(260px, min(320px, calc((100vh - 433px) * .7778)))); }
-  .mi-kme--personal .perfil .sello--perfil { width: min(100%, max(200px, min(240px, calc((100vh - 453px) * .7)))); }
+  .mi-kme--personal .perfil__imagen[data-perfil="avatar"] > span > svg { width: min(100%, max(260px, min(320px, calc((100vh - 441px) * .7778)))); }
+  .mi-kme--personal .perfil .sello--perfil { width: min(100%, max(200px, min(240px, calc((100vh - 461px) * .7)))); }
 }
 /* En la tableta y el móvil, la votación sigue siendo una tarjeta: sobre la foto, sin ella no se lee. */
 @media (max-width: 760px) {

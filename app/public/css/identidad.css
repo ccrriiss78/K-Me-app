@@ -10,9 +10,9 @@
 /* También en escritorio: al ampliar la letra, los grupos bajan antes de ensanchar la página.
    No se recortan controles ni se impide el desplazamiento de los visores interiores. */
 .cabecera { flex-wrap: wrap; border-bottom-color: var(--kme-tinta); padding-inline: max(1rem, calc((100vw - 1280px) / 2)); }
-/* El logo, más visible (la autora, D085): 80 px de alto (64 en el móvil). Su dibujo ocupa toda la
+/* El logo, más visible (la autora, D085; desde E0163, un 10 % más): 88 px de alto (72 en el móvil). Su dibujo ocupa toda la
    imagen, sin margen, así que es también el tamaño que se ve. */
-.marca img { height: 80px; }
+.marca img { height: 88px; }
 /* Las pestañas del menú: desde D096 (E0110), con material e icono, en el bloque «Pestañas con material»
    al final de esta hoja. */
 .nav { min-width: 0; }
@@ -189,21 +189,20 @@
 .perfil-cabecera svg { display: block; }
 /* En un marco como el del logo (la autora, E0077): vertical, con la proporción del logo y del sello
    (88,5 × 126,8) y esquinas redondeadas, como una photocard junto al logo. Desde D085, tan alto como
-   el logo (80 px; 64 en el móvil), para que se reconozca junto al alias. */
+   el logo (88 px; 72 en el móvil, desde E0163), para que se reconozca junto al alias. */
 .perfil-cabecera[data-perfil-cabecera="avatar"], .perfil-cabecera--vacia {
-  width: 56px; height: 80px; overflow: hidden; border: 2px solid var(--kme-tinta); border-radius: 9px;
+  width: 62px; height: 88px; overflow: hidden; border: 2px solid var(--kme-tinta); border-radius: 9px;
   background: #fff; box-shadow: 2px 2px 0 var(--kme-acento);
 }
 /* La cara, más grande dentro del marco (el recorte del rostro deja margen alrededor). */
 .perfil-cabecera[data-perfil-cabecera="avatar"] svg { width: 100%; height: 100%; transform: scale(1.5); }
 /* El sello ya trae su marco: se ve entero, al mismo tamaño. */
-.perfil-cabecera[data-perfil-cabecera="sello"] svg { width: 56px; height: 80px; }
+.perfil-cabecera[data-perfil-cabecera="sello"] svg { width: 62px; height: 88px; }
 .perfil-cabecera:hover { box-shadow: 3px 3px 0 var(--kme-acento); }
-/* Con avatar y sello (E0163), el sello va como una insignia pequeña sobre la esquina del marco del avatar:
-   así la cabecera no gana anchura ni pasa a dos filas. */
-.perfil-cabecera.perfil-cabecera--insignia { position: relative; z-index: 1; align-self: flex-end; margin-left: -36px; }
-.perfil-cabecera.perfil-cabecera--insignia svg { width: 32px; height: 46px; }
-.perfil-cabecera.perfil-cabecera--insignia:hover { box-shadow: none; }
+/* Con avatar y sello (E0163, la autora: «sin que nada tape nada»): los dos, uno al lado del otro, juntos y al
+   tamaño del logo, y el saludo en dos líneas («Hola,» encima del alias), para que la cabecera gane poca anchura. */
+.perfil-cabecera--segunda { margin-left: -.6rem; }
+.nav:has(> .perfil-cabecera--segunda) .nav__alias { display: grid; }
 /* Sin foto: el marco vacío con la inicial, con borde de puntos, que invita a llenarlo. */
 .perfil-cabecera--vacia {
   align-items: center; justify-content: center; border-style: dashed; background: var(--color-rosa-suave);
@@ -439,17 +438,16 @@
 
 @media (max-width: 600px) {
   .cabecera { gap: .5rem; }
-  .marca img { height: 64px; }
+  .marca img { height: 72px; }
   .menu { gap: 0; justify-content: space-between; }
   .menu a { padding: .6rem .5rem; font-size: .83rem; }
   /* Con el logo y la imagen de perfil más grandes (D085), todo va en la fila del logo: si el alias es
      largo, se parte en varias líneas en vez de bajar la fila entera. */
   .nav { flex: 1 1 0; justify-content: flex-end; gap: .5rem; }
   .nav__alias { min-width: 0; max-width: none; font-size: var(--kme-t-etiqueta); }
-  .perfil-cabecera[data-perfil-cabecera="avatar"], .perfil-cabecera--vacia { width: 45px; height: 64px; border-radius: 7px; font-size: 1.35rem; }
-  .perfil-cabecera[data-perfil-cabecera="sello"] svg { width: 45px; height: 64px; }
-  .perfil-cabecera.perfil-cabecera--insignia { margin-left: -1.6rem; }
-  .perfil-cabecera.perfil-cabecera--insignia svg { width: 26px; height: 37px; }
+  .perfil-cabecera[data-perfil-cabecera="avatar"], .perfil-cabecera--vacia { width: 50px; height: 72px; border-radius: 7px; font-size: 1.35rem; }
+  .perfil-cabecera[data-perfil-cabecera="sello"] svg { width: 50px; height: 72px; }
+  .perfil-cabecera--segunda { margin-left: -.2rem; }
   /* Con «Mi escenario», el menú tiene 5 apartados: pasa a dos filas en lugar de cortarse. */
   .menu { flex-wrap: wrap; justify-content: center; column-gap: .15rem; }
   /* El saldo, compacto: el icono y el número. «Kpopis» queda solo para los lectores de pantalla. */

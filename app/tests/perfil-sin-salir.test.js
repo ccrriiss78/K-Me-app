@@ -11,6 +11,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { recetaPorDefecto } from '../src/services/avatarCatalogo.js';
 
 let servidor, base, cerrarPool, consulta;
@@ -62,6 +63,14 @@ after(async () => {
     await consulta(`DELETE FROM sesiones WHERE sess->>'usuarioId' IN (SELECT id::text FROM usuarios WHERE usuario = ANY($1))`, [usuarios]);
     await consulta('DELETE FROM usuarios WHERE usuario = ANY($1)', [usuarios]);
   } finally { await new Promise((ok) => servidor.close(ok)); await cerrarPool(); }
+});
+
+test('la cabecera con los dos: uno al lado del otro, al tamaño del logo y sin taparse; el saludo, en dos líneas', () => {
+  const css = readFileSync(new URL('../public/css/identidad.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.ok(!css.includes('perfil-cabecera--insignia'), 'sin la insignia que tapaba el avatar');
+  assert.doesNotMatch(css, /\.nav:has\(> \.perfil-cabecera--segunda\) \.perfil-cabecera\[/, 'con los dos, el mismo tamaño que el logo (sin reglas que los encojan)');
+  assert.match(css, /\.perfil-cabecera--segunda \{ margin-left: -\.6rem; \}/, 'cerca del avatar, sin solaparse (el hueco del menú es de 1rem)');
+  assert.match(css, /\.nav:has\(> \.perfil-cabecera--segunda\) \.nav__alias \{ display: grid; \}/);
 });
 
 test('Usar en mi perfil sin salir de Sello Studio', { skip: !hayConfiguracion() && 'falta app/.env.local' }, async (t) => {
@@ -121,7 +130,7 @@ test('Usar en mi perfil sin salir de Sello Studio', { skip: !hayConfiguracion() 
     await navA.enviar('/perfil/avatar', { avatar: String(idAvatar) });
     const arriba = cabecera((await navA.pedir('/mi-kme')).html);
     assert.match(arriba, /<a class="perfil-cabecera" href="\/mi-kme#titulo-perfil" data-perfil-cabecera="avatar" aria-label="Tu imagen de perfil, en Mi K-ME">\s*<svg/);
-    assert.match(arriba, /<a class="perfil-cabecera perfil-cabecera--insignia" href="\/mi-kme#titulo-perfil" data-perfil-cabecera="sello" aria-label="Tu sello de perfil, en Mi K-ME">\s*<svg[^>]*class="sello/);
+    assert.match(arriba, /<a class="perfil-cabecera perfil-cabecera--segunda" href="\/mi-kme#titulo-perfil" data-perfil-cabecera="sello" aria-label="Tu sello de perfil, en Mi K-ME">\s*<svg[^>]*class="sello/);
     assert.ok(arriba.indexOf('data-perfil-cabecera="avatar"') < arriba.indexOf('data-perfil-cabecera="sello"'), 'primero el avatar');
     // Con solo el avatar, solo el avatar.
     await navA.enviar('/perfil/sello', { sello: '' });

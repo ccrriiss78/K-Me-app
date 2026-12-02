@@ -45,7 +45,7 @@ export async function elegirSello({ idUsuario, valor }) {
 export async function perfilDeSesion({ idUsuario, alias }) {
   const perfil = await Perfil.leer(idUsuario);
   let cabecera = null;
-  // E0163: con los dos, la cabecera enseña también el sello, detrás del avatar (cabeceraSello).
+  // E0163: con los dos, la cabecera enseña también el sello, al lado del avatar (cabeceraSello).
   const selloCabecera = perfil.sello ? { tipo: 'sello', dibujo: dibujarSello(perfil.sello.composicion, alias), ancho: ANCHO_SELLO_CABECERA } : null;
   if (perfil.avatar) {
     cabecera = { tipo: 'avatar', svg: avatarConTamano(perfil.avatar.composicion, 'rostro', ALTO_CABECERA) };
