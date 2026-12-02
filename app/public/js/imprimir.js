@@ -1,15 +1,16 @@
 // «IMPRIMIR Y LLEVAR CONTIGO» (D119; tres apartados desde E0123), con JavaScript. Mejora progresiva: sin este
-// script, «Ver» vuelve a pintar la página con lo elegido (el servidor dibuja y calcula), pero no se imprime ni
-// se descarga. Con él:
+// script, los accesos son enlaces y «Ver» vuelve a pintar la página con lo elegido (el servidor dibuja y
+// calcula), pero no se imprime ni se descarga. Con él (desde E0162, los tres accesos cambian el apartado que
+// se ve sin recargar, y A, B y C son Photocards, A tu medida y Para productos):
 // - A. PHOTOCARDS: las MISMAS funciones de siempre. Las del avatar, montarImpresion del módulo del editor
 //   (/editor/js/kme-impresion.js: «Imprimir avatar» y las photocards PDF de 55 × 85 y 54 × 86 mm), con el
 //   avatar elegido. Las del sello, sello-impresion.js (se carga aparte), que lee el dibujo de
 //   [data-sello-dibujo] y el nombre de #nombre: aquí se cambian al elegir otro sello. Mientras llega la
 //   creación nueva, sus botones se desactivan: nunca se imprime la anterior.
-// - B. IMPRESIÓN LIBRE EN CASA: la creación elegida, al ancho que se escriba (el alto sale solo). «Imprimir»
+// - B. A TU MEDIDA: la creación elegida, al ancho que se escriba (el alto sale solo). «Imprimir»
 //   abre el diálogo de impresión del navegador con la hoja a esa medida (imprimir-hoja.js); «Descargar PNG»,
 //   el archivo a esos centímetros y ppp, con su dato de resolución.
-// - C. OTROS PRODUCTOS: al cambiar de creación, composición, producto, disposición, orden, tamaño o
+// - C. PARA PRODUCTOS: al cambiar de creación, composición, producto, disposición, orden, tamaño o
 //   resolución, se recompone el ejemplo sin recargar (kme-productos.js). «Descargar PNG» dibuja el DISEÑO
 //   (no el ejemplo) desde el SVG de las creaciones, con el fondo transparente y su resolución. Mientras se
 //   recompone, no se puede descargar; y si la elección cambia mientras se prepara el archivo, no se guarda.
@@ -81,6 +82,39 @@ async function iniciar() {
   form.addEventListener('submit', (evento) => evento.preventDefault());
   const recordar = () => history.replaceState(null, '', `${location.pathname}?${new URLSearchParams(new FormData(form))}`);
 
+  // --- Los tres accesos (E0162): se ve solo el apartado elegido; lo demás del formulario no cambia, así que
+  // lo elegido en cada apartado se conserva. Un enlace con #photocards, #impresion-libre o #otros-productos
+  // abre ese apartado. Debajo, solo los selectores de las creaciones que necesita lo elegido.
+  const campoApartado = form.querySelector('[data-apartado-elegido]');
+  const accesos = [...raiz.querySelectorAll('.imprimir-acceso[data-apartado]')];
+  const apartados = new Map(accesos.map((a) => [a.dataset.apartado, document.getElementById(a.dataset.apartado)]));
+  function creacionesVisibles() {
+    const apartado = campoApartado.value;
+    const composicion = valor('composicion');
+    const necesarias = apartado === 'photocards' ? [valor('foto')]
+      : apartado === 'impresion-libre' ? [valor('libre')]
+        : composicion === 'ambos' ? ['avatar', 'sello'] : [composicion];
+    for (const fila of raiz.querySelectorAll('[data-creacion]')) fila.hidden = !necesarias.includes(fila.dataset.creacion);
+  }
+  function mostrarApartado(id) {
+    if (!apartados.has(id)) return;
+    campoApartado.value = id;
+    for (const [clave, seccion] of apartados) if (seccion) seccion.hidden = clave !== id;
+    for (const a of accesos) {
+      if (a.dataset.apartado === id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    }
+    creacionesVisibles();
+  }
+  for (const a of accesos) {
+    a.addEventListener('click', (evento) => {
+      evento.preventDefault(); // el foco se queda en el acceso pulsado
+      mostrarApartado(a.dataset.apartado);
+      recordar();
+    });
+  }
+  if (apartados.has(location.hash.slice(1))) { mostrarApartado(location.hash.slice(1)); recordar(); }
+
   // Los dibujos de las creaciones elegidas (una petición por creación).
   const datos = new Map();
   async function creacion(tipo) {
@@ -132,7 +166,7 @@ async function iniciar() {
     activar(botonesSello, true);
   }
 
-  // --- B. Impresión libre en casa ---
+  // --- B. A tu medida ---
   const libre = {
     dibujo: raiz.querySelector('[data-libre-dibujo]'),
     medidas: raiz.querySelector('[data-medidas-libre]'),
@@ -192,7 +226,7 @@ async function iniciar() {
     }
   });
 
-  // --- C. Otros productos ---
+  // --- C. Para productos ---
   const figura = raiz.querySelector('[data-vista-producto]');
   const medidas = raiz.querySelector('[data-medidas]');
   const botonDescargar = raiz.querySelector('[data-descargar-diseno]');
@@ -304,9 +338,10 @@ async function iniciar() {
 
   // Con los dos: «al lado» o «encima» (encima, solo si el producto lo permite: si no, se pasa a «al lado»
   // y se dice por qué) y cuál va primero; la pregunta del orden dice si es a la izquierda o arriba. Con uno
-  // solo, no cuentan. Lo mismo que pinta el servidor.
+  // solo, no cuentan ni se ven. Lo mismo que pinta el servidor.
   function ajustarDisposicion() {
     const juntos = valor('composicion') === 'ambos';
+    for (const grupo of form.querySelectorAll('[data-disposicion], [data-orden]')) grupo.hidden = !juntos;
     const producto = PRODUCTOS.find((p) => p.id === valor('producto'));
     const admite = producto?.huecoColumna != null;
     const radios = [...form.querySelectorAll('input[name="disposicion"]')];
@@ -320,7 +355,6 @@ async function iniciar() {
       radio.closest('label')?.classList.toggle('imprimir-opcion--falta', radio.disabled);
     }
     const disposicion = valor('disposicion') ?? 'fila';
-    for (const nota of form.querySelectorAll('[data-nota-disposicion]')) nota.hidden = nota.dataset.notaDisposicion !== disposicion;
     const sinColumna = form.querySelector('[data-sin-columna]');
     if (sinColumna && producto) {
       sinColumna.hidden = admite;
@@ -342,6 +376,7 @@ async function iniciar() {
       if (cambio === elegidos.avatar) await cambiarAvatar();
       if (cambio === elegidos.sello) await cambiarSello();
       if (cambio.name === 'foto') mostrarFoto();
+      if (['foto', 'libre', 'composicion'].includes(cambio.name)) creacionesVisibles();
       if (deCreacion || DE_LIBRE.includes(cambio.name)) await pintarLibre();
       if (deCreacion || DE_PRODUCTO.includes(cambio.name)) await pintarProducto();
     } catch (error) {

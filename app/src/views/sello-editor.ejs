@@ -48,8 +48,8 @@
         <p class="nota" data-sello-impresion-estado role="status" aria-live="polite"></p>
       </div>
       <noscript><p class="nota">Para imprimir o descargar el sello hace falta JavaScript.</p></noscript>
-      <%# E0123: la zona común de impresión, con este sello (lo guardado). %>
-      <% if (idSello) { %><p class="sello-impresion__mas"><a class="enlace" href="/studio/imprimir?sello=<%= idSello %>">Más formas de imprimir: en casa, a tu medida, y para productos</a> <span class="nota">Con lo último que guardaste.</span></p><% } %>
+      <%# E0162: la zona común de impresión, con este sello (lo guardado). %>
+      <%- include('_acceso-imprimir', { tipo: 'sello', id: idSello }) %>
     </div>
     <div class="sello-editor__opciones">
       <nav class="sello-categorias" data-sello-categorias aria-label="Opciones del sello">

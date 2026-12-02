@@ -395,12 +395,12 @@ test('Imprimir y llevar contigo', { skip: !hayConfiguracion() && 'falta app/.env
     assert.equal(sinSesion.destino, '/entrar');
   });
 
-  await t.test('la página: dos apartados con sus ayudas, y nada se compra', async () => {
+  // Cambiada con permiso de la autora (E0162, D154): una sola introducción y los nombres de los tres accesos.
+  await t.test('la página: una introducción, los apartados con sus nombres, y nada se compra', async () => {
     const r = await navA.pedir(`/studio/imprimir?avatar=${avA}`);
     assert.equal(r.estado, 200);
     const leido = texto(r.html);
-    for (const frase of ['Imprimir y llevar contigo', 'Photocards', 'Imprime tu avatar o tu sello en formato tarjeta para llevarlo en tu portaphotocard, junto a tus idols',
-      'Diseños para otros productos', 'Prepara tu avatar, tu sello o ambos para imprimirlos en una camiseta, una tote bag o una taza',
+    for (const frase of ['Imprimir y llevar contigo', 'Prepara tus creaciones para imprimirlas donde quieras', 'Photocards', 'A tu medida', 'Para productos',
       'Descarga tu diseño y consulta con tu imprenta el tamaño y el formato que necesita', 'Ejemplo orientativo']) assert.ok(leido.includes(frase), frase);
     assert.ok(leido.includes('Aquí no se compra nada'), 'ni compras ni envíos');
     assert.doesNotMatch(leido, /carrito|añadir al carrito|comprar ahora|pagar|dirección de envío|haz tu pedido/i);
@@ -519,23 +519,23 @@ test('Imprimir y llevar contigo', { skip: !hayConfiguracion() && 'falta app/.env
   });
 
   // --- E0123 ---
-  const titulos = (html) => [...html.matchAll(/<h2 class="imprimir-apartado__titulo" id="([\w-]+)">([^<]+)<\/h2>/g)].map((m) => [m[1], m[2]]);
+  const titulos = (html) => [...html.matchAll(/<h2 class="solo-lectores" id="([\w-]+)">([^<]+)<\/h2>/g)].map((m) => [m[1], m[2]]);
 
+  // Cambiada con permiso de la autora (E0162, D154): el botón «Imprimir y llevar contigo →» en vez del enlace.
   await t.test('también se llega desde los editores, con lo guardado (un avatar o sello nuevo, todavía no)', async () => {
-    const enlaceAvatar = `<a class="enlace" href="/studio/imprimir?avatar=${avA}">Más formas de imprimir: en casa, a tu medida, y para productos</a>`;
-    assert.ok((await navA.pedir(`/studio/avatares/${avA}`)).html.includes(enlaceAvatar), 'Avatar Studio');
+    assert.match((await navA.pedir(`/studio/avatares/${avA}`)).html, new RegExp(`<a class="acceso-imprimir__boton" href="/studio/imprimir\\?avatar=${avA}">`), 'Avatar Studio');
     assert.doesNotMatch((await navA.pedir('/studio/avatares/nuevo')).html, /href="\/studio\/imprimir/);
-    const enlaceSello = `<a class="enlace" href="/studio/imprimir?sello=${seA}">Más formas de imprimir: en casa, a tu medida, y para productos</a>`;
-    assert.ok((await navA.pedir(`/studio/sellos/${seA}`)).html.includes(enlaceSello), 'Sello Studio');
+    assert.match((await navA.pedir(`/studio/sellos/${seA}`)).html, new RegExp(`<a class="acceso-imprimir__boton" href="/studio/imprimir\\?sello=${seA}">`), 'Sello Studio');
     assert.doesNotMatch((await navA.pedir('/studio/sellos/nuevo')).html, /href="\/studio\/imprimir/);
   });
 
-  await t.test('tres apartados, en orden y con su destino: photocards, impresión libre en casa y archivos para productos', async () => {
+  // Cambiada con permiso de la autora (E0162, D154): tres accesos en vez del índice A/B/C, con los ids de siempre.
+  await t.test('tres apartados, en orden: Photocards, A tu medida y Para productos', async () => {
     const r = await navA.pedir(`/studio/imprimir?avatar=${avA}`);
-    assert.deepEqual(titulos(r.html), [['titulo-photocards', 'Photocards'], ['titulo-libre', 'Impresión libre en casa'], ['titulo-productos', 'Diseños para otros productos']]);
-    const leido = texto(r.html);
-    for (const destino of ['A · Para tu portaphotocard', 'B · En tu impresora', 'C · Para una imprenta']) assert.ok(leido.includes(destino), destino);
-    assert.match(r.html, /<nav class="imprimir-indice" aria-label="Apartados de impresión">[\s\S]*href="#photocards"[\s\S]*href="#impresion-libre"[\s\S]*href="#otros-productos"[\s\S]*<\/nav>/);
+    assert.deepEqual(titulos(r.html), [['titulo-photocards', 'Photocards'], ['titulo-libre', 'A tu medida'], ['titulo-productos', 'Para productos']]);
+    for (const id of ['photocards', 'impresion-libre', 'otros-productos']) assert.match(r.html, new RegExp(`<section class="imprimir-apartado" id="${id}"`), id);
+    assert.match(r.html, /<nav class="imprimir-accesos"[^>]*>[\s\S]*data-apartado="photocards"[\s\S]*data-apartado="impresion-libre"[\s\S]*data-apartado="otros-productos"[\s\S]*<\/nav>/);
+    assert.doesNotMatch(r.html, /imprimir-indice|A · Para tu portaphotocard/);
   });
 
   await t.test('A: los formatos fijos dicen su medida y sus píxeles, y que los PDF se imprimen al 100 %', async () => {

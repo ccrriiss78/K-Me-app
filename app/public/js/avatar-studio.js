@@ -81,6 +81,15 @@ async function iniciar() {
       history.replaceState(null, '', r.direccion + location.search);
       raiz.dataset.id = r.id;
       document.title = 'Editar avatar · K-ME';
+      // «Imprimir y llevar contigo» (E0162), ya con este avatar guardado (también si es una copia).
+      const acceso = document.querySelector('[data-acceso-imprimir]');
+      if (acceso) {
+        const boton = acceso.querySelector('.acceso-imprimir__boton');
+        boton.href = `/studio/imprimir?avatar=${encodeURIComponent(r.id)}`;
+        boton.hidden = false;
+        acceso.querySelector('[data-acceso-sin-guardar]')?.remove();
+        for (const ayuda of acceso.querySelectorAll('.acceso-imprimir__ayuda')) ayuda.hidden = false;
+      }
     }
     if (r.tipo === 'creado' || r.tipo === 'guardado') {
       raiz.dataset.version = String(r.version);

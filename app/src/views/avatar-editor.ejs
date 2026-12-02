@@ -90,10 +90,10 @@
           <p id="ayuda-photocards">Descarga el PDF e imprímelo en tamaño real.</p>
         </div>
         <p id="estado-impresion" role="status"></p>
-        <%# E0123: la zona común de impresión, con este avatar (lo guardado). %>
-        <% if (id) { %><p class="impresion-mas"><a class="enlace" href="/studio/imprimir?avatar=<%= id %>">Más formas de imprimir: en casa, a tu medida, y para productos</a> <span class="nota">Con lo último que guardaste.</span></p><% } %>
       </section>
       </details>
+      <%# E0162: la zona común de impresión, con este avatar (lo guardado), a la vista sin abrir lo de arriba. %>
+      <%- include('_acceso-imprimir', { tipo: 'avatar', id }) %>
     </section>
     <section class="mesa-edicion" aria-label="Personaliza tu avatar">
       <div class="cabecera-mesa"><p class="microtitulo">DALE TU TOQUE</p></div>

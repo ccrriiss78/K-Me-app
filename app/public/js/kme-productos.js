@@ -194,19 +194,18 @@ export function componerDiseno({ avatar, sello, composicion, producto, orden = '
 // diseño. Orientativos: no son un modelo comercial ni su área de impresión real.
 const TINTA = '#1a1a1a';
 const LINEA = `fill="#fff" stroke="${TINTA}" stroke-width="3" stroke-linejoin="round"`;
-const DETALLE = `fill="none" stroke="${TINTA}" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"`;
 const MAQUETAS = {
   camiseta: {
     area: { x: 122, y: 108, ancho: 156, alto: 180 },
-    dibujo: `<path ${LINEA} d="M148 48 L104 62 L46 104 L76 160 L112 140 L112 372 L288 372 L288 140 L324 160 L354 104 L296 62 L252 48 C242 72 158 72 148 48 Z"/><path ${DETALLE} d="M160 54 C172 78 228 78 240 54"/>`,
+    dibujo: `<path ${LINEA} d="M148 48 L104 62 L46 104 L76 160 L112 140 L112 372 L288 372 L288 140 L324 160 L354 104 L296 62 L252 48 C242 72 158 72 148 48 Z"/>`,
   },
   tote: {
     area: { x: 106, y: 158, ancho: 188, alto: 190 },
-    dibujo: `<path fill="none" stroke="${TINTA}" stroke-width="6" stroke-linecap="round" d="M150 132 C150 52 250 52 250 132"/><rect ${LINEA} x="90" y="128" width="220" height="252" rx="6"/><path ${DETALLE} d="M90 146 H310"/>`,
+    dibujo: `<path fill="none" stroke="${TINTA}" stroke-width="6" stroke-linecap="round" d="M150 132 C150 52 250 52 250 132"/><rect ${LINEA} x="90" y="128" width="220" height="252" rx="6"/>`,
   },
   taza: {
     area: { x: 76, y: 128, ancho: 208, alto: 164 },
-    dibujo: `<path fill="none" stroke="${TINTA}" stroke-width="18" stroke-linecap="round" d="M300 160 C352 160 356 262 300 262"/><path fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" d="M300 160 C352 160 356 262 300 262"/><rect ${LINEA} x="60" y="104" width="240" height="216" rx="16"/><ellipse ${DETALLE} cx="180" cy="110" rx="112" ry="8"/>`,
+    dibujo: `<path fill="none" stroke="${TINTA}" stroke-width="18" stroke-linecap="round" d="M300 160 C352 160 356 262 300 262"/><path fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" d="M300 160 C352 160 356 262 300 262"/><rect ${LINEA} x="60" y="104" width="240" height="216" rx="16"/>`,
   },
 };
 
@@ -227,7 +226,7 @@ export function vistaPrevia({ diseno, producto }) {
 // La resolución del PNG (pHYs): en su propio módulo, porque también la usa el PNG del sello (E0123).
 export { pngConPpp } from './png-ppp.js';
 
-// --- B. IMPRESIÓN LIBRE EN CASA (E0123) ---
+// --- B. A TU MEDIDA (E0123; antes, «Impresión libre en casa») ---
 // Una creación sola, al ancho que se elija en centímetros; el alto sale de su proporción (no se deforma).
 // Límites pensados para un folio A4 o carta con márgenes: de 2 a 18 cm de ancho y hasta 25 cm de alto.
 export const LIBRE = Object.freeze({ anchoMin: 2, anchoMax: 18, altoMax: 25, anchoPorDefecto: 10 });

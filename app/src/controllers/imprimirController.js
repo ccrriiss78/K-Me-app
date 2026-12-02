@@ -6,6 +6,7 @@
 //   Desde E0123: el tamaño del diseño en cm (?tamano=) y los ppp del archivo (?ppp=); y la impresión libre
 //   en casa: qué creación (?libre=), su ancho en cm (?ancho_libre=) y los ppp de su PNG (?ppp_libre=).
 //   Todo se valida aquí (kme-productos.js): lo que no vale se cambia por lo de siempre, con su aviso.
+//   Desde E0162, el apartado que se ve (?apartado=photocards|impresion-libre|otros-productos).
 // - «/diseno/:tipo/:id» (JSON, para el script): el SVG de una creación PROPIA, dibujado aquí desde su
 //   receta (el avatar de cuerpo entero, sin fondo; el sello, tal cual se guardó), su nombre y, del avatar,
 //   su receta (para las photocards del editor). Lo de otra cuenta: 404, sin decir que existe.
@@ -21,6 +22,12 @@ import {
 import { renombrarIds } from '../../public/js/lupa-calculos.js';
 
 const ESTILOS = ['/css/imprimir.css'];
+// Los tres apartados (E0162). Los ids son los de siempre, para que sigan valiendo los enlaces con #.
+const APARTADOS = [
+  { id: 'photocards', nombre: 'Photocards', icono: 'tarjeta' },
+  { id: 'impresion-libre', nombre: 'A tu medida', icono: 'impresora' },
+  { id: 'otros-productos', nombre: 'Para productos', icono: 'camiseta' },
+];
 const NO_EXISTE = 'Esa creación no existe.';
 
 // El SVG de un sello, con la misma vista parcial que el resto de la app.
@@ -66,16 +73,30 @@ export async function mostrarImprimir(req, res, next) {
       avatar: avatar ? svgAvatar(avatar.composicion) : null,
       sello: sello ? await svgSello(res, sello.dibujo) : null,
     };
-    // C (E0123): el tamaño (cm del lado largo o, en la taza, del alto) y la resolución del archivo.
+    // C (E0123), «Para productos»: el tamaño (cm del lado largo o, en la taza, del alto) y la resolución del archivo.
     const tamano = leerTamano({ producto, cm: q.tamano });
     const ppp = leerPpp(q.ppp);
     const diseno = composicion ? componerDiseno({ ...svgs, composicion, producto, orden, disposicion, cm: tamano.cm, ppp }) : null;
     const infoTamano = tamanoProducto(producto);
 
-    // B (E0123): impresión libre en casa: qué creación, su ancho en cm (el alto sale solo) y los ppp del PNG.
+    // B (E0123), «A tu medida»: qué creación, su ancho en cm (el alto sale solo) y los ppp del PNG.
     const libre = valido(q.libre, ['avatar', 'sello'].filter((t) => hay[t])) ?? (foto === 'sello' ? 'sello' : hay.avatar ? 'avatar' : hay.sello ? 'sello' : null);
     const disenoDeLibre = libre ? disenoLibre({ svg: svgs[libre], anchoCm: leerAnchoLibre(q.ancho_libre), ppp: q.ppp_libre, tipo: libre }) : null;
+
+    // E0162: el apartado que se ve (?apartado=; de entrada, Photocards), las creaciones que necesita y los
+    // enlaces de los tres accesos, que conservan lo elegido (sin JavaScript, cambiar de apartado es ir a otro).
+    const apartado = valido(q.apartado, APARTADOS.map((a) => a.id)) ?? 'photocards';
+    const necesarias = new Set(apartado === 'photocards' ? [foto]
+      : apartado === 'impresion-libre' ? [libre]
+        : composicion === 'ambos' ? ['avatar', 'sello'] : [composicion]);
+    const accesos = APARTADOS.map((a) => {
+      const pedido = new URLSearchParams();
+      for (const [clave, v] of Object.entries(q)) if (clave !== 'apartado' && typeof v === 'string') pedido.set(clave, v);
+      pedido.set('apartado', a.id);
+      return { ...a, href: `/studio/imprimir?${pedido}`, elegido: a.id === apartado };
+    });
     res.render('imprimir', {
+      apartado, accesos, necesarias,
       titulo: 'Imprimir y llevar contigo', estilosExtra: ESTILOS,
       avatares: listaAvatares.map((f) => ({ id: String(f.id), nombre: f.nombre })),
       sellos: listaSellos.map((f) => ({ id: String(f.id), nombre: f.nombre })),

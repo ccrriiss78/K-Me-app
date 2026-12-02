@@ -1,0 +1,12 @@
+<%# El acceso a «Imprimir y llevar contigo» desde un editor (E0162; sustituye a «Más formas de imprimir…»).
+    Recibe { tipo: 'avatar' | 'sello', id }. Con la creación guardada, un enlace con aspecto de botón principal
+    que la lleva elegida; sin guardar, el mismo botón sin destino (escondido) y por qué hace falta guardarla
+    (Avatar Studio lo activa al crear el avatar sin recargar: avatar-studio.js). Estilos en estilos.css. %>
+<div class="acceso-imprimir" data-acceso-imprimir>
+  <a class="acceso-imprimir__boton"<% if (id) { %> href="/studio/imprimir?<%= tipo %>=<%= id %>"<% } else { %> data-acceso-tipo="<%= tipo %>" hidden<% } %>>
+    <span class="acceso-imprimir__icono" aria-hidden="true"></span>
+    Imprimir y llevar contigo <span aria-hidden="true">→</span>
+  </a>
+  <p class="acceso-imprimir__ayuda"<% if (!id) { %> hidden<% } %>>Photocards, a tu medida y productos. Usa la última versión guardada.</p>
+  <% if (!id) { %><p class="acceso-imprimir__ayuda" data-acceso-sin-guardar>Guarda tu <%= tipo %> para llevarlo a «Imprimir y llevar contigo».</p><% } %>
+</div>
