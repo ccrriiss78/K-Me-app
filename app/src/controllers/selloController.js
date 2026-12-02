@@ -60,6 +60,7 @@ async function pintarEditor(req, res, estado, { valores, receta, idSello = null,
   const palabra = valores.palabra ? buscarPalabra(valores.palabra) : null;
   res.status(estado).render('sello-editor', {
     titulo: idSello ? 'Editar sello' : 'Nuevo sello',
+    perfilAnadido: req.query.perfil === 'sello', // E0163: vuelve de «Usar en mi perfil»
     accion: idSello ? `/studio/sellos/${idSello}` : '/studio/sellos',
     idSello,
     version,
@@ -109,7 +110,7 @@ const ESTILOS_LISTA = ['/css/mis-sellos.css'];
 async function pintarLista(req, res, estado = 200, { error = null } = {}) {
   const lista = await sellos.verSellos({ idUsuario: req.session.usuarioId, alias: req.session.alias });
   res.status(estado).render('sellos', {
-    titulo: 'Mis sellos', estilosExtra: ESTILOS_LISTA, sellos: lista, maximo: MAX_SELLOS, eliminado: req.query.eliminado === '1',
+    titulo: 'Mis sellos', estilosExtra: ESTILOS_LISTA, sellos: lista, maximo: MAX_SELLOS, eliminado: req.query.eliminado === '1', perfilAnadido: req.query.perfil === 'sello',
     borrados: leerBorrados(req.query.borrados, MAX_SELLOS), error,
   });
 }

@@ -24,19 +24,22 @@
       </div>
     </div>
   <% } else { %>
-    <p class="sellos-conteo">Tienes <strong><%= sellos.length %></strong> de <%= maximo %> sellos.</p>
-    <%# Borrar varios o todos (D058): las casillas de cada sello pertenecen a este formulario
-        (atributo form), porque en HTML no se puede poner un formulario dentro de otro. Antes de
-        borrar se pide confirmación. %>
-    <form method="post" id="borrar-varios" action="/studio/sellos/borrar" class="borrar-varios">
-      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-      <button type="submit" class="boton boton--pequeno boton--secundario">Borrar los seleccionados</button>
-      <button type="submit" name="todos" value="si" class="boton boton--pequeno boton--peligro">Borrar todos</button>
-    </form>
     <ul class="sellos-lista">
       <% sellos.forEach((s, i) => { %>
       <li class="sellos-lista__elemento">
-        <label class="borrar-varios__casilla"><input type="checkbox" name="ids" value="<%= s.id %>" form="borrar-varios"> <span>Elegir para borrar<span class="solo-lectores">: <%= s.nombre %></span></span></label>
+        <%# E0163 (la autora): arriba, la imagen de perfil; la casilla de borrar, abajo, después de «Duplicar». %>
+        <% if (locals.perfilSesion && perfilSesion.idSello === String(s.id)) { %>
+          <p class="perfil-marca">En tu perfil</p>
+          <% if (locals.perfilAnadido) { %><%- include('_perfil-aviso', { volver: '/studio/sellos' }) %><% } %>
+        <% } else { %>
+          <%# E0163: sin salir de «Mis sellos»: vuelve aquí con el aviso. %>
+          <form method="post" action="/perfil/sello">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <input type="hidden" name="sello" value="<%= s.id %>">
+            <input type="hidden" name="volver" value="/studio/sellos">
+            <button type="submit" class="boton boton--pequeno boton--secundario" aria-label="Usar <%= s.nombre %> en mi perfil">Usar en mi perfil</button>
+          </form>
+        <% } %>
         <a class="sello-card__abrir" href="/studio/sellos/<%= s.id %>" aria-labelledby="sello-nombre-<%= s.id %>">
           <div class="sello-card__papel"><span class="sello-card__numero" aria-hidden="true"><%= String(i + 1).padStart(2, '0') %></span>
             <%- include('_sello', { dibujo: s.dibujo, ancho: 170, clase: 'sello--miniatura' }) %>
@@ -44,25 +47,25 @@
           <span class="sellos-lista__nombre" id="sello-nombre-<%= s.id %>"><%= s.nombre %></span>
           <span class="sello-card__editar">Abrir y editar <span aria-hidden="true">↗</span></span>
         </a>
-        <%# Imagen de perfil (D044): versión funcional; el diseño lo hará ChatGPT. %>
-        <% if (locals.perfilSesion && perfilSesion.idSello === String(s.id)) { %>
-          <p class="perfil-marca">En tu perfil</p>
-        <% } else { %>
-          <form method="post" action="/perfil/sello">
-            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-            <input type="hidden" name="sello" value="<%= s.id %>">
-            <button type="submit" class="boton boton--pequeno boton--secundario" aria-label="Usar <%= s.nombre %> en mi perfil">Usar en mi perfil</button>
-          </form>
-        <% } %>
         <%# D119: photocards y diseños para otros productos, con este sello ya elegido. %>
         <a class="enlace imprimir-enlace" href="/studio/imprimir?sello=<%= s.id %>">Imprimir y llevar contigo<span class="solo-lectores">: <%= s.nombre %></span></a>
         <form method="post" action="/studio/sellos/<%= s.id %>/duplicar" class="sello-card__acciones">
           <input type="hidden" name="_csrf" value="<%= csrfToken %>">
           <button type="submit" class="boton boton--pequeno boton--secundario" aria-label="Duplicar <%= s.nombre %>">Duplicar</button>
         </form>
+        <label class="borrar-varios__casilla"><input type="checkbox" name="ids" value="<%= s.id %>" form="borrar-varios"> <span>Elegir para borrar<span class="solo-lectores">: <%= s.nombre %></span></span></label>
       </li>
       <% }) %>
     </ul>
+    <%# Debajo de las tarjetas (E0163): cuántos sellos tienes y, a la izquierda, borrar varios o todos (D058).
+        Las casillas de cada sello pertenecen a este formulario (atributo form), porque en HTML no se puede
+        poner un formulario dentro de otro. Antes de borrar se pide confirmación. %>
+    <p class="sellos-conteo">Tienes <strong><%= sellos.length %></strong> de <%= maximo %> sellos.</p>
+    <form method="post" id="borrar-varios" action="/studio/sellos/borrar" class="borrar-varios">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button type="submit" class="boton boton--pequeno boton--secundario">Borrar los seleccionados</button>
+      <button type="submit" name="todos" value="si" class="boton boton--pequeno boton--peligro">Borrar todos</button>
+    </form>
   <% } %>
 </section>
 <%- include('_pie') %>

@@ -33,7 +33,11 @@ export async function mostrarMiKme(req, res, next) {
     // luz, tu historia» (E0104, mi-kme-luz.css), que se guarda sin usar.
     // ¿Tiene ya código de recuperación? (D149: las cuentas de antes ven el aviso para configurarlo.)
     const recuperacion = await tieneRecuperacion(req.session.usuarioId);
-    res.render('mi-kme', { titulo: 'Mi K-ME', estilosExtra: ['/css/mi-kme-personal.css'], cuenta, perfil, bienvenida, recompensas, tuDecides, recuperacion });
+    // E0163: desde el aviso de Sello Studio («Ver en Mi K-ME»), la vuelta: solo a «Mis sellos» o a un sello.
+    const volver = typeof req.query.volver === 'string' && /^\/studio\/sellos(?:\/\d+)?$/.test(req.query.volver)
+      ? { href: req.query.volver, texto: req.query.volver === '/studio/sellos' ? 'Volver a Mis sellos' : 'Volver a tu sello' }
+      : null;
+    res.render('mi-kme', { titulo: 'Mi K-ME', estilosExtra: ['/css/mi-kme-personal.css'], cuenta, perfil, bienvenida, recompensas, tuDecides, recuperacion, volver });
   } catch (err) {
     next(err);
   }

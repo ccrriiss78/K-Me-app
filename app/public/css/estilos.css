@@ -591,6 +591,8 @@ h3 { font-size: var(--kme-t-tarjeta); }
 .sello-impresion__botones { display: flex; flex-wrap: wrap; gap: .5rem; }
 .sello-impresion__botones .boton { flex: 1 1 140px; margin: 0; }
 .sello-impresion [data-sello-impresion-estado] { min-height: 1.5em; margin: .6rem 0 0; }
+/* «Sello añadido a tu perfil» (E0163, _perfil-aviso.ejs): al volver de «Usar en mi perfil» en Sello Studio. */
+.perfil-aviso { margin: .5rem 0 0; padding: .45rem .7rem; border-left: 3px solid var(--color-marca); background: var(--color-rosa-suave); color: var(--color-texto); font-size: var(--kme-t-ayuda); font-weight: 700; text-align: left; }
 /* El acceso a «Imprimir y llevar contigo» desde los dos editores (E0162, _acceso-imprimir.ejs): un botón
    principal con el icono de impresora de «Mis avatares» y «Mis sellos». El granate, para llegar a AA con
    la letra blanca (el fucsia del logo se queda en 4:1). */

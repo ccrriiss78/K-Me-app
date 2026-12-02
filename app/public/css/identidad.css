@@ -199,6 +199,11 @@
 /* El sello ya trae su marco: se ve entero, al mismo tamaño. */
 .perfil-cabecera[data-perfil-cabecera="sello"] svg { width: 56px; height: 80px; }
 .perfil-cabecera:hover { box-shadow: 3px 3px 0 var(--kme-acento); }
+/* Con avatar y sello (E0163), el sello va como una insignia pequeña sobre la esquina del marco del avatar:
+   así la cabecera no gana anchura ni pasa a dos filas. */
+.perfil-cabecera.perfil-cabecera--insignia { position: relative; z-index: 1; align-self: flex-end; margin-left: -36px; }
+.perfil-cabecera.perfil-cabecera--insignia svg { width: 32px; height: 46px; }
+.perfil-cabecera.perfil-cabecera--insignia:hover { box-shadow: none; }
 /* Sin foto: el marco vacío con la inicial, con borde de puntos, que invita a llenarlo. */
 .perfil-cabecera--vacia {
   align-items: center; justify-content: center; border-style: dashed; background: var(--color-rosa-suave);
@@ -443,6 +448,8 @@
   .nav__alias { min-width: 0; max-width: none; font-size: var(--kme-t-etiqueta); }
   .perfil-cabecera[data-perfil-cabecera="avatar"], .perfil-cabecera--vacia { width: 45px; height: 64px; border-radius: 7px; font-size: 1.35rem; }
   .perfil-cabecera[data-perfil-cabecera="sello"] svg { width: 45px; height: 64px; }
+  .perfil-cabecera.perfil-cabecera--insignia { margin-left: -1.6rem; }
+  .perfil-cabecera.perfil-cabecera--insignia svg { width: 26px; height: 37px; }
   /* Con «Mi escenario», el menú tiene 5 apartados: pasa a dos filas en lugar de cortarse. */
   .menu { flex-wrap: wrap; justify-content: center; column-gap: .15rem; }
   /* El saldo, compacto: el icono y el número. «Kpopis» queda solo para los lectores de pantalla. */

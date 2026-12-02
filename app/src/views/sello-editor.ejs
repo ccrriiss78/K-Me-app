@@ -154,6 +154,7 @@
             <% } %>
             <a class="enlace" href="/studio/sellos">Ver «Mis sellos»</a>
           </div>
+          <% if (enPerfil && locals.perfilAnadido) { %><%- include('_perfil-aviso', { volver: `/studio/sellos/${idSello}` }) %><% } %>
         </div><!-- fin sello guardado -->
         <% } %>
       </div>
@@ -163,6 +164,7 @@
   <form id="usar-en-perfil" method="post" action="/perfil/sello">
     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
     <input type="hidden" name="sello" value="<%= idSello %>">
+    <input type="hidden" name="volver" value="/studio/sellos/<%= idSello %>">
   </form>
   <% } %>
   <% if (idSello) { %><div class="sello-editor__mas">

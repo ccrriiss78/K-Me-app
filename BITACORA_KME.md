@@ -2,7 +2,7 @@
 
 > **El hilo conductor de K-ME es personalizar un producto para que el fan tenga el protagonismo que merece dentro del mundo del K-pop.** La primera conversación exploraba un posible proyecto de máquina de vending; esa era una forma posible de materializar la idea. El propósito de dar protagonismo al fan es lo que conecta aquel origen con el proyecto actual.
 
-- **Revisión del archivo:** R0173.
+- **Revisión del archivo:** R0174.
 - **Carpeta actual del proyecto:** `C:\Users\<usuario>\Desktop\ACTIVA2026\k-me` (renombrada por la autora; véase E0006).
 - **Última actualización:** 2026-12-02 · Europe/Madrid.
 - **Responsable de las decisiones:** la autora del proyecto.
@@ -4844,6 +4844,24 @@ Las respuestas se añaden en la sesión correspondiente, con ejemplos. No rellen
 - **Siguiente paso:** la autora revisa la página y aprueba el commit.
 - **Revisión resultante:** R0173.
 
+### E0163 · 2026-12-02 · «Usar en mi perfil» sin salir de Sello Studio y el orden de «Mis sellos»
+
+- **Autoría y entorno:** autora y asistente (Claude Code, en su equipo), en `develop`.
+- **Objetivo:** dos encargos de la autora. 1) Que «Usar en mi perfil» no lleve a «Mi K-ME»: un aviso con «Ver en Mi K-ME» y, desde allí, «← Volver a Mis sellos»; y que la cabecera enseñe también el sello. 2) En cada tarjeta de «Mis sellos», «Usar en mi perfil» arriba y «Elegir para borrar» debajo de «Duplicar»; debajo de las tarjetas, «Tienes N de 20 sellos» y, a la izquierda, los dos botones de borrar.
+- **Base leída:** R0173; última entrada E0162.
+- **Hechos y trabajo realizado:**
+  - **Tests primero:** `perfil-sin-salir` (8) y `mis-sellos-orden` (4). Ninguna prueba antigua cambiada.
+  - **Sin salir:** los formularios de Sello Studio mandan `volver` (solo `/studio/sellos` o `/studio/sellos/<n>`; lo demás se ignora y se va a «Mi K-ME», como siempre). `perfilController` vuelve con `?perfil=sello` y la vista parcial nueva `_perfil-aviso.ejs` dice «Sello añadido a tu perfil. Ver en Mi K-ME». «Mi K-ME» con `?volver=` enseña «← Volver a Mis sellos» o «← Volver a tu sello», encima del título.
+  - **La cabecera:** con avatar y sello, el sello va como una insignia pequeña sobre la esquina del marco del avatar (`perfil-cabecera--insignia`, `cabeceraSello` en `perfilService`). Con un marco entero más, la cabecera pasaba a dos filas en 1280 y 1366 px (medido).
+  - **«Mis sellos»:** el orden nuevo en `sellos.ejs` y sus márgenes en `mis-sellos.css`. Retirado el comentario «versión funcional; el diseño lo hará ChatGPT», ya sin sentido.
+  - **Comprobado en el navegador** con una cuenta ficticia, borrada: el aviso, «Ver en Mi K-ME», la vuelta, la cabecera (ordenador y móvil) y el orden con dos sellos. App 822 (las 2 que fallaron una vez son de `tu-decides-un-voto`, que pasa sola 13 de 13).
+- **Decisiones confirmadas:** las de la autora en sus mensajes (aviso en vez de pregunta, la vuelta en Mi K-ME, la cabecera con los dos, el orden de «Mis sellos»).
+- **Decidido por el asistente sin preguntar:** el sello de la cabecera como insignia pequeña (para no partir la cabecera); desde el editor del sello, la vuelta dice «Volver a tu sello».
+- **Pruebas:** las de arriba.
+- **Problemas y pendientes:** con un alias largo, la cabecera ya iba en dos filas antes de este cambio (previo).
+- **Siguiente paso:** la autora lo revisa.
+- **Revisión resultante:** R0174.
+
 <!-- AÑADIR AQUÍ LAS NUEVAS SESIONES, EN ORDEN DE REGISTRO. NO BORRAR E0001. -->
 
 ## 10. Plantilla para una nueva sesión
@@ -5139,5 +5157,6 @@ PROPUESTA PROCEDENTE DEL OTRO CHAT:
 | R0171 | 2026-12-02 | E0160 | Commit `3af4604` (E0159) en `develop`. El logo de las pantallas de acceso, centrado con todo el bloque del formulario y a su tamaño natural (279 × 400; 260 px en ventanas bajas) (D150), y el formulario más pequeño (unos 470 px, campos y botones de 44 px, el código en una línea; D151). «Crear cuenta» con las comillas del logo al pasar el ratón o con el foco (D152). `acceso-diseno` prueba 5, cambiada, y prueba 8, nueva. V198. TECH_SPEC v2.02. Sin commit. |
 | R0172 | 2026-12-02 | E0161 | El saludo de «Mi K-ME» (D153): 안녕! en fucsia y ¡Hola! en negro entre las comillas del logo, bajo el título, con un contorno fino; sin «Tu espacio empieza contigo»; la primera vista reajustada (avatar y sello enteros al cargar). Test nuevo `mi-kme-saludo`; cuatro archivos de pruebas cambiados con permiso y la prueba de E0154 de los 28 px, también con permiso. App 791 de 791. V199. T095 pendiente. TECH_SPEC v2.03. Sin commit. |
 | R0173 | 2026-12-02 | E0162 | «Imprimir y llevar contigo», más sencilla (D154): tres accesos con icono (Photocards, A tu medida, Para productos) que enseñan solo su apartado, una introducción, lo largo plegado y el botón «Imprimir y llevar contigo →» en los dos editores; retirado el índice A/B/C y lo que quedó sin uso. Test nuevo `imprimir-apartados` (18), con los ejemplos de productos sin líneas grises y el fondo de «Mis sellos»; tres pruebas de `imprimir` cambiadas con permiso. App 809 de 809. Editor 246 de 246. V200. T096 pendiente. Sin commit. |
+| R0174 | 2026-12-02 | E0163 | «Usar en mi perfil» sin salir de Sello Studio (aviso, «Ver en Mi K-ME» y la vuelta), la cabecera con el sello como insignia y el orden nuevo de «Mis sellos». Tests nuevos perfil-sin-salir y mis-sellos-orden. |
 
 <!-- FIN DE LA BITÁCORA. Las revisiones posteriores deben conservar las entradas históricas. -->

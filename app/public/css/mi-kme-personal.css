@@ -100,6 +100,10 @@
 /* Desde E0154 (la autora), el contenido algo más estrecho (980 px en vez de 1120): las tarjetas ya no
    tapan los fragmentos del fondo (auriculares, chaqueta, bolso, photocard). */
 .tarjeta.mi-kme.mi-kme--personal { max-width: 980px; }
+/* «← Volver a Mis sellos» (E0163): encima del título, sobre una píldora blanca para leerse sobre la foto. */
+.contenido:has(> .mi-kme__volver) { flex-wrap: wrap; }
+.contenido > .mi-kme__volver { flex: 0 0 100%; max-width: 980px; margin: 0 auto .5rem; }
+.mi-kme__volver .enlace { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; padding: 0 .9rem; border-radius: 999px; background: #fff; font-weight: 800; }
 .mi-kme--personal :is(.perfil[data-perfil-tarjetas="0"], .perfil__tarjeta, .tesoros, .kpopis, .tu-decides) {
   background: #fff; border: 1px solid rgb(26 26 26 / .18); border-radius: 18px;
   box-shadow: 0 10px 26px rgb(39 34 38 / .22);

@@ -1,5 +1,5 @@
 // CONTROLADOR de la imagen de perfil (D044, D055). Solo se llega aquí con sesión y token CSRF.
-// Elegir o quitar vuelve a «Mi K-ME», donde se ve el resultado. Algo que no existe en la cuenta
+// Elegir o quitar vuelve a «Mi K-ME», donde se ve el resultado (salvo el sello desde Sello Studio, E0163). Algo que no existe en la cuenta
 // (también lo de otra cuenta) da 404 con un mensaje claro.
 
 import * as perfil from '../services/perfilService.js';
@@ -9,11 +9,20 @@ const ERRORES = {
   SELLO_NO_EXISTE: [404, 'Ese sello no existe.'],
 };
 
+// E0163: desde Sello Studio, el sello se pone en el perfil sin salir de allí («volver»: solo «Mis sellos» o
+// el editor de un sello; cualquier otra cosa se ignora). Se vuelve con el aviso «Sello añadido a tu perfil».
+const VOLVER_SELLO = /^\/studio\/sellos(?:\/\d+)?$/;
+function destino(req) {
+  const volver = req.body.volver;
+  if (typeof volver !== 'string' || !VOLVER_SELLO.test(volver)) return '/mi-kme';
+  return volver === '/studio/sellos' ? '/studio/sellos?perfil=sello#perfil-aviso' : `${volver}?guardado=1&perfil=sello#sello-guardado`;
+}
+
 function responder(accion) {
   return async (req, res, next) => {
     try {
       await accion(req);
-      res.redirect('/mi-kme');
+      res.redirect(destino(req));
     } catch (err) {
       const conocido = ERRORES[err.codigo];
       if (!conocido) return next(err);

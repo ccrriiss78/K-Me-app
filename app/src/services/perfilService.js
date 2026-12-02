@@ -1,7 +1,8 @@
 // SERVICIO de la imagen de perfil (D044, D055): reglas para elegirla y para dibujarla.
 // - El fan pone en su perfil uno de sus avatares, uno de sus sellos o los dos; un valor vacío lo quita.
 // - Es una referencia: se dibuja siempre la versión actual del avatar o del sello.
-// - Cabecera: la cara del avatar; si solo hay sello, el sello. «Mi K-ME»: los dos.
+// - Cabecera: la cara del avatar y, desde E0163, también el sello si hay los dos; si solo hay sello, el
+//   sello. «Mi K-ME»: los dos.
 // - Errores con «codigo» (el controlador decide el mensaje): AVATAR_NO_EXISTE y SELLO_NO_EXISTE.
 
 import * as Perfil from '../models/perfilModel.js';
@@ -44,12 +45,15 @@ export async function elegirSello({ idUsuario, valor }) {
 export async function perfilDeSesion({ idUsuario, alias }) {
   const perfil = await Perfil.leer(idUsuario);
   let cabecera = null;
+  // E0163: con los dos, la cabecera enseña también el sello, detrás del avatar (cabeceraSello).
+  const selloCabecera = perfil.sello ? { tipo: 'sello', dibujo: dibujarSello(perfil.sello.composicion, alias), ancho: ANCHO_SELLO_CABECERA } : null;
   if (perfil.avatar) {
     cabecera = { tipo: 'avatar', svg: avatarConTamano(perfil.avatar.composicion, 'rostro', ALTO_CABECERA) };
-  } else if (perfil.sello) {
-    cabecera = { tipo: 'sello', dibujo: dibujarSello(perfil.sello.composicion, alias), ancho: ANCHO_SELLO_CABECERA };
+  } else {
+    cabecera = selloCabecera;
   }
-  return { ...perfil, idAvatar: perfil.avatar?.id ?? null, idSello: perfil.sello?.id ?? null, cabecera };
+  const cabeceraSello = perfil.avatar ? selloCabecera : null;
+  return { ...perfil, idAvatar: perfil.avatar?.id ?? null, idSello: perfil.sello?.id ?? null, cabecera, cabeceraSello };
 }
 
 // Lo que enseña «Mi K-ME»: el avatar de cuerpo entero y el sello, los que haya.

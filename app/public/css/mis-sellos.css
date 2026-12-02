@@ -44,8 +44,9 @@ body:has(.sellos-studio) { background: #30252b; }
 }
 .sellos-studio .studio-intro { margin: 0; }
 .sellos-studio .studio-crear { margin: 0; border-bottom: 3px solid var(--kme-acento); }
-.sellos-studio .sellos-conteo { margin: 0 0 12px; border-radius: 6px; }
-.sellos-studio .borrar-varios { padding: 0; margin: 0 0 18px; }
+/* Debajo de las tarjetas (E0163): cuántos hay y, a la izquierda, los dos botones de borrar. */
+.sellos-studio .sellos-conteo { margin: 1.4rem 0 12px; border-radius: 6px; }
+.sellos-studio .borrar-varios { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: .6rem; padding: 0; margin: 0; }
 /* «Borrar todos»: secundario de peligro. Sobre el fondo oscuro, el anillo del foco, en blanco. */
 .sellos-studio .borrar-varios .boton--peligro { background: #fff7fa; color: #8a1538; border-color: #8a1538; box-shadow: none; }
 .sellos-studio .borrar-varios .boton--peligro:hover { background: #fde8ee; }
@@ -62,15 +63,15 @@ body:has(.sellos-studio) { background: #30252b; }
 .sellos-studio .sello-card__papel .sello { max-width: 200px; }
 .sellos-studio .sello-card__numero { border-radius: 0 0 6px 0; }
 .sellos-studio .borrar-varios__casilla {
-  display: flex; justify-content: center; align-items: center; gap: .5rem; width: 100%; box-sizing: border-box; padding: 0 .7rem; text-align: center;
+  display: flex; justify-content: center; align-items: center; gap: .5rem; width: 100%; box-sizing: border-box; padding: 0 .7rem .9rem; text-align: center;
 }
 .sellos-studio .borrar-varios__casilla input { flex: none; margin: 0; }
 .sellos-studio .sellos-lista__nombre { text-align: center; }
 .sellos-studio .sello-card__editar { position: relative; justify-content: center; }
 .sellos-studio .sello-card__editar > span[aria-hidden] { position: absolute; right: 0; }
-.sellos-studio .sellos-lista__elemento > form[action="/perfil/sello"] { display: flex; justify-content: center; padding: 0 1rem; }
+.sellos-studio .sellos-lista__elemento > form[action="/perfil/sello"] { display: flex; justify-content: center; padding: .9rem 1rem 0; }
 .sellos-studio .sellos-lista__elemento > form[action="/perfil/sello"] .boton { margin: 0; }
-.sellos-studio .sellos-lista__elemento > .perfil-marca { align-self: center; margin: .4rem 0; }
+.sellos-studio .sellos-lista__elemento > .perfil-marca { align-self: center; margin: .9rem 0 .4rem; }
 .sellos-studio .sello-card__acciones { margin-top: auto; }
 @media (max-width: 1000px) {
   .sellos-studio .sellos-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }

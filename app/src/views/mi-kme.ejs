@@ -14,6 +14,8 @@
     adornos de la propuesta D «Tu luz», que se guardan sin usar. %>
 <% const principal = perfil.avatar ? 'avatar' : perfil.sello ? 'sello' : 'ninguno'; %>
 <% const tarjetas = [perfil.avatar, perfil.sello].filter(Boolean).length; %>
+<%# E0163: si llegas desde el aviso de Sello Studio, la vuelta (solo a «Mis sellos» o a un sello). %>
+<% if (locals.volver) { %><p class="mi-kme__volver"><a class="enlace" href="<%= volver.href %>"><span aria-hidden="true">←</span> <%= volver.texto %></a></p><% } %>
 <section class="tarjeta mi-kme mi-kme--personal" aria-labelledby="titulo-mi-kme">
   <h1 id="titulo-mi-kme">Mi K-ME</h1>
   <p class="mi-kme__saludo"><span class="mi-kme__saludo-ko" lang="ko">안녕!</span> <span class="mi-kme__saludo-es">¡Hola!</span></p>
