@@ -11,10 +11,8 @@
 .kme-entrada { margin: .7rem 0 0; font-size: 1.05rem; }
 .kme-cabecera { position: relative; }
 
-/* Mi escenario: une el cartel del concierto con el papel de un setlist. */
-.contenido:has(> .escenario) {
-  background: radial-gradient(ellipse at 6% 3%, #f8deee 0, transparent 42%), #e9e0f3;
-}
+/* Mi escenario: une el cartel del concierto con el papel de un setlist. El fondo de la página es el de cada
+   pantalla (Hangul Live, D157: hangul-ambiente.css; los encuentros, el suyo). */
 .tarjeta.escenario:has(> .setlist) {
   max-width: 1080px; padding: 0; border: 0; background: transparent; box-shadow: none;
 }

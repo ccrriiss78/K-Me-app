@@ -7,7 +7,8 @@
 import * as retos from '../services/retoService.js';
 import { saldoDeSesion } from '../services/recompensaService.js';
 
-const ESTILOS = ['/css/escenario.css'];
+// Las páginas de Hangul Live (la lista de clases, la miniclase y sus preguntas) llevan además su fondo (D157).
+const ESTILOS_HANGUL = ['/css/escenario.css', '/css/hangul-ambiente.css'];
 
 const NO_ENCONTRADO = {
   RETO_NO_EXISTE: 'Ese reto no existe.',
@@ -19,7 +20,7 @@ function responderError(err, req, res, next) {
   if (mensaje) return res.status(404).render('error', { titulo: 'No encontrado', mensaje });
   if (err.codigo === 'RESPUESTA_NO_VALIDA') {
     return res.status(400).render('reto-pregunta', {
-      titulo: err.vista.reto.titulo, estilosExtra: ESTILOS, ...err.vista, resultado: null, error: 'Elige una de las respuestas.',
+      titulo: err.vista.reto.titulo, estilosExtra: ESTILOS_HANGUL, ...err.vista, resultado: null, error: 'Elige una de las respuestas.',
     });
   }
   return next(err);
@@ -33,7 +34,7 @@ export function mostrarEscenario(req, res) {
 export async function mostrarHangul(req, res, next) {
   try {
     const tarjetas = await retos.verEscenario(req.session.usuarioId);
-    res.render('hangul', { titulo: 'Hangul Live', estilosExtra: [...ESTILOS, '/css/hangul-lista.css'], tarjetas });
+    res.render('hangul', { titulo: 'Hangul Live', estilosExtra: [...ESTILOS_HANGUL, '/css/hangul-lista.css'], tarjetas });
   } catch (err) {
     next(err);
   }
@@ -42,7 +43,7 @@ export async function mostrarHangul(req, res, next) {
 export async function mostrarReto(req, res, next) {
   try {
     const datos = await retos.verReto({ idUsuario: req.session.usuarioId, idReto: req.params.reto });
-    res.render('reto', { titulo: datos.reto.titulo, estilosExtra: ESTILOS, ...datos });
+    res.render('reto', { titulo: datos.reto.titulo, estilosExtra: ESTILOS_HANGUL, ...datos });
   } catch (err) {
     responderError(err, req, res, next);
   }
@@ -51,7 +52,7 @@ export async function mostrarReto(req, res, next) {
 export async function mostrarPregunta(req, res, next) {
   try {
     const datos = await retos.verPregunta({ idUsuario: req.session.usuarioId, idReto: req.params.reto, numero: req.params.numero });
-    res.render('reto-pregunta', { titulo: datos.reto.titulo, estilosExtra: ESTILOS, ...datos, resultado: null, error: null });
+    res.render('reto-pregunta', { titulo: datos.reto.titulo, estilosExtra: ESTILOS_HANGUL, ...datos, resultado: null, error: null });
   } catch (err) {
     responderError(err, req, res, next);
   }
@@ -66,7 +67,7 @@ export async function responderPregunta(req, res, next) {
     // Si se acaba de ganar la recompensa (o los Kpopis de repasar, D087), la cabecera de esta misma
     // página ya la cuenta.
     if (datos.final?.primeraVez || datos.final?.repaso) res.locals.kpopisSesion = await saldoDeSesion(idUsuario);
-    res.render('reto-pregunta', { titulo: datos.reto.titulo, estilosExtra: ESTILOS, ...datos, error: null });
+    res.render('reto-pregunta', { titulo: datos.reto.titulo, estilosExtra: ESTILOS_HANGUL, ...datos, error: null });
   } catch (err) {
     responderError(err, req, res, next);
   }

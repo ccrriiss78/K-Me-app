@@ -1,0 +1,48 @@
+/* HANGUL LIVE CON SU FONDO (D157, E0167; la autora, 2/12/2026). Solo la cargan la lista de clases
+   (/connect/hangul), la miniclase y sus preguntas (escenarioController, ESTILOS_HANGUL); todo va acotado a
+   .contenido:has(> .tarjeta.escenario) o a su título.
+   1. El fondo editorial vino con detalles de estudio (el cuaderno, la cinta, el lápiz y la funda de photocard
+      en los bordes; el centro, libre bajo las tarjetas), arriba y con su proporción, desvanecido al final
+      hacia un vino que termina en el carbón del pie. Una sola foto según el ancho: la entera desde 761 px y,
+      hasta 760 px, su mitad derecha (la cinta, el lápiz y la funda). Decorativa: sin clics. 7 días de caché.
+   2. El título, sus vueltas y el lema, en blanco; también el anillo del foco (su variable --kme-tinta).
+      «← Clase anterior» sigue siendo un botón blanco con la letra oscura. Las tarjetas no cambian. */
+.contenido:has(> .tarjeta.escenario) {
+  position: relative; isolation: isolate; overflow: clip;
+  background: linear-gradient(180deg, #4a2633 0%, #3a2430 50%, #272226 100%);
+}
+.contenido:has(> .tarjeta.escenario)::before {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; aspect-ratio: 3 / 2; pointer-events: none;
+  background-position: center top; background-size: 100% auto; background-repeat: no-repeat;
+  mask-image: linear-gradient(180deg, #000 0 85%, transparent 100%);
+}
+@media (min-width: 761px) {
+  .contenido:has(> .tarjeta.escenario)::before { background-image: url('/img/hangul/hangul-fondo-desktop.webp'); }
+}
+/* En el móvil, el recorte vertical a 780 px de alto, pegado a la derecha (donde están los objetos). */
+@media (max-width: 760px) {
+  .contenido:has(> .tarjeta.escenario)::before {
+    aspect-ratio: auto; height: 780px;
+    background-image: url('/img/hangul/hangul-fondo-mobile.webp'); background-size: auto 780px; background-position: right top;
+  }
+}
+.contenido:has(> .tarjeta.escenario) + .pie { background: #272226; color: #fff4f8; }
+
+.contenido > .titulo-pantalla:has(+ .tarjeta.escenario) { --kme-tinta: #fff; color: #fff; }
+.contenido > .titulo-pantalla:has(+ .tarjeta.escenario) :is(.enlace, p) { color: #fff; }
+.contenido > .titulo-pantalla:has(+ .tarjeta.escenario) .boton--secundario { color: var(--color-texto); }
+/* En el móvil, el lema cae sobre la nota con cinta y el brillo de arriba (4,22 sin velo, medido): un velo
+   granate suave detrás del bloque del título, que se desvanece por los bordes. El bloque es su propia capa
+   (z-index: 0): el velo va encima de la foto y debajo del texto, sin llegar a las tarjetas. */
+@media (max-width: 760px) {
+  .contenido > .titulo-pantalla:has(+ .tarjeta.escenario) { position: relative; z-index: 0; }
+  .contenido > .titulo-pantalla:has(+ .tarjeta.escenario)::before {
+    content: ""; position: absolute; z-index: -1; inset: -.75rem -1rem; pointer-events: none;
+    background: rgb(39 21 29 / .35);
+    mask-image: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 1rem), transparent),
+      linear-gradient(180deg, transparent, #000 .75rem, #000 calc(100% - .75rem), transparent);
+    mask-composite: intersect;
+  }
+}
+/* En la lista, la tarjeta es transparente (ambiente-kme.css): «Tus clases» va directamente sobre el fondo. */
+.contenido:has(> .tarjeta.escenario) .hangul-lista > .escenario__subtitulo { color: #fff; }

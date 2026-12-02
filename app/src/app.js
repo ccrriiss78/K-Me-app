@@ -44,6 +44,8 @@ export function crearApp() {
   app.use('/img/mis-avatares/ambiente-photocard', express.static(path.join(raiz, 'public', 'img', 'mis-avatares', 'ambiente-photocard'), { index: false, maxAge: '7d' }));
   // El fondo de Connect (E0157, D146), con la misma regla.
   app.use('/img/connect/ambiente', express.static(path.join(raiz, 'public', 'img', 'connect', 'ambiente'), { index: false, maxAge: '7d' }));
+  // El fondo de Hangul Live (E0167, D157), con la misma regla.
+  app.use('/img/hangul', express.static(path.join(raiz, 'public', 'img', 'hangul'), { index: false, maxAge: '7d' }));
   // El fondo de «Mis sellos» (E0158, D148), con la misma regla.
   app.use('/img/mis-sellos/ambiente', express.static(path.join(raiz, 'public', 'img', 'mis-sellos', 'ambiente'), { index: false, maxAge: '7d' }));
   app.use(express.static(path.join(raiz, 'public'), { index: false }));
