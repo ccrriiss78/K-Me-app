@@ -5,7 +5,13 @@
    controles aprobada (D047, D053): botón principal negro con texto blanco, fucsia con texto negro,
    bordes de campo #6e737b. */
 
-.contenido:has(> .avatar-studio-pagina) { padding-inline: 0; }
+/* La zona del título y los márgenes de esta pantalla siguen el fondo de «Mi ambiente» (E0156): la variable
+   la pone el editor en <html> y empieza en «Rosa humo» (la copia generada del editor la declara en :root,
+   así que no hay destello). La cabecera y el pie no cambian. */
+.contenido:has(> .avatar-studio-pagina) {
+  padding-inline: 0;
+  background: var(--ui-background, #d2b8bf);
+}
 .avatar-studio-pagina { width: 100%; max-width: 1300px; }
 /* El título, encima del editor (E0128, D128), alineado con su contenido: el mismo ancho y el mismo relleno
    que el editor (que, en pantallas estrechas, va de borde a borde). */

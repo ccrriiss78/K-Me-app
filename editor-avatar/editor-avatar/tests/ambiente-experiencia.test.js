@@ -46,6 +46,9 @@ test('La paleta visible amplía fondos, paneles y acentos con colores diferencia
   const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
   // Desde E0115 (con permiso de la autora), el acento es la paleta única de K-ME (la de Sello Studio,
   // que ya tenía tonos cercanos aprobados): la separación mínima se exige en fondos y paneles.
+  // Desde E0156 (con permiso de la autora): «Rosa humo» (#d2b8bf), el fondo inicial que eligió, se distingue
+  // de «Gris nube» y «Rosa chicle» a simple vista, pero menos que el resto: con ella, el mínimo es 35.
+  const elegidoPorLaAutora='#d2b8bf';
   for(const [campo,colores] of Object.entries(a.opciones)){
     if(campo==='acento')continue;
     for(let i=0;i<colores.length;i++){
@@ -53,7 +56,8 @@ test('La paleta visible amplía fondos, paneles y acentos con colores diferencia
       for(let j=i+1;j<colores.length;j++){
         const x=rgb(colores[i].color),y=rgb(colores[j].color);
         const distancia=Math.hypot(...x.map((v,k)=>v-y[k]));
-        assert.ok(distancia>=45,`${colores[i].nombre} y ${colores[j].nombre} resultan demasiado similares`);
+        const minimo=[colores[i].color,colores[j].color].includes(elegidoPorLaAutora)?35:45;
+        assert.ok(distancia>=minimo,`${colores[i].nombre} y ${colores[j].nombre} resultan demasiado similares`);
       }
     }
   }

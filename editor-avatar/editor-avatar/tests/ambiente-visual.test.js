@@ -8,12 +8,14 @@ async function ambiente(){
   const control=modulo?new modulo.AmbienteVisual(doc):{valores:{},elegir(){},restaurar(){}};
   return {control,reglas};
 }
+// Desde E0156 (la autora, con permiso para cambiar esta prueba): el ambiente inicial es «Rosa humo» (#d2b8bf)
+// con paneles blancos (#ffffff); antes, papel cálido (#f7f3ef) y marfil.
 test('La interfaz empieza con el ambiente K-ME y admite cambiar fondo, acento y paneles sin guardar datos',async()=>{
   const {control,reglas}=await ambiente();
-  assert.equal(control.valores.acento,'#e83475');assert.equal(reglas.get('--ui-background'),'#f7f3ef');
+  assert.equal(control.valores.acento,'#e83475');assert.equal(reglas.get('--ui-background'),'#d2b8bf');assert.equal(reglas.get('--ui-panel'),'#ffffff');
   control.elegir('acento','#8e4cd3');control.elegir('fondo','#f5edf3');control.elegir('paneles','#fff4f7');
   assert.equal(reglas.get('--ui-accent'),'#8e4cd3');assert.equal(reglas.get('--ui-background'),'#f5edf3');assert.equal(reglas.get('--ui-panel'),'#fff4f7');
-  control.restaurar();assert.equal(reglas.get('--ui-accent'),'#e83475');assert.equal(reglas.get('--ui-background'),'#f7f3ef');
+  control.restaurar();assert.equal(reglas.get('--ui-accent'),'#e83475');assert.equal(reglas.get('--ui-background'),'#d2b8bf');assert.equal(reglas.get('--ui-panel'),'#ffffff');
 });
 test('Las preferencias visuales rechazan valores no disponibles y usan texto legible sobre el acento',async()=>{
   const {control,reglas}=await ambiente();

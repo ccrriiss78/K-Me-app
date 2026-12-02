@@ -1,20 +1,25 @@
 // Vista previa de apariencia. La persistencia por cuenta corresponde al backend.
+// Desde E0156 (la autora), el ambiente inicial es «Rosa humo» (#d2b8bf) con paneles blancos y el fucsia de la
+// marca: une el editor con los ambientes rosados de las pantallas aprobadas. Es el valor inicial (y el de
+// «Restaurar estilo K-ME»), no una capa fija. La hoja (css/kme-muestras.css) empieza con los mismos valores.
 export class AmbienteVisual {
   constructor(doc){
     this.doc=doc;
-    this.original={fondo:'#f7f3ef',acento:'#e83475',paneles:'#fffdf9'};
+    this.original={fondo:'#d2b8bf',acento:'#e83475',paneles:'#ffffff'};
     this.valores={...this.original};
     this.opciones={
-      fondo:[{color:'#f7f3ef',nombre:'Papel cálido'},{color:'#f7a9cf',nombre:'Rosa chicle'},{color:'#c8b0f0',nombre:'Lila'},{color:'#afd6f4',nombre:'Cielo'},{color:'#afe0bf',nombre:'Menta'},{color:'#ffc799',nombre:'Melocotón'},{color:'#eef1a2',nombre:'Limón suave'},{color:'#d5d5d5',nombre:'Gris nube'}],
+      fondo:[{color:'#d2b8bf',nombre:'Rosa humo'},{color:'#f7f3ef',nombre:'Papel cálido'},{color:'#f7a9cf',nombre:'Rosa chicle'},{color:'#c8b0f0',nombre:'Lila'},{color:'#afd6f4',nombre:'Cielo'},{color:'#afe0bf',nombre:'Menta'},{color:'#ffc799',nombre:'Melocotón'},{color:'#eef1a2',nombre:'Limón suave'},{color:'#d5d5d5',nombre:'Gris nube'}],
       // El acento, con la PALETA ÚNICA de K-ME (E0115): la de Sello Studio (app/src/catalogos/sello.js), en
       // su mismo orden; el texto sobre el acento se calcula en aplicar() para que se lea con cualquiera.
       acento:[{color:'#000000',nombre:'Negro K-ME'},{color:'#ffffff',nombre:'Blanco K-ME'},{color:'#e83475',nombre:'Fucsia K-ME'},{color:'#e2231a',nombre:'Rojo'},{color:'#b5122e',nombre:'Carmín'},{color:'#ff6f61',nombre:'Rojo coral'},{color:'#e65725',nombre:'Naranja'},{color:'#f6ad19',nombre:'Amarillo pop'},{color:'#ffd000',nombre:'Amarillo'},{color:'#d0eb39',nombre:'Lima'},{color:'#18844a',nombre:'Verde'},{color:'#007c91',nombre:'Turquesa'},{color:'#2457d6',nombre:'Azul eléctrico'},{color:'#8e4cd3',nombre:'Orquídea'},{color:'#fffaf7',nombre:'Blanco cálido'},{color:'#282126',nombre:'Tinta'},{color:'#6e737b',nombre:'Gris'},{color:'#ede0cb',nombre:'Crema'},{color:'#c7ab8d',nombre:'Beige'},{color:'#8b6248',nombre:'Tierra'},{color:'#503a32',nombre:'Chocolate'},{color:'#293b58',nombre:'Azul marino'},{color:'#557a9d',nombre:'Denim'},{color:'#6b9cd1',nombre:'Azul cielo'},{color:'#b8d9ec',nombre:'Azul pastel'},{color:'#f5bfd3',nombre:'Rosa pastel'},{color:'#cc7797',nombre:'Rosa empolvado'},{color:'#c5b1e3',nombre:'Lavanda'},{color:'#9673b7',nombre:'Lila'},{color:'#6a4ba1',nombre:'Violeta'},{color:'#b8d8c7',nombre:'Menta'},{color:'#56866d',nombre:'Verde bosque'},{color:'#818449',nombre:'Oliva'},{color:'#f5d975',nombre:'Amarillo suave'},{color:'#e8a15b',nombre:'Mandarina'},{color:'#c94d58',nombre:'Rojo cereza'},{color:'#793549',nombre:'Burdeos'}],
-      paneles:[{color:'#fffdf9',nombre:'Marfil'},{color:'#f7a9cf',nombre:'Rosa'},{color:'#c8b0f0',nombre:'Lavanda'},{color:'#afd6f4',nombre:'Azul'},{color:'#afe0bf',nombre:'Menta'},{color:'#f9e3a7',nombre:'Vainilla'},{color:'#d5d5d5',nombre:'Perla'}]
+      // «Blanco» sustituye a «Marfil» (#fffdf9, casi igual) en las muestras; Marfil se sigue aceptando (abajo).
+      paneles:[{color:'#ffffff',nombre:'Blanco'},{color:'#f7a9cf',nombre:'Rosa'},{color:'#c8b0f0',nombre:'Lavanda'},{color:'#afd6f4',nombre:'Azul'},{color:'#afe0bf',nombre:'Menta'},{color:'#f9e3a7',nombre:'Vainilla'},{color:'#d5d5d5',nombre:'Perla'}]
     };this.aplicar();
   }
   elegir(campo,color){
-    // Compatibilidad con la primera muestra: se aceptan sin repetirlos en la paleta visible.
-    const anteriores={fondo:['#f5edf3','#eef1f7','#edf4f0'],paneles:['#ffffff','#fff4f7','#f4f1fa'],acento:['#296f98','#2e806d','#c15b2b','#3d526b','#ba2741','#30364b']};
+    // Compatibilidad con la primera muestra: se aceptan sin repetirlos en la paleta visible (desde E0156, también
+    // Marfil, el panel inicial de antes; el blanco ya es muestra).
+    const anteriores={fondo:['#f5edf3','#eef1f7','#edf4f0'],paneles:['#fffdf9','#fff4f7','#f4f1fa'],acento:['#296f98','#2e806d','#c15b2b','#3d526b','#ba2741','#30364b']};
     if(!this.opciones[campo]?.some(o=>o.color===color)&&!anteriores[campo]?.includes(color))throw new Error('Apariencia no disponible');
     this.valores[campo]=color;this.aplicar();
   }

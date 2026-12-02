@@ -1,5 +1,7 @@
 :root{
-  --ui-background:#f7f3ef;--ui-panel:#fffdf9;--ui-accent:#e83475;--ui-accent-ink:#000000;--ui-accent-soft:#fcebf1;--ui-accent-text:#9e2350;
+  /* Ambiente inicial «Rosa humo» (E0156): los mismos valores que pone kme-ambiente-visual.js al empezar, para
+     que no se vea el fondo antiguo mientras carga (lo comprueba tests/ambiente-rosa-humo.test.js). */
+  --ui-background:#d2b8bf;--ui-panel:#ffffff;--ui-accent:#e83475;--ui-accent-ink:#000000;--ui-accent-soft:#fdebf1;--ui-accent-text:#8b1f46;
   --ui-ink:#000000;--ui-muted:#000000;--ui-line:#d8cfd1;--brand-pink:#e83475;
   /* Tipografía común de K-ME (D100, E0114): la misma familia y la misma escala que la app
      (app/public/css/estilos.css; un test de la app comprueba que coinciden). La letra manuscrita, solo

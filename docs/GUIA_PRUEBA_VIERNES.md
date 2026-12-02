@@ -316,6 +316,20 @@ Con tu cuenta, en el ordenador (también en un portátil) y en el móvil, con la
 - [ ] **Sin avatares:** la misma funda, con «Crear un avatar».
 - [ ] **En el móvil:** una columna; «Gestionar» y «Crear» en una fila; nada se sale de lado.
 
+## 8p. El editor de avatares en «Rosa humo» (T088, desde E0156)
+
+Con tu cuenta, en el portátil y en el móvil. Abre un avatar guardado y uno nuevo («Crear un avatar»).
+
+- [ ] **Al entrar:** el fondo es Rosa humo (rosa grisáceo) desde el primer momento, sin ver antes el color papel de siempre; las tarjetas y paneles, blancos; el fucsia de siempre. La cabecera y el pie, como en las demás pantallas.
+- [ ] **El título y los márgenes** («← Mis avatares», «K-ME / AVATAR STUDIO», «Hazlo muy tú.» y los lados) van del mismo Rosa humo que el editor, sin franjas de otro color.
+- [ ] **El avatar** se ve sobre su tarjeta clara, igual que antes.
+- [ ] **«Mi ambiente»:** al abrirlo, «Rosa humo» y «Blanco» marcados, con su nombre (no «Color anterior»). Elige otro fondo (por ejemplo Cielo): cambian también el título y los márgenes. Prueba también Papel cálido (el de antes) y otros paneles y acentos.
+- [ ] **«Restaurar estilo K-ME»** vuelve a Rosa humo, Blanco y Fucsia. «Listo», la cruz, Escape y el clic fuera lo cierran; con el teclado, el foco vuelve a «Mi ambiente».
+- [ ] **Temporal, como antes:** sal y vuelve a entrar → otra vez Rosa humo.
+- [ ] **Todo se lee bien** (los textos oscuros sobre el rosa) y nada se sale de lado; en el móvil, «Mi ambiente» cabe en la pantalla.
+- [ ] **Las descargas no cambian:** «Imprimir avatar», las photocards en PDF y el PNG salen con su papel de siempre, no rosa.
+- [ ] **Decide:** ¿te gusta cómo queda? Si prefieres alrededor del dibujo un blanco puro en vez del rosa muy claro de la tarjeta, dímelo.
+
 ## 9. Teclado y contraste (T030)
 
 - [ ] Recorre con Tab «Entrar», el editor y Connect: siempre se ve dónde estás (el foco).
