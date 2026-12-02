@@ -426,7 +426,9 @@ p.encuentro__ayuda { margin: .6rem 0 0; }
   display: grid; align-content: start; gap: .1rem; box-sizing: border-box; width: 11rem; height: 100%; min-height: 64px; padding: .55rem .75rem;
   border: 1.5px solid var(--kme-tinta); border-radius: 10px; background: #fff; color: var(--kme-tinta); text-decoration: none;
 }
-.actuacion__grupo { font-weight: 900; overflow-wrap: anywhere; }
+/* Todos los grupos en mayúsculas (E0155, la autora): «aespa» y «Stray Kids» iban distintos. Solo por
+   estilo: el nombre del catálogo no cambia y es el que leen los lectores de pantalla. */
+.actuacion__grupo { font-weight: 900; overflow-wrap: anywhere; text-transform: uppercase; }
 .actuacion__titulo { font-size: var(--kme-t-ayuda); overflow-wrap: anywhere; }
 .actuacion:hover { background: var(--color-rosa-suave); }
 .actuacion:focus-visible { outline: 3px solid var(--kme-tinta); outline-offset: 2px; }

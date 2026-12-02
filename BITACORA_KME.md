@@ -2,7 +2,7 @@
 
 > **El hilo conductor de K-ME es personalizar un producto para que el fan tenga el protagonismo que merece dentro del mundo del K-pop.** La primera conversación exploraba un posible proyecto de máquina de vending; esa era una forma posible de materializar la idea. El propósito de dar protagonismo al fan es lo que conecta aquel origen con el proyecto actual.
 
-- **Revisión del archivo:** R0165.
+- **Revisión del archivo:** R0166.
 - **Carpeta actual del proyecto:** `C:\Users\<usuario>\Desktop\ACTIVA2026\k-me` (renombrada por la autora; véase E0006).
 - **Última actualización:** 2026-12-01 · Europe/Madrid.
 - **Responsable de las decisiones:** la autora del proyecto.
@@ -587,6 +587,7 @@ Actualización del editor: E0042 amplía el trabajo de E0015–E0031 con recurso
 | V190 | 2026-12-02 | Ejecutado por el asistente (E0152), en `develop`: tests antes que el código y Chrome sin ventana con cuatro cuentas ficticias (0, 1, 3 con una en el perfil y 20 avatares; borradas al terminar, con todo lo suyo). Sin cookies, tokens ni contraseñas en lo registrado. | **Recursos:** los 8 WebP y los 4 PNG originales coinciden con las huellas de la entrega (RECURSOS-WEB.json). **Tests:** nuevo `mis-avatares-funda` (7: recursos, originales, una variante por ancho, la funda, el avatar, el panel y la caché), en rojo por lo que comprueban; la prueba 1 de `mis-avatares`, cambiada con permiso (la foto de antes se guarda sin usar). **Chrome: 578 de 578** en los 4 estados a 1920, 1440, 1366 × 768, 1280, 1024, 768, 761, 760, 390 (letra normal y al 200 %) y 320 px:<br>- solo se descargan los 4 WebP de su ancho (y nunca la foto de antes); nada se sale de lado ni de las cápsulas de la barra; Avatar Studio, la pestaña actual; el lema del pie, una vez;<br>- borde y anilla de su ancho, sin clics y dentro de la pantalla; en el móvil, la anilla no pisa el título; título y lema en blanco;<br>- la tarjeta del avatar con su altura natural; con altura de sobra, el avatar a 480 px; en el portátil (1366 × 768), «Abrir avatar» y buena parte del avatar a la vista sin bajar;<br>- el panel: un solo título visible («Tu avatar»), «Abrir avatar» primero con el lápiz y los iconos de perfil e imprimir; dos columnas en el ordenador y una en el móvil;<br>- sin saltos al cargar (CLS ≤ 0,05);<br>- funciones: cambiar con la flecha sin recargar (con su «Abrir avatar»), «Usar en mi perfil» (vuelve a Mi K-ME, como siempre, y queda «En tu perfil»), renombrar con «Sin guardar», «Gestionar colección» como ventana (Escape la cierra y el foco vuelve), «Imprimir» con el avatar que se ve, foco visible con Tab y, sin JavaScript, «Ver» y la gestión en la página.<br>**Arreglado por lo que vio la validación:** el contador «1 de 3» se salía de su cápsula (un mínimo en % del desplegable); un salto al cargar a 1280 px («Ver» solo sin JavaScript, ahora en `<noscript>`); «Ver avatar» se partía; en el móvil, «Gestionar» y «Crear» iban en dos filas; la anilla rozaba la «A» del antetítulo (como en la maqueta); «Crear un avatar» salía subrayado sin avatares. Con un alias largo la cabecera de la app ocupa dos filas y baja la página (de antes, no de esta pantalla).<br>**App 728 de 728 y editor 242 de 242**, sin omitidos. Capturas en `privado/e0152-capturas/`. Sin revisión de la autora. |
 | V191 | 2026-12-02 | Ejecutado por el asistente (E0153), en `develop`: la prueba antes que el código y Chrome sin ventana con tres cuentas ficticias (borradas): 25 Kpopis y un tesoro, 40 y dos tesoros, y ninguno. | **Prueba:** la de reparto del alto de `mi-kme-personal`, cambiada con permiso (el aire, encima del saldo y debajo del botón; nunca debajo de lo último), en rojo por lo que comprueba. **Chrome** (1440, 1024, 880 y 390 px, y 390 con la letra al 200 %): el hueco del título a la moneda y el del botón a la línea de «Movimientos» son iguales en todos los casos: 84 y 84 px con dos tesoros (63 y 63 a 880 px), 22 y 22 donde no sobra sitio, 45 y 45 con la letra al 200 %; los movimientos, al final de la tarjeta; nada se sale de lado. Capturas revisadas a 1440 y 390 px. **App 728 de 728**, sin omitidos. Sin revisión de la autora. |
 | V192 | 2026-12-02 | Ejecutado por el asistente (E0154), en `develop`: la prueba antes que el código y Chrome sin ventana con una cuenta ficticia con avatar y sello en el perfil, Kpopis y dos tesoros (borrada), midiendo la primera vista sin bajar. | **Su captura:** 1887 × 912 píxeles con Windows al 125 %, unos 1510 × 730 útiles en la web. **Antes:** el avatar acababa en unos 780 px (cortado). **Prueba nueva** en `mi-kme-personal` (el título a 24 px, 980 px de ancho, menos aire en las tarjetas, el avatar según la altura en ventanas bajas y el hueco de la lupa sin tocar), en rojo por lo que comprueba. **Primer intento** (sin ajustar el avatar): enteros a 1366 × 768, 1440 × 900 y 1920 × 1080, pero aún cortados a 1510 × 730 (el avatar, de 320 × 410, acababa en 751) y a 1280 × 720. **Después:** a 1510 × 730 el avatar (296 × 379) acaba en 720 y el sello en 707; a 1280 × 720, 710 y 702; a 1024 × 768, 753 y 751; a 1366 × 768, 1440 × 900 y 1920 × 1080, el avatar como siempre (320 × 410) y entero. En todos: centrados en su tarjeta (0 px de desvío), el título a 24 px de la navegación y a 28 de las tarjetas, el contenido de 980 px (a 1510, 258 px de fondo a cada lado), sin desbordar y sin saltos al cargar (CLS 0). Capturas revisadas a 1510 × 730 y 1920 × 1080. **App 729 de 729**, sin omitidos. Sin revisión de la autora. |
+| V193 | 2026-12-02 | Ejecutado por el asistente (E0155), en `develop`: el test antes que el código y Chrome sin ventana con una cuenta ficticia (borrada). | **Test nuevo** `encuentro-grupos-mayusculas` (2), en rojo por lo que comprueba. **Chrome** («Luces que nos unen», a 1440 px, con «Ver los 12 grupos» desplegado): los 12 se ven en mayúsculas (también STRAY KIDS y AESPA), y la página sigue escribiendo el nombre del catálogo («Stray Kids», «aespa»). Captura revisada. **App 731 de 731**, sin omitidos. Sin revisión de la autora. |
 
 Las pruebas V005–V008 son resultados declarados por Claude y distinguidos de la comprobación documental V009. Los escenarios siguientes siguen pendientes para el producto completo:
 
@@ -4518,6 +4519,19 @@ Las respuestas se añaden en la sesión correspondiente, con ejemplos. No rellen
 - **Siguiente paso:** la autora aprueba el commit.
 - **Revisión resultante:** R0165.
 
+### E0155 · 2026-12-02 · «Luces que nos unen»: los 12 grupos, en mayúsculas
+
+- **Autoría y entorno:** autora y asistente (Claude Code, app de escritorio), en `develop`.
+- **Hechos:**
+  - **Commit de E0153 y E0154,** aprobado por la autora: `4cf494a` (6 archivos), en `develop`, sin push.
+  - **Su petición** (con una captura de la lista): «en Luces que nos unen veo que al desplegar los 12 grupos algunos están escritos en mayúscula y otros en minúscula; ponlos todos en mayúscula». Del catálogo, «aespa» y «Stray Kids» iban distintos.
+  - **Cambio:** `text-transform: uppercase` en `.actuacion__grupo` (`escenario.css`, bloque de la sala), que es la lista desplegada y también las sugerencias del buscador. Test nuevo `encuentro-grupos-mayusculas` (en rojo primero). Comprobado en Chrome (V193).
+  - **Documentación:** TECH_SPEC v1.97, CLAUDE.md y la guía (8i).
+- **Decidido por el asistente sin preguntar:** hacerlo solo por estilo, sin cambiar los nombres del catálogo: los usan el buscador (sus grupos iniciales) y cuatro tests existentes, y los lectores de pantalla leen el nombre real.
+- **Pruebas:** V193.
+- **Pendientes:** el commit de esta sesión, con su aprobación; las revisiones en su navegador; pasar `develop` a `master` y subirlo, cuando lo decida.
+- **Revisión resultante:** R0166.
+
 <!-- AÑADIR AQUÍ LAS NUEVAS SESIONES, EN ORDEN DE REGISTRO. NO BORRAR E0001. -->
 
 ## 10. Plantilla para una nueva sesión
@@ -4804,5 +4818,7 @@ PROPUESTA PROCEDENTE DEL OTRO CHAT:
 | R0164 | 2026-12-02 | E0153 | Commit `67c98d1` (E0152) en `develop`. «Mis Kpopis»: el bloque del saldo, la frase y el botón, centrado entre el título y la línea de «Movimientos» (V191; una prueba cambiada con permiso). TECH_SPEC v1.95. Sin commit. |
 
 | R0165 | 2026-12-02 | E0154 | Mi K-ME en su portátil: el título a 24 px, el contenido de 980 px, menos aire en las tarjetas del perfil y, en ventanas bajas, el avatar ajustado a la altura: el avatar y el sello, enteros y centrados al cargar (V192). TECH_SPEC v1.96. Sin commit. |
+
+| R0166 | 2026-12-02 | E0155 | Commit `4cf494a` (E0153-E0154) en `develop`. «Luces que nos unen»: los 12 grupos, en mayúsculas por estilo (V193). TECH_SPEC v1.97. Sin commit. |
 
 <!-- FIN DE LA BITÁCORA. Las revisiones posteriores deben conservar las entradas históricas. -->

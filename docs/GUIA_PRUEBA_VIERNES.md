@@ -219,6 +219,7 @@ Abre la app con **http://localhost:3000** (no con 127.0.0.1: así, YouTube no de
 
 - [ ] **Elegir:** arriba, «Buscar grupo» y las 12 actuaciones. Escribe «txt» y luego «tomorrow»: queda solo TOMORROW X TOGETHER (TXT). Borra y pulsa otra (por ejemplo, TWICE): cambia el vídeo sin recargar la página y **no empieza a sonar** hasta que pulsas reproducir. B sigue con el suyo.
 - [ ] **Debajo del vídeo:** solo el título, «Ver en YouTube» y «Condiciones de YouTube».
+- [ ] **Los 12 grupos, en mayúsculas (desde E0155):** al desplegarlos (y en las sugerencias al escribir), todos igual, también STRAY KIDS y AESPA.
 - [ ] **Escribir (A):** en «¿Qué te hace sentir esta actuación?», «Tu mensaje será sobre: TWICE · TT». Elige dos o tres iconos y, **antes de publicar**, pulsa otra actuación: el mensaje sigue siendo sobre TWICE y aparece «Que sea sobre…» para cambiarlo. Publica: «Tu mensaje sobre TWICE · TT ya está en la conversación.» y el vídeo no se ha cortado.
 - [ ] **La conversación:** en «Todo el encuentro», el mensaje con tu imagen de perfil, tu alias, «Sobre TWICE · TT», los iconos y «Ver esta actuación». En «Esta actuación», solo los de la que estás viendo.
 - [ ] **B:** con un icono elegido en su compositor (sin publicar), espera unos segundos: le llega el mensaje de A sin recargar, y su icono y su vídeo siguen ahí. Reacciona con un corazón: A lo ve en unos segundos. «Ver esta actuación» le pone a B el vídeo de TWICE, parado.
