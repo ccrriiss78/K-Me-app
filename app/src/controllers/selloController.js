@@ -102,11 +102,14 @@ async function responderErrorEditor(err, req, res, next, extra = {}) {
   }
 }
 
+// Los estilos de «Mis sellos» (D148, E0158): el fondo, las tarjetas y el botón de imprimir.
+const ESTILOS_LISTA = ['/css/mis-sellos.css'];
+
 // La página «Mis sellos», con un aviso o un error si los hay.
 async function pintarLista(req, res, estado = 200, { error = null } = {}) {
   const lista = await sellos.verSellos({ idUsuario: req.session.usuarioId, alias: req.session.alias });
   res.status(estado).render('sellos', {
-    titulo: 'Mis sellos', sellos: lista, maximo: MAX_SELLOS, eliminado: req.query.eliminado === '1',
+    titulo: 'Mis sellos', estilosExtra: ESTILOS_LISTA, sellos: lista, maximo: MAX_SELLOS, eliminado: req.query.eliminado === '1',
     borrados: leerBorrados(req.query.borrados, MAX_SELLOS), error,
   });
 }
@@ -219,7 +222,7 @@ export async function duplicarSello(req, res, next) {
     if (err.codigo === 'LIMITE') {
       try {
         const lista = await sellos.verSellos({ idUsuario: req.session.usuarioId, alias: req.session.alias });
-        return res.status(409).render('sellos', { titulo: 'Mis sellos', sellos: lista, maximo: MAX_SELLOS, eliminado: false, error: ERRORES.LIMITE[1] });
+        return res.status(409).render('sellos', { titulo: 'Mis sellos', estilosExtra: ESTILOS_LISTA, sellos: lista, maximo: MAX_SELLOS, eliminado: false, error: ERRORES.LIMITE[1] });
       } catch (e) {
         return next(e);
       }

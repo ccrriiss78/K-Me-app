@@ -73,13 +73,14 @@
 .tarjeta.escenario:not(:has(> .setlist)) { border-radius: 18px; border-color: #d2c6d9; box-shadow: var(--kme-sombra-papel); }
 
 /* Galeries: el avatar como photocard sobre tela; el sello como papel de creación. */
-.contenido:has(> :is(.avatares-studio, .sellos-studio, .coleccion-k)) {
+/* Desde D148 (E0158), «Mis sellos» tiene su propio ambiente entero en mis-sellos.css: aquí ya no se nombra. */
+.contenido:has(> :is(.avatares-studio, .coleccion-k)) {
   background: radial-gradient(ellipse at 95% 1%, #f4dbea, transparent 47%), #eee7f5;
 }
-.tarjeta.avatares-studio, .tarjeta.sellos-studio, .tarjeta.coleccion-k {
+.tarjeta.avatares-studio, .tarjeta.coleccion-k {
   width: 100%; max-width: 1120px; border: 0; padding: 0; background: transparent; box-shadow: none;
 }
-.avatares__cabecera, .sellos-studio .studio-cabecera, .coleccion-k__cabecera {
+.avatares__cabecera, .coleccion-k__cabecera {
   padding: 1.8rem 2rem; border: 1px solid #d9cddd; border-radius: 17px 17px 5px 5px;
   box-shadow: var(--kme-sombra-papel); margin: 0 0 1.4rem;
 }
@@ -96,15 +97,7 @@
 .avatares-studio .avatares-lista__dibujo svg { width: auto; max-width: 100%; height: 280px; }
 .avatares-studio .avatares-lista__nombre { color: var(--kme-tinta); font-size: var(--kme-t-tarjeta); font-weight: 800; }
 .avatares-studio .avatares-lista__elemento .boton { width: 100%; }
-.avatares-studio .borrar-varios, .sellos-studio .borrar-varios { padding: .6rem 0; }
-.sellos-studio .studio-cabecera {
-  background: linear-gradient(rgb(255 252 245 / .94), rgb(255 252 245 / .94)), var(--kme-fibra) center / 400px;
-}
-.sellos-studio .sellos-lista { grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); }
-.sellos-studio .sellos-lista__elemento { border: 1px solid #d3c6db; border-radius: 13px; box-shadow: var(--kme-sombra-papel); overflow: visible; }
-.sellos-studio .sello-card__papel { border-radius: 12px 12px 0 0; background: #fffaf4; }
-.sellos-studio .sello-card__papel .sello { max-width: 200px; }
-.sellos-studio .sello-card__numero { border-radius: 0 0 6px 0; }
+.avatares-studio .borrar-varios { padding: .6rem 0; }
 
 /* Colección K: una hoja de colección con canto irisado, producto grande y precio legible. */
 .coleccion-k__cabecera {
@@ -135,9 +128,9 @@
   .escenario .setlist__tema { grid-template-columns: minmax(0, 1fr); }
   .escenario .setlist__tema .reto-tarjeta__cartel { padding: 1.1rem; border-right: 0; border-bottom: 1px dashed #b9a7c5; border-radius: 7px 7px 0 0; }
   .escenario .reto-tarjeta__cuerpo { padding: 1.1rem; }
-  .avatares__cabecera, .sellos-studio .studio-cabecera, .coleccion-k__cabecera { padding: 1.3rem; }
+  .avatares__cabecera, .coleccion-k__cabecera { padding: 1.3rem; }
   .coleccion-k__cabecera { padding-right: 2.2rem; }
-  .avatares-studio .avatares-lista, .sellos-studio .sellos-lista, .coleccion-k .coleccion-k__lista { grid-template-columns: minmax(0, 1fr); }
+  .avatares-studio .avatares-lista, .coleccion-k .coleccion-k__lista { grid-template-columns: minmax(0, 1fr); }
 }
 /* Con la letra al 200 % en el móvil (29/11): más sitio para el título; el relleno derecho deja libre el
    canto irisado (12 px). */
@@ -145,6 +138,6 @@
   .escenario__cabecera { padding: 1.2rem calc(.5rem + 12px) 1.2rem .7rem; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :is(.avatares-studio .avatares-lista__elemento, .sellos-studio .sellos-lista__elemento, .coleccion-k .pieza-k) { transition: box-shadow .18s ease; }
-  :is(.avatares-studio .avatares-lista__elemento, .sellos-studio .sellos-lista__elemento, .coleccion-k .pieza-k):hover { box-shadow: 0 10px 26px rgb(96 47 115 / .16); }
+  :is(.avatares-studio .avatares-lista__elemento, .coleccion-k .pieza-k) { transition: box-shadow .18s ease; }
+  :is(.avatares-studio .avatares-lista__elemento, .coleccion-k .pieza-k):hover { box-shadow: 0 10px 26px rgb(96 47 115 / .16); }
 }

@@ -5,6 +5,25 @@
 
 .tarjeta.escenario { max-width: 760px; }
 .escenario__miga { margin: 0 0 .8rem; font-size: var(--kme-t-ayuda); }
+/* La vuelta de los encuentros (D147, los dos sobre fondo oscuro): «← Volver a Mi escenario», a 18 px, con
+   44 px de zona para pulsar. El anillo del foco común (identidad.css), en blanco: el negro no se vería. */
+.titulo-pantalla:has(+ .encuentro) .escenario__miga { margin: 0 0 .35rem; }
+/* Un velo granate suave detrás de la vuelta, el antetítulo y el título: sobre el haz claro del foco izquierdo,
+   el blanco no llegaba a AA en algunos anchos (medido en Chrome, V196). El bloque del título es su propia capa
+   (z-index: 0): el velo queda encima de la foto y los focos y debajo del texto, sin bajar hasta los paneles.
+   Sin bordes: se desvanece hacia los lados y arriba. Decorativo y sin clics. */
+.contenido > .titulo-pantalla:has(+ .encuentro) { position: relative; z-index: 0; }
+.contenido > .titulo-pantalla:has(+ .encuentro)::before {
+  content: ''; position: absolute; z-index: -1; inset: -3rem -4rem 0 -10rem; pointer-events: none;
+  background: linear-gradient(90deg, rgb(39 21 29 / .72) 0 34rem, rgb(39 21 29 / .3) 40rem, transparent 46rem);
+  mask-image: linear-gradient(180deg, transparent 0, #000 3rem, #000 calc(100% - 1.5rem), transparent 100%), linear-gradient(90deg, transparent 0, #000 8rem);
+  mask-composite: intersect;
+}
+.titulo-pantalla:has(+ .encuentro) .escenario__miga .enlace {
+  --kme-tinta: #fff;
+  display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; color: #fff;
+  font-size: 1.125rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px;
+}
 .escenario__entrada { font-size: 1.05rem; }
 .escenario__subtitulo { margin: 1.5rem 0 .8rem; font-size: var(--kme-t-seccion); font-weight: 900; letter-spacing: -.02em; overflow-wrap: anywhere; }
 
@@ -265,8 +284,9 @@
 /* Con la letra al 200 % en el móvil, el cartel y la tarjeta usan las reglas comunes de las clases (más
    arriba: menos relleno y el lema que se parte antes que cortarse). El título y «ENCUENTRO DE FANS», encima
    de la tarjeta desde E0128. */
-.encuentro__regla { font-weight: 700; }
 .encuentro__avisos > .aviso { margin: 0 0 1rem; }
+/* La regla breve, dentro de «Tu apoyo» (D147, en los dos encuentros). */
+.apoyo-pista { margin: -.35rem 0 .9rem; color: var(--color-texto-suave); font-size: var(--kme-t-ayuda); }
 .encuentro__energia { margin-top: 1.2rem; }
 .energia { height: 30px; border-width: 2px; }
 .energia__datos { margin: .55rem 0 .2rem; font-weight: 800; }
@@ -345,7 +365,6 @@ p.encuentro__ayuda { margin: .6rem 0 0; }
   display: block; width: 34px; height: 34px; background: #ffd000;
   -webkit-mask: var(--simbolo) center / contain no-repeat; mask: var(--simbolo) center / contain no-repeat;
 }
-.encuentro__texto { font-weight: 700; }
 .participacion { margin-top: 1.1rem; padding: .9rem 1rem; border: 1.5px solid var(--kme-tinta); border-radius: 10px; background: #fff; }
 .participacion__titulo { margin: 0 0 .5rem; font-size: var(--kme-t-tarjeta); font-weight: 900; overflow-wrap: anywhere; }
 /* Con la letra al 200 % en el móvil, más sitio para el texto de «Tu participación». */
@@ -360,16 +379,13 @@ p.encuentro__ayuda { margin: .6rem 0 0; }
   margin: .8rem 0 .3rem; padding: .7rem .9rem; border-left: 5px solid var(--kme-acento);
   background: var(--color-rosa-suave); font-weight: 800;
 }
-.participacion__otra { margin: 0; }
-.participacion__otra a, .encuentro__otros-lista a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; }
 .encuentro__fans-nota { margin: -.4rem 0 .8rem; }
-.encuentro__otros { margin-top: 1.6rem; }
+/* Desde D147 ya no hay «Otros encuentros», «Otra ocasión de participar» ni el texto largo de arriba. */
 /* El vídeo (29/11): el reproductor de YouTube entero, sin nada encima, de 16:9 y nunca por debajo de
    200 × 200 px (lo exige YouTube); en el móvil, el alto mínimo manda y YouTube encaja el vídeo dentro. */
 .encuentro__video { margin-top: 1.2rem; }
 .video-encuentro { width: 100%; max-width: 640px; min-width: 200px; aspect-ratio: 16 / 9; min-height: 200px; background: #000; }
 .video-encuentro > iframe { display: block; width: 100%; height: 100%; border: 0; }
-.encuentro__otros-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   .energia__luz { transition: width .6s ease-out; }

@@ -148,12 +148,8 @@
 .sellos-vacio { border-style: solid; border-radius: 0; }
 .sellos-vacio__marca { background: transparent; transform: none; }
 
-/* El collage pertenece al ambiente de la colección, debajo de tarjetas opacas. */
-.contenido:has(> .sellos-studio) { position: relative; isolation: isolate; }
-.contenido:has(> .sellos-studio)::before {
-  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: url('/img/identidad/collage.svg') right 2vw bottom 2rem / min(58vw, 720px) auto no-repeat;
-}
+/* Desde D148 (E0158), el ambiente de la colección (el bolso con el sello en su funda) está en mis-sellos.css,
+   que sustituye al collage de aquí; las tarjetas siguen opacas. */
 .sellos-studio { background: transparent; border-color: transparent; box-shadow: none; }
 .sellos-studio .studio-cabecera { background: #fff; padding: 1rem 1rem 1.3rem; }
 .sellos-conteo { display: inline-block; background: #fff; padding: .3rem .6rem; }
@@ -248,7 +244,6 @@
   .studio-cabecera { gap: .8rem; }
   .sello-categorias a { font-size: .85rem; }
   .sello-editor__acciones .boton { flex-basis: 100%; }
-  .contenido:has(> .sellos-studio)::before { background-size: 86vw auto; background-position: right bottom 1rem; }
 }
 /* Kpopis y Mis tesoros (D063, D064). El saldo, en la cabecera, junto al alias; en «Mi K-ME», el
    saldo con sus movimientos y los tesoros ganados, con la misma tarjeta que la imagen de perfil. */

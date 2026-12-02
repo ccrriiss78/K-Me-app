@@ -343,6 +343,28 @@ Con tu cuenta, en el portátil y en el móvil (también con la letra al máximo)
 - [ ] **El avatar** de cada publicación, sobre papel rosa suave (ya no lila).
 - [ ] **Nada se sale de lado** en el móvil, y el pie con el lema sale una vez.
 
+## 8r. Primer Encore definitivo y la vuelta de los encuentros (T090, desde E0158)
+
+Con tu cuenta, en el portátil y en el móvil, y compáralo con REFERENCIA-PRINCIPAL-META-ALCANZADA (y la de la meta pendiente y la estrecha).
+
+- [ ] **Arriba:** el fondo del público con los dos focos, «← Volver a Mi escenario» (grande, subrayado), «ENCUENTRO DE FANS» y «PRIMER ENCORE» en blanco. Mi escenario, marcada en la navegación.
+- [ ] **La energía:** su panel, con «Actualizar» y su icono de flechas a la derecha del título; debajo, la barra, «N % · n de 6 aportaciones» y cuántos fans han aportado su luz.
+- [ ] **Un solo panel blanco:** «Tu apoyo» con «Puedes dar cada apoyo una vez.», los tres botones y tus apoyos; a la derecha, el lightstick (sin el soporte negro ni la cinta) con su estado; abajo, «Fans que han aportado» centrado con sus recuadros.
+- [ ] **Ya no salen:** «Sin coste…», «Quienes han dado algún apoyo…», «Otros encuentros» ni «Otra ocasión de participar», y «Tu participación» ya no repite la meta ni el lightstick.
+- [ ] **Funciona igual:** dar un apoyo (sin recargar), «Recoger mi lightstick» cuando toca (negro con el filo fucsia), «Actualizar», y con los tres apoyos, el reconocimiento.
+- [ ] **«Luces que nos unen»:** la misma vuelta; ya no está el bloque de frases sobre el fondo, y en «Dar apoyo» sale «Puedes dar cada apoyo una vez.». El vídeo, el buscador, la conversación y «Fans» siguen igual.
+- [ ] **En el móvil:** todo apilado, el lightstick pequeño junto a su explicación, nada se sale de lado.
+
+## 8s. «Mis sellos» definitivo y el botón de imprimir (T091, desde E0158)
+
+Con tu cuenta (y si puedes, con muchos sellos), en el portátil, la tableta y el móvil, y compáralo con REFERENCIA-SELLOS-DESKTOP y -MOVIL.
+
+- [ ] **El fondo:** rosa humo hacia carbón, con el bolso y el sello en su funda abajo a la derecha, entero (ninguna tarjeta lo tapa), sin ver una línea de corte arriba.
+- [ ] **Arriba:** «Mis sellos» en blanco; la franja «Pequeñas creaciones que hablan de ti.» más baja; el contador y los botones de borrar, más juntos; «Borrar todos», claro con letras granates (ya no negro).
+- [ ] **Las tarjetas:** las mismas, en el mismo orden; nombres y acciones centrados, la casilla de «Elegir para borrar» a la izquierda.
+- [ ] **«Imprimir y llevar contigo»:** en cada sello, un botón blanco con la impresora con corazón, igual que el de «Mis avatares»; al pasar el ratón se pone rosa sin moverse, y abre la impresión con ese sello ya elegido. Prueba también el de «Mis avatares».
+- [ ] **Todo sigue funcionando:** abrir y editar, usar en el perfil, duplicar, borrar los seleccionados y todos (con su confirmación).
+
 ## 9. Teclado y contraste (T030)
 
 - [ ] Recorre con Tab «Entrar», el editor y Connect: siempre se ve dónde estás (el foco).

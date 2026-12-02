@@ -130,7 +130,10 @@ test('Encuentro «PRIMER ENCORE»', { skip: !hayConfiguracion() && 'falta app/.e
     const r = await navA.pedir(PAGINA);
     assert.equal(r.estado, 200);
     const leido = texto(r.html);
-    for (const frase of ['PRIMER ENCORE', 'Nuestra energía fandom', 'Fans que han aportado', 'Cada fan puede dar cada apoyo una vez. Con 6 aportaciones entre todos, la luz se enciende.']) assert.ok(leido.includes(frase), frase);
+    // Desde E0158 (con permiso de la autora): la regla breve, en «Tu apoyo», y la meta, en la energía.
+    for (const frase of ['PRIMER ENCORE', 'Nuestra energía fandom', 'Fans que han aportado', 'Puedes dar cada apoyo una vez.']) assert.ok(leido.includes(frase), frase);
+    assert.match(leido, /\d+ de 6 aportaciones/, 'la meta, junto a la energía');
+    assert.ok(!leido.includes('Cada fan puede dar cada apoyo una vez. Con 6 aportaciones'), 'sin la frase larga de antes');
     assert.match(r.html, /role="progressbar"[^>]*aria-valuemin="0"[^>]*aria-valuemax="100"/);
     for (const [id, nombre] of [['aplauso', 'Un aplauso'], ['corazon', 'Un corazón'], ['luz', 'Arriba esa luz']]) {
       assert.match(r.html, new RegExp(`<button type="submit" name="accion" value="${id}" class="[^"]*accion-encuentro[^"]*">[\\s\\S]*?${nombre}`), nombre);

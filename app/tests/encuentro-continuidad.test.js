@@ -115,7 +115,10 @@ test('Continuidad de los encuentros', { skip: !hayConfiguracion() && 'falta app/
     const r = await navA.pedir(pagina(LUCES));
     assert.equal(r.estado, 200);
     const zona = delEncuentro(r.html), leido = texto(zona);
-    for (const frase of ['Luces que nos unen', 'Cada fan aporta su luz', 'Un aplauso, un corazón y una luz en alto. Cada apoyo cuenta para encender juntos este encuentro', 'Con 6 aportaciones entre todos, la luz se enciende.', 'Nuestra energía fandom', 'Fans que han aportado']) assert.ok(leido.includes(frase), frase);
+    // Desde E0158 (con permiso de la autora): sin el bloque de frases sobre el fondo; la regla breve, dentro
+    // de «Tu apoyo», y la meta, en su energía («meta: 6»).
+    for (const frase of ['Luces que nos unen', 'Cada fan aporta su luz', 'Puedes dar cada apoyo una vez.', 'meta: 6', 'Nuestra energía fandom', 'Fans que han aportado']) assert.ok(leido.includes(frase), frase);
+    for (const frase of ['Un aplauso, un corazón y una luz en alto', 'Con 6 aportaciones entre todos, la luz se enciende.']) assert.ok(!leido.includes(frase), `sin «${frase}»`);
     for (const accion of ['aplauso', 'corazon', 'luz']) assert.match(zona, new RegExp(`<button type="submit" name="accion" value="${accion}" class="[^"]*accion-encuentro[^"]*">`));
     assert.doesNotMatch(zona, /data-zona="premio"|Recoger mi lightstick/);
     // Desde D118 (29/11, con permiso de la autora): la paleta y las reacciones de Connect tienen un icono
@@ -127,8 +130,10 @@ test('Continuidad de los encuentros', { skip: !hayConfiguracion() && 'falta app/
     assert.doesNotMatch(leido, /premio|tesoro/i);
     // D136: la autora autoriza retirar solo esta expectativa de acceso repetido.
     assert.doesNotMatch(zona, new RegExp(`href="${pagina(PRIMER)}"`), 'Primer Encore permanece en la portada');
-    assert.match(r.html, /href="\/escenario">Mi escenario<\/a>/, 'la vuelta a la portada sigue arriba');
-    assert.match(delEncuentro((await navA.pedir(pagina(PRIMER))).html), new RegExp(`<a class="enlace" href="${pagina(LUCES)}">Luces que nos unen</a>`), 'y desde Primer Encore, este');
+    // Desde E0158 (con permiso de la autora): «← Volver a Mi escenario», y Primer Encore ya no enlaza a Luces
+    // (sin «Otros encuentros»): a los dos se llega desde la portada.
+    assert.match(r.html, /href="\/escenario"><span aria-hidden="true">←<\/span> Volver a Mi escenario<\/a>/, 'la vuelta a la portada sigue arriba');
+    assert.doesNotMatch(delEncuentro((await navA.pedir(pagina(PRIMER))).html), new RegExp(`href="${pagina(LUCES)}"`), 'y desde Primer Encore, tampoco');
     assert.ok(texto(zona).includes('Quienes han dado algún apoyo'), 'la lista es de quienes aportaron, no de quien está conectado');
   });
 
@@ -150,19 +155,20 @@ test('Continuidad de los encuentros', { skip: !hayConfiguracion() && 'falta app/
     assert.equal(await cuantas(LUCES, [B.id]), 1);
   });
 
-  await t.test('«Tu participación»: tus apoyos, la meta y (solo en Primer Encore) el lightstick, por separado; con los tres apoyos, el reconocimiento y otra ocasión de participar', async () => {
+  await t.test('«Tu participación»: tus apoyos (en Primer Encore, sin repetir la meta ni el lightstick); con los tres apoyos, el reconocimiento, sin otra navegación', async () => {
     let leido = texto(delEncuentro((await navA.pedir(pagina(PRIMER))).html));
     assert.ok(leido.includes('Tu participación'));
     assert.ok(leido.includes('Tus apoyos: 1 de 3'), 'A lleva uno');
-    assert.match(leido, /Meta colectiva: (en curso|alcanzada)/);
-    assert.match(leido, /Lightstick Primer Encore: /);
+    // Desde E0158 (con permiso de la autora): en Primer Encore, cada dato en su zona; «Tu participación» ya no
+    // repite la meta colectiva ni el estado del lightstick.
+    assert.doesNotMatch(leido, /Meta colectiva:|Lightstick Primer Encore: /);
     assert.ok(!leido.includes(RECONOCIMIENTO_ENCORE), 'todavía no');
     await aportar(navA, PRIMER, 'aplauso');
     await aportar(navA, PRIMER, 'luz');
     leido = texto(delEncuentro((await navA.pedir(pagina(PRIMER))).html));
     assert.ok(leido.includes('Tus apoyos: 3 de 3'));
     assert.ok(leido.includes(RECONOCIMIENTO_ENCORE), 'el reconocimiento de Encore');
-    assert.match(delEncuentro((await navA.pedir(pagina(PRIMER))).html), new RegExp(`Otra ocasión de participar: <a class="enlace" href="${pagina(LUCES)}">Luces que nos unen</a>`));
+    assert.doesNotMatch(delEncuentro((await navA.pedir(pagina(PRIMER))).html), /Otra ocasión de participar/, 'sin volver a poner la navegación al completar (E0158)');
     const luces = texto(delEncuentro((await navA.pedir(pagina(LUCES))).html));
     assert.ok(luces.includes('Tus apoyos: 1 de 3'), 'en Luces, A sigue con uno');
     assert.ok(!luces.includes('Tu luz ya forma parte'));

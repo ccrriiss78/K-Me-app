@@ -1,0 +1,133 @@
+/* PRIMER ENCORE (D147, E0158): la versión definitiva aprobada por la autora (entrega de ChatGPT
+   primer-encore-entrega-claude-02dic, fuera del proyecto). Solo la carga Primer Encore (encuentroController);
+   «Luces que nos unen» tiene la suya (encuentro-sala.css). Recursos que ya existían, sin regenerar: el público
+   con sus dos focos (img/mi-escenario/, 7 días de caché) y el lightstick original.
+   1. El fondo: el público con los focos arriba, con su proporción, hacia el carbón del pie (#272226). Una
+      sola imagen por ancho; decorativa, detrás de todo y sin clics.
+   2. Arriba, la vuelta (escenario.css), el antetítulo y el título, en blanco, alineados con los paneles.
+   3. La energía en su panel, con «Actualizar» (icono de flechas) arriba a la derecha.
+   4. UN panel blanco: «Tu apoyo» a la izquierda, el lightstick a la derecha (sin el soporte negro ni la
+      cinta, con un halo suave) y, abajo, «Fans que han aportado» en recuadros compactos.
+   Selectores con más peso donde ambiente-kme.css (que se carga después) pinta Mi escenario. */
+
+/* 1. El fondo */
+body:has(.encuentro--encore) { background: #272226; }
+.contenido:has(> .escenario.encuentro--encore) {
+  position: relative; isolation: isolate; overflow: clip; padding-bottom: 56px;
+  background: linear-gradient(180deg, #392a31 0, #2e2429 700px, #272226 1100px);
+}
+.contenido:has(> .encuentro--encore)::before {
+  content: ''; position: absolute; z-index: -1; inset: 0 0 auto; aspect-ratio: 3 / 2; pointer-events: none;
+  background-position: center top; background-size: 100% auto; background-repeat: no-repeat;
+  mask-image: linear-gradient(180deg, #000 0 72%, transparent 100%);
+}
+@media (min-width: 761px) {
+  .contenido:has(> .encuentro--encore)::before { background-image: url('/img/mi-escenario/publico-desktop.webp'); }
+}
+/* En el móvil, la variante ligera a 900 px de alto (con su proporción): los haces de los focos y el público. */
+@media (max-width: 760px) {
+  .contenido:has(> .encuentro--encore)::before {
+    aspect-ratio: auto; height: 900px;
+    background-image: url('/img/mi-escenario/publico-mobile.webp'); background-size: auto 900px;
+  }
+}
+.contenido:has(> .encuentro--encore) + .pie { background: #272226; color: #fff4f8; }
+
+/* 2. El título, en blanco sobre el fondo, del ancho de los paneles. */
+.contenido > .titulo-pantalla:has(+ .encuentro--encore) { max-width: 1080px; margin-bottom: 26px; }
+.contenido > .titulo-pantalla:has(+ .encuentro--encore) :is(h1, .enlace) { color: #fff; }
+.contenido > .titulo-pantalla:has(+ .encuentro--encore) .titulo-pantalla__antetitulo { color: #f5bfd3; }
+.contenido > .tarjeta.escenario.encuentro--encore {
+  width: 100%; max-width: 1080px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+/* El lema del encuentro repite el del pie («Sin fan no hay idol»): aquí no se ve. */
+.encuentro--encore > .encuentro__cartel { display: none; }
+
+/* Los dos paneles: blancos, opacos, con 24 px entre ellos. */
+.encuentro--encore :is(.encore-energia, .encore-comunidad) {
+  background: #fff; border: 1px solid #d5cbd0; border-radius: 18px; box-shadow: 0 8px 24px rgb(18 13 18 / .19);
+}
+
+/* 3. La energía, con «Actualizar» junto a su título (va fuera de la zona que renueva el script). */
+.encuentro--encore .encore-energia { position: relative; margin: 0 0 24px; padding: 18px 24px 20px; }
+.encuentro--encore .encuentro__energia { margin: 0; }
+.encuentro--encore .encuentro__energia > h2 {
+  display: flex; align-items: center; min-height: 44px; margin: 0 0 12px; padding-right: 10rem; font-size: var(--kme-t-tarjeta);
+}
+.encuentro--encore .encuentro__actualizar { position: absolute; top: 18px; right: 24px; margin: 0; }
+.encuentro--encore .encuentro__actualizar > .boton { gap: 8px; min-height: 44px; padding: .45rem .85rem; font-size: .9rem; }
+.encuentro--encore .encuentro__actualizar > .boton::before {
+  content: ''; flex: none; width: 17px; height: 17px;
+  background: currentColor; mask: url('/img/connect/mensaje/bucle.svg') center / contain no-repeat;
+}
+.encuentro--encore .energia { height: 18px; }
+.encuentro--encore .energia__datos { margin: 12px 0 0; }
+.encuentro--encore :is(.energia__fans, .energia__falta) { display: inline-block; margin: 8px 24px 0 0; font-size: .9rem; }
+
+/* 4. El panel compartido: apoyos | lightstick, y abajo, los fans. */
+.encuentro--encore .encore-comunidad {
+  display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 26px 30px; padding: 26px; min-width: 0;
+}
+.encore-comunidad > section { min-width: 0; margin: 0; }
+.encore-comunidad .encuentro__apoyo { grid-column: 1; }
+.encore-comunidad .encuentro__apoyo > h2 { margin: 0 0 .6rem; }
+.encore-comunidad .participacion { margin-top: 18px; padding: 16px 0 0; border: 0; border-top: 1px solid #e4d7de; border-radius: 0; background: transparent; }
+.encore-comunidad .participacion__titulo { margin: 0 0 8px; font-size: 1rem; }
+
+/* El lightstick: el tesoro original, con su proporción y transparencia, sin soporte ni cinta. */
+.encuentro--encore .encuentro__premio {
+  grid-column: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  margin: 0; padding: 0 0 0 28px; border: 0; border-left: 1px solid #e4d7de; background: transparent; box-shadow: none; text-align: center;
+}
+.encuentro--encore .encuentro__premio::before { content: none; }
+.encuentro--encore .encuentro__lightstick {
+  width: 140px; height: auto; padding: 0; background: none; transform: none; filter: drop-shadow(0 0 16px rgb(232 52 117 / .3));
+}
+.encuentro--encore.encuentro--encendido .encuentro__lightstick { filter: drop-shadow(0 0 18px rgb(232 52 117 / .45)); }
+.encuentro--encore .encuentro__premio h2 { margin: 0; font-size: var(--kme-t-tarjeta); }
+.encuentro--encore .encuentro__premio p { margin: 10px 0 0; font-size: var(--kme-t-ayuda); line-height: 1.55; }
+.encuentro--encore .encuentro__recoger { min-height: 48px; margin-top: 12px; box-shadow: none; border-bottom: 3px solid var(--kme-acento); }
+
+/* Fans que han aportado: el título, centrado en vertical respecto a sus recuadros, que pasan de línea sin
+   estirarse. */
+.encore-comunidad .encuentro__fans {
+  grid-column: 1 / -1; display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: center; column-gap: 24px;
+  padding-top: 24px; border-top: 1px solid #e4d7de;
+}
+.encore-comunidad .encuentro__fans > h2 { grid-column: 1; margin: 0; text-align: center; font-size: 1.05rem; }
+.encore-comunidad .encuentro__fans > :not(h2) { grid-column: 2; margin: 0; }
+.encore-comunidad .fans-encuentro { display: flex; flex-wrap: wrap; gap: 12px; }
+.encore-comunidad .fan-encuentro {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; justify-items: start; gap: 3px 10px;
+  width: 230px; max-width: 100%; padding: 10px 12px; border: 1px solid #d5cbd0; border-radius: 12px; text-align: left;
+}
+.encore-comunidad .fan-encuentro--mio { border: 1.5px solid var(--kme-acento); }
+.encore-comunidad .fan-encuentro__diseno { grid-column: 1; grid-row: 1 / span 2; width: 44px; height: 44px; }
+.encore-comunidad .fan-encuentro__diseno > svg { height: 44px; max-width: 44px; }
+.encore-comunidad .fan-encuentro__inicial { width: 40px; height: 40px; font-size: 1.15rem; }
+.encore-comunidad .fan-encuentro__alias { grid-column: 2; font-size: .85rem; }
+.encore-comunidad .fan-encuentro__simbolos { grid-column: 2; justify-content: start; }
+.encore-comunidad .fan-encuentro__simbolo { width: 21px; height: 21px; }
+
+/* En el móvil: todo apilado; el lightstick, pequeño junto a su explicación. */
+@media (max-width: 760px) {
+  .encuentro--encore .encore-energia { padding: 16px 18px; }
+  .encuentro--encore .encuentro__actualizar { top: 16px; right: 18px; }
+  .encuentro--encore .encuentro__energia > h2 { padding-right: 8.5rem; font-size: 1rem; }
+  .encuentro--encore .encuentro__actualizar > .boton { padding: .4rem .7rem; font-size: .85rem; }
+  .encuentro--encore .encore-comunidad { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 20px; }
+  .encuentro--encore .encuentro__premio {
+    grid-column: 1; display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: center; gap: 16px;
+    padding: 24px 0 0; border-left: 0; border-top: 1px solid #e4d7de; text-align: left;
+  }
+  .encuentro--encore .encuentro__lightstick { width: 90px; }
+  .encore-comunidad .encuentro__fans { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
+  .encore-comunidad .encuentro__fans > :not(h2) { grid-column: 1; }
+  .encore-comunidad .fan-encuentro { flex: 1 1 190px; width: auto; }
+}
+/* Con la letra al 200 % en el móvil, «Actualizar» baja debajo de la energía y el lightstick va encima. */
+@media (max-width: 22em) {
+  .encuentro--encore .encuentro__actualizar { position: static; margin-top: 14px; }
+  .encuentro--encore .encuentro__energia > h2 { padding-right: 0; }
+  .encuentro--encore .encuentro__premio { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+}

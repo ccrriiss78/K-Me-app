@@ -47,7 +47,8 @@ test('Fuera de las tarjetas, los carteles y el editor: el título va antes, con 
     ['sello-editor', '<section class="tarjeta sello-studio"', ['<a class="studio-volver" href="/studio/sellos">← Mis sellos</a>', '<h1 id="titulo-sello">Sello Studio</h1>']],
     ['reto', '<section class="tarjeta escenario"', ['<a class="enlace" href="/connect/hangul">Hangul Live</a>', '<h1 id="titulo-reto"><%= reto.titulo %></h1>']],
     ['reto-pregunta', '<section class="tarjeta escenario"', ['<h1 id="titulo-pregunta">']],
-    ['encuentro', '<section class="tarjeta escenario encuentro', ['<a class="enlace" href="/escenario">Mi escenario</a>', 'ENCUENTRO DE FANS', '<h1 id="titulo-encuentro"><%= e.nombre %></h1>']],
+    // Desde E0158 (con permiso de la autora): la vuelta, «← Volver a Mi escenario».
+    ['encuentro', '<section class="tarjeta escenario encuentro', ['<a class="enlace" href="/escenario"><span aria-hidden="true">←</span> Volver a Mi escenario</a>', 'ENCUENTRO DE FANS', '<h1 id="titulo-encuentro"><%= e.nombre %></h1>']],
     ['error', '<section class="tarjeta"', ['<h1 id="titulo-error"><%= titulo %></h1>']],
     ['borrar-varios', '<section class="tarjeta borrar-confirmar"', ['<h1 id="titulo-borrar"><%= titulo %></h1>']],
     ['avatar-editor', '<div class="avatar-studio" id="avatar-studio"', ['<p class="volver-avatares"><a href="/studio/avatares">← Mis avatares</a></p>', 'K-ME / AVATAR STUDIO', '<h1>Hazlo <span>muy tú.</span></h1>']],

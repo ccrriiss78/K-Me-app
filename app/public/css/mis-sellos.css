@@ -1,0 +1,93 @@
+/* «MIS SELLOS» (D148, E0158): el diseño aprobado por la autora (entrega de ChatGPT sellos-entrega-claude-02dic,
+   fuera del proyecto). Solo la carga la lista de sellos (selloController); el editor del sello no cambia.
+   La misma colección, en el mismo orden; cambian el ambiente y la presentación:
+   1. El fondo: rosa humo hacia carbón/burdeos, con el fragmento del bolso y un sello de K-ME en su funda de
+      photocard, anclado abajo con su proporción (no se estira con muchas filas). Una sola imagen por ancho
+      (7 días de caché, app.js); el color de respaldo, por si las imágenes no cargan. Decorativo y sin clics.
+      Bajo la última fila se reserva una franja para que la funda no quede tapada.
+   2. El título en blanco; la cabecera de la frase, más compacta; el contador y el borrado, más juntos.
+   3. Las tarjetas, blancas: textos y acciones centrados; la casilla de «Elegir para borrar», a la izquierda.
+   4. «Borrar todos», secundario de peligro (claro y granate), para no competir con «Crear un sello».
+   5. «Imprimir y llevar contigo», el mismo botón secundario que en «Mis avatares», con su icono entero.
+   El ambiente anterior (el lavanda de ambiente-kme.css y el collage de identidad.css) ya no se aplica. */
+
+/* 1. El fondo */
+body:has(.sellos-studio) { background: #30252b; }
+.contenido:has(> .sellos-studio) {
+  position: relative; isolation: isolate; overflow: clip; padding-bottom: 170px;
+  background-color: #503440;
+}
+.contenido:has(> .sellos-studio)::before {
+  content: ''; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; aspect-ratio: 1440 / 901; pointer-events: none;
+  background-position: center bottom; background-size: 100% 100%; background-repeat: no-repeat;
+  mask-image: linear-gradient(180deg, transparent 0, #000 22%);
+}
+@media (min-width: 601px) {
+  .contenido:has(> .sellos-studio)::before { background-image: url('/img/mis-sellos/ambiente/sellos-ambiente-desktop.webp'); }
+}
+/* En el móvil, el recorte vertical de la derecha (el bolso y la funda), con su proporción. */
+@media (max-width: 600px) {
+  .contenido:has(> .sellos-studio) { padding-bottom: 160px; }
+  .contenido:has(> .sellos-studio)::before { aspect-ratio: 720 / 960; background-image: url('/img/mis-sellos/ambiente/sellos-ambiente-mobile.webp'); }
+}
+.contenido:has(> .sellos-studio) + .pie { background: #272226; color: #fff4f8; }
+
+/* 2. El título, la frase y el borrado */
+/* Sin relleno: la colección usa todo el ancho de la tarjeta (1280 px como mucho), y los botones de cada
+   sello caben en una línea. */
+.contenido > .tarjeta.sellos-studio { padding: 0; }
+.sellos-studio .titulo-pantalla { margin-bottom: 20px; }
+.sellos-studio .titulo-pantalla :is(h1, .titulo-pantalla__antetitulo) { color: #fff; }
+.sellos-studio .studio-cabecera {
+  padding: .6rem 1.1rem; margin: 0 0 12px; border: 1px solid #d5bdc6; border-radius: 14px; box-shadow: 0 6px 18px rgb(33 19 28 / .2);
+}
+.sellos-studio .studio-intro { margin: 0; }
+.sellos-studio .studio-crear { margin: 0; border-bottom: 3px solid var(--kme-acento); }
+.sellos-studio .sellos-conteo { margin: 0 0 12px; border-radius: 6px; }
+.sellos-studio .borrar-varios { padding: 0; margin: 0 0 18px; }
+/* «Borrar todos»: secundario de peligro. Sobre el fondo oscuro, el anillo del foco, en blanco. */
+.sellos-studio .borrar-varios .boton--peligro { background: #fff7fa; color: #8a1538; border-color: #8a1538; box-shadow: none; }
+.sellos-studio .borrar-varios .boton--peligro:hover { background: #fde8ee; }
+.sellos-studio .borrar-varios .boton:focus-visible { outline-color: #fff; }
+
+/* 3. Las tarjetas: la cuadrícula de siempre (como mucho cuatro columnas: cada una, al menos la cuarta parte
+   del ancho; dos en la tableta; una en el móvil), sin que un solo sello se estire a todo el ancho. */
+.sellos-studio .sellos-lista { grid-template-columns: repeat(auto-fill, minmax(max(min(100%, 235px), calc((100% - 4.2rem) / 4)), 1fr)); gap: 1.4rem; }
+.sellos-studio .sellos-lista__elemento {
+  display: flex; flex-direction: column; border: 1px solid #d5bdc6; border-radius: 13px; overflow: visible;
+  box-shadow: 0 8px 22px rgb(33 19 28 / .22);
+}
+.sellos-studio .sello-card__papel { border-radius: 12px 12px 0 0; background: #fffaf4; }
+.sellos-studio .sello-card__papel .sello { max-width: 200px; }
+.sellos-studio .sello-card__numero { border-radius: 0 0 6px 0; }
+.sellos-studio .borrar-varios__casilla {
+  position: relative; display: flex; justify-content: center; width: 100%; box-sizing: border-box; padding: 0 2.6rem; text-align: center;
+}
+.sellos-studio .borrar-varios__casilla input { position: absolute; left: .7rem; top: calc(50% - 10px); margin: 0; }
+.sellos-studio .sellos-lista__nombre { text-align: center; }
+.sellos-studio .sello-card__editar { position: relative; justify-content: center; }
+.sellos-studio .sello-card__editar > span[aria-hidden] { position: absolute; right: 0; }
+.sellos-studio .sellos-lista__elemento > form[action="/perfil/sello"] { display: flex; justify-content: center; padding: 0 1rem; }
+.sellos-studio .sellos-lista__elemento > form[action="/perfil/sello"] .boton { margin: 0; }
+.sellos-studio .sellos-lista__elemento > .perfil-marca { align-self: center; margin: .4rem 0; }
+.sellos-studio .sello-card__acciones { margin-top: auto; }
+@media (max-width: 1000px) {
+  .sellos-studio .sellos-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .sellos-studio .sellos-lista { grid-template-columns: minmax(0, 1fr); }
+  .sellos-studio .studio-cabecera { padding: .6rem .9rem; }
+}
+
+/* 5. «Imprimir y llevar contigo»: el mismo botón secundario que en «Mis avatares» (el .boton común de
+   identidad.css con .boton--secundario y el icono de impresora con corazón, entero, a 18 px). Sin cambiar
+   su HTML: el enlace conserva su destino y su nombre accesible. */
+.sellos-lista__elemento > .imprimir-enlace {
+  display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; margin: 10px 12px 0; padding: .65rem 1rem;
+  border: 1.5px solid var(--kme-tinta); border-radius: var(--kme-radio-control); background: #fff; color: var(--kme-tinta);
+  font-size: var(--kme-t-boton); font-weight: 800; text-align: center; text-decoration: none; transition: background .15s;
+}
+.sellos-lista__elemento > .imprimir-enlace::before {
+  content: ''; flex: none; width: 18px; height: 18px; background: url('/img/tu-decides/tu-decides-kme-print.svg') center / contain no-repeat;
+}
+.sellos-lista__elemento > .imprimir-enlace:hover { background: var(--color-rosa-suave); color: var(--kme-tinta); }

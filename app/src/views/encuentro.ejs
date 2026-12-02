@@ -7,8 +7,11 @@
       participación»: tus apoyos, la meta colectiva y, si hay premio, el tesoro, por separado; con los tres
       apoyos, el reconocimiento y otra ocasión de participar;
     - el premio, si lo hay: recogerlo es un POST protegido, una sola vez;
-    - «Fans que han aportado»: el diseño de perfil, el alias y sus símbolos. Nunca un número de conectados;
-    - «Otros encuentros»: el acceso a los demás.
+    - «Fans que han aportado»: el diseño de perfil, el alias y sus símbolos. Nunca un número de conectados.
+    Desde D147 (E0158), Primer Encore (encuentro--encore, estilos en /css/encuentro-encore.css): la energía en
+    su panel, con «Actualizar» junto a su título (fuera de la zona que se renueva), y UN panel compartido con
+    los apoyos, el lightstick y los fans; sin «Otros encuentros» (a los dos se llega desde la portada) ni las
+    frases repetidas. En los dos, «← Volver a Mi escenario» y la regla breve dentro de «Tu apoyo».
     Desde D118, en los encuentros con actuaciones («Luces que nos unen»), primero la sala: elegir una de las
     12 actuaciones (con «Buscar grupo»), UN reproductor (el de la elección de cada fan, que no se guarda),
     la conversación con el compositor integrado («Esta actuación» o «Todo el encuentro», con las
@@ -22,12 +25,6 @@
   const cuenta = (n) => `${n} ${n === 1 ? 'aportación' : 'aportaciones'}`;
   // Lo que decide cómo se ve el premio: el script solo lo renueva si cambia.
   const clavePremio = [e.alcanzada, e.puedeRecoger, e.recogido, e.abierto].join('|');
-  // El estado del tesoro en «Tu participación» (solo si el encuentro tiene premio).
-  const estadoTesoro = !e.premio ? null
-    : e.recogido ? 'guardado en Mis tesoros'
-    : e.alcanzada && e.mias.length > 0 ? 'listo para recoger'
-    : e.alcanzada ? (e.abierto ? 'da un apoyo para recogerlo' : 'era para quienes dieron su apoyo')
-    : 'se recoge al llegar a la meta';
   const conv = locals.encuentro.conv ?? null; // la sala (D118), solo con actuaciones
 %>
 <%# Una sola plantilla de energía, usada arriba en la sala y en su sitio habitual sin sala. %>
@@ -37,7 +34,10 @@
     <div class="energia" role="progressbar" aria-labelledby="titulo-energia" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<%= e.energia %>" aria-valuetext="<%= e.energia %> %, <%= cuenta(e.aportaciones) %>">
       <span class="energia__luz" style="width: <%= e.energia %>%"></span>
     </div>
-    <p class="energia__datos"><strong><%= e.energia %>&nbsp;%</strong> · <%= cuenta(e.aportaciones) %> · meta: <%= e.meta %></p>
+    <%# En la sala, «n aportaciones · meta: m»; en Primer Encore (D147), «n de m aportaciones» (la cuenta real,
+        aunque pase de la meta). %>
+    <% if (compacta) { %><p class="energia__datos"><strong><%= e.energia %>&nbsp;%</strong> · <%= cuenta(e.aportaciones) %> · meta: <%= e.meta %></p>
+    <% } else { %><p class="energia__datos"><strong><%= e.energia %>&nbsp;%</strong> · <%= e.aportaciones %> de <%= e.meta %> <%= e.meta === 1 ? 'aportación' : 'aportaciones' %></p><% } %>
     <% if (compacta) { %><details class="energia__detalles"><summary>Detalles</summary><div class="energia__detalle-contenido"><% } %>
     <%# D118: los fans distintos que han aportado su luz (por sus aportaciones; nunca gente conectada). %>
     <% if (typeof e.fansLuz === 'number') { %><p class="energia__fans"><strong><%= e.fansLuz %></strong> <%= e.fansLuz === 1 ? 'fan ha' : 'fans han' %> aportado su luz</p><% } %>
@@ -49,7 +49,8 @@
 <% function pintarFans(enPanel = false) { %>
   <section class="encuentro__fans<%= enPanel ? ' encuentro__fans--panel' : '' %>" aria-labelledby="titulo-fans" data-zona="fans">
     <h2 class="escenario__subtitulo" id="titulo-fans">Fans que han aportado</h2>
-    <p class="encuentro__ayuda encuentro__fans-nota">Quienes han dado algún apoyo, aunque no estén aquí ahora.</p>
+    <%# La nota, en la ventana Fans de la sala; en Primer Encore se retiró (D147). %>
+    <% if (enPanel) { %><p class="encuentro__ayuda encuentro__fans-nota">Quienes han dado algún apoyo, aunque no estén aquí ahora.</p><% } %>
     <% if (e.fans.length === 0) { %>
       <p>Todavía nadie. ¡Da el primer apoyo!</p>
     <% } else { %>
@@ -70,20 +71,18 @@
   </section>
 <% } %>
 <%# El título, con la vuelta, encima de la tarjeta (E0128, D128); el cartel negro se queda con el lema. %>
+<%# La vuelta (D147, en los dos encuentros): «← Volver a Mi escenario», con la flecha decorativa. %>
 <header class="titulo-pantalla">
-  <p class="escenario__miga"><a class="enlace" href="/escenario">Mi escenario</a></p>
+  <p class="escenario__miga"><a class="enlace" href="/escenario"><span aria-hidden="true">←</span> Volver a Mi escenario</a></p>
   <p class="titulo-pantalla__antetitulo">ENCUENTRO DE FANS</p>
   <h1 id="titulo-encuentro"><%= e.nombre %></h1>
 </header>
-<section class="tarjeta escenario encuentro<%= e.alcanzada ? ' encuentro--encendido' : '' %><%= conv ? ' encuentro--sala' : '' %>" aria-labelledby="titulo-encuentro" data-encuentro="<%= ruta %>" data-estado="<%= JSON.stringify(estadoPublico) %>">
+<section class="tarjeta escenario encuentro<%= e.alcanzada ? ' encuentro--encendido' : '' %><%= conv ? ' encuentro--sala' : ' encuentro--encore' %>" aria-labelledby="titulo-encuentro" data-encuentro="<%= ruta %>" data-estado="<%= JSON.stringify(estadoPublico) %>">
+  <%# El lema del encuentro. En Primer Encore no se ve (repite el del pie: «Sin fan no hay idol»). %>
   <div class="reto-cartel encuentro__cartel">
     <p class="reto-cartel__lema"><%= e.lema %></p>
   </div>
-  <%# Sin sala, la explicación de los apoyos va arriba, como siempre; con sala, junto a los apoyos. %>
-  <% if (!conv) { %>
-    <% if (e.texto) { %><p class="escenario__entrada encuentro__texto"><%= e.texto %></p><% } %>
-    <p class="escenario__entrada encuentro__regla">Cada fan puede dar cada apoyo una vez. Con <%= e.meta %> aportaciones entre todos, la luz se enciende.</p>
-  <% } %>
+  <%# Sin el bloque de frases (D147): la regla breve va en «Tu apoyo» y la meta, en la energía. %>
 
   <% if (e.video && !conv) { %>
     <%- include('_reproductor-encuentro', { video: e.video }) %>
@@ -241,22 +240,25 @@
   </div>
   <% } %>
 
-  <% if (!conv) pintarEnergia(false); %>
+  <%# Primer Encore (D147): la energía en su panel, con «Actualizar» arriba a la derecha. «Actualizar» va fuera
+      de la zona «energia» (el script no lo reconstruye: no salta ni pierde el foco); su ayuda la cambia el
+      script y, en Primer Encore, es solo para lectores de pantalla. %>
+  <% if (!conv) { %><div class="encore-energia"><% pintarEnergia(false); %><% } %>
   <p class="encuentro__actualizar">
     <a class="boton boton--secundario" href="<%= ruta %>">Actualizar</a>
-    <span class="encuentro__ayuda" data-ayuda-actualizar>Para ver los apoyos nuevos, pulsa «Actualizar».</span>
+    <span class="encuentro__ayuda<%= conv ? '' : ' solo-lectores' %>" data-ayuda-actualizar>Para ver los apoyos nuevos, pulsa «Actualizar».</span>
   </p>
+  <% if (!conv) { %></div><% } %>
   <%# Si falla la red, el script lo dice aquí y deja lo último que llegó. %>
   <div class="encuentro__avisos" role="status" data-aviso-red></div>
 
-  <% if (conv) { %>
-    <% if (e.texto) { %><p class="escenario__entrada encuentro__texto"><%= e.texto %></p><% } %>
-    <p class="escenario__entrada encuentro__regla">Cada fan puede dar cada apoyo una vez. Con <%= e.meta %> aportaciones entre todos, la luz se enciende.</p>
-  <% } %>
-
+  <%# Primer Encore (D147): un solo panel con los apoyos, el lightstick y los fans; cada parte es su zona y
+      el panel no cambia cuando el script las renueva. %>
+  <% if (!conv) { %><div class="encore-comunidad"><% } %>
   <section class="encuentro__apoyo" id="tu-apoyo" aria-labelledby="titulo-apoyo" data-zona="acciones">
     <h2 class="escenario__subtitulo" id="titulo-apoyo">Tu apoyo</h2>
     <% if (e.abierto) { %>
+      <p class="apoyo-pista">Puedes dar cada apoyo una vez.</p>
       <form class="acciones-encuentro" method="post" action="<%= ruta %>/aportar" data-aportar>
         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
         <% for (const a of e.acciones) { %>
@@ -267,24 +269,21 @@
           </button>
         <% } %>
       </form>
-      <p class="encuentro__ayuda">Sin coste: aquí no se gastan Kpopis.</p>
+      <% if (conv) { %><p class="encuentro__ayuda">Sin coste: aquí no se gastan Kpopis.</p><% } %>
     <% } else { %>
       <p>Este encuentro está cerrado: ya no se puede aportar.</p>
     <% } %>
-    <%# Tu participación: tres cosas distintas, cada una con su texto (la marca de hecho es solo adorno). %>
+    <%# Tu participación: tus apoyos (la marca de hecho es solo adorno). En la sala, también la meta; en
+        Primer Encore (D147), la meta está en la energía y el lightstick, en su zona: no se repiten. %>
     <div class="participacion">
       <h3 class="participacion__titulo">Tu participación</h3>
       <ul class="participacion__estados">
         <li class="participacion__estado<%= e.completo ? ' participacion__estado--hecho' : '' %>">Tus apoyos: <strong><%= e.mias.length %> de <%= e.acciones.length %></strong></li>
-        <li class="participacion__estado<%= e.alcanzada ? ' participacion__estado--hecho' : '' %>">Meta colectiva: <strong><%= e.alcanzada ? 'alcanzada' : 'en curso' %></strong></li>
-        <% if (e.premio) { %><li class="participacion__estado<%= e.recogido ? ' participacion__estado--hecho' : '' %>"><%= e.premio.clase %> <%= e.premio.nombre %>: <strong><%= estadoTesoro %></strong></li><% } %>
+        <% if (conv) { %><li class="participacion__estado<%= e.alcanzada ? ' participacion__estado--hecho' : '' %>">Meta colectiva: <strong><%= e.alcanzada ? 'alcanzada' : 'en curso' %></strong></li><% } %>
       </ul>
       <% if (e.completo) { %>
         <p class="participacion__reconocimiento"><%= e.reconocimiento %></p>
         <% if (e.conversacion) { %><p class="encuentro__invitacion"><a class="enlace" href="#conversacion">Sigue en la conversación</a>: elige otra actuación y cuenta qué te hace sentir.</p><% } %>
-        <% for (const otro of (conv ? [] : e.otros)) { %>
-          <p class="participacion__otra">Otra ocasión de participar: <a class="enlace" href="/escenario/encuentros/<%= otro.id %>"><%= otro.nombre %></a></p>
-        <% } %>
       <% } %>
     </div>
   </section>
@@ -318,16 +317,9 @@
     </section>
   <% } %>
 
+  <%# Sin «Otros encuentros» (D147): a los dos se llega desde la portada, con la vuelta de arriba. %>
   <% if (!conv) pintarFans(false); %>
-
-  <% if (e.otros.length && !conv) { %>
-    <nav class="encuentro__otros" aria-labelledby="titulo-otros">
-      <h2 class="escenario__subtitulo" id="titulo-otros">Otros encuentros</h2>
-      <ul class="encuentro__otros-lista">
-        <% for (const otro of e.otros) { %><li><a class="enlace" href="/escenario/encuentros/<%= otro.id %>"><%= otro.nombre %></a></li><% } %>
-      </ul>
-    </nav>
-  <% } %>
+  <% if (!conv) { %></div><% } %>
 </section>
 <% if (conv) { %>
   <%# Para las reacciones (el script de Connect): el aviso que leen los lectores de pantalla y la plantilla

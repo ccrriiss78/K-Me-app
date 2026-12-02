@@ -25,7 +25,8 @@ test('Primer Encore se descubre en la portada, sin repetir su acceso al pie de L
     });
     assert.ok(!html.includes('href="/escenario/encuentros/primer-encore-001"'), 'sin acceso repetido, completo=' + completo);
     assert.ok(!html.includes('id="titulo-otros"'), 'se retira el bloque inferior de otros encuentros');
-    assert.ok(html.includes('href="/escenario">Mi escenario</a>'), 'la vuelta a la portada sigue arriba');
+    // Desde E0158 (con permiso de la autora): la vuelta se llama «← Volver a Mi escenario» (la flecha, decorativa).
+    assert.ok(html.includes('href="/escenario"><span aria-hidden="true">←</span> Volver a Mi escenario</a>'), 'la vuelta a la portada sigue arriba');
     assert.ok(html.includes('id="tu-apoyo"'), 'conserva los apoyos');
   }
 });
