@@ -2,7 +2,7 @@
 
 > **El hilo conductor de K-ME es personalizar un producto para que el fan tenga el protagonismo que merece dentro del mundo del K-pop.** La primera conversación exploraba un posible proyecto de máquina de vending; esa era una forma posible de materializar la idea. El propósito de dar protagonismo al fan es lo que conecta aquel origen con el proyecto actual.
 
-- **Revisión del archivo:** R0178.
+- **Revisión del archivo:** R0179.
 - **Carpeta actual del proyecto:** `C:\Users\<usuario>\Desktop\ACTIVA2026\k-me` (renombrada por la autora; véase E0006).
 - **Última actualización:** 2026-12-02 · Europe/Madrid.
 - **Responsable de las decisiones:** la autora del proyecto.
@@ -612,6 +612,7 @@ Actualización del editor: E0042 amplía el trabajo de E0015–E0031 con recurso
 | V202 | 2026-12-02 | Ejecutado por el asistente (E0165), en `develop`: la prueba nueva `connect-emblema` (4) y las de `connect-ambiente` y `escenario-luces-emblema` cambiadas con permiso, antes que el código, fallando por lo que comprueban; después, `npm test` 834 de 834 y el editor 246 de 246. En el navegador del asistente (puerto 3002) con una cuenta ficticia, borrada con su sesión: a 1440 × 900, 1366 × 768 y 1024 × 768 carga `connect-encuentro-desktop.webp`, y a 390 × 844 y 320 × 640 `connect-encuentro-mobile.webp`; el emblema a 18 px del título (14 en el móvil), centrado con él y sin tocar el lema; sin scroll horizontal en ninguna. Contraste del texto blanco calculado con los píxeles de la foto, su desvanecido y el degradado de debajo (sin contar la sombra ni el velo del título): el peor, «Lo último de los fans» a 1024 px, 3,61 (letra grande, AA pide 3); el título y el lema, de 5,65 a 13,24. Con la letra al 200 %: en 390 px, «Connect» y el emblema siguen juntos; en 320 px, el emblema baja a su fila y «Connect» sigue entero (antes del arreglo se partía, «Conn / ect»). Mi escenario: igual; «escenario» se parte a 200 % en 320 px con o sin emblema (medido quitándolo: es de D109). Teclado: tras la cabecera, el foco va a Hangul Live (el emblema no lo recibe), con el anillo blanco. | Correcto en todo lo comprobado. No es la revisión de la autora (T098). |
 | V203 | 2026-12-02 | Ejecutado por el asistente (E0166), sobre el commit `fd4426d` en `develop`, con el árbol limpio (salvo las entregas de ChatGPT, sin seguimiento): el editor, 246 de 246; la app, 830 de 834: los 4 fallos, de `tu-decides-un-voto` (el fallo intermitente conocido de E0162 y E0163, por los votos simultáneos de otros archivos), que pasado solo dio 13 de 13 en tres vueltas seguidas. La comprobación previa al commit, sin avisos. | Correcto. El fallo intermitente sigue pendiente (previo). |
 | V204 | 2026-12-02 | Ejecutado por el asistente (E0167), en `develop`: la prueba nueva `hangul-ambiente` (6) antes que el código, fallando por lo que comprueba; después, `npm test` 840 de 840 y el editor 246 de 246. En el navegador del asistente (puerto 3002) con una cuenta ficticia, borrada con su sesión: la lista, HANGUL LIVE 002 y su pregunta 1, a 1440 × 900, 1366 × 768, 1024 × 768, 390 × 844 y 320 × 640 (la foto entera desde 761 px y la mitad derecha en el móvil); sin scroll horizontal, tampoco con la letra al 200 %, y sin que el título pise la tarjeta. Contraste del texto blanco con los píxeles de la foto, su desvanecido, el degradado y, en el móvil, el velo: de 5,61 a 13,33 (el lema en el móvil, 4,22 sin velo y 6,98 con él). Teclado: las vueltas y «← Clase anterior», con el anillo blanco. Los dos encuentros conservan su fondo y no cargan la hoja nueva. | Correcto en todo lo comprobado. No es la revisión de la autora (T099). |
+| V205 | 2026-12-02 | Ejecutado por el asistente (E0168), sobre el commit `678bc2d` en `develop`, con el árbol limpio (salvo las entregas de ChatGPT, sin seguimiento): la app, 840 de 840 (también `tu-decides-un-voto`); el editor, 246 de 246. La comprobación previa al commit, sin avisos. | Correcto. |
 
 Las pruebas V005–V008 son resultados declarados por Claude y distinguidos de la comprobación documental V009. Los escenarios siguientes siguen pendientes para el producto completo:
 
@@ -4964,6 +4965,25 @@ Las respuestas se añaden en la sesión correspondiente, con ejemplos. No rellen
 - **Siguiente paso:** la autora lo revisa y aprueba el commit.
 - **Revisión resultante:** R0178.
 
+### E0168 · 2026-12-02 · Commit de E0167, subida a `develop` y paso a `master`
+
+- **Autoría y entorno:** autora y asistente (Claude Code, en su equipo), en `develop`.
+- **Objetivo:** el encargo de la autora: «lo apruebo, haz commit, luego súbelo a develop y si todo funciona correctamente júntalo a master»; después, «anota el commit en la bitácora y súbelo».
+- **Base leída:** R0178; última entrada E0167. `develop`, `master` y sus remotos, en `65f2ceb` (E0166).
+- **Hechos y trabajo realizado:**
+  - **Commit `678bc2d`** en `develop` («E0167: el fondo de Hangul Live en la lista de clases y en cada clase»): los 11 archivos de E0167, añadidos uno a uno por su nombre. Las carpetas `entrega-chatgpt-…` siguen fuera de Git.
+  - **Comprobado** sobre el commit (V205).
+  - **Subidas:** `git push origin develop` (`65f2ceb..678bc2d`); después, `master` avanzado a `678bc2d` con `git merge --ff-only develop` (sin commit de mezcla) y `git push origin master`.
+  - **Esta anotación** (R0179) va en un commit propio, subido a `develop` y `master` de la misma forma.
+- **Decisiones confirmadas:** ninguna nueva.
+- **Propuestas sin confirmar:** ninguna.
+- **Decidido por el asistente sin preguntar:** nada.
+- **Pruebas:** V205.
+- **Problemas y pendientes:** T097, T098 y T099 (las revisiones de la autora).
+- **Aprendizaje:** pendiente de valorar.
+- **Siguiente paso:** la autora revisa Mi escenario, Connect y Hangul Live (T097–T099).
+- **Revisión resultante:** R0179.
+
 <!-- AÑADIR AQUÍ LAS NUEVAS SESIONES, EN ORDEN DE REGISTRO. NO BORRAR E0001. -->
 
 ## 10. Plantilla para una nueva sesión
@@ -5264,5 +5284,6 @@ PROPUESTA PROCEDENTE DEL OTRO CHAT:
 | R0176 | 2026-12-02 | E0165 | Connect con la foto del encuentro de fans (photocards, conversación y abrazos; un WebP por ancho) y el emblema de K-ME Connect junto al título, con el lema debajo (D156). El acabado del emblema, una clase común en `identidad.css` para Connect y Mi escenario; si no cabe junto al título, baja a su fila. Retiradas las dos fotos anteriores. Test nuevo `connect-emblema`; V202; T098. |
 | R0177 | 2026-12-02 | E0166 | Commit `fd4426d` (E0164-E0165) en `develop`, subido; `master` avanzado al mismo commit (fast-forward) y subido. V203: editor 246 de 246, app 830 de 834 con el fallo intermitente conocido de `tu-decides-un-voto`, que solo pasa 13 de 13. |
 | R0178 | 2026-12-02 | E0167 | El fondo de Hangul Live (D157): el fondo editorial vino en la lista de clases, cada miniclase y sus preguntas (un WebP por ancho, fuente en `app/assets/hangul/`), con el título, las vueltas, el lema y «Tus clases» en blanco y un velo en el móvil. Retirado el lavanda de `ambiente-kme.css`. Test nuevo `hangul-ambiente`; V204; T099. |
+| R0179 | 2026-12-02 | E0168 | Commit `678bc2d` (E0167) en `develop`, subido; `master` avanzado al mismo commit (fast-forward) y subido. V205: app 840 de 840, editor 246 de 246. |
 
 <!-- FIN DE LA BITÁCORA. Las revisiones posteriores deben conservar las entradas históricas. -->
