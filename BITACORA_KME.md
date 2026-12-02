@@ -2,7 +2,7 @@
 
 > **El hilo conductor de K-ME es personalizar un producto para que el fan tenga el protagonismo que merece dentro del mundo del K-pop.** La primera conversación exploraba un posible proyecto de máquina de vending; esa era una forma posible de materializar la idea. El propósito de dar protagonismo al fan es lo que conecta aquel origen con el proyecto actual.
 
-- **Revisión del archivo:** R0176.
+- **Revisión del archivo:** R0177.
 - **Carpeta actual del proyecto:** `C:\Users\<usuario>\Desktop\ACTIVA2026\k-me` (renombrada por la autora; véase E0006).
 - **Última actualización:** 2026-12-02 · Europe/Madrid.
 - **Responsable de las decisiones:** la autora del proyecto.
@@ -609,6 +609,7 @@ Actualización del editor: E0042 amplía el trabajo de E0015–E0031 con recurso
 | V200 | 2026-12-02 | Ejecutado por el asistente (E0162), en `claude/simplificar-impresion`: la prueba nueva `imprimir-apartados` (16) antes que el código; después, la app en el navegador del asistente (puerto 3002) con una cuenta ficticia, borrada con sus sesiones: avatar nuevo sin guardar (la explicación, sin enlace) → guardado (el botón aparece con su id, sin recargar); sello nuevo → guardado (el botón); desde el sello a la página; cambiar de apartado, con un ancho erróneo en «A tu medida» y «Avatar y sello juntos» en productos (todo se conserva, el foco se queda en el acceso pulsado); móvil de 375 px con la letra al doble, sin desbordar; sin errores en la consola. | **Primera vuelta, app 799 de 807:** fallaban las 3 pruebas de `imprimir.test.js` que exigían lo retirado y 3 de `tu-decides-un-voto` que, solas, pasan 13 de 13 (votan a la vez que otros archivos: no es de este cambio). **Con las 3 pruebas cambiadas con permiso de la autora, app 807 de 807.** **Editor 246 de 246.** Impresión real y descargas no probadas en el navegador (sus funciones no se tocaron). Sin revisión de la autora. |
 | V201 | 2026-12-02 | Ejecutado por el asistente (E0164), en `develop`: la prueba nueva `escenario-luces-emblema` (5) antes que el código, que fallaba por lo que comprueba; después, 23 de 23 en los archivos afectados y `npm test` 830 de 830. En el navegador del asistente (puerto 3002) con una cuenta ficticia, borrada con su sesión: a 1440 × 900, 1366 × 768, 1024 × 768 y 760 × 1000 carga `luces-corazon-desktop.webp` y a 390 × 844 y 320 × 640 `luces-corazon-mobile.webp`, con el corazón entero; el emblema centrado con el título, sin solaparlo ni salirse; sin scroll horizontal en ninguna; el emblema no recibe el foco (solo «Ver grupos y vídeos» y «Entrar al encuentro»), el foco se ve y el enlace de la sala responde 200. | Correcto en todo lo comprobado. No es la revisión de la autora (T097). |
 | V202 | 2026-12-02 | Ejecutado por el asistente (E0165), en `develop`: la prueba nueva `connect-emblema` (4) y las de `connect-ambiente` y `escenario-luces-emblema` cambiadas con permiso, antes que el código, fallando por lo que comprueban; después, `npm test` 834 de 834 y el editor 246 de 246. En el navegador del asistente (puerto 3002) con una cuenta ficticia, borrada con su sesión: a 1440 × 900, 1366 × 768 y 1024 × 768 carga `connect-encuentro-desktop.webp`, y a 390 × 844 y 320 × 640 `connect-encuentro-mobile.webp`; el emblema a 18 px del título (14 en el móvil), centrado con él y sin tocar el lema; sin scroll horizontal en ninguna. Contraste del texto blanco calculado con los píxeles de la foto, su desvanecido y el degradado de debajo (sin contar la sombra ni el velo del título): el peor, «Lo último de los fans» a 1024 px, 3,61 (letra grande, AA pide 3); el título y el lema, de 5,65 a 13,24. Con la letra al 200 %: en 390 px, «Connect» y el emblema siguen juntos; en 320 px, el emblema baja a su fila y «Connect» sigue entero (antes del arreglo se partía, «Conn / ect»). Mi escenario: igual; «escenario» se parte a 200 % en 320 px con o sin emblema (medido quitándolo: es de D109). Teclado: tras la cabecera, el foco va a Hangul Live (el emblema no lo recibe), con el anillo blanco. | Correcto en todo lo comprobado. No es la revisión de la autora (T098). |
+| V203 | 2026-12-02 | Ejecutado por el asistente (E0166), sobre el commit `fd4426d` en `develop`, con el árbol limpio (salvo las entregas de ChatGPT, sin seguimiento): el editor, 246 de 246; la app, 830 de 834: los 4 fallos, de `tu-decides-un-voto` (el fallo intermitente conocido de E0162 y E0163, por los votos simultáneos de otros archivos), que pasado solo dio 13 de 13 en tres vueltas seguidas. La comprobación previa al commit, sin avisos. | Correcto. El fallo intermitente sigue pendiente (previo). |
 
 Las pruebas V005–V008 son resultados declarados por Claude y distinguidos de la comprobación documental V009. Los escenarios siguientes siguen pendientes para el producto completo:
 
@@ -4919,6 +4920,25 @@ Las respuestas se añaden en la sesión correspondiente, con ejemplos. No rellen
 - **Siguiente paso:** la autora lo revisa y aprueba el commit (junto con E0164 o aparte).
 - **Revisión resultante:** R0176.
 
+### E0166 · 2026-12-02 · Commit de E0164 y E0165, subida a `develop` y paso a `master`
+
+- **Autoría y entorno:** autora y asistente (Claude Code, en su equipo), en `develop`.
+- **Objetivo:** el encargo de la autora: «haz commit, súbelo a develop, comprueba que todo funciona y si está ok lo pasas a master»; después, «anota el commit en la bitácora ahora».
+- **Base leída:** R0176; última entrada E0165. `develop`, `master` y sus remotos, en `5c76200` (E0163).
+- **Hechos y trabajo realizado:**
+  - **Commit `fd4426d`** en `develop` («E0164-E0165: Mi escenario con la foto del corazón y Connect con el encuentro de fans…»): los 23 archivos de E0164 y E0165, añadidos uno a uno por su nombre. Uno solo, porque las dos sesiones comparten archivos. Las carpetas `entrega-chatgpt-…` siguen fuera de Git. Un primer intento falló sin crear nada (el mensaje mal pasado a Git en PowerShell); se repitió con el mensaje en un archivo.
+  - **Comprobado** sobre el commit (V203).
+  - **Subidas:** `git push -u origin develop` (`5c76200..fd4426d`); después, `master` avanzado a `fd4426d` con `git merge --ff-only develop` (sin commit de mezcla) y `git push origin master`. Las dos ramas, en `fd4426d`, al día con GitHub.
+  - **Explicado a la autora:** la zona roja de la terminal era el intento fallido; la de su captura, la línea quitada en la vista de cambios de `connect-ambiente.test.js`.
+- **Decisiones confirmadas:** ninguna nueva.
+- **Propuestas sin confirmar:** ninguna.
+- **Decidido por el asistente sin preguntar:** un solo commit para las dos sesiones; dar por buena la serie con el fallo intermitente conocido tras pasarlo solo.
+- **Pruebas:** V203.
+- **Problemas y pendientes:** T097 y T098 (las revisiones de la autora); `tu-decides-un-voto` sigue fallando a veces con toda la serie (previo). Esta anotación (R0177) queda sin commit hasta que la autora lo pida.
+- **Aprendizaje:** en PowerShell, el mensaje de commit largo va en un archivo (`git commit -F archivo`), no con una tubería.
+- **Siguiente paso:** la autora revisa Mi escenario y Connect (T097, T098).
+- **Revisión resultante:** R0177.
+
 <!-- AÑADIR AQUÍ LAS NUEVAS SESIONES, EN ORDEN DE REGISTRO. NO BORRAR E0001. -->
 
 ## 10. Plantilla para una nueva sesión
@@ -5217,5 +5237,6 @@ PROPUESTA PROCEDENTE DEL OTRO CHAT:
 | R0174 | 2026-12-02 | E0163 | «Usar en mi perfil» sin salir de Sello Studio (aviso, «Ver en Mi K-ME» y la vuelta), la cabecera con el avatar y el sello uno al lado del otro, el logo un 10 % más grande y el orden nuevo de «Mis sellos». Tests nuevos perfil-sin-salir y mis-sellos-orden. |
 | R0175 | 2026-12-02 | E0164 | Portada de «Mi escenario», propuesta B (D155): la foto del público con las manos en corazón en «Luces que nos unen» (un WebP por dispositivo, fuente en `app/assets/`) y el emblema original de K-ME Connect junto al título, sobre su base circular blanca. Retiradas las dos fotos antiguas. Test nuevo `escenario-luces-emblema`; V201; T097. |
 | R0176 | 2026-12-02 | E0165 | Connect con la foto del encuentro de fans (photocards, conversación y abrazos; un WebP por ancho) y el emblema de K-ME Connect junto al título, con el lema debajo (D156). El acabado del emblema, una clase común en `identidad.css` para Connect y Mi escenario; si no cabe junto al título, baja a su fila. Retiradas las dos fotos anteriores. Test nuevo `connect-emblema`; V202; T098. |
+| R0177 | 2026-12-02 | E0166 | Commit `fd4426d` (E0164-E0165) en `develop`, subido; `master` avanzado al mismo commit (fast-forward) y subido. V203: editor 246 de 246, app 830 de 834 con el fallo intermitente conocido de `tu-decides-un-voto`, que solo pasa 13 de 13. |
 
 <!-- FIN DE LA BITÁCORA. Las revisiones posteriores deben conservar las entradas históricas. -->
