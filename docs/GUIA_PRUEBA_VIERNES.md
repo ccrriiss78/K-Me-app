@@ -330,6 +330,19 @@ Con tu cuenta, en el portátil y en el móvil. Abre un avatar guardado y uno nue
 - [ ] **Las descargas no cambian:** «Imprimir avatar», las photocards en PDF y el PNG salen con su papel de siempre, no rosa.
 - [ ] **Decide:** ¿te gusta cómo queda? Si prefieres alrededor del dibujo un blanco puro en vez del rosa muy claro de la tarjeta, dímelo.
 
+## 8q. Connect definitivo (T089, desde E0157)
+
+Con tu cuenta, en el portátil y en el móvil (también con la letra al máximo), y compárala con REFERENCIA-DESKTOP y REFERENCIA-ESTRECHA.
+
+- [ ] **Como en la referencia:** fondo rosa ahumado y granate con las personas en los márgenes, el centro despejado y, hacia el pie, carbón. Ni lavanda, ni círculos, ni el recorte con cinta. Las tarjetas, blancas.
+- [ ] **El título** «Connect» y «Aquí el fan tiene voz», en blanco, a la izquierda, con la raya fucsia; la navegación, como siempre, con Connect marcada.
+- [ ] **Hangul Live:** la franja blanca y fina bajo el título, con el libro fucsia, «Hangul Live», «Aprende coreano a tu ritmo.» y «Entrar →» negro con el filo fucsia (igual que «Crear publicación» y «Participar»). Al pulsar cualquier parte de la franja, abre Hangul Live. En el móvil, el texto en dos líneas.
+- [ ] **Todo sigue igual por dentro:** «Crear publicación» (publicar, el borrador, Escape), el reto («Participar», y después «Completado» y «Ver mi participación»), los filtros, «Ver más publicaciones» y «Volver a lo último», las reacciones, «Tus reacciones», borrar lo tuyo y la lupa.
+- [ ] **Se lee bien:** los textos blancos sobre la foto, y «Ver más» y «Volver a lo último» abajo, sobre el oscuro.
+- [ ] **Con el teclado (Tab):** el foco se ve en la franja de Hangul y en los filtros (anillo blanco sobre el fondo oscuro).
+- [ ] **El avatar** de cada publicación, sobre papel rosa suave (ya no lila).
+- [ ] **Nada se sale de lado** en el móvil, y el pie con el lema sale una vez.
+
 ## 9. Teclado y contraste (T030)
 
 - [ ] Recorre con Tab «Entrar», el editor y Connect: siempre se ve dónde estás (el foco).

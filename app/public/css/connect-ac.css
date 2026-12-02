@@ -1,65 +1,99 @@
-/* Connect · dirección visual A+C «Tu voz, tu identidad» (D097, E0113; la entrega de ChatGPT
-   entrega-chatgpt-connect-AC-v1/, fuera de Git). Solo la carga Connect (connectController, en
-   estilosExtra). El orden de A y el avatar completo de C, coherente con «Mi K-ME»:
-   1. papel lavanda con las luces del concierto arriba y, en pantallas muy anchas, un recorte de fans
-      con cinta en el margen (decorativos, sin pulsaciones);
+/* Connect · dirección visual A+C «Tu voz, tu identidad» (D097, E0113) con el ambiente definitivo (D146,
+   E0157; la entrega de ChatGPT connect-entrega-claude-02dic, fuera del proyecto). Solo la carga Connect
+   (connectController, en estilosExtra; «Luces que nos unen» la carga por la paleta, que no cambia):
+   1. el ambiente rosa ahumado, granate y carbón, con la fotografía entregada arriba (personas inventadas,
+      discretas en los márgenes; decorativa, sin pulsaciones) y, bajo el título, la franja de Hangul Live;
    2. la cabecera con el lema y el iniciador («Crear publicación»);
    3. el compositor: en la página sin JavaScript; con JavaScript, un diálogo con la cabecera y el pie
       fijos y una sola zona que se desplaza (el cuerpo);
    4. el filtro por tipo y el muro en una columna, con tarjetas blancas: el avatar de cuerpo entero
-      sobre papel lila, el tipo como un trazo de rotulador, los iconos grandes y la emoción secundaria.
-   Recursos: los de siempre (public/img/mi-kme-luz/ y la foto de fans de public/img/fans/). El foco es
-   el de toda la app y aquí no hay animaciones. */
+      sobre papel rosa suave, el tipo como un trazo de rotulador, los iconos grandes y la emoción secundaria.
+   Las tarjetas, blancas y opacas; las sombras, de tinta rosa y carbón. El foco es el de toda la app (el
+   anillo de identidad.css); sobre el fondo oscuro, en blanco (su variable --kme-tinta). Sin animaciones. */
 
-/* 1. El fondo */
+/* 1. El fondo: un degradado de rosa ahumado a granate que termina en el carbón del pie (#272226), y la
+   fotografía arriba, con su proporción (no se estira con un muro largo ni se repite) y desvanecida por
+   abajo. Una sola imagen según el ancho: la del ordenador desde 761 px y la del móvil (un recorte vertical
+   de la misma foto) hasta 760 px; nunca las dos. 7 días de caché (app.js). */
 .contenido:has(> .connect--ac) {
   position: relative; isolation: isolate; overflow: clip;
-  background:
-    radial-gradient(circle at 6% 30%, rgb(255 214 240 / .5) 0 1.6rem, transparent 3.4rem),
-    radial-gradient(circle at 94% 22%, rgb(255 255 255 / .45) 0 2rem, transparent 3.8rem),
-    radial-gradient(circle at 92% 70%, rgb(255 214 240 / .45) 0 1.8rem, transparent 3.4rem),
-    #e6dcf6;
+  background: linear-gradient(180deg, #7b4b59 0%, #50303d 50%, #272226 100%);
 }
 .contenido:has(> .connect--ac)::before {
-  content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; aspect-ratio: 5 / 3; pointer-events: none;
-  background: url('/img/mi-kme-luz/fondo-concierto.webp') center top / 100% 100% no-repeat;
-  mask-image: linear-gradient(180deg, #000 0 22%, transparent 45%);
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; aspect-ratio: 3 / 2; pointer-events: none;
+  background-position: center top; background-size: 100% auto; background-repeat: no-repeat;
+  mask-image: linear-gradient(180deg, #000 0 70%, transparent 100%);
 }
-@media (max-width: 759px) {
-  .contenido:has(> .connect--ac)::before { background-image: url('/img/mi-kme-luz/fondo-concierto-movil.webp'); }
+@media (min-width: 761px) {
+  .contenido:has(> .connect--ac)::before { background-image: url('/img/connect/ambiente/connect-fondo-desktop.webp'); }
 }
+/* En el móvil, la foto vertical a 780 px de alto (con su proporción), algo apagada para que el muro mande. */
+@media (max-width: 760px) {
+  .contenido:has(> .connect--ac)::before {
+    aspect-ratio: auto; height: 780px; opacity: .6;
+    background-image: url('/img/connect/ambiente/connect-fondo-mobile.webp'); background-size: auto 780px; background-position: 25% top;
+  }
+}
+.contenido:has(> .connect--ac) + .pie { background: #272226; color: #fff4f8; }
 .connect--ac { position: relative; max-width: 860px; margin-inline: auto; }
-.connect__hangul { margin: 0 0 1.25rem; }
-.connect__hangul .boton { max-width: 100%; white-space: normal; }
-.connect__adornos { position: absolute; inset: 0; pointer-events: none; }
-.connect__adornos > * { display: none; position: absolute; }
-/* El recorte de concierto (la foto de muchos fans, T059) con su cinta, en el margen izquierdo, junto al
-   título. Solo si hay sitio en el margen. */
-@media (min-width: 1400px) {
-  .connect__adornos > * { display: block; }
-  .connect__recorte {
-    left: -262px; top: 0; width: 220px; height: 140px; transform: rotate(-6deg);
-    background: url('/img/fans/franja-fans.webp') 22% 40% / auto 175% no-repeat, #222;
-    border: 6px solid #fff; box-shadow: 0 8px 16px rgb(40 20 60 / .25);
-  }
-  .connect__cinta {
-    left: -250px; top: -12px; width: 92px; height: 24px; transform: rotate(-14deg); opacity: .92;
-    background: linear-gradient(rgb(232 52 117 / .6), rgb(232 52 117 / .6)), url('/img/mi-kme-luz/papel-fibras.webp') center / cover;
-  }
+
+/* Sobre el fondo oscuro: el título (con su raya fucsia de siempre), el lema y el título del muro, en blanco,
+   con una sombra suave que los separa de la foto. */
+.contenido:has(> .connect--ac) .connect__titulo,
+.contenido:has(> .connect--ac) .connect__subtitulo,
+.contenido:has(> .connect--ac) .muro__titulo { color: #fff; text-shadow: 0 1px 6px rgb(39 21 29 / .55); }
+/* Un velo granate muy suave detrás del título y el lema (sin bordes: se funde con la foto). En algunos
+   anchos (1024 px, el móvil) caen sobre las luces claras de la foto; con él, el blanco llega a AA en todos
+   (medido en Chrome, V195). Decorativo y sin clics. La cabecera no crea su propia capa: así el velo
+   (z-index -1) va en la capa de la foto, detrás de todo el contenido, y nunca tapa la franja de debajo. */
+.connect--ac .connect__cabeza { position: relative; }
+.connect--ac .connect__cabeza::before {
+  content: ""; position: absolute; z-index: -1; inset: -6rem -8rem -5rem -12rem; pointer-events: none;
+  background: radial-gradient(ellipse 20rem 8rem at 21rem 50%, rgb(39 21 29 / .6) 0%, rgb(39 21 29 / .45) 50%, rgb(39 21 29 / .18) 80%, transparent 100%);
+}
+
+/* Hangul Live, en una franja blanca y fina bajo el título, del ancho de las demás tarjetas. Toda la franja
+   es un enlace; «Entrar» es un span con la clase .boton (la familia de «Crear publicación» y «Participar»).
+   Sin altura fija: crece con la letra. El anillo del foco, en blanco (va sobre el fondo oscuro); dentro,
+   la tinta de siempre, para que «Entrar» sea el .boton común. */
+.hangul-franja {
+  --kme-tinta: #fff;
+  display: flex; align-items: center; gap: .9rem; min-height: 70px; margin: 0 0 1.25rem; padding: .55rem .9rem .55rem 1.1rem;
+  background: #fff; color: #1a1a1a; border: 1px solid #d5bdc6; border-left: 5px solid var(--kme-acento); border-radius: 14px;
+  box-shadow: 0 6px 18px rgb(33 19 28 / .2); text-decoration: none;
+}
+.hangul-franja > * { --kme-tinta: var(--color-texto); }
+.hangul-franja__icono {
+  flex: none; width: 28px; height: 28px;
+  background: var(--kme-acento); mask: url('/img/connect/mensaje/libro.svg') center / contain no-repeat;
+}
+.hangul-franja__texto { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem 1rem; flex: 1 1 auto; min-width: 0; }
+.hangul-franja__nombre { font-size: var(--kme-t-tarjeta); font-weight: 900; }
+.hangul-franja__ayuda { font-size: var(--kme-t-ayuda); color: #4d3e45; }
+.hangul-franja__accion {
+  flex: none; display: inline-flex; align-items: center; gap: .6rem; margin: 0 0 0 auto; white-space: nowrap;
+  border-bottom: 3px solid var(--kme-acento);
+}
+.hangul-franja:is(:hover, :focus-visible) { border-color: #b9235a; border-left-color: var(--kme-acento); }
+.hangul-franja:is(:hover, :focus-visible) .hangul-franja__accion { background: #333; }
+@media (max-width: 760px) {
+  .hangul-franja { gap: .65rem; padding: .55rem .7rem .55rem .85rem; }
+  .hangul-franja__texto { display: grid; gap: .1rem; }
+  .hangul-franja__accion { gap: .35rem; }
 }
 
 /* 2. La cabecera y el iniciador */
 /* El aire de debajo, el común de los títulos (identidad.css, «TÍTULOS DE PANTALLA», E0128). */
 .connect--ac .connect__cabeza { padding-bottom: 0; border-bottom: 0; }
 .connect--ac .connect__titulo { font-size: var(--kme-t-pagina); }
-.connect--ac .connect__subtitulo { margin: .35rem 0 0; font-size: 1.2rem; font-style: italic; font-weight: 650; color: #2b2530; }
+.connect--ac .connect__subtitulo { margin: .35rem 0 0; font-size: 1.2rem; font-weight: 800; }
 .iniciador {
   display: flex; align-items: center; gap: .9rem; margin: 1.25rem 0 1.5rem; padding: .7rem .85rem;
-  background: #fff; border: 1.5px solid #1a1a1a; border-radius: 16px; box-shadow: 0 6px 18px rgb(88 56 140 / .16);
+  background: #fff; border: 1.5px solid #1a1a1a; border-radius: 16px; box-shadow: 0 6px 20px rgb(33 19 28 / .2);
 }
 .iniciador__diseno {
   flex: none; display: grid; place-items: center; width: 54px; height: 54px; overflow: hidden;
-  border-radius: 12px; background: #ece3f8;
+  border-radius: 12px; background: #f3e5e9;
 }
 .iniciador__diseno svg { display: block; width: 50px; height: auto; }
 .iniciador__inicial { font-size: 1.6rem; font-weight: 900; }
@@ -79,15 +113,15 @@
    única zona que se desplaza. En el móvil, a toda la pantalla. */
 .compositor {
   position: static; display: block; width: 100%; max-width: none; margin: 0 0 1.5rem; padding: 0;
-  border: 1.5px solid #1a1a1a; border-radius: 16px; background: #fff; color: inherit;
-  box-shadow: 0 8px 22px rgb(88 56 140 / .16);
+  border: 1.5px solid #1a1a1a; border-radius: 16px; background: #fff; color: #1a1a1a;
+  box-shadow: 0 8px 22px rgb(33 19 28 / .2);
 }
 .compositor:not([open]) { display: none; }
 .compositor:modal {
   position: fixed; inset: 0; margin: auto; width: min(700px, calc(100% - 2rem)); max-width: none;
   height: auto; max-height: min(92dvh, 940px); display: flex; flex-direction: column; overflow: hidden;
 }
-.compositor::backdrop { background: rgb(40 20 60 / .5); }
+.compositor::backdrop { background: rgb(39 34 38 / .6); }
 .compositor .compositor__formulario { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
 .compositor__cabeza { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem .75rem; border-bottom: 1.5px solid rgb(26 26 26 / .15); }
 .compositor__titulo { margin: 0; font-size: var(--kme-t-seccion); font-weight: 900; letter-spacing: -.02em; }
@@ -97,7 +131,7 @@
 .compositor__subtitulo { display: block; padding: 0; margin: 0 0 .55rem; font-size: 1rem; font-weight: 900; }
 .compositor__opcional { font-size: .85rem; font-weight: 600; color: #4a4450; }
 .compositor .nota { margin: 0 0 .45rem; font-size: var(--kme-t-ayuda); }
-.compositor__ayuda { margin: 0; padding: .55rem .8rem; border-left: 4px solid var(--kme-acento); border-radius: 0 8px 8px 0; background: #f3edfb; font-size: var(--kme-t-ayuda); font-style: italic; }
+.compositor__ayuda { margin: 0; padding: .55rem .8rem; border-left: 4px solid var(--kme-acento); border-radius: 0 8px 8px 0; background: #f7e9ee; font-size: var(--kme-t-ayuda); font-style: italic; }
 .compositor__pie { display: flex; gap: .75rem; padding: .85rem 1.25rem 1rem; border-top: 1.5px solid rgb(26 26 26 / .15); background: #fff; }
 .compositor__pie .boton { flex: 1; margin: 0; min-height: 48px; }
 .compositor .publicar__boton { border-bottom: 3px solid var(--kme-acento); }
@@ -148,20 +182,26 @@
 }
 .muro__filtros a:hover { background: var(--color-rosa-suave); }
 .muro__filtros a[aria-current="page"] { background: #1a1a1a; border-color: #1a1a1a; color: #fff; box-shadow: 0 2px 0 var(--kme-acento); }
+/* Sobre el fondo oscuro (D146): los filtros, «Volver a lo último» y «Ver más» enseñan el anillo del foco
+   en blanco; «Volver a lo último», en blanco; «Ver más», un botón blanco con la tinta de siempre. */
+.connect--ac .muro__filtros a, .connect--ac .muro__volver, .connect--ac .muro__mas { --kme-tinta: #fff; }
+.connect--ac .muro__volver { color: #fff; font-weight: 800; text-decoration-color: var(--kme-acento); }
+.connect--ac .muro__mas { color: #1a1a1a; border-color: #1a1a1a; }
 .muro__vuelta { margin: 0 0 1rem; }
 .muro__pie { margin: 1.25rem 0 0; text-align: center; }
 .muro__mas { margin: 0; }
+.connect--ac .muro__vacio { margin: 0; padding: 1.25rem 1.5rem; background: #fff; color: #1a1a1a; border: 1.5px solid rgb(26 26 26 / .2); border-radius: 18px; }
 
 .connect--ac .publicacion {
   grid-template-columns: auto minmax(0, 1fr); gap: 1.1rem; padding: 1rem 1.1rem;
-  background: #fff; border: 1.5px solid rgb(26 26 26 / .2); border-radius: 18px; box-shadow: 0 8px 22px rgb(88 56 140 / .14);
+  background: #fff; border: 1.5px solid rgb(26 26 26 / .2); border-radius: 18px; box-shadow: 0 8px 22px rgb(33 19 28 / .24);
 }
 .publicacion__diseno { display: grid; justify-items: center; align-content: start; gap: .45rem; min-width: 0; }
 .publicacion__diseno[data-lupa] { position: relative; }
-/* El avatar de cuerpo entero, sobre papel lila con las rayitas fucsias del logo. */
+/* El avatar de cuerpo entero, sobre papel rosa suave (D146; antes, lila) con las rayitas fucsias del logo. */
 .connect--ac .publicacion .photocard--avatar {
   position: relative; width: 128px; height: 168px; border: 0; border-radius: 14px;
-  background: radial-gradient(ellipse at 50% 38%, #fff 0 12%, #f6e8f8 40%, #ddd0f1 85%);
+  background: radial-gradient(ellipse at 50% 38%, #fff 0 18%, #f7eef0 55%, #ead3da 100%);
 }
 .connect--ac .publicacion .photocard--avatar svg { width: 100%; height: 100%; }
 .connect--ac .publicacion .photocard--avatar::before {
@@ -185,7 +225,7 @@
 /* La lupa del muro: «Ver detalles» compacto, bajo la photocard. */
 .publicacion__diseno .lupa__abrir { min-height: 36px; padding: .2rem .65rem .2rem .45rem; border-width: 1.5px; font-size: .8rem; }
 .publicacion__diseno .lupa__icono { width: 16px; height: 16px; }
-.connect--ac > .muro > .lupa__ayuda { margin: 0 0 .8rem; font-size: var(--kme-t-ayuda); font-style: italic; color: #3d3740; }
+.connect--ac > .muro > .lupa__ayuda { margin: 0 0 .8rem; font-size: var(--kme-t-ayuda); font-style: italic; color: #fff; text-shadow: 0 1px 4px rgb(39 21 29 / .6); }
 @media (max-width: 520px) {
   .connect--ac .publicacion { gap: .75rem; padding: .85rem; }
   .connect--ac .publicacion .photocard--avatar { width: 92px; height: 121px; }
@@ -200,6 +240,10 @@
   .connect--ac .publicacion { grid-template-columns: minmax(0, 1fr); }
   .publicacion__diseno { justify-items: start; }
   .iniciador__boton { white-space: normal; }
+  /* La franja de Hangul: «Entrar» baja a su propia fila, a lo ancho. */
+  .hangul-franja { flex-wrap: wrap; }
+  .hangul-franja__texto { flex-basis: calc(100% - 3rem); }
+  .hangul-franja__accion { flex: 1 1 100%; justify-content: center; margin: 0; white-space: normal; }
   .compositor__cabeza, .compositor__pie { flex-wrap: wrap; }
   .compositor__pie .boton { flex: 1 1 100%; }
   /* Las emociones de la fila deslizable crecen con su nombre (sin pisar la de al lado). */
@@ -213,7 +257,7 @@
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .35rem 1.2rem;
   margin: 0 0 1.5rem; padding: 1rem 1.1rem 1rem 1.3rem; background: #fff;
   border: 1.5px solid #1a1a1a; border-left: 8px solid var(--kme-acento); border-radius: 14px;
-  box-shadow: 0 6px 18px rgb(88 56 140 / .14);
+  box-shadow: 0 6px 20px rgb(33 19 28 / .2);
 }
 .reto-connect > * { grid-column: 1; margin: 0; }
 .reto-connect__antetitulo { font-size: var(--kme-t-etiqueta); font-weight: 900; letter-spacing: .1em; color: #8a1538; }

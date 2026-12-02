@@ -121,14 +121,8 @@
 .coleccion-k .pieza-k__precio { font-size: 1.1rem; font-weight: 800; }
 .coleccion-k .pieza-k__canjear .boton { width: 100%; border-bottom: 3px solid var(--kme-acento); }
 
-/* Connect: el recorte se incorpora a su cabecera, también en portátil. No ocupa una columna. */
-@media (min-width: 760px) and (max-width: 1399px) {
-  .connect--ac .connect__cabeza { min-height: 128px; padding-right: 175px; }
-  .connect--ac .connect__adornos { z-index: 0; }
-  .connect--ac .connect__recorte { display: block; right: 3px; top: 2px; width: 145px; height: 108px; transform: rotate(5deg); background: url('/img/fans/franja-fans.webp') 22% 40% / auto 160% no-repeat; border: 5px solid #fff; box-shadow: 0 5px 12px #35223b25; }
-  .connect--ac .connect__cinta { display: block; right: 45px; top: -7px; width: 64px; height: 17px; transform: rotate(-7deg); background: #e8347599; }
-}
-.connect--ac .publicacion { box-shadow: var(--kme-sombra-papel); }
+/* Connect: desde D146 (E0157), su ambiente está entero en connect-ac.css (sin el recorte con cinta ni la
+   sombra de papel violeta de aquí, que esta hoja, cargada después, volvía a poner). */
 
 /* Mi K-ME conserva la distribución elegida. Los textos largos no ensanchan las tarjetas. */
 .mi-kme :is(.perfil__tarjeta h3, .perfil__imagen figcaption, .kpopis__saldo, .tesoro__nombre) { overflow-wrap: anywhere; }

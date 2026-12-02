@@ -42,6 +42,8 @@ export function crearApp() {
   app.use('/img/encuentro-sala', express.static(path.join(raiz, 'public', 'img', 'encuentro-sala'), { index: false, maxAge: '7d' }));
   // La funda de photocard de «Mis avatares» (E0152, D144), con la misma regla.
   app.use('/img/mis-avatares/ambiente-photocard', express.static(path.join(raiz, 'public', 'img', 'mis-avatares', 'ambiente-photocard'), { index: false, maxAge: '7d' }));
+  // El fondo de Connect (E0157, D146), con la misma regla.
+  app.use('/img/connect/ambiente', express.static(path.join(raiz, 'public', 'img', 'connect', 'ambiente'), { index: false, maxAge: '7d' }));
   app.use(express.static(path.join(raiz, 'public'), { index: false }));
   // El editor de avatar (zona de ChatGPT) se sirve desde su propia carpeta, sin copiarlo, para que
   // Avatar Studio lo use dentro de la app (contrato v1). Solo estas cinco subcarpetas: nada de

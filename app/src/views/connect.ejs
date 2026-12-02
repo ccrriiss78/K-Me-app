@@ -4,7 +4,8 @@
   Las emociones y reacciones salen del catálogo (src/catalogos/connect.js) y los dibujos, de
   public/img/connect/; colores y tamaños, de las variables «--connect-…» de estilos.css.
   Desde D097 (E0113), la dirección visual A+C «Tu voz, tu identidad» (estilos en connect-ac.css), sin
-  cambiar la base de datos:
+  cambiar la base de datos; desde D146 (E0157), con el ambiente rosa ahumado, granate y carbón y Hangul Live
+  en una franja bajo el título:
   - la cabecera con el lema y un iniciador («¿Qué quieres compartir hoy?» y «Crear publicación») que abre
     el compositor. El compositor es un <dialog>: con JavaScript (connect-compositor.js) se abre encima
     del muro; sin JavaScript se ve en la página, abierto, y el enlace lleva hasta él;
@@ -18,13 +19,18 @@
    const antes = locals.antes ?? null;
    const siguiente = locals.siguiente ?? null; %>
 <div class="connect connect--ac">
-  <%# Adornos de concierto en el margen (solo en pantallas anchas): decorativos, sin pulsaciones. %>
-  <div class="connect__adornos" aria-hidden="true"><span class="connect__recorte"></span><span class="connect__cinta"></span></div>
   <header class="connect__cabeza titulo-pantalla">
     <h1 class="connect__titulo">Connect</h1>
     <p class="connect__subtitulo">Aquí el fan tiene voz</p>
   </header>
-  <p class="connect__hangul"><a class="boton boton--secundario" href="/connect/hangul">Aprende coreano · Hangul Live</a></p>
+  <%# Hangul Live (D146, E0157): una franja blanca bajo el título. Toda la franja es un único enlace; «Entrar»
+      parece un botón (la familia de «Crear publicación» y «Participar»), pero es un span: nada pulsable dentro
+      de otro. El libro es decorativo; «Entrar» forma parte del nombre del enlace (sin la flecha). %>
+  <a class="hangul-franja" href="/connect/hangul">
+    <span class="hangul-franja__icono" aria-hidden="true"></span>
+    <span class="hangul-franja__texto"><strong class="hangul-franja__nombre">Hangul Live</strong> <span class="hangul-franja__ayuda">Aprende coreano a tu ritmo.</span></span>
+    <span class="boton hangul-franja__accion">Entrar <span aria-hidden="true">→</span></span>
+  </a>
 
   <% if (publicada) { %><p class="aviso aviso--ok" role="status">¡Publicado en el muro!</p><% } %>
   <% if (eliminada) { %><p class="aviso aviso--ok" role="status">Publicación borrada.</p><% } %>

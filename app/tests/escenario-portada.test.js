@@ -34,9 +34,12 @@ test('La portada conserva las cinco pestañas con solo Mi escenario activa y el 
   assert.doesNotMatch(html, /cuentas ficticias de prueba/);
 });
 
+// Desde E0157 (D146, con permiso de la autora): la entrada es la franja de Hangul Live bajo el título,
+// un único enlace con «Hangul Live» y «Entrar» (antes, «Aprende coreano · Hangul Live»).
 test('Connect ofrece una entrada secundaria a la lista de Hangul sin añadir otra pestaña global', async () => {
   const vista = await leer('../src/views/connect.ejs');
-  assert.match(vista, /href="\/connect\/hangul"[^>]*>Aprende coreano · Hangul Live<\/a>/);
+  assert.match(vista, /<a class="hangul-franja" href="\/connect\/hangul">[\s\S]*?Hangul Live[\s\S]*?Entrar[\s\S]*?<\/a>/);
+  assert.equal((vista.match(/\/connect\/hangul/g) ?? []).length, 1, 'una sola entrada');
 });
 
 test('La lista y las rutas antiguas de las clases orientan a Connect, y los encuentros siguen en Mi escenario', () => {
