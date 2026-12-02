@@ -1,0 +1,37 @@
+<%- include('_cabecera', { paginaDeEntrada: true, estilosExtra: ['/css/entrada.css'] }) %>
+<%# «RECUPERAR ACCESO», paso 1 (D149, E0159), con el diseño de Entrar: el alias público y el código que se
+    guardó. Saber el alias no basta. Si fallan, el mismo mensaje sea cual sea el motivo; si valen, un permiso de
+    10 minutos solo para recuperar (no abre la sesión normal) y el paso 2 (recuperar-acceso.ejs).
+    El formulario vuelve vacío tras un error, como Entrar (D022). %>
+<picture class="acceso__fondo" aria-hidden="true">
+  <source media="(min-width: 960px)" srcset="/img/entrada/fondo-concierto-desktop.webp" type="image/webp" width="1536" height="1024">
+  <img src="/img/entrada/fondo-concierto-mobile.webp" alt="" width="768" height="1024" decoding="async" fetchpriority="high">
+</picture>
+<section class="tarjeta tarjeta--entrada acceso acceso--recuperar" aria-labelledby="titulo-recuperar">
+  <div class="entrada-marca">
+    <img src="/img/logo-kme.svg" alt="K-ME" width="279" height="400">
+  </div>
+  <div class="entrada-formulario">
+  <h1 id="titulo-recuperar">Recuperar acceso</h1>
+  <p class="acceso__intro">Vuelve a tu cuenta sin correo.</p>
+  <% if (error) { %>
+  <div class="acceso__avisos"><p class="aviso aviso--error" role="alert"><%= error %></p></div>
+  <% } %>
+  <div class="entrada-campos">
+  <form method="post" action="/recuperar" class="formulario">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="alias">Tu alias público</label>
+    <input id="alias" name="alias" type="text" required minlength="3" maxlength="30"
+           pattern="[A-Za-z0-9_]+" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="ayuda-alias" autofocus>
+    <p id="ayuda-alias" class="nota nota--campo">El nombre que ven los demás fans.</p>
+    <label for="codigo">Código de recuperación</label>
+    <input id="codigo" name="codigo" type="text" required minlength="30" maxlength="80" autocomplete="off"
+           autocapitalize="characters" spellcheck="false" aria-describedby="ayuda-codigo" placeholder="Introduce el código que guardaste">
+    <p id="ayuda-codigo" class="nota nota--campo">Tras comprobarlo, podrás ver tu usuario o poner una contraseña nueva.</p>
+    <button type="submit" class="boton">Verificar mi código</button>
+  </form>
+  <a class="recuperar-enlace" href="/entrar"><span aria-hidden="true">←</span> Volver a entrar</a>
+  </div><!-- fin campos -->
+  </div>
+</section>
+<%- include('_pie', { paginaDeEntrada: true, lemaAlPie: true }) %>

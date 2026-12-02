@@ -132,6 +132,12 @@
   <%# «K-ME · TÚ DECIDES» (D080): propuestas futuras, al final (D085, D090), justo después de lo propio:
       los cuatro accesos se quitaron en D091 (están en la navegación de arriba). %>
   <%- include('_tu-decides', { tuDecides }) %>
+  <%# «Gestionar mi cuenta» (D149, E0159): un acceso discreto al final, sin pestaña nueva. Las cuentas de antes,
+      sin código de recuperación, ven además el aviso para configurarlo mientras pueden entrar. %>
+  <p class="mi-kme__cuenta">
+    <% if (locals.recuperacion === false) { %><span class="mi-kme__cuenta-aviso">Tu cuenta todavía no tiene código de recuperación.</span><% } %>
+    <a class="enlace" href="/mi-cuenta">Gestionar mi cuenta</a>
+  </p>
 </section>
 <%# Votar sin recargar la página (E0098); sin JavaScript, el formulario funciona igual. %>
 <script src="/js/tu-decides.js" defer></script>

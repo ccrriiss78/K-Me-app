@@ -103,8 +103,10 @@ test('Recorrido completo de la demo, de la cuenta a los Kpopis', { skip: !hayCon
   await t.test('1. crea su cuenta con el formulario y entra: Mi K-ME con su alias y 0 Kpopis', async () => {
     const nav = navegador();
     const registro = await nav.enviar('/registro', { ...FAN, password, password_repetida: password });
-    assert.equal(registro.estado, 302);
-    assert.match(registro.destino ?? '', /^\/entrar/);
+    // Desde E0159 (D149, con permiso de la autora): «Guarda tu código» con su código, y de ahí a Entrar.
+    assert.equal(registro.estado, 200);
+    assert.match(registro.html, /<h1[^>]*>Guarda tu código<\/h1>/);
+    assert.match(registro.html, /href="\/entrar\?registro=1">Ya lo he guardado · Ir a entrar</);
     fan = await entrar(FAN);
     FAN.id = (await consulta('SELECT id FROM usuarios WHERE usuario = $1', [FAN.usuario])).rows[0].id;
     const mi = await fan.pedir('/mi-kme');

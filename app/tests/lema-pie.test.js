@@ -19,9 +19,15 @@ test('Mi K-ME muestra el lema una vez, con el tratamiento de marca y sin cursiva
   assert.equal((html.replace(/<[^>]+>/g, '').match(/Sin fan no hay idol\./g) ?? []).length, 1);
 });
 
-test('Crear cuenta mantiene el lema junto al logo y no lo repite en el pie', async () => {
+// Desde E0159 (D149, con permiso de la autora): «Crear tu cuenta» lleva el lema como Entrar, una vez y al pie
+// (antes, junto al logo). El pie de entrada sin «lemaAlPie» sigue sin lema.
+test('Crear cuenta lleva el lema una vez, al pie, como Entrar', async () => {
   const pie = await pintar('_pie', { paginaDeEntrada: true, aliasSesion: null });
   assert.doesNotMatch(pie, /<footer|Sin fan no hay idol/);
+  const html = await pintar('registro', { titulo: 'Crear cuenta', aliasSesion: null, csrfToken: 'ficticio', error: null });
+  const alPie = /<footer class="pie[^"]*">([\s\S]*?)<\/footer>/.exec(html)?.[1] ?? '';
+  assert.match(alPie, /class="lema-marca lema-marca--pie"/);
+  assert.equal((html.replace(/<[^>]+>/g, '').match(/Sin fan no hay idol\./g) ?? []).length, 1);
 });
 
 test('El pie compartido muestra el mismo lema en Studios, Connect y Hangul, incluso sin sesión', async () => {

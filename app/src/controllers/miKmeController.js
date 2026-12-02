@@ -7,6 +7,7 @@ import { tieneAvatares } from '../services/avatarService.js';
 import { imagenesMiKme } from '../services/perfilService.js';
 import { misRecompensas } from '../services/recompensaService.js';
 import { verTuDecides } from '../services/tuDecidesService.js';
+import { tieneRecuperacion } from '../services/recuperacionService.js';
 
 export async function mostrarMiKme(req, res, next) {
   try {
@@ -30,7 +31,9 @@ export async function mostrarMiKme(req, res, next) {
     const tuDecides = { ...(await verTuDecides(req.session.usuarioId)), guardado: req.query.voto === 'guardado' };
     // «Mi K-ME» definitiva (H, D129): su hoja, solo en esta página. Sustituye a la de la propuesta D «Tu
     // luz, tu historia» (E0104, mi-kme-luz.css), que se guarda sin usar.
-    res.render('mi-kme', { titulo: 'Mi K-ME', estilosExtra: ['/css/mi-kme-personal.css'], cuenta, perfil, bienvenida, recompensas, tuDecides });
+    // ¿Tiene ya código de recuperación? (D149: las cuentas de antes ven el aviso para configurarlo.)
+    const recuperacion = await tieneRecuperacion(req.session.usuarioId);
+    res.render('mi-kme', { titulo: 'Mi K-ME', estilosExtra: ['/css/mi-kme-personal.css'], cuenta, perfil, bienvenida, recompensas, tuDecides, recuperacion });
   } catch (err) {
     next(err);
   }

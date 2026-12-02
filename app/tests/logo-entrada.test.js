@@ -55,7 +55,8 @@ const LEMA = /<p class="lema-marca[^"]*">Sin <strong>fan<\/strong> no hay <stron
 
 test('logo de las páginas de entrada', { skip: !hayConfiguracion() && 'Sin app/.env.local: prueba bloqueada, no fallida.' }, async (t) => {
   for (const ruta of ['/entrar', '/registro']) {
-    const lemaAlPie = ruta === '/entrar';
+    // Desde E0159 (D149, con permiso de la autora): también en «Crear tu cuenta», el lema va al pie.
+    const lemaAlPie = true;
     await t.test(`${ruta}: el logo va muy grande (al menos 180 px de alto) dentro de la tarjeta, antes del título, con el lema de la marca ${lemaAlPie ? 'al pie (no debajo del logo)' : 'debajo'}`, async () => {
       const { estado, html } = await pedir(ruta);
       assert.equal(estado, 200);

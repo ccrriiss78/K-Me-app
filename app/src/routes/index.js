@@ -27,7 +27,9 @@ import {
 import { mostrarImprimir, disenoCreacion } from '../controllers/imprimirController.js';
 import { requiereSesion, requiereSesionOJson } from '../middleware/requiereSesion.js';
 import { comprobarCsrf } from '../middleware/csrf.js';
-import { limiteIntentosLogin, limiteRegistro } from '../middleware/limiteIntentos.js';
+import { limiteIntentosLogin, limiteRegistro, limiteRecuperar, limiteCuenta } from '../middleware/limiteIntentos.js';
+import { mostrarRecuperar, procesarRecuperar, mostrarAccesoRecuperado, completarRecuperacion } from '../controllers/recuperacionController.js';
+import { mostrarCuenta, cambiarContrasena, nuevoCodigo } from '../controllers/cuentaController.js';
 
 export const rutas = Router();
 
@@ -39,6 +41,18 @@ rutas.post('/entrar', limiteIntentosLogin, comprobarCsrf, procesarEntrar);
 // Registro por formulario (T016). El límite va antes del CSRF: cuenta todos los intentos (D019).
 rutas.get('/registro', mostrarRegistro);
 rutas.post('/registro', limiteRegistro, comprobarCsrf, procesarRegistro);
+
+// Recuperar el acceso sin correo (D149): alias público + código. El límite (10 fallos cada 15 minutos) va
+// antes del CSRF. El paso 2 solo funciona con el permiso que deja el paso 1 en la sesión.
+rutas.get('/recuperar', mostrarRecuperar);
+rutas.post('/recuperar', limiteRecuperar, comprobarCsrf, procesarRecuperar);
+rutas.get('/recuperar/acceso', mostrarAccesoRecuperado);
+rutas.post('/recuperar/acceso', comprobarCsrf, completarRecuperacion);
+
+// Gestionar mi cuenta (D149): cambiar la contraseña y generar un código nuevo, con la contraseña actual.
+rutas.get('/mi-cuenta', requiereSesion, mostrarCuenta);
+rutas.post('/mi-cuenta/contrasena', requiereSesion, limiteCuenta, comprobarCsrf, cambiarContrasena);
+rutas.post('/mi-cuenta/codigo', requiereSesion, limiteCuenta, comprobarCsrf, nuevoCodigo);
 
 rutas.post('/salir', comprobarCsrf, cerrarSesion);
 

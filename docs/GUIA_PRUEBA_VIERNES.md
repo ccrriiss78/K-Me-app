@@ -365,6 +365,21 @@ Con tu cuenta (y si puedes, con muchos sellos), en el portátil, la tableta y el
 - [ ] **«Imprimir y llevar contigo»:** en cada sello, un botón blanco con la impresora con corazón, igual que el de «Mis avatares»; al pasar el ratón se pone rosa sin moverse, y abre la impresión con ese sello ya elegido. Prueba también el de «Mis avatares».
 - [ ] **Todo sigue funcionando:** abrir y editar, usar en el perfil, duplicar, borrar los seleccionados y todos (con su confirmación).
 
+## 8t. Acceso y recuperación (T092, desde E0159)
+
+En el portátil (y si puedes, en una ventana de 1280 × 720) y en el móvil. Crea una cuenta **de prueba** (no la tuya). Si haces capturas del código, tápalo antes de enseñarlas.
+
+- [ ] **Las cuatro pantallas con el mismo diseño:** «Entrar», «Crear tu cuenta», «Recuperar acceso» y «Guarda tu código»: la foto del concierto, el logo original a la izquierda (arriba en el móvil) y el lema una sola vez, al pie. En el portátil, cada formulario se ve entero sin desplazar.
+- [ ] **«Crear tu cuenta»:** Usuario y Alias público en una fila, Contraseña y Repetir contraseña en otra (en el móvil, uno debajo de otro), el aviso «Tu acceso, protegido» y «Crear cuenta».
+- [ ] **«Guarda tu código»:** sale al terminar el registro, con el código en grupos. «Copiar código» dice «Código copiado.»; «Descargar» baja un .txt con tu alias y el código. Lee el aviso y pulsa «Ya lo he guardado · Ir a entrar».
+- [ ] **Entrar:** con la cuenta nueva. Debajo de «Entrar», el enlace «¿Has olvidado tu usuario o contraseña?».
+- [ ] **Recuperar:** sal y pulsa ese enlace. Prueba primero un código inventado: sale «El alias o el código no son válidos.». Después, tu alias y el código guardado (en minúsculas también vale).
+- [ ] **Paso 2:** «Ver mi usuario», o una contraseña nueva dos veces. Sale tu usuario y un **código nuevo**: el anterior ya no vale (compruébalo). Entra con la contraseña nueva.
+- [ ] **Gestionar mi cuenta:** al final de Mi K-ME, «Gestionar mi cuenta». Cambia la contraseña (la actual, la nueva y repetirla) y genera un código nuevo (con la contraseña): el anterior deja de valer.
+- [ ] **Una cuenta de antes:** en Mi K-ME sale «Tu cuenta todavía no tiene código de recuperación.» junto a «Gestionar mi cuenta»; allí lo configuras.
+- [ ] **Con el teclado (Tab)**, en Entrar: usuario, contraseña, la casilla, «Entrar», «¿Has olvidado…?» y «Crear cuenta», con el foco visible.
+- [ ] **Decide:** qué hacer con el borrado voluntario de la cuenta (T093). Hoy no hay forma de borrarla desde la app.
+
 ## 9. Teclado y contraste (T030)
 
 - [ ] Recorre con Tab «Entrar», el editor y Connect: siempre se ve dónde estás (el foco).

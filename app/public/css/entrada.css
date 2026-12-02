@@ -1,18 +1,22 @@
-/* «ENTRAR EN K-ME», pantalla definitiva (E0127, D127; referencia V2 aprobada por la autora). Solo la carga
-   entrar.ejs: todo va acotado a esta pantalla (.acceso, .acceso__fondo, .pie--acceso).
+/* LAS PANTALLAS DE ACCESO: «Entrar en K-ME» (E0127, D127) y, desde D149 (E0159), «Crear tu cuenta», «Recuperar
+   acceso» y «Guarda tu código», con el mismo diseño. Solo las cargan esas vistas: todo va acotado a ellas
+   (.acceso, .acceso__fondo, .pie--acceso, html:has(.acceso)).
    - El fondo es la foto del concierto, fija y decorativa (<picture>), con el velo blanquecino y rosado por
      CSS y un color de respaldo mientras carga. Encima, todo es web de verdad: logo, título, campos, botones
      y lema, nítidos.
-   - En el ordenador: el título en su fila; debajo, el logo (400 px de alto, con su proporción) y el bloque de
-     «Usuario» a «Crear cuenta», centrados entre sí por la rejilla (align-self), sin desplazamientos a mano.
+   - En el ordenador: el título en su fila; debajo, el logo (240 px; 220 en ventanas bajas, con su proporción) y
+     el bloque de campos y acciones, centrados entre sí por la rejilla (align-self), sin desplazamientos a mano.
      El bloque se aparta a la izquierda lo justo para no tapar la photocard y el peluche de la foto.
-   - La letra va en rem (crece con la del navegador); el título del ordenador, a 3,5 rem (56 px), como en la
-     referencia: excepción aprobada a la escala común (D127). */
+   - Compactas (D149): campos de 48 px (44 en el móvil) con letra de 16 px y ayudas de 0,8 rem como mínimo, para
+     que cada formulario se vea entero sin desplazar a 1280 × 720 y 1366 × 768. Nada se recorta: con la letra
+     grande, errores o el teclado del móvil, la página se desplaza.
+   - La letra va en rem (crece con la del navegador); el título, con la escala común (--kme-t-pagina). */
 
 /* --- El fondo --- */
 html:has(.acceso) { background-color: #2b1724; }
 /* Con fondo en <html>, el del <body> ya no pasa al lienzo y taparía la foto: aquí, transparente. */
 html:has(.acceso) body { background: transparent; }
+html:has(.acceso) .contenido--entrada { padding-block: 1.125rem .5rem; }
 .acceso__fondo {
   position: fixed; inset: 0; z-index: -1; display: block; overflow: hidden;
   background-color: #2b1724; /* mientras carga la foto */
@@ -32,36 +36,42 @@ html:has(.acceso) body { background: transparent; }
 
 /* --- La tarjeta, sin tarjeta: transparente, sin marco ni sombra --- */
 .acceso.tarjeta--entrada {
-  max-width: 35rem; padding: .5rem 0 0; color: #fff;
+  max-width: 35rem; padding: .25rem 0 0; color: #fff;
   background: transparent; border: 0; box-shadow: none;
 }
-.acceso .entrada-marca { margin: 0 0 1.6rem; padding: 0; border: 0; text-align: center; }
+.acceso .entrada-marca { margin: 0 0 1rem; padding: 0; border: 0; text-align: center; }
 .acceso .entrada-marca img {
-  display: block; width: auto; height: clamp(150px, 24vh, 250px); max-width: 100%; margin: 0 auto;
+  display: block; width: auto; max-width: 100%; margin: 0 auto;
   filter: drop-shadow(0 0 14px rgb(253 236 239 / .33)) drop-shadow(0 5px 16px rgb(0 0 0 / .2));
 }
 .acceso .entrada-formulario { min-width: 0; }
 .acceso .entrada-formulario > h1 {
-  margin: 0 0 1.6rem; color: #fff; font-size: var(--kme-t-pagina); line-height: 1.12;
+  margin: 0 0 1.25rem; color: #fff; font-size: var(--kme-t-pagina); line-height: 1.12;
   text-shadow: 0 2px 6px rgb(0 0 0 / .44), 0 0 24px rgb(0 0 0 / .31);
 }
+/* La frase bajo el título (Recuperar acceso, Guarda tu código). */
+.acceso .acceso__intro {
+  margin: -.5rem 0 1rem; color: #fff; font-size: 1.05rem; font-weight: 650; line-height: 1.45;
+  text-shadow: 0 1px 3px #000, 0 0 10px rgb(0 0 0 / .6);
+}
 .acceso .acceso__avisos { min-width: 0; }
-.acceso .acceso__avisos .aviso { margin: 0 0 1rem; }
+.acceso .acceso__avisos .aviso { margin: 0 0 .875rem; }
 .acceso .entrada-campos { min-width: 0; }
 
 /* --- Los campos, con su resplandor suave --- */
-.acceso .formulario { gap: .75rem; }
+.acceso .formulario { gap: .5rem; }
 .acceso .formulario label {
-  margin-top: .625rem; color: #fff; font-size: 1.125rem; font-weight: 650;
+  margin-top: .5rem; color: #fff; font-size: 1rem; font-weight: 700;
   text-shadow: 0 1px 3px #000, 0 0 10px rgb(0 0 0 / .6);
 }
 .acceso .formulario > label:first-of-type { margin-top: 0; }
 .acceso .formulario input:not([type="checkbox"]) {
   width: 100%; min-width: 0; /* con la letra grande, el campo no se ensancha más que su columna */
-  min-height: 3.75rem; padding: .875rem 1.125rem; font-size: 1.25rem; border-radius: 8px;
+  min-height: 48px; padding: .625rem .875rem; font-size: 1rem; border-radius: 8px;
   color: #1a1a1a; background: rgb(255 255 255 / .95); border: 1px solid rgb(255 255 255 / .6);
   box-shadow: 0 0 0 1px rgb(255 255 255 / .4), 0 0 18px rgb(253 236 239 / .45), 0 0 40px rgb(232 52 117 / .2);
 }
+.acceso .formulario input::placeholder { color: #6b6168; opacity: 1; }
 /* El foco, bien distinto: un anillo fucsia y el resplandor más fuerte. */
 .acceso .formulario input:not([type="checkbox"]):focus,
 .acceso .formulario input:not([type="checkbox"]):focus-visible {
@@ -69,47 +79,94 @@ html:has(.acceso) body { background: transparent; }
   box-shadow: 0 0 0 1px rgb(255 255 255 / .53), 0 0 22px rgb(253 236 239 / .6), 0 0 50px rgb(232 52 117 / .31);
 }
 .acceso .formulario .casilla {
-  margin-top: .75rem; gap: .75rem; font-size: 1.125rem; font-weight: 400;
+  margin-top: .5rem; gap: .75rem; font-size: 1rem; font-weight: 400;
 }
 .acceso .formulario .casilla input { width: 1.3rem; height: 1.3rem; accent-color: #e83475; }
-/* La ayuda de la sesión, sobre un fondo oscuro translúcido: los focos de la foto no la dejan ilegible
-   (sin él, algún punto de luz bajaba el contraste a 1,1:1). */
+/* Las ayudas, sobre un fondo oscuro translúcido: los focos de la foto no las dejan ilegibles (sin él, algún
+   punto de luz bajaba el contraste a 1,1:1). Nunca por debajo de 0,8 rem. */
 .acceso .nota--campo {
-  padding: .5rem .75rem; color: #fff; font-size: .875rem; line-height: 1.6;
-  background: rgb(23 18 26 / .7); border-radius: 8px;
+  margin: 0; padding: .375rem .625rem; color: #fff; font-size: .8rem; line-height: 1.45;
+  background: rgb(23 18 26 / .74); border-radius: 8px;
   text-shadow: 0 1px 2px rgb(0 0 0 / .6);
 }
+/* Crear tu cuenta (D149): dos parejas (usuario y alias; contraseña y repetición). */
+.acceso .formulario__fila { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1rem; }
+.acceso .formulario__campo { display: flex; flex-direction: column; gap: .375rem; min-width: 0; }
+.acceso .formulario__campo > label { margin-top: .25rem; }
+/* «Tu acceso, protegido»: el aviso del código de recuperación. */
+.acceso .seguridad-nota {
+  margin: .75rem 0 0; padding: .625rem .875rem; color: #fff;
+  background: rgb(23 18 26 / .88); border: 1px solid rgb(245 191 211 / .44); border-left: 3px solid #e83475; border-radius: 8px;
+}
+.acceso .seguridad-nota strong { font-size: .95rem; }
+.acceso .seguridad-nota p { margin: .25rem 0 0; font-size: .85rem; line-height: 1.5; }
 
-/* --- Entrar (la principal) y Crear cuenta (la secundaria) --- */
+/* --- Las acciones: la principal (blanca, con su filo fucsia) y las secundarias --- */
 .acceso .formulario .boton {
-  width: 100%; min-height: 3.75rem; margin-top: 1rem; font-size: 1.25rem;
+  width: 100%; min-height: 48px; margin-top: .75rem; font-size: 1rem;
   color: #1a1a1a; background: #fff; border: 1.5px solid #fff;
   box-shadow: 0 3px 0 #e83475, 0 0 18px rgb(253 236 239 / .25);
 }
 .acceso .formulario .boton:hover { background: #fdecef; }
+/* «¿Has olvidado tu usuario o contraseña?», «¿Ya tienes cuenta? Entrar» y «← Volver a entrar». */
+.acceso .recuperar-enlace {
+  display: flex; align-items: center; justify-content: center; gap: .375rem; min-height: 44px; margin: .75rem 0 0; padding: .25rem .75rem;
+  color: #fff; font-size: .95rem; font-weight: 700; text-align: center; text-decoration: underline; text-underline-offset: 3px;
+  background: rgb(23 18 26 / .74); border-radius: 8px;
+}
+.acceso .recuperar-enlace:hover { background: rgb(23 18 26 / .9); }
 .acceso .registro-acceso {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.125rem;
-  margin: 1.5rem 0 0; padding: .875rem 1.125rem;
-  color: #fff; font-size: 1.125rem; font-weight: 600; line-height: 1.5;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem;
+  margin: .75rem 0 0; padding: .625rem 1rem;
+  color: #fff; font-size: 1rem; font-weight: 600; line-height: 1.5;
   background: rgb(23 18 26 / .92); border: 1px solid rgb(255 255 255 / .15); border-radius: 10px;
 }
 .acceso .registro-acceso__crear {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .5rem 1rem;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .375rem 1rem;
   color: #1a1a1a; background: #fdecef; border: 1px solid #f5bfd3; border-radius: 6px;
-  font-size: 1.125rem; font-weight: 800; text-decoration: none; white-space: nowrap;
+  font-size: 1rem; font-weight: 800; text-decoration: none; white-space: nowrap;
 }
 .acceso .registro-acceso__crear:hover { background: #fff; }
-/* El foco del botón, del enlace y de la casilla: blanco, bien visible sobre la foto. */
+/* Recuperar, paso 2: «Ver mi usuario», encima del formulario de la contraseña nueva. */
+.acceso .recuperar-opcion { margin-bottom: .75rem; }
+.acceso .recuperar-opcion .boton { margin-top: 0; }
+
+/* --- Guarda tu código (D149) --- */
+.acceso .codigo { padding: .875rem 1.125rem; color: #1a1a1a; background: #fff6fa; border: 1px solid #f5bfd3; border-radius: 10px; }
+.acceso .codigo__etiqueta { margin: 0 0 .375rem; font-size: .85rem; font-weight: 700; }
+.acceso .codigo__valor {
+  display: block; font-size: 1.35rem; font-weight: 800; line-height: 1.35; letter-spacing: .06em;
+  font-variant-numeric: tabular-nums; overflow-wrap: anywhere; user-select: all;
+}
+.acceso .codigo__acciones { display: flex; flex-wrap: wrap; gap: .75rem; margin: .75rem 0 0; }
+.acceso .codigo__acciones .boton {
+  flex: 1 1 10rem; min-height: 44px; margin: 0; font-size: 1rem;
+  color: #1a1a1a; background: #fff; border: 1.5px solid #fff;
+}
+.acceso .codigo__acciones .boton:hover { background: #fdecef; }
+.acceso .codigo__estado { min-height: 1.4rem; margin: .5rem 0 0; color: #fff; font-size: .9rem; font-weight: 700; text-shadow: 0 1px 3px #000; }
+.acceso .codigo__aviso { margin-top: .25rem; }
+.acceso .entrada-campos > .nota--campo { margin-top: .5rem; }
+.acceso .codigo__seguir {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: .875rem;
+  color: #1a1a1a; background: #fff; border: 1.5px solid #fff; border-radius: var(--kme-radio-control);
+  box-shadow: 0 3px 0 #e83475; font-size: 1rem; font-weight: 800; text-decoration: none;
+}
+.acceso .codigo__seguir:hover { background: #fdecef; }
+.acceso .recuperado { margin: 0 0 .5rem; color: #fff; font-size: 1rem; text-shadow: 0 1px 3px #000; }
+.acceso .recuperado__usuario { padding: .05rem .4rem; color: #1a1a1a; background: #fff; border-radius: 4px; text-shadow: none; overflow-wrap: anywhere; }
+
+/* El foco de los botones, los enlaces y la casilla: blanco, bien visible sobre la foto. */
 .acceso a:focus-visible,
 .acceso button:focus-visible,
 .acceso .casilla input:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 
 /* --- El lema, una sola vez, al pie: en su franja oscura, debajo de las cabezas de los fans --- */
-.pie--acceso { padding: .6rem 1rem 1.1rem; }
+.pie--acceso { padding: .375rem 1rem .625rem; }
 .pie--acceso .lema-marca--pie {
   --alto-logo: 18.75rem; /* las rayitas, del tamaño del texto */
-  display: block; width: min(880px, 100%); margin: 0 auto; padding: .75rem 1.25rem;
-  color: #fff; font-size: 1.75rem; line-height: 1.4; font-weight: 650; text-align: center; white-space: normal;
+  display: block; width: min(880px, 100%); margin: 0 auto; padding: .5rem 1rem;
+  color: #fff; font-size: 1.4rem; line-height: 1.4; font-weight: 650; text-align: center; white-space: normal;
   text-shadow: 0 2px 6px rgb(0 0 0 / .73);
   background: linear-gradient(90deg, rgb(23 18 26 / 0), rgb(23 18 26 / .79) 24%, rgb(23 18 26 / .79) 76%, rgb(23 18 26 / 0));
 }
@@ -122,9 +179,9 @@ html:has(.acceso) body { background: transparent; }
   .acceso.tarjeta--entrada {
     --ancho: min(880px, calc(80vw - 2.5rem));
     display: grid;
-    grid-template-columns: minmax(12rem, 300px) minmax(0, 1fr);
-    grid-template-rows: auto auto auto;
-    column-gap: clamp(2rem, 5vw, 72px); row-gap: 0;
+    grid-template-columns: minmax(12rem, 260px) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto; /* título, frase, avisos y el bloque de campos (las vacías no ocupan) */
+    column-gap: clamp(2rem, 4vw, 48px); row-gap: 0;
     align-items: start;
     width: var(--ancho); max-width: none;
     /* Centrado cuando cabe; si no, a la izquierda lo justo para que el borde derecho quede antes de la
@@ -134,22 +191,47 @@ html:has(.acceso) body { background: transparent; }
     padding: 0;
   }
   .acceso .entrada-formulario { display: contents; }
-  .acceso .entrada-formulario > h1 { grid-column: 2; grid-row: 1; font-size: 3.5rem; margin: 0 0 2.25rem; }
-  .acceso .acceso__avisos { grid-column: 2; grid-row: 2; }
-  .acceso .entrada-campos { grid-column: 2; grid-row: 3; }
-  /* El logo, en la fila del bloque «Usuario → Crear cuenta», centrado con él (no con el título). */
-  .acceso .entrada-marca { grid-column: 1; grid-row: 3; align-self: center; justify-self: center; margin: 0; }
-  .acceso .entrada-marca img { width: 279px; height: auto; max-width: 100%; }
+  .acceso .entrada-formulario > h1 { grid-column: 2; grid-row: 1; margin: 0 0 1.25rem; }
+  .acceso .entrada-formulario > .acceso__intro { grid-column: 2; grid-row: 2; }
+  .acceso .acceso__avisos { grid-column: 2; grid-row: 3; }
+  /* Centrado también: si el logo es más alto que el bloque (Recupera tu acceso, a 1280 × 720), los dos quedan
+     con el mismo centro. */
+  .acceso .entrada-campos { grid-column: 2; grid-row: 4; align-self: center; }
+  /* El logo, en la fila del bloque de campos y acciones, centrado con él (no con el título ni los avisos). */
+  .acceso .entrada-marca { grid-column: 1; grid-row: 4; align-self: center; justify-self: center; margin: 0; }
+  .acceso .entrada-marca img { width: 240px; height: auto; max-width: 100%; }
+}
+/* Portátiles de poca altura: el logo, a 220 px, y menos aire. */
+@media (min-width: 960px) and (max-height: 760px) {
+  html:has(.acceso) .contenido--entrada { padding-block: .75rem .25rem; }
+  .acceso .entrada-marca img { width: 220px; }
+  .acceso .entrada-formulario > h1 { margin-bottom: 1rem; }
+  .acceso .formulario label { margin-top: .25rem; }
+  .acceso .seguridad-nota { padding-block: .5rem; }
 }
 
-/* --- El móvil --- */
+/* --- El móvil: el logo encima, a 85 px de alto --- */
 @media (max-width: 959px) {
+  /* El velo del móvil: además, una sombra suave arriba, donde caen los textos sobre las luces del escenario
+     (sin ella, «Tu alias público» de Recuperar acceso no llegaba a AA; V197). */
+  .acceso__fondo::after {
+    background:
+      linear-gradient(180deg, rgb(26 26 26 / .16) 0%, rgb(26 26 26 / .12) 55%, rgb(26 26 26 / 0) 75%, rgb(26 26 26 / .47) 100%),
+      linear-gradient(135deg, rgb(255 255 255 / .22) 0%, rgb(255 255 255 / .14) 35%, rgb(245 191 211 / .14) 68%, rgb(232 52 117 / .15) 100%);
+  }
+  .acceso .entrada-marca { margin-bottom: .75rem; }
+  .acceso .entrada-marca img { height: 85px; width: auto; }
+  .acceso .entrada-formulario > h1 { margin-bottom: .875rem; }
+  .acceso .formulario input:not([type="checkbox"]) { min-height: 44px; padding: .5rem .75rem; }
+  .acceso .formulario__fila { gap: .375rem .625rem; }
   .acceso .registro-acceso { justify-content: center; text-align: center; }
-  .pie--acceso .lema-marca--pie { font-size: 1.5rem; padding-inline: .5rem; }
+  .pie--acceso .lema-marca--pie { font-size: 1.25rem; padding-inline: .5rem; }
 }
-/* Con la letra al 200 % en el móvil: el registro, en columna; los textos largos se parten. */
+/* Con la letra al 200 % en el móvil (o un móvil muy estrecho): las parejas, en una columna; el registro, en
+   columna; los textos largos se parten. */
 @media (max-width: 22em) {
   .acceso .entrada-formulario > h1 { overflow-wrap: anywhere; hyphens: auto; }
+  .acceso .formulario__fila { grid-template-columns: minmax(0, 1fr); }
   .acceso .registro-acceso { flex-direction: column; }
   .acceso .registro-acceso__crear { width: 100%; white-space: normal; }
 }

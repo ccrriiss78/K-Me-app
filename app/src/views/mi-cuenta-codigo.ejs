@@ -1,0 +1,15 @@
+<%- include('_cabecera') %>
+<%# El código de recuperación nuevo de «Gestionar mi cuenta» (D149, E0159): se enseña UNA vez (sin caché);
+    al volver a «Gestionar mi cuenta» ya no se ve. Copiar y Descargar, en /js/codigo-recuperacion.js. %>
+<header class="titulo-pantalla">
+  <a class="enlace" href="/mi-cuenta">← Gestionar mi cuenta</a>
+  <p class="titulo-pantalla__antetitulo">MI K-ME</p>
+  <h1 id="titulo-codigo">Guarda tu código</h1>
+</header>
+<section class="tarjeta mi-cuenta mi-cuenta--codigo" aria-labelledby="titulo-codigo">
+  <p class="aviso aviso--ok" role="status"><%= habia ? 'Código nuevo generado. El código anterior ya no funciona.' : 'Tu cuenta ya tiene código de recuperación.' %></p>
+  <%- include('_codigo', { codigo, alias }) %>
+  <a class="boton codigo__seguir" href="/mi-cuenta">Ya lo he guardado</a>
+</section>
+<script src="/js/codigo-recuperacion.js" defer></script>
+<%- include('_pie') %>

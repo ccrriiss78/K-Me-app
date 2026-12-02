@@ -56,6 +56,9 @@ async function main() {
 
   const cuenta = await crearCuenta({ usuario, alias, password });
   console.log(`\nCuenta creada: usuario "${cuenta.usuario}", alias "${cuenta.alias}" (id interno ${cuenta.id}).`);
+  // D149: el código de recuperación se enseña UNA vez (solo se guarda su hash). Si no lo apuntas, entra y
+  // genera otro en «Gestionar mi cuenta».
+  console.log(`\nCódigo de recuperación (guárdalo en un lugar seguro; no se vuelve a mostrar):\n  ${cuenta.codigoRecuperacion}\n`);
 }
 
 main()

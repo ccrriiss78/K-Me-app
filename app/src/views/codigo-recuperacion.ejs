@@ -1,0 +1,32 @@
+<%- include('_cabecera', { paginaDeEntrada: true, estilosExtra: ['/css/entrada.css'] }) %>
+<%# «GUARDA TU CÓDIGO» (D149, E0159), con el diseño de Entrar: al crear la cuenta (contexto 'registro') y al
+    terminar de recuperar el acceso ('recuperacion', con el usuario y, si se cambió, la contraseña).
+    El código es el real, recién generado; la respuesta va sin caché. Si algo falla aquí, la cuenta tiene una
+    salida: entrar con la contraseña y generar otro en «Gestionar mi cuenta». %>
+<% const recuperacion = locals.contexto === 'recuperacion'; %>
+<picture class="acceso__fondo" aria-hidden="true">
+  <source media="(min-width: 960px)" srcset="/img/entrada/fondo-concierto-desktop.webp" type="image/webp" width="1536" height="1024">
+  <img src="/img/entrada/fondo-concierto-mobile.webp" alt="" width="768" height="1024" decoding="async" fetchpriority="high">
+</picture>
+<section class="tarjeta tarjeta--entrada acceso acceso--codigo" aria-labelledby="titulo-codigo">
+  <div class="entrada-marca">
+    <img src="/img/logo-kme.svg" alt="K-ME" width="279" height="400">
+  </div>
+  <div class="entrada-formulario">
+  <h1 id="titulo-codigo">Guarda tu código</h1>
+  <% if (recuperacion) { %>
+  <div class="acceso__avisos">
+    <% if (locals.passwordCambiada) { %><p class="aviso aviso--ok" role="status">Contraseña cambiada. Se han cerrado las sesiones que estaban abiertas.</p><% } %>
+    <p class="recuperado">Tu usuario es <strong class="recuperado__usuario"><%= usuario %></strong>.</p>
+  </div>
+  <% } %>
+  <div class="entrada-campos">
+    <p class="acceso__intro"><%= recuperacion ? 'Tu código anterior ya no funciona: este es el nuevo.' : 'Tu respaldo para volver a K-ME.' %></p>
+    <%- include('_codigo', { codigo, alias: locals.alias ?? '' }) %>
+    <p class="nota nota--campo">K-ME genera el código por ti. En «Gestionar mi cuenta» podrás generar otro; el anterior dejará de funcionar.</p>
+    <a class="boton codigo__seguir" href="<%= recuperacion ? '/entrar' : '/entrar?registro=1' %>">Ya lo he guardado · Ir a entrar</a>
+  </div><!-- fin campos -->
+  </div>
+</section>
+<script src="/js/codigo-recuperacion.js" defer></script>
+<%- include('_pie', { paginaDeEntrada: true, lemaAlPie: true }) %>

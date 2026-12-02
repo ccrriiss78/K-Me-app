@@ -1,0 +1,46 @@
+<%- include('_cabecera') %>
+<%# «GESTIONAR MI CUENTA» (D149, E0159), dentro de Mi K-ME (sin pestaña propia). Dos cosas, cada una con la
+    contraseña actual: un código de recuperación nuevo (el que ya tienes no se puede volver a ver) y cambiar la
+    contraseña. Las cuentas de antes, sin código, ven el aviso para configurarlo. Estilos en /css/mi-cuenta.css.
+    Los campos nunca vuelven rellenos (D022). %>
+<header class="titulo-pantalla">
+  <a class="enlace" href="/mi-kme">← Mi K-ME</a>
+  <p class="titulo-pantalla__antetitulo">MI K-ME</p>
+  <h1 id="titulo-cuenta">Gestionar mi cuenta</h1>
+</header>
+<section class="tarjeta mi-cuenta" aria-labelledby="titulo-cuenta">
+  <% if (locals.contrasenaCambiada) { %><p class="aviso aviso--ok" role="status">Contraseña cambiada. Las demás sesiones se han cerrado.</p><% } %>
+  <% if (error) { %><p class="aviso aviso--error" role="alert" id="error-cuenta"><%= error %></p><% } %>
+
+  <section class="mi-cuenta__bloque" aria-labelledby="titulo-recuperacion">
+    <h2 id="titulo-recuperacion">Código de recuperación</h2>
+    <% if (tieneRecuperacion === false) { %>
+      <p class="mi-cuenta__estado mi-cuenta__estado--falta">Tu cuenta todavía no tiene código de recuperación. Genéralo ahora: si un día olvidas tu usuario o tu contraseña, lo necesitarás para volver.</p>
+    <% } else if (tieneRecuperacion) { %>
+      <p class="mi-cuenta__estado">Ya tienes un código. Si lo has perdido o crees que alguien lo conoce, genera otro: el anterior dejará de funcionar.</p>
+    <% } %>
+    <p class="nota">Por seguridad, K-ME no puede volver a enseñarte el código que ya tienes.</p>
+    <form method="post" action="/mi-cuenta/codigo" class="formulario">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label for="actual-codigo">Tu contraseña actual</label>
+      <input id="actual-codigo" name="actual" type="password" required maxlength="128" autocomplete="current-password">
+      <button type="submit" class="boton"><%= tieneRecuperacion === false ? 'Generar mi código' : 'Generar un código nuevo' %></button>
+    </form>
+  </section>
+
+  <section class="mi-cuenta__bloque" aria-labelledby="titulo-contrasena">
+    <h2 id="titulo-contrasena">Cambiar la contraseña</h2>
+    <form method="post" action="/mi-cuenta/contrasena" class="formulario">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label for="actual-contrasena">Contraseña actual</label>
+      <input id="actual-contrasena" name="actual" type="password" required maxlength="128" autocomplete="current-password">
+      <label for="contrasena-nueva">Contraseña nueva</label>
+      <input id="contrasena-nueva" name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password" aria-describedby="ayuda-nueva">
+      <label for="contrasena-repetida">Repetir la contraseña nueva</label>
+      <input id="contrasena-repetida" name="password_repetida" type="password" required minlength="12" maxlength="128" autocomplete="new-password" aria-describedby="ayuda-nueva">
+      <p id="ayuda-nueva" class="nota">De 12 a 128 caracteres. Al cambiarla, se cierran las demás sesiones abiertas de tu cuenta; esta sigue abierta.</p>
+      <button type="submit" class="boton">Cambiar la contraseña</button>
+    </form>
+  </section>
+</section>
+<%- include('_pie') %>

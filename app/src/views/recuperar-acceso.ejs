@@ -1,0 +1,46 @@
+<%- include('_cabecera', { paginaDeEntrada: true, estilosExtra: ['/css/entrada.css'] }) %>
+<%# «RECUPERAR ACCESO», paso 2 (D149, E0159): solo con el permiso de 10 minutos del paso 1 (la cuenta la sabe el
+    servidor). Ver el usuario o poner una contraseña nueva: cualquiera de las dos gasta el código y da uno nuevo.
+    Un error del formulario (la contraseña corta o distinta) no lo gasta. Sin caché. %>
+<picture class="acceso__fondo" aria-hidden="true">
+  <source media="(min-width: 960px)" srcset="/img/entrada/fondo-concierto-desktop.webp" type="image/webp" width="1536" height="1024">
+  <img src="/img/entrada/fondo-concierto-mobile.webp" alt="" width="768" height="1024" decoding="async" fetchpriority="high">
+</picture>
+<section class="tarjeta tarjeta--entrada acceso acceso--recuperar" aria-labelledby="titulo-recuperar">
+  <div class="entrada-marca">
+    <img src="/img/logo-kme.svg" alt="K-ME" width="279" height="400">
+  </div>
+  <div class="entrada-formulario">
+  <h1 id="titulo-recuperar">Recupera tu acceso</h1>
+  <p class="acceso__intro">Tu código es válido. Elige qué necesitas: al hacerlo, el código se gasta y recibirás uno nuevo.</p>
+  <% if (error) { %>
+  <div class="acceso__avisos"><p class="aviso aviso--error" role="alert" id="error-recuperar"><%= error %></p></div>
+  <% } %>
+  <div class="entrada-campos">
+  <form method="post" action="/recuperar/acceso" class="formulario recuperar-opcion">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button type="submit" name="accion" value="usuario" class="boton boton--secundario">Ver mi usuario</button>
+  </form>
+  <form method="post" action="/recuperar/acceso" class="formulario">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="accion" value="password">
+    <div class="formulario__fila">
+      <div class="formulario__campo">
+        <label for="password">Nueva contraseña</label>
+        <input id="password" name="password" type="password" required minlength="12" maxlength="128"
+               autocomplete="new-password" aria-describedby="ayuda-password<%= error ? ' error-recuperar' : '' %>">
+      </div>
+      <div class="formulario__campo">
+        <label for="password_repetida">Repetir contraseña</label>
+        <input id="password_repetida" name="password_repetida" type="password" required minlength="12" maxlength="128"
+               autocomplete="new-password" aria-describedby="ayuda-password">
+      </div>
+    </div>
+    <p id="ayuda-password" class="nota nota--campo">De 12 a 128 caracteres. Al guardarla, se cierran las sesiones que estuvieran abiertas.</p>
+    <button type="submit" class="boton">Guardar la contraseña nueva</button>
+  </form>
+  <a class="recuperar-enlace" href="/entrar"><span aria-hidden="true">←</span> Volver a entrar</a>
+  </div><!-- fin campos -->
+  </div>
+</section>
+<%- include('_pie', { paginaDeEntrada: true, lemaAlPie: true }) %>

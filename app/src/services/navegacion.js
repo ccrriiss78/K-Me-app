@@ -15,7 +15,7 @@ const conValor = (valor) => typeof valor === 'string' && valor !== '';
 export function seccionDeRuta(ruta = '', consulta = {}) {
   if (typeof ruta !== 'string') return null;
   const q = consulta ?? {};
-  if (ruta === '/mi-kme') return 'mi-kme';
+  if (ruta === '/mi-kme' || ruta === '/mi-cuenta' || dentroDe(ruta, '/mi-cuenta')) return 'mi-kme'; // «Gestionar mi cuenta» (D149), dentro de Mi K-ME
   if (dentroDe(ruta, '/studio/avatares') || ruta === '/studio/coleccion-k') return 'avatares';
   if (dentroDe(ruta, '/studio/sellos')) return 'sellos';
   if (dentroDe(ruta, '/studio/imprimir')) return conValor(q.sello) && !conValor(q.avatar) ? 'sellos' : 'avatares';

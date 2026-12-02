@@ -5,9 +5,13 @@
 import argon2 from 'argon2';
 import * as Usuario from '../models/usuarioModel.js';
 import { aliasNoPermitido } from '../catalogos/palabras-no-permitidas.js';
+import { generarCodigo, hashCodigo } from './recuperacionService.js';
 
 // Parámetros recomendados por OWASP para Argon2id (memoria 64 MiB, 3 iteraciones, 4 hilos).
-const OPCIONES_ARGON = { type: argon2.argon2id, memoryCost: 65536, timeCost: 3, parallelism: 4 };
+// También para el código de recuperación (recuperacionService.js).
+export const OPCIONES_ARGON = { type: argon2.argon2id, memoryCost: 65536, timeCost: 3, parallelism: 4 };
+
+export const hashPassword = (password) => argon2.hash(password, OPCIONES_ARGON);
 
 // Longitud de la contraseña: de 12 a 128 caracteres, sin reglas de composición
 // (no se exigen mayúsculas, números ni símbolos). Decisión de la autora, D016.
@@ -52,7 +56,9 @@ export function validarPassword(password) {
   return null;
 }
 
-// Crea la cuenta y la devuelve ({ id, usuario, alias, creado_en }).
+// Crea la cuenta y la devuelve ({ id, usuario, alias, creado_en, codigoRecuperacion }).
+// Desde D149, con su código de recuperación: se guarda solo su hash, en la misma inserción, y el código se
+// devuelve UNA vez para enseñarlo («Guarda tu código»); no se guarda en ningún otro sitio.
 // Si algo falla, lanza un error con codigo: DATOS_NO_VALIDOS, ALIAS_IGUAL_USUARIO,
 // ALIAS_NO_PERMITIDO, USUARIO_DUPLICADO o ALIAS_DUPLICADO.
 export async function crearCuenta({ usuario, alias, password }) {
@@ -66,8 +72,37 @@ export async function crearCuenta({ usuario, alias, password }) {
   if (aliasNoPermitido(alias)) throw errorDatos('Ese alias no está permitido.', 'ALIAS_NO_PERMITIDO');
   const errorPass = validarPassword(password);
   if (errorPass) throw errorDatos(errorPass);
-  const hashPassword = await argon2.hash(password, OPCIONES_ARGON);
-  return Usuario.crear({ usuario, alias, hashPassword });
+  const codigoRecuperacion = generarCodigo();
+  const [hashDeLaPassword, hashRecuperacion] = await Promise.all([hashPassword(password), hashCodigo(codigoRecuperacion)]);
+  const cuenta = await Usuario.crear({ usuario, alias, hashPassword: hashDeLaPassword, hashRecuperacion });
+  return { ...cuenta, codigoRecuperacion };
+}
+
+// El id (texto) de la cuenta con ese usuario, o null. Solo para reconocer, en el registro, la cuenta que el
+// mismo navegador acaba de crear; nunca se enseña.
+export async function idDeUsuario(usuario) {
+  if (typeof usuario !== 'string' || !Usuario.NOMBRE_REGEX.test(usuario)) return null;
+  const cuenta = await Usuario.buscarPorUsuario(usuario);
+  return cuenta ? String(cuenta.id) : null;
+}
+
+// ¿Es esa la contraseña de la cuenta? (Para «Gestionar mi cuenta»: siempre con la cuenta de la sesión.)
+export async function passwordCorrecta({ idUsuario, password }) {
+  if (typeof password !== 'string' || password.length > PASSWORD_MAX) return false;
+  const hash = await Usuario.hashPasswordDe(idUsuario);
+  if (!hash) return false;
+  return argon2.verify(hash, password).catch(() => false);
+}
+
+// Cambia la contraseña desde «Gestionar mi cuenta»: la actual, la nueva y su repetición. Cierra las demás
+// sesiones de la cuenta (no la de ahora: el controlador la renueva). Errores con codigo:
+// PASSWORD_INCORRECTA, PASSWORD_NO_VALIDA o PASSWORDS_DISTINTAS; nada cambia.
+export async function cambiarPassword({ idUsuario, actual, nueva, repetida, sidActual }) {
+  if (!(await passwordCorrecta({ idUsuario, password: actual }))) throw errorDatos('La contraseña actual no es correcta.', 'PASSWORD_INCORRECTA');
+  const errorPass = validarPassword(nueva);
+  if (errorPass) throw errorDatos(errorPass, 'PASSWORD_NO_VALIDA');
+  if (nueva !== repetida) throw errorDatos('Las dos contraseñas no coinciden.', 'PASSWORDS_DISTINTAS');
+  await Usuario.cambiarPassword({ id: idUsuario, hashPassword: await hashPassword(nueva), salvoSid: sidActual });
 }
 
 // Devuelve la cuenta ({ id, alias, creado_en }) si el usuario y la contraseña son correctos; si no, null.
@@ -80,7 +115,7 @@ export async function comprobarCredenciales({ usuario, password }) {
   if (password.length > PASSWORD_MAX) return null;
   const cuenta = await Usuario.buscarPorUsuario(usuario);
   if (!cuenta) {
-    hashRelleno ??= await argon2.hash('relleno', OPCIONES_ARGON);
+    hashRelleno ??= await hashPassword('relleno');
     await argon2.verify(hashRelleno, password); // mismo coste de tiempo, resultado ignorado
     return null;
   }

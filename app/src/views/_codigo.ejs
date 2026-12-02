@@ -1,0 +1,14 @@
+<%# El código de recuperación recién generado (D149): se enseña UNA vez (la respuesta va sin caché) y no se
+    guarda en claro en ningún sitio. Copiar y Descargar los prepara /js/codigo-recuperacion.js (empiezan ocultos:
+    sin JavaScript, el código se puede seleccionar a mano). Recibe { codigo, alias }. %>
+<div class="codigo">
+  <p class="codigo__etiqueta">Tu código de recuperación</p>
+  <strong class="codigo__valor" id="codigo-valor"><%= codigo %></strong>
+</div>
+<div class="codigo__acciones">
+  <button type="button" class="boton boton--secundario" data-copiar hidden>Copiar código</button>
+  <button type="button" class="boton boton--secundario" data-descargar data-alias="<%= alias %>" hidden>Descargar</button>
+</div>
+<p class="codigo__estado" role="status" data-codigo-estado></p>
+<noscript><p class="nota nota--campo">Selecciónalo y cópialo, o apúntalo en papel.</p></noscript>
+<p class="nota nota--campo codigo__aviso">Guárdalo en un lugar seguro. Si pierdes la contraseña y este código, no podremos recuperar tu cuenta.</p>

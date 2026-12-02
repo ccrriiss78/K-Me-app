@@ -1,24 +1,34 @@
-<%- include('_cabecera', { paginaDeEntrada: true }) %>
+<%- include('_cabecera', { paginaDeEntrada: true, estilosExtra: ['/css/entrada.css'] }) %>
 <%#
+  «CREAR TU CUENTA» (D149, E0159), con el diseño de Entrar (D127): la foto del concierto, el logo de siempre a la
+  izquierda (encima en el móvil) y el lema una vez, al pie. Estilos en /css/entrada.css.
   Tras un error el formulario vuelve vacío: el dispositivo puede ser compartido (D022).
   Excepción (D036): si el error es solo del alias, se conserva el usuario escrito y el cursor va
   al alias, que sale en blanco. Las contraseñas nunca se devuelven en la página.
   Los campos van por parejas: en el ordenador se ven a dos columnas y el formulario cabe entero.
+  Al crearla, «Guarda tu código» (codigo-recuperacion.ejs). Si se reenvía el formulario de una cuenta que este
+  mismo navegador acaba de crear, no hay otra cuenta: se explica qué hacer (yaCreada).
 %>
 <% const usuarioEscrito = locals.usuarioEscrito || ''; %>
 <% const errorEnAlias = locals.errorEnAlias === true; %>
-<%# Página de entrada (T014): en el ordenador, la marca a la izquierda y el formulario a la derecha;
-    en el móvil, la marca encima. %>
-<section class="tarjeta tarjeta--entrada tarjeta--ancha" aria-labelledby="titulo-registro">
+<% const yaCreada = locals.yaCreada === true; %>
+<picture class="acceso__fondo" aria-hidden="true">
+  <source media="(min-width: 960px)" srcset="/img/entrada/fondo-concierto-desktop.webp" type="image/webp" width="1536" height="1024">
+  <img src="/img/entrada/fondo-concierto-mobile.webp" alt="" width="768" height="1024" decoding="async" fetchpriority="high">
+</picture>
+<section class="tarjeta tarjeta--entrada acceso acceso--registro" aria-labelledby="titulo-registro">
   <div class="entrada-marca">
-    <img src="/img/logo-kme.svg" alt="K-ME" width="140" height="200">
-    <p class="lema-marca">Sin <strong>fan</strong> no hay <strong>idol</strong>.</p>
+    <img src="/img/logo-kme.svg" alt="K-ME" width="279" height="400">
   </div>
   <div class="entrada-formulario">
-  <h1 id="titulo-registro">Crear una cuenta</h1>
-  <% if (error) { %>
-    <p id="error-registro" class="aviso aviso--error" role="alert"><%= error %></p>
+  <h1 id="titulo-registro">Crear tu cuenta</h1>
+  <% if (error || yaCreada) { %>
+  <div class="acceso__avisos">
+    <% if (yaCreada) { %><p class="aviso aviso--ok" role="status">Tu cuenta ya está creada. Entra con tu contraseña; si no guardaste el código, genera otro en «Gestionar mi cuenta».</p><% } %>
+    <% if (error) { %><p id="error-registro" class="aviso aviso--error" role="alert"><%= error %></p><% } %>
+  </div>
   <% } %>
+  <div class="entrada-campos">
   <form method="post" action="/registro" class="formulario">
     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
@@ -28,14 +38,14 @@
         <input id="usuario" name="usuario" type="text" required minlength="3" maxlength="30"
                pattern="[A-Za-z0-9_]+" autocomplete="off" autocapitalize="none" spellcheck="false"
                aria-describedby="ayuda-usuario"<% if (usuarioEscrito) { %> value="<%= usuarioEscrito %>"<% } %><% if (!errorEnAlias) { %> autofocus<% } %>>
-        <p id="ayuda-usuario" class="nota nota--campo">Privado: solo sirve para entrar y nadie más lo ve. De 3 a 30 caracteres: letras, números o _.</p>
+        <p id="ayuda-usuario" class="nota nota--campo">Privado, solo para entrar. De 3 a 30 caracteres: letras, números o _.</p>
       </div>
       <div class="formulario__campo">
-        <label for="alias">Alias</label>
+        <label for="alias">Alias público</label>
         <input id="alias" name="alias" type="text" required minlength="3" maxlength="30"
                pattern="[A-Za-z0-9_]+" autocomplete="off" spellcheck="false"
                <% if (errorEnAlias) { %>aria-describedby="error-registro ayuda-alias" aria-invalid="true" autofocus<% } else { %>aria-describedby="ayuda-alias"<% } %>>
-        <p id="ayuda-alias" class="nota nota--campo">Público: es el nombre que verán los demás fans. De 3 a 30 caracteres: letras, números o _. Tiene que ser distinto de tu usuario.</p>
+        <p id="ayuda-alias" class="nota nota--campo">Lo ven los fans. De 3 a 30 caracteres: letras, números o _. Distinto del usuario.</p>
       </div>
     </div>
 
@@ -44,19 +54,24 @@
         <label for="password">Contraseña</label>
         <input id="password" name="password" type="password" required minlength="12" maxlength="128"
                autocomplete="new-password" aria-describedby="ayuda-password">
-        <p id="ayuda-password" class="nota nota--campo">De 12 a 128 caracteres. No hace falta mezclar mayúsculas, números ni símbolos.</p>
+        <p id="ayuda-password" class="nota nota--campo">De 12 a 128 caracteres. Mejor una frase larga y única.</p>
       </div>
       <div class="formulario__campo">
-        <label for="password_repetida">Repite la contraseña</label>
+        <label for="password_repetida">Repetir contraseña</label>
         <input id="password_repetida" name="password_repetida" type="password" required minlength="12" maxlength="128"
                autocomplete="new-password" aria-describedby="ayuda-repetida">
         <p id="ayuda-repetida" class="nota nota--campo">Repite la misma contraseña.</p>
       </div>
     </div>
 
+    <div class="seguridad-nota" id="nota-acceso">
+      <strong>Tu acceso, protegido</strong>
+      <p>Al terminar recibirás un código para recuperar tu cuenta sin correo. Guárdalo en un lugar seguro.</p>
+    </div>
     <button type="submit" class="boton">Crear cuenta</button>
   </form>
-  <p class="nota">¿Ya tienes cuenta? <a href="/entrar">Entra</a>.</p>
+  <a class="recuperar-enlace" href="/entrar">¿Ya tienes cuenta? Entrar</a>
+  </div><!-- fin campos -->
   </div>
 </section>
-<%- include('_pie', { paginaDeEntrada: true }) %>
+<%- include('_pie', { paginaDeEntrada: true, lemaAlPie: true }) %>

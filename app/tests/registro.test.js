@@ -160,12 +160,17 @@ test('registro por formulario: usuario privado, alias público y errores sin pis
     assert.match(html, /id="alias"[\s\S]*class="formulario__fila"[\s\S]*id="password"/, 'las contraseñas van en otra fila');
   });
 
-  await t.test('2. un registro correcto lleva a /entrar con «Cuenta creada. Ya puedes entrar.» y no abre sesión', async () => {
+  // Desde E0159 (D149, con permiso de la autora): al crear la cuenta se enseña «Guarda tu código» con el código
+  // de recuperación real (antes, la vuelta a /entrar); su enlace lleva a Entrar con «Cuenta creada».
+  await t.test('2. un registro correcto enseña «Guarda tu código» con el código real, sin abrir sesión, y su enlace lleva a «Cuenta creada. Ya puedes entrar.»', async () => {
     const nav = navegador();
     const r = await registrar(nav, primera);
-    assert.equal(r.estado, 302);
-    assert.match(r.destino ?? '', /^\/entrar/);
-    const entrada = await nav.pedir(r.destino);
+    assert.equal(r.estado, 200);
+    assert.match(r.html, /<h1[^>]*>Guarda tu código<\/h1>/);
+    assert.match(r.html, /id="codigo-valor"[^>]*>[0-9A-HJKMNP-TV-Z]{5}(-[0-9A-HJKMNP-TV-Z]{5}){5}</);
+    const destino = /href="(\/entrar\?registro=1)">Ya lo he guardado · Ir a entrar</.exec(r.html)?.[1];
+    assert.ok(destino);
+    const entrada = await nav.pedir(destino);
     assert.match(entrada.html, /Cuenta creada\. Ya puedes entrar\./);
     assert.equal((await nav.pedir('/mi-kme')).estado, 302, 'registrarse no abre sesión');
   });

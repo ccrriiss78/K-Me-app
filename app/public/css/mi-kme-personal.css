@@ -180,3 +180,15 @@
 
 /* El pie, oscuro como el final del fondo, solo en esta pantalla; el lema, el de siempre (una vez). */
 .contenido:has(> .mi-kme--personal) + .pie { background: #272226; color: #fff4f8; }
+
+/* «Gestionar mi cuenta» (D149, E0159): un acceso discreto al final, sobre el fondo oscuro (en blanco, con el
+   anillo del foco en blanco). Las cuentas sin código de recuperación ven antes el aviso. */
+.mi-kme--personal .mi-kme__cuenta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .25rem 1rem;
+  margin: 1.5rem 0 0; color: #fff4f8; font-size: var(--kme-t-ayuda); text-align: center;
+}
+.mi-kme--personal .mi-kme__cuenta-aviso { font-weight: 700; }
+.mi-kme--personal .mi-kme__cuenta .enlace {
+  --kme-tinta: #fff;
+  display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-weight: 800; text-decoration-color: var(--kme-acento);
+}

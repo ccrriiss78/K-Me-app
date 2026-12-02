@@ -91,7 +91,12 @@ test('Entrar en K-ME (pantalla definitiva)', { skip: !hayConfiguracion() && 'fal
     assert.doesNotMatch(html, /fondo-concierto\.png|data:image|base64,/, 'ni el PNG original ni imágenes incrustadas');
     assert.doesNotMatch(html, /<link[^>]*rel="preload"/, 'sin precargas que bajen la variante que no toca');
     assert.match(html, /<link rel="stylesheet" href="\/css\/entrada\.css">/);
-    assert.doesNotMatch((await pedir('/registro')).html, /entrada\.css|acceso__fondo/, '«Crear cuenta» no cambia');
+    // Desde D149 (E0159, con permiso de la autora), «Crear cuenta» comparte este diseño: la misma hoja y la misma
+    // <picture> de fondo, con las mismas reglas de descarga.
+    const registro = (await pedir('/registro')).html;
+    assert.match(registro, /<link rel="stylesheet" href="\/css\/entrada\.css">/, '«Crear cuenta» usa la hoja de Entrar');
+    assert.ok(registro.includes(fondo), '«Crear cuenta» lleva la misma <picture> de fondo que Entrar');
+    assert.doesNotMatch(registro, /fondo-concierto\.png|data:image|base64,|<link[^>]*rel="preload"/, '«Crear cuenta», sin el PNG, imágenes incrustadas ni precargas');
   });
 
   await t.test('las imágenes del fondo se sirven desde la app, con su tipo y una semana de caché', async () => {
