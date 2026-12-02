@@ -17,7 +17,7 @@ export async function mostrarMiKme(req, res, next) {
       return req.session.destroy(() => res.redirect('/entrar'));
     }
     const perfil = imagenesMiKme(res.locals.perfilSesion, cuenta.alias);
-    // Sin imagen de perfil, la bienvenida «Tu espacio empieza contigo» (D129): si la cuenta ya tiene
+    // Sin imagen de perfil, la bienvenida (D129; desde D153, sin título visible): si la cuenta ya tiene
     // avatares, invita a elegir uno; si no, a crear el primero. Se pregunta a la base de datos por la
     // cuenta de la sesión (que no haya imagen de perfil no quiere decir que no haya avatares). No se
     // elige nada solo: el fan pulsa «Usar en mi perfil».

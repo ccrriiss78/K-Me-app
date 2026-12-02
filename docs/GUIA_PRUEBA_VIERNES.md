@@ -369,7 +369,8 @@ Con tu cuenta (y si puedes, con muchos sellos), en el portátil, la tableta y el
 
 En el portátil (y si puedes, en una ventana de 1280 × 720) y en el móvil. Crea una cuenta **de prueba** (no la tuya). Si haces capturas del código, tápalo antes de enseñarlas.
 
-- [ ] **Las cuatro pantallas con el mismo diseño:** «Entrar», «Crear tu cuenta», «Recuperar acceso» y «Guarda tu código»: la foto del concierto, el logo original a la izquierda (arriba en el móvil) y el lema una sola vez, al pie. En el portátil, cada formulario se ve entero sin desplazar.
+- [ ] **Las cuatro pantallas con el mismo diseño:** «Entrar», «Crear tu cuenta», «Recuperar acceso» y «Guarda tu código»: la foto del concierto, el logo original a la izquierda (arriba en el móvil) y el lema una sola vez, al pie. En el portátil, cada formulario se ve entero sin desplazar. El logo, más grande que en E0159, centrado con todo el formulario (del título al final) y a la misma altura en las cuatro pantallas, también con el aviso «Has cerrado la sesión.» (D150). El formulario, más estrecho y con los recuadros algo más bajos, pero cómodo de leer y pulsar; el código de «Guarda tu código», en una línea (D151).
+- [ ] **«Crear cuenta» en Entrar:** con el ratón encima, el botón se pone blanco con el filo fucsia y aparecen las comillas del logo a los lados; con Tab, igual (más el anillo blanco del foco). No se mueve nada (D152).
 - [ ] **«Crear tu cuenta»:** Usuario y Alias público en una fila, Contraseña y Repetir contraseña en otra (en el móvil, uno debajo de otro), el aviso «Tu acceso, protegido» y «Crear cuenta».
 - [ ] **«Guarda tu código»:** sale al terminar el registro, con el código en grupos. «Copiar código» dice «Código copiado.»; «Descargar» baja un .txt con tu alias y el código. Lee el aviso y pulsa «Ya lo he guardado · Ir a entrar».
 - [ ] **Entrar:** con la cuenta nueva. Debajo de «Entrar», el enlace «¿Has olvidado tu usuario o contraseña?».
@@ -379,6 +380,15 @@ En el portátil (y si puedes, en una ventana de 1280 × 720) y en el móvil. Cre
 - [ ] **Una cuenta de antes:** en Mi K-ME sale «Tu cuenta todavía no tiene código de recuperación.» junto a «Gestionar mi cuenta»; allí lo configuras.
 - [ ] **Con el teclado (Tab)**, en Entrar: usuario, contraseña, la casilla, «Entrar», «¿Has olvidado…?» y «Crear cuenta», con el foco visible.
 - [ ] **Decide:** qué hacer con el borrado voluntario de la cuenta (T093). Hoy no hay forma de borrarla desde la app.
+
+## 8u. El saludo de «Mi K-ME» (T095, desde E0161)
+
+En el portátil y en el móvil, con tu cuenta y, si puedes, con una de prueba sin imagen de perfil.
+
+- [ ] **Debajo de «Mi K-ME»,** a la izquierda: 안녕! en fucsia (con su exclamación) y ¡Hola! en negro entre las comillas del logo, en la misma línea, sin punto. Se lee bien sobre la foto, sin un resplandor blanco grande.
+- [ ] **Nada más cambia:** la cabecera (con tu alias) y las tarjetas, como estaban.
+- [ ] **Al cargar en el portátil,** el avatar y el sello se ven enteros, sin desplazar.
+- [ ] **Sin imagen de perfil:** la tarjeta de bienvenida ya no dice «Tu espacio empieza contigo»; empieza por «Crea tu primer avatar…» (o «Elige uno de tus avatares…») y su botón.
 
 ## 9. Teclado y contraste (T030)
 

@@ -131,7 +131,8 @@ test('K-ME · TÚ DECIDES', { skip: !hayConfiguracion() && 'falta app/.env.local
     const espacio = /<div class="mi-kme__espacio"[^>]*>([\s\S]*?)<!-- fin mi espacio -->/.exec(r.html)?.[1] ?? '';
     assert.ok(espacio.includes('id="titulo-perfil"') && espacio.includes('id="mis-tesoros"'), 'la identidad y lo propio, juntos en «Mi espacio»');
     assert.ok(!espacio.includes('id="tu-decides"'), 'la votación, fuera de lo propio');
-    assert.match(r.html, /<h1 id="titulo-mi-kme">Mi K-ME<\/h1>\s*<div class="mi-kme__espacio"/, 'el título da paso a lo propio, sin alias ni fecha repetidos');
+    // Desde D153 (E0161, con permiso de la autora), entre los dos, solo el saludo 안녕! · ¡Hola!.
+    assert.match(r.html, /<h1 id="titulo-mi-kme">Mi K-ME<\/h1>\s*<p class="mi-kme__saludo">(?:(?!<\/p>)[\s\S])*<\/p>\s*<div class="mi-kme__espacio"/, 'el título, el saludo y lo propio, sin alias ni fecha repetidos');
     assert.ok(r.html.indexOf('<!-- fin mi espacio -->') < r.html.indexOf('id="tu-decides"'), 'después, la votación');
     assert.match(r.html, /<!-- fin mi espacio -->\s*<section class="tu-decides" id="tu-decides"/, 'la votación, justo después de lo propio, sin los cuatro accesos');
     // Cada tarjeta, con su icono decorativo (alt vacío: el nombre ya lo dice el título), y el servidor lo sirve.

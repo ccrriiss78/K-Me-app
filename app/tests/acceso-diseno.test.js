@@ -83,13 +83,19 @@ test('4. Guarda tu código: el código, Copiar y Descargar (con JavaScript, en s
   assert.doesNotMatch(html, /onclick|<script>(?!<\/script>)|<script(?![^>]*\bsrc=)/, 'nada de scripts en la vista');
 });
 
-test('5. Los estilos: logo de 240/220/85 px, campos de 48 (44 en el móvil) con letra de 16 px y ninguna ayuda por debajo de 0,8 rem; sin cortar nada', async () => {
+test('5. Los estilos: logo de 279/260/85 px, centrado con todo el bloque (del título al final), formulario de 800 px con el logo, campos y botones de 44 px con letra de 16 px y ninguna ayuda por debajo de 0,8 rem; sin cortar nada', async () => {
   const css = sinComentarios(await leer('../public/css/entrada.css'));
-  assert.match(css, /@media \(min-width: 960px\) \{[\s\S]*?\.acceso \.entrada-marca img \{[^}]*width: 240px;/);
-  assert.match(css, /@media \(min-width: 960px\) and \(max-height: 760px\) \{[\s\S]*?\.acceso \.entrada-marca img \{[^}]*width: 220px;/);
+  // E0160 (la autora): el logo, algo más grande y centrado con todo el bloque, no solo con los campos.
+  assert.match(css, /@media \(min-width: 960px\) \{[\s\S]*?\.acceso \.entrada-marca img \{[^}]*width: 279px;/);
+  assert.match(css, /@media \(min-width: 960px\) and \(max-height: 760px\) \{[\s\S]*?\.acceso \.entrada-marca img \{[^}]*width: 260px;/);
+  assert.match(css, /@media \(min-width: 960px\) \{[\s\S]*?\.acceso \.entrada-marca \{[^}]*grid-row: 1 \/ -1;[^}]*align-self: center;/);
   assert.match(css, /@media \(max-width: 959px\) \{[\s\S]*?\.acceso \.entrada-marca img \{[^}]*height: 85px;/);
-  assert.match(css, /\.acceso \.formulario input:not\(\[type="checkbox"\]\) \{[^}]*min-height: 48px;[^}]*font-size: 1rem;/);
-  assert.match(css, /@media \(max-width: 959px\) \{[\s\S]*?\.acceso \.formulario input:not\(\[type="checkbox"\]\) \{[^}]*min-height: 44px;/);
+  // E0160 (la autora): el formulario, más estrecho (800 px con el logo, antes 880) y los recuadros más bajos:
+  // campos y botones de 44 px en todas partes, nunca menos (el mínimo cómodo para pulsar), con la letra de 16 px.
+  assert.match(css, /@media \(min-width: 960px\) \{[\s\S]*?--ancho: min\(800px, calc\(80vw - 2\.5rem\)\);/);
+  assert.match(css, /\.acceso \.formulario input:not\(\[type="checkbox"\]\) \{[^}]*min-height: 44px;[^}]*font-size: 1rem;/);
+  assert.match(css, /\.acceso \.formulario \.boton \{[^}]*min-height: 44px;/);
+  for (const m of css.matchAll(/min-height:\s*(\d+)px/g)) assert.ok(Number(m[1]) >= 44, `min-height ${m[1]}px`);
   for (const m of css.matchAll(/font-size:\s*([\d.]+)rem/g)) assert.ok(Number(m[1]) >= 0.8, `font-size ${m[1]}rem`);
   // Sin recortar para que quepa: el único overflow oculto es el de la capa decorativa de la foto.
   for (const m of css.matchAll(/([^{}]+)\{([^{}]*overflow:\s*hidden[^{}]*)\}/g)) assert.equal(m[1].trim(), '.acceso__fondo', `sin recortar: ${m[1].trim()}`);
@@ -113,4 +119,25 @@ test('7. Las rutas: recuperar con límite y CSRF; Mi cuenta con sesión, límite
   assert.match(rutas, /rutas\.get\('\/mi-cuenta', requiereSesion, mostrarCuenta\)/);
   assert.match(rutas, /rutas\.post\('\/mi-cuenta\/contrasena', requiereSesion, limiteCuenta, comprobarCsrf, cambiarContrasena\)/);
   assert.match(rutas, /rutas\.post\('\/mi-cuenta\/codigo', requiereSesion, limiteCuenta, comprobarCsrf, nuevoCodigo\)/);
+});
+
+test('8. «Crear cuenta», con el ratón encima o el foco del teclado: las comillas del logo a los lados y el botón blanco con el filo fucsia, sin mover nada', async () => {
+  // E0160 (la autora): el estado «encima» apenas se notaba.
+  const css = sinComentarios(await leer('../public/css/entrada.css'));
+  const bloque = /@media \(hover: hover\) \{([\s\S]*?)\n\}/.exec(css)?.[1] ?? '';
+  assert.ok(bloque.includes('.registro-acceso__crear'), 'solo donde hay ratón: en una pantalla táctil, «Crear cuenta» sigue como estaba');
+  // Las comillas: las del logo (los archivos de la pestaña actual), fuera del botón y ocultas en reposo.
+  assert.match(bloque, /\.acceso \.registro-acceso__crear::before \{[^}]*right: calc\(100% \+ [^)]+\);[^}]*url\('\/img\/menu\/comilla-izquierda\.svg'\)/);
+  assert.match(bloque, /\.acceso \.registro-acceso__crear::after \{[^}]*left: calc\(100% \+ [^)]+\);[^}]*url\('\/img\/menu\/comilla-derecha\.svg'\)/);
+  assert.match(bloque, /\.acceso \.registro-acceso__crear::before,\s*\.acceso \.registro-acceso__crear::after \{[^}]*position: absolute;[^}]*opacity: 0;[^}]*pointer-events: none;/);
+  // Su sitio está reservado siempre (margen), así que al aparecer no empujan nada.
+  assert.match(bloque, /\.acceso \.registro-acceso__crear \{[^}]*position: relative;[^}]*margin-inline: [\d.]+rem;/);
+  // Con el ratón y con el foco, lo mismo: se ven las comillas y el botón cambia de verdad.
+  assert.match(bloque, /\.acceso \.registro-acceso__crear:hover,\s*\.acceso \.registro-acceso__crear:focus-visible \{[^}]*background: #fff;[^}]*border-color: #e83475;[^}]*box-shadow: 0 3px 0 #e83475;/);
+  assert.match(bloque, /\.acceso \.registro-acceso__crear:hover::before, \.acceso \.registro-acceso__crear:hover::after,\s*\.acceso \.registro-acceso__crear:focus-visible::before, \.acceso \.registro-acceso__crear:focus-visible::after \{[^}]*opacity: 1;/);
+  // El movimiento, solo si la persona no ha pedido menos movimiento.
+  const sinMovimiento = bloque.replace(/@media \(prefers-reduced-motion: no-preference\) \{[^}]*\}\s*\}/g, '');
+  assert.doesNotMatch(sinMovimiento, /transition|animation/, 'transiciones solo con prefers-reduced-motion: no-preference');
+  // Con la letra grande en un móvil estrecho, el botón ocupa la columna sin salirse por los márgenes.
+  assert.match(css, /@media \(max-width: 22em\) \{[\s\S]*?\.acceso \.registro-acceso__crear \{[^}]*align-self: stretch;/);
 });

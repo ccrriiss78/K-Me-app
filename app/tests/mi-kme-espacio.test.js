@@ -120,8 +120,10 @@ test('«Mi K-ME» como «Mi espacio»: primero lo propio y después «TÚ DECIDE
     const posiciones = marcas.map((m) => posicion(html, m));
     for (const [i, p] of posiciones.entries()) assert.ok(p >= 0, `falta ${marcas[i]}`);
     assert.deepEqual([...posiciones].sort((a, b) => a - b), posiciones, `en orden: ${marcas.join(', ')}`);
-    // Solo el título en el cuerpo: el alias permanece en la cabecera y se retira la fecha.
-    assert.match(identidad(html), /^<h1 id="titulo-mi-kme">Mi K-ME<\/h1>\s*$/, 'solo el título, sin alias ni fecha repetidos');
+    // Solo el título en el cuerpo: el alias permanece en la cabecera y se retira la fecha. Desde D153 (E0161,
+    // con permiso de la autora), debajo del título, el saludo 안녕! · ¡Hola!, y nada más.
+    assert.match(identidad(html), /^<h1 id="titulo-mi-kme">Mi K-ME<\/h1>\s*<p class="mi-kme__saludo">(?:(?!<\/p>)[\s\S])*<\/p>\s*$/, 'el título y el saludo, sin alias ni fecha repetidos');
+    assert.match(identidad(html), /안녕![\s\S]*¡Hola!/);
     // El sello puede llevar el alias dibujado; fuera de los SVG no se repite en el cuerpo.
     const cuerpo = (/<main[\s\S]*<\/main>/.exec(html)?.[0] ?? '').replace(/<svg[\s\S]*?<\/svg>/g, '');
     assert.equal(cuerpo.split(A.alias).length - 1, 0, 'el alias no se repite en el cuerpo');
@@ -138,10 +140,12 @@ test('«Mi K-ME» como «Mi espacio»: primero lo propio y después «TÚ DECIDE
   await t.test('1. sin imagen de perfil: la invitación en su sitio, y después tesoros, Kpopis y «TÚ DECIDES»', async () => {
     const html = (await pedir('/mi-kme')).html;
     assert.match(html, /<div class="mi-kme__espacio" data-perfil-principal="ninguno">/);
-    // Sin imagen, el título se ve. Desde D129 (E0129, cambiado con permiso de la autora), la bienvenida
-    // aprobada «Tu espacio empieza contigo»; esta cuenta ya tiene un avatar guardado, así que invita a
-    // elegirlo (los dos casos, en tests/mi-kme-personal.test.js).
-    assert.match(perfil(html), /<h2 id="titulo-perfil">Tu espacio empieza contigo<\/h2>\s*<p>Elige uno de tus avatares para tu perfil\.<\/p>/);
+    // Sin imagen, la bienvenida (D129); esta cuenta ya tiene un avatar guardado, así que invita a elegirlo
+    // (los dos casos, en tests/mi-kme-personal.test.js). Desde D153 (E0161, cambiado con permiso de la autora),
+    // sin «Tu espacio empieza contigo»: el saludo de arriba la sustituye y el título de la sección queda para
+    // los lectores de pantalla, como cuando ya hay imagen.
+    assert.match(perfil(html), /<h2 id="titulo-perfil" class="solo-lectores">Tu imagen de perfil<\/h2>\s*<p>Elige uno de tus avatares para tu perfil\.<\/p>/);
+    assert.doesNotMatch(html, /Tu espacio empieza contigo/);
     assert.doesNotMatch(perfil(html), /data-perfil="/);
     // «Mis Kpopis» dice dónde se ganan y dónde se gastan (desde D074 se canjean; la autora, E0102).
     const kpopis = /<section class="kpopis"[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';

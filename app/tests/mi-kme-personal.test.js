@@ -1,5 +1,6 @@
-// «Mi K-ME» definitiva: la versión H con perfil y el estado vacío I «Tu espacio empieza contigo», los dos
-// aprobados por la autora (D129, E0129; entrega entrega-claude-mi-kme-definitiva-H, fuera del proyecto).
+// «Mi K-ME» definitiva: la versión H con perfil y el estado vacío I, los dos aprobados por la autora (D129,
+// E0129; entrega entrega-claude-mi-kme-definitiva-H, fuera del proyecto). Desde D153 (E0161), el estado vacío
+// ya no lleva «Tu espacio empieza contigo»: lo sustituye el saludo bajo el título.
 // - El fondo: la fotografía decorativa de la entrega, en dos WebP tal cual (huellas del manifiesto): la del
 //   móvil hasta 600 px y la del ordenador desde 601, con consultas que no se solapan (solo se descarga
 //   una). Suavizada por CSS (contrast(.88) saturate(.92)), desvanecida y continuada con un degradado hasta
@@ -101,11 +102,17 @@ test('La hoja: la foto del móvil solo hasta 600 px y la del ordenador solo desd
   assert.doesNotMatch(css, /mi-kme-luz|luz-adornos|mi-kme__fans/, 'nada de la prueba anterior');
 });
 
-test('El título, en el flujo y con su raya: 28 px hasta las tarjetas (24 en el móvil), sin posiciones ni alturas fijas', async () => {
+// Desde D153 (E0161, cambiado con permiso de la autora), entre el título y las tarjetas va el saludo: el
+// título le deja 8 px y el saludo, 20 px hasta las tarjetas (18 en el móvil). Antes, 28 px (24 en el móvil)
+// del título a las tarjetas.
+test('El título, en el flujo y con su raya: 8 px hasta el saludo y el saludo, 20 px hasta las tarjetas (18 en el móvil), sin posiciones ni alturas fijas', async () => {
   const lista = reglas(await hoja());
   const titulo = de(lista, /\.mi-kme--personal > h1$/);
-  assert.ok(titulo.some((r) => r.media === null && /margin-bottom: 28px;/.test(r.cuerpo)), '28 px en el ordenador');
-  assert.ok(titulo.some((r) => r.media === '@media (max-width: 600px)' && /margin-bottom: 24px;/.test(r.cuerpo)), '24 px en el móvil');
+  assert.ok(titulo.some((r) => r.media === null && /margin-bottom: 8px;/.test(r.cuerpo)), '8 px hasta el saludo en el ordenador');
+  assert.ok(titulo.some((r) => r.media === '@media (max-width: 600px)' && /margin-bottom: 8px;/.test(r.cuerpo)), 'y en el móvil');
+  const saludo = de(lista, /^\.mi-kme--personal \.mi-kme__saludo$/);
+  assert.ok(saludo.some((r) => r.media === null && /margin: 0 0 20px;/.test(r.cuerpo)), 'el saludo, 20 px hasta las tarjetas en el ordenador');
+  assert.ok(saludo.some((r) => r.media === '@media (max-width: 600px)' && /margin-bottom: 18px;/.test(r.cuerpo)), '18 px en el móvil');
   for (const r of titulo) assert.doesNotMatch(r.cuerpo, /position|(^|[\s;])(top|bottom|height):|font-size/, `${r.selector}: el título común (D128), solo con otro aire`);
   // Contraste (E0129, medido en Chrome): desde 1440 px el título va sobre el rosa de la foto (3:1 o más,
   // AA de letra grande), como en H, sin halo; por debajo cae sobre la chaqueta vaquera o el bolso, y lleva
@@ -195,7 +202,9 @@ test('La vista: la clase de la pantalla, sin los adornos ni la franja de la prue
   assert.match(vista, /<section class="tarjeta mi-kme mi-kme--personal" aria-labelledby="titulo-mi-kme">/);
   assert.doesNotMatch(vista, /luz-adornos|mi-kme__fans|mi-kme--luz/, 'nada de la prueba anterior');
   assert.equal((vista.match(/<h1[\s>]/g) ?? []).length, 1, 'un solo h1');
-  for (const texto of ['Tu espacio empieza contigo', 'Crea tu primer avatar y dale tu estilo.', 'Crear mi primer avatar', 'Al guardarlo, podrás elegir «Usar en mi perfil».',
+  // Desde D153 (E0161, con permiso de la autora), sin «Tu espacio empieza contigo»: la sustituye el saludo.
+  assert.doesNotMatch(vista, /Tu espacio empieza contigo/);
+  for (const texto of ['Crea tu primer avatar y dale tu estilo.', 'Crear mi primer avatar', 'Al guardarlo, podrás elegir «Usar en mi perfil».',
     'Elige uno de tus avatares para tu perfil.', 'Elegir mi avatar', 'Pulsa «Usar en mi perfil» en el avatar que elijas.']) {
     assert.ok(vista.includes(texto), texto);
   }
@@ -276,10 +285,10 @@ test('Mi K-ME definitiva, con la app', { skip: !hayConfiguracion() && 'falta app
     }
   });
 
-  await t.test('3. sin imagen de perfil ni avatares: «Tu espacio empieza contigo» y «Crear mi primer avatar», al editor nuevo, con su ayuda', async () => {
+  await t.test('3. sin imagen de perfil ni avatares: «Crea tu primer avatar…» y «Crear mi primer avatar», al editor nuevo, con su ayuda (sin «Tu espacio empieza contigo», D153)', async () => {
     const p = perfil((await navA.pedir('/mi-kme')).html);
     assert.match(p, /^<section class="perfil" aria-labelledby="titulo-perfil" data-perfil-tarjetas="0">/);
-    assert.match(p, /<h2 id="titulo-perfil">Tu espacio empieza contigo<\/h2>\s*<p>Crea tu primer avatar y dale tu estilo\.<\/p>/);
+    assert.match(p, /<h2 id="titulo-perfil" class="solo-lectores">Tu imagen de perfil<\/h2>\s*<p>Crea tu primer avatar y dale tu estilo\.<\/p>/);
     assert.match(p, /<a class="perfil__empezar" href="\/studio\/avatares\/nuevo" aria-describedby="ayuda-empezar">Crear mi primer avatar<\/a>/);
     assert.match(p, /<p class="perfil__ayuda" id="ayuda-empezar">Al guardarlo, podrás elegir «Usar en mi perfil»\.<\/p>/);
     assert.doesNotMatch(p, /Elegir mi avatar|Todavía no has elegido/);
@@ -295,7 +304,7 @@ test('Mi K-ME definitiva, con la app', { skip: !hayConfiguracion() && 'falta app
   await t.test('5. con avatares guardados y ninguno elegido: «Elegir mi avatar», a Mis avatares, con su ayuda; abrir Mi K-ME no elige ninguno', async () => {
     await avatares.crear({ idUsuario: A.id, nombre: 'Mi primer avatar', receta: recetaPorDefecto() });
     const p = perfil((await navA.pedir('/mi-kme')).html);
-    assert.match(p, /<h2 id="titulo-perfil">Tu espacio empieza contigo<\/h2>\s*<p>Elige uno de tus avatares para tu perfil\.<\/p>/);
+    assert.match(p, /<h2 id="titulo-perfil" class="solo-lectores">Tu imagen de perfil<\/h2>\s*<p>Elige uno de tus avatares para tu perfil\.<\/p>/);
     assert.match(p, /<a class="perfil__empezar" href="\/studio\/avatares" aria-describedby="ayuda-empezar">Elegir mi avatar<\/a>/);
     assert.match(p, /<p class="perfil__ayuda" id="ayuda-empezar">Pulsa «Usar en mi perfil» en el avatar que elijas\.<\/p>/);
     assert.doesNotMatch(p, /Crear mi primer avatar|data-perfil="/);
@@ -316,6 +325,6 @@ test('Mi K-ME definitiva, con la app', { skip: !hayConfiguracion() && 'falta app
     p = perfil((await navA.pedir('/mi-kme')).html);
     assert.match(p, /data-perfil-tarjetas="1"/);
     assert.match(p, /data-perfil="avatar"/);
-    assert.doesNotMatch(texto(p), /Tu espacio empieza contigo/);
+    assert.doesNotMatch(texto(p), /Crear mi primer avatar|Elegir mi avatar/, 'sin la bienvenida');
   });
 });

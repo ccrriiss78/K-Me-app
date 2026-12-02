@@ -3,7 +3,8 @@
     desde D091 (E0107), sin los cuatro accesos (sus destinos ya están en la navegación de arriba) y con la
     lupa del avatar. La página, sin recuadro propio. En el orden en que se lee (también con teclado y
     lector de pantalla):
-    1. la identidad: el título; el alias permanece en la cabecera, sin repetirlo aquí;
+    1. la identidad: el título y, desde D153 (E0161), el saludo 안녕! ¡Hola! (las comillas del logo alrededor
+       de ¡Hola!, por CSS); el alias permanece en la cabecera, sin repetirlo aquí;
     2. la imagen de perfil: el avatar (con su lupa) y el sello juntos, cada uno en su tarjeta (sin
        tarjetas vacías);
     3. Mis Kpopis y Mis tesoros (en ese orden desde E0108);
@@ -15,18 +16,19 @@
 <% const tarjetas = [perfil.avatar, perfil.sello].filter(Boolean).length; %>
 <section class="tarjeta mi-kme mi-kme--personal" aria-labelledby="titulo-mi-kme">
   <h1 id="titulo-mi-kme">Mi K-ME</h1>
+  <p class="mi-kme__saludo"><span class="mi-kme__saludo-ko" lang="ko">안녕!</span> <span class="mi-kme__saludo-es">¡Hola!</span></p>
   <div class="mi-kme__espacio" data-perfil-principal="<%= principal %>">
   <%# Imagen de perfil (D044, D055): el avatar, el sello o los dos, cada uno en su tarjeta y juntos
-      arriba (D090). Sin imagen, la bienvenida aprobada (I, D129) con su título. Con imagen, el título de
-      la sección solo lo leen los lectores de pantalla (cada tarjeta lleva el suyo), y sigue siendo el
-      destino del enlace de la cabecera (#titulo-perfil). Los SVG los dibuja el servidor a partir de
-      recetas validadas. %>
+      arriba (D090). Sin imagen, la bienvenida aprobada (I, D129). El título de la sección solo lo leen los
+      lectores de pantalla (cada tarjeta lleva el suyo; desde D153, también en la bienvenida, sin «Tu espacio
+      empieza contigo»: el saludo de arriba la sustituye), y sigue siendo el destino del enlace de la
+      cabecera (#titulo-perfil). Los SVG los dibuja el servidor a partir de recetas validadas. %>
   <section class="perfil" aria-labelledby="titulo-perfil" data-perfil-tarjetas="<%= tarjetas %>">
+    <h2 id="titulo-perfil" class="solo-lectores">Tu imagen de perfil</h2>
     <% if (principal === 'ninguno') { %>
       <%# La bienvenida (D129): una sola acción, según tenga ya avatares guardados la cuenta (lo decide el
           servidor, bienvenida.conAvatares). Son enlaces, porque llevan a otra página; sin JavaScript,
           igual. La ayuda va unida al enlace (aria-describedby). %>
-      <h2 id="titulo-perfil">Tu espacio empieza contigo</h2>
       <% if (locals.bienvenida?.conAvatares) { %>
         <p>Elige uno de tus avatares para tu perfil.</p>
         <a class="perfil__empezar" href="/studio/avatares" aria-describedby="ayuda-empezar">Elegir mi avatar</a>
@@ -36,8 +38,6 @@
         <a class="perfil__empezar" href="/studio/avatares/nuevo" aria-describedby="ayuda-empezar">Crear mi primer avatar</a>
         <p class="perfil__ayuda" id="ayuda-empezar">Al guardarlo, podrás elegir «Usar en mi perfil».</p>
       <% } %>
-    <% } else { %>
-      <h2 id="titulo-perfil" class="solo-lectores">Tu imagen de perfil</h2>
     <% } %>
     <% if (perfil.avatar) { %>
       <div class="perfil__tarjeta" data-tarjeta="avatar">
