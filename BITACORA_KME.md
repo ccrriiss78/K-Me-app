@@ -2,7 +2,7 @@
 
 > **El hilo conductor de K-ME es personalizar un producto para que el fan tenga el protagonismo que merece dentro del mundo del K-pop.** La primera conversación exploraba un posible proyecto de máquina de vending; esa era una forma posible de materializar la idea. El propósito de dar protagonismo al fan es lo que conecta aquel origen con el proyecto actual.
 
-- **Revisión del archivo:** R0185.
+- **Revisión del archivo:** R0186.
 - **Carpeta actual del proyecto:** `C:\Users\<usuario>\Desktop\ACTIVA2026\k-me` (renombrada por la autora; véase E0006).
 - **Última actualización:** 2026-12-02 · Europe/Madrid.
 - **Responsable de las decisiones:** la autora del proyecto.
@@ -621,6 +621,7 @@ Actualización del editor: E0042 amplía el trabajo de E0015–E0031 con recurso
 | V209 | 2026-12-02 | Ejecutado por el asistente (E0169), tras la captura de la autora (su cuenta, con avatar y sello: la cabecera en dos filas con «Mi cuenta»; en la ventana privada, otra cuenta sin imágenes, bien). Chrome sin ventana, imitando sus dos imágenes y su alias en una cuenta ficticia (borrada): con «Mi cuenta» con texto, 217 px (dos filas) a 1920, 1440 y 1366; con el saldo abreviado, 113 (una fila, como sin el enlace). A 1280 px, con las dos imágenes, la cabecera ya iba en dos filas antes de hoy (217, sin el enlace y con «25 Kpopis»): no empeora. Prueba 5 nueva en `cabecera-cuenta`; app 861 de 861 y editor 246 de 246. | Correcto en todo lo comprobado. Falta que la autora lo vea con su cuenta (T100). |
 | V210 | 2026-12-03 | Ejecutado por el asistente (E0170). **Tests:** `aviso-dialogo` (8) con el aviso de antes extraído tal cual a `aviso-kme-sitio.js`: fallaban la 2 y la 3 (el aviso se quedaba en la página con el diálogo abierto), la 7 y la 8; tras la corrección, 8 de 8; app 869 de 869 (en una primera vuelta falló una vez `connect-diseno` 8, por carga: sola, 12 de 12 dos veces; en la segunda vuelta, todo bien) y editor 246 de 246. **Chrome sin ventana** (cuentas ficticias, borradas con su mensaje y sus reacciones; en «Luces» sin apoyos, para no tocar la meta de la autora, que siguió en 6 de 6): con «Tu apoyo» abierto, el aviso llega dentro del diálogo, a la vista, sin tapar los apoyos, con el foco dentro; Escape cierra el diálogo, el aviso vuelve a la página con su texto y se va a su tiempo, y el foco vuelve a «Dar apoyo»; con el aviso a la vista, abrir el diálogo lo pasa dentro sin reescribirlo (`aria-live` vuelve a su valor); varios avisos: uno solo en pantalla, una escritura y un sonido por aviso; móvil (390 × 844) y «menos movimiento» (sin transición); en Primer Encore, los tres apoyos y recoger el lightstick, con sus avisos de siempre. | Correcto en todo lo comprobado. Sin un lector de pantalla real (se comprobó que el texto no se reescribe al moverlo). Falta la revisión de la autora (T101). |
 | V211 | 2026-12-03 | Ejecutado por el asistente (E0170), porque en la prueba de la autora no saltó la celebración (sus ventanas ya la tenían apuntada como celebrada: hasta los sonidos salieron activados, señal de que no eran ventanas nuevas). Con su permiso, sus 6 aportaciones de «Luces» borradas otra vez; dos Chrome sin ventana limpios con cuentas ficticias (borradas después, con sus aportaciones: la barra quedó a 0): 0 % → 50 % con tres apoyos de una → con los tres de la otra, desde «Tu apoyo» abierto, al sexto: halo, «¡Meta conseguida! La luz está encendida.» dentro de la ventana y el sonido (sonando); la otra ventana, lo mismo en su siguiente consulta; al recargar, no se repite y la barra queda iluminada. Capturas del halo y del acabado después. | Correcto: la celebración funciona de principio a fin. En «Luces» la barra es fina (10 px) y el halo es discreto. Observado, previo y fuera del encargo: con tres apoyos muy seguidos, los avisos de `#encuentro-aviso` se apilan. |
+| V212 | 2026-12-03 | Ejecutado por el asistente (E0171), sobre el commit `d4f15dc` en `develop`, con el árbol limpio (salvo las entregas de ChatGPT, sin seguimiento): la app, 869 de 869; el editor, 246 de 246. La comprobación previa al commit, sin avisos. | Correcto. |
 
 Las pruebas V005–V008 son resultados declarados por Claude y distinguidos de la comprobación documental V009. Los escenarios siguientes siguen pendientes para el producto completo:
 
@@ -5041,7 +5042,26 @@ Las respuestas se añaden en la sesión correspondiente, con ejemplos. No rellen
 - **Problemas y pendientes:** T101 (nuevo). `connect-diseno` (prueba 8) falló una vez con toda la serie, por carga, y pasa sola (como `tu-decides-un-voto`, previo).
 - **Aprendizaje:** un diálogo modal nativo no se tapa ni se destapa con z-index: lo que tiene que verse mientras está abierto tiene que ir dentro.
 - **Siguiente paso:** la autora lo comprueba (T101) y decide el commit de E0169 y E0170.
-- **Revisión resultante:** R0184.
+- **Revisión resultante:** R0184 (y R0185, con V211).
+
+### E0171 · 2026-12-03 · Commit de E0169 y E0170, subida a `develop` y paso a `master`
+
+- **Autoría y entorno:** autora y asistente (Claude Code, en su equipo), en `develop`.
+- **Objetivo:** el encargo de la autora: «de momento quiero acabar ya con esto, prepara commit, súbelo a develop y luego mételo a master, cuando eso esté actualiza bitácora».
+- **Base leída:** R0185; última entrada E0170. `develop`, `master` y sus remotos, en `af570f3` (E0168).
+- **Hechos y trabajo realizado:**
+  - **Commit `d4f15dc`** en `develop` («E0169-E0170: avisos con sonido, «Mi cuenta» en la cabecera y el aviso dentro de «Tu apoyo»»): los 34 archivos de E0169 y E0170, añadidos uno a uno por su nombre (los sonidos y sus originales con `CREDITOS.md`, el engranaje, los módulos nuevos, las vistas, los estilos, los tests, la bitácora, TECH_SPEC y CLAUDE.md). Las carpetas `entrega-chatgpt-…` siguen fuera de Git.
+  - **Comprobado** sobre el commit (V212).
+  - **Subidas:** `git push origin develop` (`af570f3..d4f15dc`); después, `master` avanzado a `d4f15dc` con `git merge --ff-only develop` (sin commit de mezcla) y `git push origin master`.
+  - **Esta anotación** (R0186) va en un commit propio, subido a `develop` y `master` de la misma forma.
+- **Decisiones confirmadas:** ninguna nueva.
+- **Propuestas sin confirmar:** que el halo de la meta se note más en la barra fina de «Luces» (ofrecido a la autora, sin decidir).
+- **Decidido por el asistente sin preguntar:** un solo commit para las dos sesiones.
+- **Pruebas:** V212.
+- **Problemas y pendientes:** T097–T101 (las revisiones de la autora). Datos locales: «Luces que nos unen» quedó a 0 aportaciones (a petición de la autora) para su próxima prueba.
+- **Aprendizaje:** pendiente de valorar.
+- **Siguiente paso:** la autora prueba la celebración en ventanas privadas recién abiertas.
+- **Revisión resultante:** R0186.
 
 <!-- AÑADIR AQUÍ LAS NUEVAS SESIONES, EN ORDEN DE REGISTRO. NO BORRAR E0001. -->
 
@@ -5350,5 +5370,6 @@ PROPUESTA PROCEDENTE DEL OTRO CHAT:
 | R0183 | 2026-12-02 | E0169 | Con avatar y sello en el perfil, el saldo de la cabecera se abrevia para que «Mi cuenta» quepa en una fila (elección de la autora; V209). |
 | R0184 | 2026-12-03 | E0170 | El aviso, visible con «Tu apoyo» abierto: dentro del diálogo modal, y de vuelta a la página al cerrarlo, con su texto y su tiempo (`aviso-kme-sitio.js`). Test nuevo `aviso-dialogo`; V210; T101. Anotado el borrado de las aportaciones de «Luces» pedido por la autora. |
 | R0185 | 2026-12-03 | E0170 | La celebración de la meta, comprobada de principio a fin en «Luces» (V211); «Luces» puesta a 0 otra vez con permiso de la autora. |
+| R0186 | 2026-12-03 | E0171 | Commit `d4f15dc` (E0169-E0170) en `develop`, subido; `master` avanzado al mismo commit (fast-forward) y subido. V212: app 869 de 869, editor 246 de 246. |
 
 <!-- FIN DE LA BITÁCORA. Las revisiones posteriores deben conservar las entradas históricas. -->
