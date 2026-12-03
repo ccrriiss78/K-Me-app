@@ -77,7 +77,7 @@
   <p class="titulo-pantalla__antetitulo">ENCUENTRO DE FANS</p>
   <h1 id="titulo-encuentro"><%= e.nombre %></h1>
 </header>
-<section class="tarjeta escenario encuentro<%= e.alcanzada ? ' encuentro--encendido' : '' %><%= conv ? ' encuentro--sala' : ' encuentro--encore' %>" aria-labelledby="titulo-encuentro" data-encuentro="<%= ruta %>" data-estado="<%= JSON.stringify(estadoPublico) %>">
+<section class="tarjeta escenario encuentro<%= e.alcanzada ? ' encuentro--encendido' : '' %><%= conv ? ' encuentro--sala' : ' encuentro--encore' %>" aria-labelledby="titulo-encuentro" data-encuentro="<%= ruta %>" data-estado="<%= JSON.stringify(estadoPublico) %>" data-cuenta="<%= aliasSesion %>">
   <%# El lema del encuentro. En Primer Encore no se ve (repite el del pie: «Sin fan no hay idol»). %>
   <div class="reto-cartel encuentro__cartel">
     <p class="reto-cartel__lema"><%= e.lema %></p>

@@ -5,7 +5,7 @@ import { mostrarEntrar, procesarEntrar, cerrarSesion } from '../controllers/auth
 import { mostrarRegistro, procesarRegistro } from '../controllers/registroController.js';
 import { mostrarMiKme } from '../controllers/miKmeController.js';
 import {
-  mostrarMuro, publicar, reaccionar, quitarReacciones, eliminarPublicacion, participarReto,
+  mostrarMuro, publicar, reaccionar, quitarReacciones, eliminarPublicacion, participarReto, recibidas as recibidasConnect,
 } from '../controllers/connectController.js';
 import {
   mostrarSellos, nuevoSello, crearSello, abrirSello, guardarSello, duplicarSello, eliminarSello, vistaPrevia, borrarSellos,
@@ -66,6 +66,7 @@ rutas.post('/tu-decides', requiereSesion, comprobarCsrf, votarTuDecides);
 // Connect mínimo (D038): el muro de los fans. Todo privado; cada POST, con CSRF.
 rutas.get('/connect', requiereSesion, mostrarMuro);
 rutas.get('/connect/hangul', requiereSesion, mostrarHangul);
+rutas.get('/connect/recibidas', requiereSesionOJson, recibidasConnect); // los avisos de reacciones (D158), JSON
 rutas.post('/connect/publicaciones', requiereSesion, comprobarCsrf, publicar);
 rutas.post('/connect/publicaciones/:id/reacciones', requiereSesion, comprobarCsrf, reaccionar);
 rutas.post('/connect/publicaciones/:id/reacciones/quitar', requiereSesion, comprobarCsrf, quitarReacciones);

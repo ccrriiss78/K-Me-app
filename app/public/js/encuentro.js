@@ -6,10 +6,14 @@
 // - si falla la red, deja lo último que llegó (no reinicia la energía) y lo dice;
 // - tus apoyos y recoger el lightstick se envían por detrás, sin recargar: el aviso (role="status") dice
 //   qué ha pasado y el símbolo nuevo da un pequeño salto (sin movimiento si así lo pides al sistema).
+// - los avisos (D158, avisos-kme.js): al VER llegar la meta, un halo una sola vez (y su sonido, si lo has
+//   activado); en «Luces», las reacciones nuevas de otras personas a tus mensajes, con su realce.
 // El servidor decide todo (la energía, la meta, quién recoge): aquí solo se enseña lo que responde.
 // Va en un archivo aparte por la política de seguridad de contenido (CSP).
 
 import { zonasQueCambian, leerEstado } from './encuentro-estado.js';
+import { crearAvisos } from './avisos-kme.js';
+import { reaccionesNuevas } from './avisos-calculos.js';
 
 const CADA = 5000;
 const raiz = document.querySelector('[data-encuentro]');
@@ -24,6 +28,10 @@ function iniciar(raiz) {
   let parado = false;
   let fallando = false;
   let enviando = false;
+  // Los avisos (D158). La marca de las reacciones recibidas sale del estado con el que llega la página: lo
+  // de antes de cargar no avisa.
+  const avisos = crearAvisos({ cuenta: raiz.dataset.cuenta ?? '' });
+  let vistoRecibidas = typeof ultimo?.recibidas?.ultima === 'number' ? ultimo.recibidas.ultima : null;
 
   const ayuda = raiz.querySelector('[data-ayuda-actualizar]');
   if (ayuda) ayuda.textContent = 'Se actualiza sola cada 5 segundos mientras miras esta página. También puedes pulsar «Actualizar».';
@@ -126,8 +134,21 @@ function iniciar(raiz) {
   }
 
   async function aplicar(estado) {
+    const antes = ultimo;
     await renovar(zonasQueCambian(ultimo, estado));
     ultimo = estado; // solo si la página ya lo enseña: si algo falla, la próxima vez se vuelve a intentar
+    avisar(antes, estado);
+  }
+
+  // Los avisos, con la página ya renovada (el muro con sus números nuevos).
+  function avisar(antes, estado) {
+    avisos.celebrarMeta({ idMeta: ruta, raiz, antes, ahora: estado });
+    if (!estado.recibidas) return;
+    const { ids, visto } = reaccionesNuevas(vistoRecibidas, estado.recibidas);
+    vistoRecibidas = visto;
+    if (ids.length === 0) return;
+    const elementos = ids.map((id) => raiz.querySelector(`#mensaje-${CSS.escape(id)} form.reacciones`)).filter(Boolean);
+    avisos.reaccionesRecibidas(elementos, ids.length === 1 ? 'Nuevas reacciones en tu mensaje.' : 'Nuevas reacciones en tus mensajes.');
   }
 
   function programar() {
@@ -141,8 +162,10 @@ function iniciar(raiz) {
     temporizador = null;
     if (parado) return;
     if (enMarcha > 0) { programar(); return; }
+    const inicio = avisos.inicioConsulta();
     try {
       await enCola(async () => aplicar(await pedirJson(`${ruta}/estado`)));
+      avisos.revisado(inicio);
       if (fallando) { fallando = false; decir(avisoRed, ''); }
     } catch (error) {
       if (error.estado === 401) {
@@ -187,9 +210,11 @@ function iniciar(raiz) {
     if (enviando) return; // un envío cada vez
     enviando = true;
     const valor = boton?.value;
+    const inicio = avisos.inicioConsulta();
     try {
       await enCola(async () => {
         const respuesta = await enviar(form, boton);
+        avisos.revisado(inicio); // tu propia pulsación: la página está a la vista
         await aplicar(respuesta.estado);
         if (form.matches('[data-recoger]')) {
           decir(avisoMio, form.dataset.hecho ?? '¡Ya está en Mis tesoros!');

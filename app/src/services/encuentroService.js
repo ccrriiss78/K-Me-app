@@ -16,6 +16,7 @@ import { buscarTesoro } from '../catalogos/recompensas.js';
 import { miniDiseno } from './connectService.js';
 import { datosVideo } from './videoEncuentro.js';
 import { verConversacion, firmaMuro } from './conversacionService.js';
+import { recibidas as reaccionesRecibidas } from '../models/reaccionesModel.js';
 
 function error(codigo) {
   const e = new Error(codigo);
@@ -51,6 +52,8 @@ async function estadoDe(idUsuario, e, catalogo) {
       // Fans distintos que han aportado su luz (por sus aportaciones; nunca gente conectada o viendo).
       fansLuz: fans.length,
       conversacion, muro: conversacion ? await firmaMuro(e.id) : undefined,
+      // D158: las reacciones de otras personas a tus mensajes (para el aviso); sin conversación, null.
+      recibidas: conversacion ? await reaccionesRecibidas({ muro: 'encuentro', idUsuario, idEncuentro: e.id }) : null,
       acciones: e.acciones.map((a) => ({ ...a, usada: mias.includes(a.id) })),
       fans: fans.map((f) => ({ alias: f.alias, acciones: f.acciones, esMio: String(f.id_usuario) === String(idUsuario) })),
       mias, completo: e.acciones.every((a) => mias.includes(a.id)), reconocimiento: e.reconocimiento,
@@ -84,11 +87,12 @@ export async function verPagina({ idUsuario, id, catalogo = ENCUENTROS, actuacio
   };
 }
 
-// Lo que va en JSON al navegador (cada 5 segundos): sin dibujos ni ids. «muro», la firma de la
-// conversación (solo si la hay).
+// Lo que va en JSON al navegador (cada 5 segundos): sin dibujos. «muro», la firma de la conversación (solo
+// si la hay); «recibidas» (D158), los números de las reacciones ajenas a tus propios mensajes (null sin
+// conversación).
 export function publico(estado) {
-  const { aportaciones, meta, energia: e, alcanzada, abierto, fans, mias, completo, recogido, puedeRecoger, muro } = estado;
-  return { aportaciones, meta, energia: e, alcanzada, abierto, fans: fans.map(({ alias, acciones, esMio }) => ({ alias, acciones, esMio })), mias, completo, recogido, puedeRecoger, muro };
+  const { aportaciones, meta, energia: e, alcanzada, abierto, fans, mias, completo, recogido, puedeRecoger, muro, recibidas } = estado;
+  return { aportaciones, meta, energia: e, alcanzada, abierto, fans: fans.map(({ alias, acciones, esMio }) => ({ alias, acciones, esMio })), mias, completo, recogido, puedeRecoger, muro, recibidas: recibidas ?? null };
 }
 
 // Para las entradas de Mi escenario: de cada encuentro, el nombre y la energía compartida, en el orden del

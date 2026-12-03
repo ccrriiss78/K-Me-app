@@ -18,7 +18,7 @@
    const filtroTipo = locals.filtroTipo ?? '';
    const antes = locals.antes ?? null;
    const siguiente = locals.siguiente ?? null; %>
-<div class="connect connect--ac">
+<div class="connect connect--ac" data-cuenta="<%= aliasSesion %>" data-recibidas="<%= locals.recibidas ?? 0 %>">
   <header class="connect__cabeza titulo-pantalla">
     <h1 class="connect__titulo">Connect</h1>
     <p class="connect__subtitulo">Aquí el fan tiene voz</p>
@@ -318,4 +318,5 @@
 <script src="/js/connect-publicar.js" defer></script>
 <script src="/js/connect-compositor.js" defer></script>
 <script type="module" src="/js/lupa-avatar.js"></script>
+<script type="module" src="/js/connect-recibidas.js"></script>
 <%- include('_pie') %>

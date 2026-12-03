@@ -42,5 +42,25 @@
       <button type="submit" class="boton">Cambiar la contraseña</button>
     </form>
   </section>
+
+  <%# LOS SONIDOS (D158, E0169): dos preferencias independientes, desactivadas al empezar, guardadas en este
+      dispositivo y separadas por cuenta (public/js/preferencias-sonido.js). No se envían: sin JavaScript no
+      hay sonidos, así que el bloque llega oculto y lo enseña su script. Activar no hace sonar nada. %>
+  <section class="mi-cuenta__bloque mi-cuenta__sonidos" aria-labelledby="titulo-sonidos" data-sonidos="<%= aliasSesion %>" hidden>
+    <h2 id="titulo-sonidos">Sonidos</h2>
+    <p class="nota" id="ayuda-sonidos">Empiezan desactivados y se guardan en este dispositivo. Siempre verás el aviso en pantalla; el sonido solo lo acompaña. No suenan con la pestaña oculta ni mientras ves un vídeo de «Luces que nos unen».</p>
+    <div class="mi-cuenta__sonido">
+      <input type="checkbox" role="switch" id="sonido-logros" data-sonido="logros" aria-describedby="ayuda-sonidos">
+      <label for="sonido-logros">Sonidos de logros y luces</label>
+      <span class="mi-cuenta__sonido-estado" data-estado-sonido="logros">Desactivado</span>
+    </div>
+    <div class="mi-cuenta__sonido">
+      <input type="checkbox" role="switch" id="sonido-reacciones" data-sonido="reacciones" aria-describedby="ayuda-sonidos">
+      <label for="sonido-reacciones">Sonidos de reacciones recibidas</label>
+      <span class="mi-cuenta__sonido-estado" data-estado-sonido="reacciones">Desactivado</span>
+    </div>
+    <p class="nota" data-sonidos-error hidden>No se ha podido guardar en este navegador: al recargar, volverán a estar desactivados.</p>
+  </section>
 </section>
+<script type="module" src="/js/preferencias-sonido.js"></script>
 <%- include('_pie') %>

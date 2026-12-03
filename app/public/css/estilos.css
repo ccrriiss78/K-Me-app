@@ -500,6 +500,19 @@ h3 { font-size: var(--kme-t-tarjeta); }
   40% { transform: scale(1.18); }
   100% { transform: scale(1); }
 }
+/* REACCIONES RECIBIDAS (D158, E0169): cuando otras personas reaccionan a tu publicación (Connect) o a tu
+   mensaje («Luces que nos unen»), sus reacciones se realzan unos segundos (avisos-kme.js). Solo una sombra
+   rosa alrededor de los botones y sus números: no mueve nada. Con «menos movimiento», quieta. */
+.reacciones--recibidas { border-radius: 12px; box-shadow: 0 0 0 3px rgb(255 196 214 / .95), 0 0 14px rgb(232 52 117 / .45); }
+@media (prefers-reduced-motion: no-preference) {
+  .reacciones--recibidas { animation: reaccion-recibida 2.4s ease-in-out both; }
+  @keyframes reaccion-recibida {
+    0% { box-shadow: 0 0 0 0 rgb(255 196 214 / 0), 0 0 0 rgb(232 52 117 / 0); }
+    30% { box-shadow: 0 0 0 3px rgb(255 196 214 / .95), 0 0 14px rgb(232 52 117 / .45); }
+    100% { box-shadow: 0 0 0 0 rgb(255 196 214 / 0), 0 0 0 rgb(232 52 117 / 0); }
+  }
+}
+/* fin reacciones recibidas */
 
 /* Texto solo para lectores de pantalla: no se ve, pero se lee (por ejemplo, el aviso de Connect). */
 .solo-lectores {

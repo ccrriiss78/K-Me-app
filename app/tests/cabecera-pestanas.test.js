@@ -72,5 +72,7 @@ test('Las pestañas permanecen quietas también con el ratón; el foco, el de si
 
 test('En el ordenador, el alias va antes de la imagen de perfil', async () => {
   const css = await readFile(HOJA, 'utf8');
-  assert.match(css, /@media \(min-width: 601px\) \{\s*\.nav__alias \{ order: -1; \}\s*\}/, 'desde 601 px, el alias primero');
+  // Desde E0169 (D159, con permiso de la autora): el alias va en una columna con «Mi cuenta» debajo
+  // (.nav__persona), que es la que va primero.
+  assert.match(css, /@media \(min-width: 601px\) \{\s*\.nav__persona \{ order: -1; \}\s*\}/, 'desde 601 px, el alias primero');
 });

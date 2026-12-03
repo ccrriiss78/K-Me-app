@@ -395,6 +395,13 @@ p.encuentro__ayuda { margin: .6rem 0 0; }
     35% { transform: translateY(-4px) scale(1.2); }
     100% { transform: scale(1); }
   }
+  /* La meta conseguida (D158): el halo aparece y se va suave (ver «LA META CONSEGUIDA», abajo). */
+  .encuentro--celebrando .energia { animation: meta-celebrada 2.8s ease-in-out both; }
+  @keyframes meta-celebrada {
+    0% { box-shadow: 0 0 0 0 rgb(255 255 255 / 0), 0 0 0 4px rgb(255 208 0 / .45), 0 0 18px rgb(232 52 117 / .4); }
+    40% { box-shadow: 0 0 0 3px rgb(255 255 255 / .85), 0 0 0 7px rgb(255 170 196 / .75), 0 0 30px 6px rgb(232 52 117 / .5); }
+    100% { box-shadow: 0 0 0 0 rgb(255 255 255 / 0), 0 0 0 4px rgb(255 208 0 / .45), 0 0 18px rgb(232 52 117 / .4); }
+  }
 }
 @media (max-width: 600px) {
   .entrada-encuentro { grid-template-columns: minmax(0, 1fr); }
@@ -404,6 +411,13 @@ p.encuentro__ayuda { margin: .6rem 0 0; }
   .encuentro__premio { flex-direction: column; text-align: center; }
   .encuentro__premio::before { left: 50%; }
 }
+/* LA META CONSEGUIDA (D158, E0169): al VER llegar la meta, una sola vez, un halo rosa cálido con un pequeño
+   brillo blanco alrededor de la barra (avisos-kme.js pone .encuentro--celebrando unos 3 segundos en el
+   encuentro, fuera de las zonas que se renuevan). Aparece y se va suave, sin destellos ni parpadeos, y la
+   barra se queda con su acabado iluminado de siempre (.encuentro--encendido). Con «menos movimiento», el
+   mismo halo, quieto, mientras dura. Solo sombras: no mueve ni cambia el tamaño de nada. La animación va en
+   el bloque de movimiento de arriba (uno solo por sección). */
+.encuentro--celebrando .energia { box-shadow: 0 0 0 3px rgb(255 255 255 / .85), 0 0 0 7px rgb(255 170 196 / .75), 0 0 30px 6px rgb(232 52 117 / .5); }
 /* fin encuentro */
 
 /* SALA DE ACTUACIONES (D118): «Luces que nos unen» con las 12 actuaciones, el reproductor de cada fan, el

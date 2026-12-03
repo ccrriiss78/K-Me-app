@@ -96,6 +96,13 @@
     }
   }
 
+  // Los avisos de reacciones recibidas (D158, connect-recibidas.js) traen los números nuevos de una
+  // publicación tuya: se ponen igual que tras reaccionar.
+  document.addEventListener('kme:aplicar-reacciones', (evento) => {
+    const articulo = evento.target.closest?.('article[data-publicacion]');
+    if (articulo && evento.detail?.reacciones) aplicar(articulo, evento.detail);
+  });
+
   document.addEventListener('submit', async (evento) => {
     const form = evento.target;
     if (!(form instanceof HTMLFormElement) || !esDeReacciones(form)) return;

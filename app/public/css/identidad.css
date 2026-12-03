@@ -463,7 +463,7 @@
    tamaño de letra elegido en el navegador: con la letra normal, solo por debajo de 352 px. */
 @media (max-width: 22em) {
   .nav { flex-wrap: wrap; row-gap: .4rem; }
-  .nav__alias { flex: 1 0 100%; order: -1; text-align: right; }
+  .nav__persona { flex: 1 0 100%; order: -1; text-align: right; }
   /* Las pestañas de Sello Studio, una debajo de otra (no caben tres en una fila). */
   .sello-categorias { flex-direction: column; }
 }
@@ -720,7 +720,7 @@
    como estaba. Solo cambia el orden en pantalla: el alias no se enfoca, así que el orden del teclado
    (imagen de perfil, saldo y «Salir») sigue de izquierda a derecha. */
 @media (min-width: 601px) {
-  .nav__alias { order: -1; }
+  .nav__persona { order: -1; }
 }
 /* fin pestañas */
 
@@ -805,3 +805,59 @@
   .emblema-connect img { width: 36px; }
 }
 /* fin emblema */
+
+/* EL AVISO EN PANTALLA DE LOS SONIDOS (D158, E0169): la confirmación visual de la meta conseguida y de las
+   reacciones recibidas, haya sonido o no (avisos-kme.js; role="status", también para el lector de pantalla).
+   Abajo y centrado, fijo: no empuja la página ni recibe pulsaciones. Se va solo a los 6 segundos. */
+.aviso-kme {
+  position: fixed; z-index: 60; left: 50%; bottom: 1.25rem; width: max-content; max-width: min(92vw, 28rem);
+  margin: 0; padding: .7rem 1.1rem; border-radius: 12px; transform: translateX(-50%);
+  background: #1a1a1a; color: #fff; font-size: var(--kme-t-texto); font-weight: 700; text-align: center;
+  box-shadow: 0 0 0 2px var(--kme-acento), 0 8px 22px rgb(26 26 26 / .35);
+  opacity: 0; visibility: hidden; pointer-events: none;
+}
+.aviso-kme--visible { opacity: 1; visibility: visible; }
+/* Dentro de un diálogo modal abierto («Tu apoyo», E0170): el diálogo está en la capa superior y deja inerte
+   la página, así que el aviso va dentro (aviso-kme-sitio.js). Allí no flota encima de los controles: va arriba,
+   en el flujo del diálogo, y pegado al borde superior al desplazarse (sticky), para verse sin buscarlo. Sin
+   aviso, no ocupa sitio. */
+.aviso-kme--en-dialogo {
+  position: sticky; top: 0; left: auto; bottom: auto; z-index: 1; width: auto; max-width: none;
+  margin: 0 0 .75rem; transform: none;
+}
+.aviso-kme--en-dialogo:not(.aviso-kme--visible) { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .aviso-kme { transition: opacity .3s ease, visibility .3s ease; }
+}
+/* fin aviso */
+
+/* «MI CUENTA» EN LA CABECERA (D159, E0169; la autora: «si no lo busca ahí no lo ve»): el acceso a «Gestionar mi
+   cuenta», debajo de «Hola, alias», en la columna de la imagen de perfil (al lado de «Salir» no cabe: la fila
+   pasaría a dos). Un enlace, no un botón con borde, para no ensanchar la fila; 44 px de alto para pulsar, que
+   caben en los 88 px (72 en el móvil) de la imagen. El engranaje es una máscara (toma el color del texto). */
+.nav__persona { display: flex; flex-direction: column; align-items: flex-end; min-width: 0; }
+.nav__cuenta {
+  display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; margin: -.5rem 0; color: var(--color-marca-oscuro);
+  font-size: var(--kme-t-etiqueta); font-weight: 800; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px;
+}
+.nav__cuenta:hover { text-decoration-thickness: 2px; }
+.nav__cuenta[aria-current="page"] { color: var(--kme-tinta); text-decoration-color: var(--kme-acento); text-decoration-thickness: 2px; }
+.nav__cuenta-icono { flex: none; width: 16px; height: 16px; background: currentColor; mask: url('/img/menu/cuenta.svg') center / contain no-repeat; }
+@media (max-width: 600px) {
+  .nav__persona { align-items: flex-start; }
+}
+/* Con avatar y sello en el perfil, el saludo va en dos líneas y su columna es estrecha: «Mi cuenta» la ensancha
+   y la fila pasaba a dos (de 113 a 217 px, medido con la cuenta de la autora). Entonces el saldo se abrevia,
+   como en el móvil: la moneda y el número («Kpopis» sigue ahí para los lectores de pantalla). La autora eligió
+   esta opción frente a dejar solo el engranaje. */
+.nav:has(> .perfil-cabecera--segunda) .saldo-kpopis__nombre {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+/* Con la letra muy grande para el ancho (y por debajo de 352 px), el saludo va en su propia fila, a lo ancho
+   (bloque de la letra grande, arriba): allí «Mi cuenta» va a su lado, no debajo; en columna, la cabecera crecía
+   28 px a 320 px (medido). El enlace conserva sus 44 px para pulsar, sin alargar la fila. */
+@media (max-width: 22em) {
+  .nav__persona { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; align-items: center; column-gap: .75rem; }
+  .nav__cuenta { margin: -12px 0; }
+}
+/* fin mi cuenta */

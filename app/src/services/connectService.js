@@ -8,6 +8,7 @@
 // hay, el sello); si no hay ninguna, el muro enseña la inicial.
 
 import * as Publicacion from '../models/publicacionModel.js';
+import * as Reacciones from '../models/reaccionesModel.js';
 import * as Avatar from '../models/avatarModel.js';
 import * as Sello from '../models/selloModel.js';
 import * as Perfil from '../models/perfilModel.js';
@@ -78,6 +79,26 @@ export async function estadoReacciones({ idUsuario, idPublicacion }) {
   if (!id) throw errorConCodigo('NO_EXISTE');
   const { totales, mias } = await Publicacion.reaccionesDe({ idPublicacion: id, idUsuario });
   return construirReacciones(totales, mias);
+}
+
+// Las reacciones que otras personas han dado a tus publicaciones (también las del reto), para los avisos
+// (D158): «ultima» (la marca), «por» (de cada publicación, solo las que pasan de «desde») y sus números, para
+// ponerlos en el muro sin recargar. «desde» llega de la página: si no es un número válido, cuenta como 0.
+export const MAXIMO_RECIBIDAS = 30;
+export async function recibidas({ idUsuario, desde }) {
+  const marca = /^\d{1,15}$/.test(String(desde ?? '')) ? Number(desde) : 0;
+  const { ultima, por } = await Reacciones.recibidas({ muro: 'connect', idUsuario });
+  const nuevas = Object.entries(por).filter(([, n]) => n > marca).sort((a, b) => b[1] - a[1]).slice(0, MAXIMO_RECIBIDAS);
+  const publicaciones = await Promise.all(nuevas.map(async ([id]) => {
+    const { totales, mias } = await Publicacion.reaccionesDe({ idPublicacion: Number(id), idUsuario });
+    return { id: Number(id), ...construirReacciones(totales, mias) };
+  }));
+  return { ultima, por: Object.fromEntries(nuevas), publicaciones };
+}
+
+// La marca de partida del muro: la última reacción ajena a tus publicaciones al pintar la página.
+export async function marcaRecibidas(idUsuario) {
+  return (await Reacciones.recibidas({ muro: 'connect', idUsuario })).ultima;
 }
 
 // Lo que se dibuja en la photocard de una publicación: el avatar de cuerpo entero o el sello entero

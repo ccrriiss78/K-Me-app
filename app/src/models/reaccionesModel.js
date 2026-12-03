@@ -37,6 +37,28 @@ export async function reaccionesDe({ muro, id, idUsuario }) {
   return rows[0];
 }
 
+// Las reacciones que OTRAS personas han dado al contenido propio (D158, los avisos): de cada contenido de la
+// cuenta, el número de la última reacción ajena (los números solo crecen), y la última de todas. Las propias
+// no cuentan; las retiradas ya no están. En el encuentro, solo sus mensajes («idEncuentro»).
+export async function recibidas({ muro, idUsuario, idEncuentro = null }) {
+  const { padre, tabla, clave } = muroDe(muro);
+  const parametros = [idUsuario];
+  let condicion = '';
+  if (muro === 'encuentro') {
+    parametros.push(idEncuentro);
+    condicion = 'AND p.id_encuentro = $2';
+  }
+  const { rows } = await consulta(
+    `SELECT p.id::text AS id, max(r.id)::text AS ultima
+       FROM ${tabla} r JOIN ${padre} p ON p.id = r.${clave}
+      WHERE p.id_usuario = $1 AND r.id_usuario <> $1 ${condicion}
+      GROUP BY p.id`,
+    parametros,
+  );
+  const por = Object.fromEntries(rows.map((f) => [f.id, Number(f.ultima)]));
+  return { ultima: rows.reduce((m, f) => Math.max(m, Number(f.ultima)), 0), por };
+}
+
 // Suma una reacción si quien reacciona no ha llegado al tope de ese tipo. Devuelve 'sumada', 'tope', o
 // null si la publicación no existe. (Dos pulsaciones exactamente a la vez podrían pasar el tope en una;
 // para un muro no importa.)

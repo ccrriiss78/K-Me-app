@@ -47,7 +47,12 @@
         <% } else { %>
         <a class="perfil-cabecera perfil-cabecera--vacia" href="/mi-kme#titulo-perfil" data-perfil-cabecera="vacia" aria-label="Elige tu imagen de perfil" title="Elige tu imagen de perfil"><span aria-hidden="true"><%= aliasSesion.charAt(0).toUpperCase() %></span></a>
         <% } %>
-        <span class="nav__alias">Hola, <strong><%= aliasSesion %></strong></span>
+        <%# «Mi cuenta» (D159, E0169): «Gestionar mi cuenta» (los sonidos, la contraseña y el código), a la vista
+            debajo del saludo. Al lado de «Salir» no cabe (la cabecera pasaría a dos filas). %>
+        <span class="nav__persona">
+          <span class="nav__alias">Hola, <strong><%= aliasSesion %></strong></span>
+          <a class="nav__cuenta" href="/mi-cuenta"<% if (locals.rutaActual === '/mi-cuenta') { %> aria-current="page"<% } %> title="Gestionar mi cuenta"><span class="nav__cuenta-icono" aria-hidden="true"></span><span class="nav__cuenta-texto">Mi cuenta</span></a>
+        </span>
         <%# Saldo de Kpopis (D063): lo calcula el servidor (middleware/kpopis.js). Lleva a «Mis Kpopis».
             En el móvil se ve solo el número con el icono; la palabra sigue ahí para los lectores de pantalla. %>
         <% if (locals.kpopisSesion) { %>

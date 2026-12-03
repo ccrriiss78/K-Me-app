@@ -28,11 +28,12 @@ const FILTROS = [{ id: '', texto: 'Todo' }, { id: 'reto', texto: 'Retos del fan'
 // pagina: { tipo, antes } de la dirección (solo al ver el muro; tras un error, el muro desde el principio).
 async function pintarMuro(req, res, estado, extra = {}, pagina = {}) {
   const idUsuario = req.session.usuarioId;
-  const [muro, disenos, mini, reto] = await Promise.all([
+  const [muro, disenos, mini, reto, recibidas] = await Promise.all([
     connect.verPaginaMuro({ idUsuario, tipo: pagina.tipo, antes: pagina.antes }),
     connect.disenosParaPublicar(idUsuario),
     connect.miniDiseno({ idUsuario, alias: req.session.alias }),
     connect.verRetoConnect({ idUsuario, idReto: RETO_CONNECT.id }),
+    connect.marcaRecibidas(idUsuario),
   ]);
   res.status(estado).render('connect', {
     titulo: 'Connect',
@@ -50,6 +51,8 @@ async function pintarMuro(req, res, estado, extra = {}, pagina = {}) {
     gruposIconos: GRUPOS_ICONOS,
     maxIconos: MAX_ICONOS_MENSAJE,
     publicaciones: muro.publicaciones,
+    // La marca de partida de los avisos de reacciones recibidas (D158): lo de antes de cargar no avisa.
+    recibidas,
     // El reto de Connect (E0115): su tarjeta y su compositor (abierto en la página si se pidió
     // «participar=1» o si hubo un error al participar).
     reto,
@@ -87,6 +90,16 @@ async function responderReacciones(req, res) {
     return res.json(await connect.estadoReacciones({ idUsuario: req.session.usuarioId, idPublicacion: req.params.id }));
   }
   return res.redirect(`/connect#publicacion-${req.params.id}`);
+}
+
+// Los avisos de reacciones recibidas (D158): public/js/connect-recibidas.js lo pide cada 15 s con la página a
+// la vista. Solo JSON, sin guardar en caché; solo el contenido de la cuenta de la sesión.
+export async function recibidas(req, res, next) {
+  try {
+    res.set('Cache-Control', 'no-store').json(await connect.recibidas({ idUsuario: req.session.usuarioId, desde: req.query.desde }));
+  } catch (err) {
+    next(err);
+  }
 }
 
 export async function mostrarMuro(req, res, next) {
